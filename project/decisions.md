@@ -12,6 +12,13 @@
 Layout revision D07 (2026-10-29): the user requested reorganization without repetition. Promote the existing English workflow into root paths, remove duplicate en/ files and the now-unneeded translation manifest, retain originals in Git history at 9bf701b. This supersedes D06's directory choice, not its English-language preference. Brief and contract v0.3 change references only; no research scope or budget is approved.
 
 Current stage: Step 1, candidate refinement. No accepted contract or independent verification result.
-Next action: user answers Q1 about AI-use levels; record the answer, then ask one remaining question.
+Next action: collect team choices using the consolidated discussion worksheet, then prepare the initial contract for approval.
 Language revision: brief and contract v0.2 translate v0.1 without approving scope or filling unresolved budget fields.
 Repository changes in this language update are intended for GitHub sharing. Publication of the repository documents does not authorize substantive research or external course submission.
+
+
+D08 — Team discussion, tentative preference: combine B (autonomy) and C (model complexity/computing intensity), depending on how the company can use AI more efficiently. Source: user’s latest response. Exact levels, application and meaning of efficiency remain open; no investigation authorization granted.
+
+D09 — Team clarification: AI use and efficiency should be company-dependent; model multiple plausible possibilities. Neither fixed output nor fixed resources is selected. B+C remain tentative dimensions. Activity breadth remains undecided. This is a scope preference, not authorization for substantive investigation.
+
+D10 — User requests all remaining decisions in one document for team discussion, superseding the one-question-at-a-time interaction preference for this project. Use project/team-discussion.md; no substantive research or new budget is authorized.

@@ -8,6 +8,10 @@ Read research-workflow.yaml before initializing or continuing a research project
 
 Use English throughout this repository. Read the root configuration, docs, and templates together; keep one set of live records in `project/`. The English workflow is the maintained version. Original bilingual documents remain in Git history at commit `9bf701b`. This reorganization does not authorize research or approve a draft contract.
 
+## Current project interaction preference
+
+For this project, the user requested a consolidated team discussion document instead of one-question-at-a-time initialization. Use `project/team-discussion.md`, record the team's answers, and ask follow-up questions only for remaining gaps. This explicit preference overrides the generic question sequence below; it does not authorize substantive research before contract approval.
+
 ## Initialize
 
 1. Read any existing project brief, contracts, decisions, and reviews before asking questions.

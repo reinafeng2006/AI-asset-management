@@ -12,11 +12,11 @@ input_artifact_versions:
   - project_brief: v0.3
   - source_manifest: project/sources.json
 assumptions:
-  - AI levels, activity and geography remain open; coverage is not an accepted default.
+  - The team prefers multiple company-dependent AI-use possibilities, with autonomy and model/computing intensity as tentative dimensions; exact scenarios, activity breadth, geography and efficiency criteria remain open.
   - Earlier corporate disclosure leads are inputs awaiting verification.
 upstream_dependencies: [D01, D02, D03, D04]
 missing_prerequisites:
-  - Q1 and subsequent scope choices
+  - Company-dependent AI scenarios, activity breadth, and subsequent scope choices
   - Human-selected candidates and current delivery requirements
   - Approval of complete budget and review scope
 deliverables:

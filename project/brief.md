@@ -30,16 +30,11 @@ Candidate question: how do different AI-use levels affect financial and environm
 Proposed combinations: none adopted.
 Feasibility contract: stages/step-1-contract.yaml v0.3, draft and unfrozen.
 
-## Unanswered questions — one at a time
+## Team discussion and open decisions
 
-Q1: What should AI-use levels primarily mean?
-- A: Coverage — proportion of tasks, transactions, or locations using AI.
-- B: Autonomy — human execution, AI assistance, or AI execution with oversight.
-- C: Model complexity/computing intensity for comparable tasks.
-- D: Leave the definition open for a later approved feasibility investigation.
-Custom or combined answers are welcome. No option has been selected; the language request does not answer Q1.
+Use [the consolidated discussion worksheet](team-discussion.md) as the single agenda for open choices. The user requested all decisions in one document instead of one-question-at-a-time initialization.
 
-Later gaps: geography/activity boundaries, current deliverables and deadline, candidate shortlist, and bounded investigation budget. Sequence may adapt to Q1.
+Current preference: multiple company-dependent AI scenarios, with autonomy and computing intensity as tentative dimensions. Activity breadth, efficiency definition, candidate selection and budgets remain open. See the worksheet for choices and the decision log for accepted answers.
 
 ## Completion and shared records
 
