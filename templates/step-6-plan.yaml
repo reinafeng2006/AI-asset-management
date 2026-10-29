@@ -1,4 +1,4 @@
-# 按项目填写并批准。准备或定稿不授权实际提交；后续不得阻碍必要交付收尾。
+# Complete and approve per project. Preparation/finalization do not authorize submission; follow-up must not block closure.
 status: proposed_not_authorized
 stage: step_6
 contract_version: null
@@ -27,7 +27,7 @@ required_delivery:
     items_and_depth: []
     budget_and_human_approval: null
 completion:
-  # 按接收方要求选择 materials_ready / submission_success / recipient_confirmation 或明确自定义标准。
+  # Select materials_ready / submission_success / recipient_confirmation or an explicit custom criterion based on recipient requirements.
   criterion: null
   rationale: null
   required_evidence: []
@@ -91,7 +91,7 @@ optional_follow_up:
   human_selection_and_separate_scope_budget_outcomes_approval: null
   no_automatic_investigation_analysis_or_execution: true
 maintenance:
-  # 可选，未获批准不启动：none / on_demand / bounded_periodic。
+  # Optional; no activation without approval: none / on_demand / bounded_periodic.
   selected_mode: null
   alternatives_value_cost_tradeoffs: null
   scope: []

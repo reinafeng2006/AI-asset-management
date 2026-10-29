@@ -1,132 +1,132 @@
-# Step 5 — 研究综合与交付定稿
+# Step 5 — Research synthesis and delivery finalization
 
-状态：用户已校准并批准保存。本文是可复用规则，不授权具体项目运行或对外发布。Steps 1–6 已校准，具体项目规则仍须批准。
+Status: human-calibrated and approved for publication as reusable policy, not authorization for a project run or external publication. Steps 1–6 are calibrated; project controls require approval.
 
-## 目标与 Step 4／5 边界
+## Objective and Step 4/5 boundary
 
-基于已有结果完成综合与项目所需交付物，经用户批准后定稿。智能体按项目目标提出综合与交付方案，说明范围、预算、预期产出和取舍，由用户批准后开始。
+Synthesize existing results and produce project-appropriate deliverables for human-approved finalization. Agents propose scope, budget, expected outcomes and tradeoffs based on project goals; obtain approval before starting.
 
 | | Step 4 | Step 5 |
 | --- | --- | --- |
-| 核心工作 | 正式执行、预先规定的分析、结果核验与当前表述边界检查 | 跨结果综合、回答研究问题、形成适合目标读者的交付物 |
-| 输入与输出 | 交付可追溯结果包，保留核验状态与未决问题 | 接收结果包，形成综合结论与交付包 |
-| 检查范围 | 关键结果全面核查，其他按批准方案抽查 | 检查新增综合与表述、证据对应和交付适用性 |
-| 证据复用 | 有效验证证据直接复用 | 不重复核验有效结果；新增分析或补查须先获授权 |
+| Core work | Formal execution, prespecified analyses, result verification and boundaries of current statements | Cross-result synthesis, answering the research question and producing audience-appropriate deliverables |
+| Input/output | Traceable results package retaining verification status and unresolved issues | Receive that package and produce synthesized conclusions and delivery package |
+| Review scope | Full review of critical results and approved sampling of others | New synthesis and wording, evidence mapping and delivery suitability |
+| Evidence reuse | Reuse valid validation evidence | Do not reverify valid results; new analyses or checks require prior authorization |
 
-输入包含 Step 4 结果包、协议及版本、有效证据、核验状态、未决问题、项目目标和交付用途。Step 4 的未决问题保留原状态；允许综合不等于结果已核验。复用版本、输入、假设、依赖和适用范围仍有效的证据及审查记录；检查适用性不是重跑原检查。新缺口或失效部分先说明影响和最小补充方案，依授权开展，不自动新增分析或重复检查。
+Inputs include the Step 4 package, protocol and versions, valid evidence, verification status, unresolved issues, goals and intended use. Inherited issues retain their status: permission to synthesize is not verification of results. Reuse evidence and reviews whose versions, inputs, assumptions, dependencies and scope remain applicable; applicability review is not rerunning original checks. For gaps or invalidation, explain impact and a minimal supplementary plan and work only under authorization. Never automatically add analyses or repeat valid checks.
 
-## 完整流程图
+## Complete workflow
 
 ```mermaid
 flowchart TD
-    DELIVERY["接收方已知要求：Step 1 记录；<br/>Step 2 映射设计；Step 5 检查交付物；<br/>Step 6 核对增量；实质性未知保持未决"]
-    IN["输入：Step 4 结果包<br/>协议与版本、有效证据、核验状态<br/>未决问题、项目目标及交付用途"] --> PLAN
-    PLAN["提出 Step 5 计划<br/>范围、预算、预期产出及取舍<br/>先审框架或直接起草<br/>审查分工、版本审批点、修订权限<br/>修订轮数、有效进展及停止条件"] --> COVERED{"已有授权匹配版本、范围、<br/>预算、产出和条件？"}
-    COVERED -->|是：引用 ID| MAP
-    COVERED -->|否| APPROVE{"批准未覆盖的增量"}
-    APPROVE -->|修改| PLAN
-    APPROVE -->|批准| MAP["整理结论与证据对应关系<br/>复用有效证据与审查记录<br/>保留未决状态，不重复验证"]
-    MAP --> ROUTE{"批准的工作方式"}
-    ROUTE -->|先审结论框架| FRAME["主要结论、证据支持<br/>不确定性、竞争解释与表述边界"]
-    FRAME --> FA{"用户审阅框架"}
-    FA -->|批准| WRITE
-    FA -->|要求修订| CHANGE
-    ROUTE -->|直接起草| WRITE["在批准范围内综合与起草<br/>回应目标，适配目标读者<br/>不自动新增分析"]
-    WRITE --> REVIEW["产出者自查与独立审查<br/>核验者：准确性与可追溯性<br/>质疑者：解释边界与竞争解释<br/>读者适用性：结构、清晰度与用途匹配"]
-    REVIEW --> ISSUE{"发现问题或证据缺口？"}
-    ISSUE -->|无未决问题| VERSION
-    ISSUE -->|不影响核心结论或交付用途的局限| MINOR["记录影响、处理边界<br/>负责人及解决时点<br/>保留局限并继续"]
+    DELIVERY["Known recipient requirements: Step 1 capture;<br/>Step 2 design mapping; Step 5 deliverable check;<br/>Step 6 reconcile deltas; preserve material unknowns"]
+    IN["Inputs: Step 4 results package<br/>Protocol, versions, valid evidence and verification status<br/>Unresolved issues, goals and intended use"] --> PLAN
+    PLAN["Propose Step 5 plan<br/>Scope, budget, outcomes and tradeoffs<br/>Framework approval or direct draft<br/>Review roles, version approvals, revision authority<br/>Revision limits, progress and stop criteria"] --> COVERED{"Existing authority matches version, scope,<br/>budget, outcomes and conditions?"}
+    COVERED -->|Yes: cite ID| MAP
+    COVERED -->|No| APPROVE{"Approve uncovered delta"}
+    APPROVE -->|Revise| PLAN
+    APPROVE -->|Approve| MAP["Map conclusions to evidence<br/>Reuse valid evidence and reviews<br/>Retain unresolved status; no duplicate verification"]
+    MAP --> ROUTE{"Approved approach"}
+    ROUTE -->|Review framework first| FRAME["Main conclusions and evidence<br/>Uncertainty, competing explanations and wording boundaries"]
+    FRAME --> FA{"Human reviews framework"}
+    FA -->|Approve| WRITE
+    FA -->|Request revision| CHANGE
+    ROUTE -->|Draft directly| WRITE["Synthesize and draft within approval<br/>Address goals and audience<br/>No automatic new analyses"]
+    WRITE --> REVIEW["Self-check and independent review<br/>Verifier: accuracy and traceability<br/>Challenger: inference limits and rival explanations<br/>Audience review: structure, clarity and intended use"]
+    REVIEW --> ISSUE{"Issues or evidence gaps?"}
+    ISSUE -->|No unresolved issues| VERSION
+    ISSUE -->|Limitations without core conclusion or use impact| MINOR["Record impact, handling bounds<br/>Owner and resolution time<br/>Retain limitations and continue"]
     MINOR --> VERSION
-    ISSUE -->|需要修订| CHANGE{"是否改变结论含义<br/>证据强度或适用边界？"}
-    CHANGE -->|否，且在批准范围与预算内| FIX["修订并记录版本<br/>仅复查新增或受影响内容"]
+    ISSUE -->|Revision needed| CHANGE{"Change conclusion meaning<br/>Evidence strength or applicability?"}
+    CHANGE -->|No; within approved scope and budget| FIX["Revise and version<br/>Recheck new or affected content only"]
     FIX --> REVIEW
-    CHANGE -->|是，或超出授权| HOLD
-    ISSUE -->|可能改变核心结论或交付用途| HOLD["暂停受影响部分<br/>说明问题、影响与未决状态<br/>提出限定结论、删减内容、补充分析<br/>或返回前序阶段的选项及预算"]
-    HOLD --> HD{"用户决定"}
-    HD -->|批准限定或删减| FIX
-    HD -->|批准补充工作或返回前序阶段| UP["在明确授权内开展对应工作<br/>保留版本与依赖关系<br/>只更新受影响内容"]
+    CHANGE -->|Yes, or outside authority| HOLD
+    ISSUE -->|May change core conclusions or intended use| HOLD["Pause affected portions<br/>Explain issue, impact and unresolved status<br/>Propose qualified claims, omissions, extra analysis<br/>Or upstream return with budgets"]
+    HOLD --> HD{"Human decision"}
+    HD -->|Approve qualification or omission| FIX
+    HD -->|Approve additional work or upstream return| UP["Perform explicitly authorized work<br/>Preserve versions and dependencies<br/>Update affected content only"]
     UP --> MAP
-    HD -->|暂缓或停止| SAVE["保存成果与未决问题<br/>受影响内容不标为定稿"]
-    VERSION{"到达规定的版本审批点？"}
-    VERSION -->|是| VA{"用户审阅当前版本"}
-    VA -->|要求修订| CHANGE
-    VA -->|批准继续| NEXT
-    VA -->|暂缓或停止| SAVE
-    VERSION -->|否| NEXT{"还有计划内工作？"}
-    NEXT -->|有| WRITE
-    NEXT -->|无| GATE{"定稿材料质量门槛"}
-    GATE -->|存在实质问题| HOLD
-    GATE -->|材料齐备，其他局限已列出| PACKAGE["决策摘要与完整交付包<br/>结论、证据边界、审查状态<br/>未决问题及待批事项<br/>交付物、结论与证据对应表<br/>审查／修订记录及资源用量"]
-    PACKAGE --> FINAL{"用户决定"}
-    FINAL -->|要求修订| CHANGE
-    FINAL -->|接受列明局限并批准定稿| DONE["记录批准的准确版本与适用边界<br/>未决问题不改标为已解决"]
-    FINAL -->|暂缓或停止| SAVE
-    DONE --> PUB["定稿完成<br/>不自动授权对外发布"]
+    HD -->|Defer or stop| SAVE["Preserve work and unresolved issues<br/>Affected content is not final"]
+    VERSION{"Scheduled version approval due?"}
+    VERSION -->|Yes| VA{"Human reviews current version"}
+    VA -->|Request revision| CHANGE
+    VA -->|Approve continuation| NEXT
+    VA -->|Defer or stop| SAVE
+    VERSION -->|No| NEXT{"Planned work remains?"}
+    NEXT -->|Yes| WRITE
+    NEXT -->|No| GATE{"Finalization readiness gate"}
+    GATE -->|Material issues remain| HOLD
+    GATE -->|Ready; other limitations disclosed| PACKAGE["Decision summary and full delivery package<br/>Conclusions, evidence limits, review status<br/>Open issues and approval items<br/>Deliverables and conclusion-evidence map<br/>Review, revision and resource records"]
+    PACKAGE --> FINAL{"Human decision"}
+    FINAL -->|Request revision| CHANGE
+    FINAL -->|Accept listed limits and approve final version| DONE["Record approved exact version and applicability<br/>Unresolved issues remain unresolved"]
+    FINAL -->|Defer or stop| SAVE
+    DONE --> PUB["Finalized<br/>No automatic external publication authority"]
 ```
 
-所有工作和回路受批准预算、修订轮数、有效进展与停止条件约束。箭头不自动授权新增分析、补查或预算扩展。图中未逐一展开的审批点均可停止或暂缓，不要求无限修订。
+All work and loops obey approved budgets, revision limits, progress criteria and stop rules. Arrows do not authorize new analyses, checks or budget expansions. The human may stop or defer at approval points even where not drawn explicitly; revision is never endless.
 
-## 项目计划与版本审批
+## Project plan and version approvals
 
-按结论复杂度、争议和交付用途，建议先审结论框架或直接起草，说明成本和取舍，在阶段计划中由用户批准。先审框架时呈现主要结论、证据、不确定性、竞争解释和表述边界；直接起草也须遵循这些要求。
+Based on conclusion complexity, disagreement and intended use, recommend framework review before drafting or direct drafting, explain costs and tradeoffs, and obtain approval in the stage plan. Frameworks include main conclusions, evidence, uncertainty, rival explanations and wording boundaries; direct drafts must address the same requirements.
 
-计划明确哪些版本需用户审批、哪些可在授权内连续修订，说明理由。同时提出范围、时间／token 预算、预期产出、审查范围与分工、修订轮数、有效进展标准及停止条件，统一批准后执行。已有明确授权不重复申请。
+Specify which versions need human approval and which may be revised continuously within authority, with reasons. Propose scope, time/token budget, expected outcomes, review scope and assignments, revision rounds, effective-progress criteria and stopping conditions for joint approval. Do not request duplicate approval for explicitly authorized work.
 
-## 审查责任与原则
+## Review roles and principles
 
-| 角色／职责 | 工作与反应 | 存在理由 |
+| Role/duty | Work and reactions | Why present |
 | --- | --- | --- |
-| 协调者 | 提出计划、维护批准版本与证据依赖、跟踪预算和停止条件、组织分级处理与最终交付 | 防止范围失控，区分核验、定稿与发布授权 |
-| 研究者／产出者 | 综合已有结果，忠实起草、自查并在授权内修订；保留局限和未决状态 | 形成可追溯、回应目标的交付物 |
-| 独立核验者 | 检查新增综合与表述的准确性、引用、结果对应及重要局限；复用有效核验记录 | 防止综合时出现失真或遗漏；不验收自己编写的内容 |
-| 质疑者 | 检查综合结论是否超出证据、竞争解释是否公平、是否回应项目目标；保留有依据的分歧 | 识别跨结果推论与表述越界；不自动开展新增分析 |
-| 目标读者适用性审阅 | 按获批用途检查结构、清晰度与用途匹配，不为说服力夸大结论 | 确保交付物适合实际使用者 |
+| Coordinator | Plan, approved versions, evidence dependencies, budgets/stops, issue classification and delivery | Prevent scope drift; separate verification, finalization and publication authority |
+| Researcher / producer | Synthesize existing results, draft faithfully, self-check and revise within authority; retain limits and open status | Produce a traceable deliverable that answers project goals |
+| Independent verifier | Check accuracy, citations, result correspondence and material limitations of new synthesis/wording; reuse valid review records | Prevent distortion or omission during synthesis; never accept own authored content |
+| Challenger | Check whether synthesis exceeds evidence, fairly represents rival explanations and responds to goals; retain supported dissent | Detect cross-result inference and wording overreach; no automatic new analysis |
+| Target-audience suitability review | Review structure, clarity and fitness for approved use; do not exaggerate claims for persuasion | Ensure usefulness to intended readers |
 
-用户批准各项审查的范围、预算和理由。读者适用性是一项职责，不默认新增固定智能体；分工列入获批计划。只审新增综合与表述及受影响依赖，不重做仍有效的结果核验；补充分析或补查须先有授权。独立审查不要求消除所有解释分歧。
+The human approves review scope, budget and rationale. Audience review is a duty, not a mandatory permanent additional agent; assignments belong in the approved plan. Review new synthesis/wording and affected dependencies only; reuse valid result verification. Additional analysis/checks require authorization. Independent review does not require eliminating every interpretive disagreement.
 
-## 按影响分级处理
+## Impact-based handling
 
-- 不影响核心结论或交付用途的证据缺口记录为局限，可继续综合。其他非实质问题记录影响、处理边界、负责人和解决时点，由用户决定是否接受。
-- 可能改变核心结论或交付用途的缺口，暂停受影响部分，解释影响，提出限定结论、补充分析或返回前序阶段的选项及预算，由用户决定。
-- 不改变结论含义、证据强度和适用边界的修订，可在批准范围和预算内完成并记录。实质改变主要结论、限定条件或交付用途时暂停受影响部分，说明理由、选项及预算，由用户决定。
-- 影响核心结论正确性、证据支持或交付用途的问题阻止相关内容标为定稿。必要时提出删减内容或限定结论方案，须由用户决定；不能仅靠换措辞把未决问题当作解决。
-- 保留原版本、核验状态和依赖。已批准的补充工作返回相应阶段执行，只更新受影响内容。用户允许继续或接受局限不把未核验变为通过、不把未决变为已解决。
+- Evidence gaps not affecting core conclusions or intended use may be recorded as limitations while synthesis continues. Other nonmaterial issues require impact, handling bounds, owner and resolution time for human acceptance.
+- Gaps that may change core conclusions or intended use pause affected portions. Explain impact and offer qualified conclusions, additional analysis or an upstream return, with budgets, for human decision.
+- Revisions that preserve conclusion meaning, evidence strength and applicability may proceed within approved scope/budget and must be recorded. Material changes to main conclusions, qualifications or intended use pause affected work; explain reasons, options and budgets for human decision.
+- Issues affecting core correctness, evidential support or intended use block affected content being marked final. Propose omission or qualified conclusions when appropriate, for human decision. Rewording alone must not disguise an unresolved issue as resolved.
+- Preserve prior versions, verification states and dependencies. Approved additional work returns to the appropriate stage and updates affected portions only. Permission to continue or accept a limitation never converts unverified evidence to a pass or an unresolved issue to resolved.
 
-## 贯穿全程的资源与暂停规则
+## Resource and pause controls throughout
 
 ```mermaid
 flowchart LR
-    WORK["综合、起草、审查与修订"] --> CHECK{"达到任一批准的停止条件？"}
-    CHECK -->|否| CONT["仅在授权内继续<br/>按计划提交需审批的版本"]
-    CHECK -->|是| PAUSE["暂停并说明<br/>用量、有效进展、未决问题<br/>保留成果及下一步选项"]
-    PAUSE --> HUMAN{"用户决定"}
-    HUMAN -->|批准恢复或调整方案| RESUME["明确恢复范围与剩余预算<br/>复用有效成果，不重复检查"]
-    HUMAN -->|停止或暂缓| SAVE["保存版本及未决状态"]
+    WORK["Synthesis, drafting, review and revision"] --> CHECK{"Any approved stop condition reached?"}
+    CHECK -->|No| CONT["Continue within authority only<br/>Submit versions at approved checkpoints"]
+    CHECK -->|Yes| PAUSE["Pause and report<br/>Usage, effective progress, open issues<br/>Saved work and next options"]
+    PAUSE --> HUMAN{"Human decision"}
+    HUMAN -->|Approve recovery or revised plan| RESUME["Specify recovery scope and remaining budget<br/>Reuse valid work; no duplicate checks"]
+    HUMAN -->|Stop or defer| SAVE["Save versions and unresolved status"]
 ```
 
-达到任一批准停止条件即暂停，说明未决问题和下一步选项；剩余预算不取消其他停止条件。恢复或调整须明确授权范围与剩余预算。计入综合、起草、审查、修订与恢复成本，区分测量实际值、估算和不可用遥测，不声称不存在的精确控制。
+Pause at any approved stop condition and explain unresolved work and next options. Remaining budget does not override other stops. Recovery or plan changes require explicit authority and remaining budget. Count synthesis, drafting, review, revision and recovery costs; distinguish measurements, estimates and unavailable telemetry. Never claim unsupported precise enforcement.
 
-有效进展由项目定义，例如解决实质审查问题、完成可追溯综合或达到获批交付要求，不能只用新增文字或修订次数衡量。通用模板不擅自确定项目阈值。
+Define meaningful progress per project, for example resolving substantive review issues, completing traceable synthesis or meeting approved delivery requirements. More words or revision rounds alone are not progress. The reusable template does not impose project thresholds.
 
-## 质量门槛
+## Quality gates
 
-| 门槛 | 条件 |
+| Gate | Condition |
 | --- | --- |
-| 启动获准 | 范围、预算、预期产出、取舍、工作方式、审查方案、版本审批点及停止条件已批准 |
-| 证据与状态可追溯 | 结论对应来源或结果版本；复用有效证据；继承未决状态，不把未核验标为已核验 |
-| 综合与表述有支持 | 回应研究问题；证据强度、适用边界、不确定性与竞争解释明确；无未经批准的新分析 |
-| 交付适用 | 按获批范围审查结构、清晰度与用途匹配，不夸大结论 |
-| 修订权限明确 | 非实质修订在授权内；实质变化暂停受影响部分，由用户决定 |
-| 问题分级准确 | 实质问题阻止相关内容定稿；其他问题记录影响、边界、负责人、时点并由用户决定接受与否 |
-| 定稿材料齐备 | 摘要与完整交付包准确呈现审查结果、未决状态、修订与资源记录 |
-| 定稿与发布分离 | 用户批准准确交付版本及限定条件；不自动授权对外发布 |
+| Start authorized | Scope, budget, outcomes, tradeoffs, work approach, reviews, version approvals and stops approved |
+| Evidence/status traceable | Conclusions map to source/result versions; valid evidence reused; inherited unresolved/unverified status preserved |
+| Synthesis and wording supported | Answer the question; state evidence strength, applicability, uncertainty and rival explanations; no unapproved analysis |
+| Delivery suitable | Approved review of structure, clarity and intended use; no exaggeration |
+| Revision authority clear | Nonmaterial revisions within authority; material changes pause affected portions for human decision |
+| Issues classified accurately | Material issues block affected finalization; other issues have impact, bounds, owner and deadline for human acceptance |
+| Finalization package ready | Summary and full package accurately report reviews, unresolved status, revisions and usage |
+| Finalization/publication separate | Human approves exact version and qualifications; no automatic authority to publish externally |
 
-## 最终交付与续接
+## Final package and continuity
 
-先呈现主要结论、证据边界、审查状态、未决问题及待批准事项；附交付物、结论—证据对应表、审查及修订记录、资源用量。使用 [Step 5 计划](../templates/step-5-plan.yaml) 和 [Step 5 交付包](../templates/step-5-delivery.md)。
+Present main conclusions, evidence boundaries, review status, unresolved issues and approval items first. Attach deliverables, conclusion-to-evidence mapping, review/revision records and resource use. Use the [Step 5 plan](../templates/step-5-plan.yaml) and [delivery package](../templates/step-5-delivery.md).
 
-分别记录证据核验、内容定稿和对外发布授权。定稿批准对应准确版本、适用边界与已接受局限，不隐含发布许可。会话续接保留接受版本、未决问题、资源记录及下一行动。Step 6 已明确必要交付与归档主线；遵循 [Step 6](step-6.md)，实际提交及可选后续须明确授权。
+Record evidence verification, content finalization and external-publication authority separately. Finalization approves an exact version, applicability boundaries and accepted limitations, not publication. Retain accepted versions, open issues, usage and next actions for continuity. Follow [Step 6](step-6.md) for required delivery/archive; actual submission and optional follow-up need explicit authority.
 
-## 跨阶段控制（v0.8）
+## Shared controls (v0.8)
 
-遵循[共享控制](shared-controls.md)：复用匹配的明确授权，仅对未覆盖的变更申请批准。统一门槛适用性、检查 ID、派发前预算预留和按产物划分的角色独立性。复用检查不能解除暂停或授权新工作。
+Follow [shared controls](shared-controls.md): reuse matching explicit authorization; request approval only for uncovered changes. Apply gate applicability, check IDs, pre-dispatch budget reservations and artifact-level role independence. A reused check never overrides a pause or authorizes new work.

@@ -19,5 +19,10 @@
     }
   ],
   "project_language": "en",
-  "workflow_paths": "en/"
+  "workflow_paths": "repository root",
+  "layout_migration": {
+    "previous_bilingual_commit": "9bf701b",
+    "date": "2026-10-29",
+    "change": "Promote existing English workflow; remove bilingual duplicates; preserve substantive rules"
+  }
 }

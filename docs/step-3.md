@@ -1,135 +1,132 @@
-# Step 3 — 实施准备与小规模端到端验证
+# Step 3 — Implementation preparation and small-scale end-to-end validation
 
-状态：用户已批准保存的可复用规则。不是具体项目的运行授权。Step 4 已校准，Step 6 已校准。
+Status: human-calibrated reusable policy, not authorization for a project run. Steps 1–6 are calibrated; Step 6 is calibrated.
 
-## Step 2／3 边界与有效证据复用
+## Boundary and evidence reuse
 
 | | Step 2 | Step 3 |
 | --- | --- | --- |
-| 核心问题 | 方法是否合理、协议是否明确 | 实现是否忠实于协议、完整流程是否能运行 |
-| 小测试 | 解决影响方法选择或协议设计的问题 | 检查新实现、衔接及未覆盖的端到端行为 |
-| 完成状态 | 协议已定稿，可进入实施 | 实现已验证，可申请正式执行 |
+| Core question | Is the method suitable and protocol explicit? | Does implementation follow the protocol and does the complete process operate? |
+| Small tests | Resolve method-selection or protocol-design decisions | Check new implementation, integration and uncovered end-to-end behavior |
+| Completion status | Protocol ready for implementation | Implementation validated; formal execution may be proposed |
 
-不因进入新阶段重复测试。Step 2 的证据和小测试产物，在版本、输入条件、假设、依赖和适用范围仍有效时直接复用。检查适用性不等于重跑测试。新增检查必须指出具体覆盖缺口或失效原因。
+Do not repeat tests because a new stage begins. Reuse Step 2 evidence and pilot artifacts when versions, inputs, assumptions, dependencies, and scope remain applicable. Checking applicability does not mean rerunning tests. New checks must identify a coverage gap or invalidation reason.
 
-若证据失效，记录原因与影响范围。最小复查已明确纳入批准范围和预算时可执行；否则先说明影响和方案，由用户批准。只复查受影响部分，不重验仍有效内容。协议审批时可以同时提出 Step 3 的范围、预算、通过标准，由用户决定是否一起批准；不要求重复审批已明确授权的工作。
+Record invalidation causes and affected scope. Perform minimal rechecks only when explicitly covered by approved scope and budget; otherwise explain the impact and plan for human approval. Recheck affected portions only. Protocol approval may jointly approve proposed Step 3 scope, budget, and pass criteria; do not request duplicate approval of explicitly authorized work.
 
-## 主流程
+## Main workflow
 
 ```mermaid
 flowchart TD
-    IN["输入：批准的 Step 2 协议<br/>已有证据、小测试产物和授权记录"] --> MAP
-    MAP["梳理协议要求与已有成果<br/>检查版本、依赖和适用范围"] --> REUSE["仍有效：直接复用，不重测"]
-    MAP --> GAP["新增、缺失或失效：说明原因<br/>仅提出必要实现与验证"]
-    REUSE --> PLAN
-    GAP --> PLAN
-    PLAN["提出 Step 3 计划<br/>材料、范围、预算、通过标准<br/>批次、监测、停止、保存恢复规则"] --> AUTH{"已明确批准？"}
-    AUTH -->|否| HUMAN["提交用户审批<br/>可与 Step 2 协议一并批准"]
-    HUMAN -->|修改| PLAN
-    HUMAN -->|批准| BUILD
-    AUTH -->|是| BUILD
-    BUILD["实施准备与实现者自查<br/>协议要求 → 实现／操作 → 验证证据"] --> VERIFY["独立 独立核验者 核验<br/>遗漏、偏差、未经批准的选择"]
-    VERIFY --> ISSUE{"发现什么问题？"}
-    ISSUE -->|明确实现错误| FIX["可能影响结果时先告知用户<br/>授权范围与预算内修复<br/>记录原因，只复查受影响部分"]
+    IN["Approved Step 2 protocol, evidence, pilot artifacts and authorization"] --> MAP["Map requirements; inspect versions, dependencies and applicability"]
+    MAP --> REUSE["Reuse valid evidence without retesting"]
+    REUSE --> PLAN["Propose gaps, implementation and validation plan, materials, budgets and controls"]
+    PLAN --> AUTH{"Explicit authorization already covers this?"}
+    AUTH -->|No| HUMAN{"Human approval"}
+    HUMAN -->|Revise| PLAN
+    HUMAN -->|Approve| BUILD
+    AUTH -->|Yes| BUILD["Implementer self-check; protocol to implementation/operations to evidence mapping"]
+    BUILD --> VERIFY["Independent verification of omissions, deviations and unauthorized choices"]
+    VERIFY --> ISSUE{"Issue type"}
+    ISSUE -->|Clear implementation bug| FIX["Notify possible result impact; repair within authority; recheck affected parts"]
     FIX --> VERIFY
-    ISSUE -->|协议歧义或方法／结论边界改变| UP["暂停受影响部分<br/>说明问题和选项，由用户决定"]
-    UP -->|批准修订| S2["针对性返回 Step 2<br/>保留版本，标记受影响证据"]
+    ISSUE -->|Protocol ambiguity or method/conclusion change| UP["Pause affected work; present options for human decision"]
+    UP -->|Approved revision| S2["Targeted Step 2 return; preserve versions and mark affected evidence"]
     S2 --> MAP
-    ISSUE -->|具备验证条件| FIRST["最小代表批次<br/>仅用获批材料，保护正式验证预留数据"]
-    FIRST --> CHECK["检查通过标准与有效进展<br/>用量、速率、预计完成成本<br/>保存结果、配置、版本及累计用量"]
-    CHECK --> STATE{"批次状态"}
-    STATE -->|一般速率异常| WARN["立即提醒<br/>未触发暂停条件才可继续"]
+    ISSUE -->|Ready to validate| FIRST["Minimal representative batch; approved materials only"]
+    FIRST --> CHECK["Assess pass criteria, effective progress, use, rate and forecast; save checkpoint"]
+    CHECK --> STATE{"Batch state"}
+    STATE -->|Ordinary rate anomaly| WARN["Notify immediately; continue only if no pause condition"]
     WARN --> CONTINUE
-    STATE -->|正常| CONTINUE{"批次通过、有有效进展、<br/>无停止条件且剩余工作获授权？"}
-    CONTINUE -->|是| NEXT{"还有获批批次？"}
-    CONTINUE -->|否| BLOCK["不得推进；在授权内诊断<br/>触及停止或权限边界则暂停"]
-    NEXT -->|有| RUN["按批准计划运行下一批"]
+    STATE -->|Normal| CONTINUE{"Batch passed, meaningful progress,<br/>no stop and remaining work authorized?"}
+    CONTINUE -->|Yes| NEXT{"Approved batches remain?"}
+    CONTINUE -->|No| BLOCK["Do not advance; diagnose within authority<br/>or pause at stop/authority boundary"]
+    NEXT -->|Yes| RUN["Run next planned batch"]
     RUN --> CHECK
-    NEXT -->|无| FINAL
-    STATE -->|触发停止条件| PAUSE["进入暂停恢复流程"]
-    FINAL["决策摘要＋完整验证记录<br/>通过／未通过项、风险、对应表<br/>复用证据、资源和正式执行计划"] --> DECIDE{"用户决定"}
-    DECIDE -->|补充或修正| PLAN
-    DECIDE -->|停止／暂缓| STOP["停止／暂缓"]
-    DECIDE -->|批准明确的正式执行计划| EXEC["进入授权范围内的正式执行"]
+    NEXT -->|No| FINAL["Decision summary, full records, risks and formal-execution proposal"]
+    STATE -->|Stop condition| PAUSE["Enter pause and recovery process"]
+    FINAL --> DECIDE{"Human decision"}
+    DECIDE -->|Supplement or repair| PLAN
+    DECIDE -->|Stop or defer| STOP["Preserve work"]
+    DECIDE -->|Approve explicit formal plan| EXEC["Begin authorized formal execution"]
 ```
 
-## 资源监测与暂停恢复
+## Monitoring and recovery
 
 ```mermaid
 flowchart TD
-    MON["分别监测任务／批次与总体消耗<br/>按批准窗口检查有效进展"] --> EVENT{"异常类型"}
-    EVENT -->|单次临时技术故障| RETRY{"符合预批准重试规则<br/>且在原预算与次数内？"}
-    RETRY -->|是| TRY["有限重试；累计用量和次数<br/>记录并于检查点报告"]
+    MON["Monitor task/batch and total use; approved progress windows"] --> EVENT{"Event"}
+    EVENT -->|Single transient technical fault| RETRY{"Preapproved retry within original budget and count?"}
+    RETRY -->|Yes| TRY["Bounded retry; cumulative counters; log and report at checkpoint"]
     TRY --> MON
-    RETRY -->|否或重复失败| PAUSE
-    EVENT -->|一般速率异常| ALERT["立即提醒，不擅自提高预期"]
+    RETRY -->|No or repeated failure| PAUSE
+    EVENT -->|Ordinary rate anomaly| ALERT["Notify immediately; never inflate expectations"]
     ALERT --> MON
-    EVENT -->|无有效产出、重复失败、成本异常或限额触发| PAUSE
-    EVENT -->|持续超速且进展不足、预计超支或速率硬上限触发| PAUSE
-    PAUSE["立即暂停受影响工作并通知用户<br/>子任务异常暂停对应任务<br/>总体异常暂停相关并行工作"] --> REPORT
-    REPORT["原因、已消耗资源、保留成果<br/>修复方案、剩余预算估算及选项"] --> HUMAN{"用户决定"}
-    HUMAN -->|停止／暂缓| STOP["保留成果与记录"]
-    HUMAN -->|调整方法或范围| CHANGE["进入相应审批／前序阶段修订"]
-    HUMAN -->|批准恢复| RESTORE["检查保存成果完整性与适用性"]
-    RESTORE --> VALID["复用有效成果<br/>只重跑缺失、损坏或失效部分"]
+    EVENT -->|No effective output, repeated failure, abnormal cost or limit| PAUSE
+    EVENT -->|Sustained overspeed with poor progress, forecast overrun or hard rate cap| PAUSE
+    PAUSE["Pause affected work and notify; subtask anomaly affects subtask, total anomaly affects related parallel work"] --> REPORT
+    REPORT["Cause, usage, saved work, repair proposal, remaining estimate and options"] --> HUMAN{"Human decision"}
+    HUMAN -->|Stop or defer| STOP["Preserve records and artifacts"]
+    HUMAN -->|Change method or scope| CHANGE["Required approval and upstream revision"]
+    HUMAN -->|Approve recovery| RESTORE["Check saved artifact integrity and applicability"]
+    RESTORE --> VALID["Reuse valid work; rerun only missing, corrupt or invalid parts"]
     VALID --> MON
 ```
 
-监测贯穿实现、审查、运行、重试和修正，不只在批次末检查。暂停的执行能力取决于工具；不能中断调用时，应提前说明盲区和可能继续消耗的风险，提出更小批次或工具支持的运行限制供批准。不得宣称具备无法实现的实时保护。
+Monitoring spans implementation, review, execution, retries, and repairs, not just batch endings. Interruption depends on tools. If a call cannot be interrupted, disclose blind spots and continuing-consumption risks beforehand and propose smaller batches or supported runtime limits for approval. Never claim unsupported real-time protection.
 
-## 实施与验证规则
+## Implementation and validation
 
-- 实现者自查，独立 独立核验者 核验“协议要求 → 实现位置或操作步骤 → 验证证据”，检查遗漏、偏差和未经批准的选择。
-- 明确实现错误可以在批准的修正范围/预算内修复，记录原因和验证结果。可能影响结果的问题先通知用户。
-- 协议歧义、方法或结论边界改变须暂停受影响部分，提交选项由用户决定，不擅自修改协议。
-- 合成和真实材料按项目组合。说明分别能验证什么、局限和证据复用风险；范围、预算和标准先获批准。不得擅自访问或使用正式验证预留数据。
-- 覆盖正常流程及决策关键异常，例如缺失输入、假设失败、停止规则和备用方案触发；解释必要性，不追求穷尽，不重复已有有效验证。
-- 可复现性按项目定义：确定性流程要求一致；随机或人工流程提出误差范围、重复方式和记录要求，说明依据并由用户批准。
-- 验证成功仅说明已覆盖条件下实现/流程符合要求，不证明科学结论成立。
+- The implementer self-checks; an independent verifier checks the protocol requirement → implementation location or operating step → evidence mapping for omissions, deviations, and unauthorized decisions.
+- Clear implementation errors may be fixed within approved repair scope and budget, with cause and verification records. Notify possible result-impacting problems first.
+- Protocol ambiguity or changes to methods or conclusion boundaries pause affected work for human options and decision; do not silently amend the protocol.
+- Combine synthetic and real materials as appropriate to the project. Explain what each validates, limitations, and reuse risk, and approve scope, budget, and pass criteria first. Do not access or use reserved final-validation data without authorization.
+- Cover normal operation and decision-critical exceptions, such as missing inputs, failed assumptions, stop rules, and fallback triggers. Explain coverage; do not pursue exhaustive testing or repeat valid checks.
+- Define reproducibility by project: deterministic workflows require consistent results; stochastic/manual workflows require justified, human-approved tolerances, repetition methods, and records.
+- Successful validation establishes conformity under covered conditions, not scientific truth.
 
-## 分批与资源控制规则
+## Batches and resource controls
 
-1. 智能体 提出批次范围、最小代表批次、通过标准、有效进展标准、停止阈值和理由，由用户批准。最小批次正常通过后按计划继续，无需逐批重复审批。
-2. 有效进展须对应完成的有效验证项、可用结果或解决的缺陷。日志输出、进程存活和反复重试不是有效进展。
-3. 无有效产出、重复失败、成本异常或限额触发立即暂停受影响工作并告知用户；按项目批准的窗口/阈值识别这些情形，不能等总预算耗尽。
-4. 监测消耗速率、单位有效进展成本及预计完成成本。一般速率异常立即提醒；持续超速且进展不足、预计超支或速率硬上限触发立即暂停。基准、窗口、持续时间、阈值先获批准，区分短暂峰值与初始化开销，不擅自调高预期。
-5. 使用总体限制和批次／智能体 子预算。分配与触发规则先获批准；分别监测并汇总并行用量，子任务异常暂停对应任务，总体异常暂停相关并行工作。不得擅自提高子预算。
-6. 累计统计实现、审查、重试、修正、保存和恢复检查；采用清楚的任务/调用归属，避免漏算和重复计数，不因重启清零。区分测量实际值、估算和不可用测量。实际电耗仅在具备遥测时报告，不用 token 冒充电力测量。
-7. 沿用 Step 2 自主诊断修正机制，但 Step 3 的具体轮数、时间/token 限额、进展标准和触发规则须按项目提出并获批。在授权内修正并同步进展；任何停止条件优先于继续修正。
-8. 预批准备用方案在边界内使用并记录，检查点报告；意外后果立即通知，超出范围或预算前暂停并请求批准。
+1. Agents propose batch scope, a minimal representative batch, pass and effective-progress criteria, stop thresholds, and rationale for approval. After the initial batch passes normally, continue the approved plan without redundant per-batch approval.
+2. Effective progress means completed valid checks, usable outputs, or resolved defects. Logs, process survival, and repeated retries are not progress.
+3. No effective output, repeated failure, abnormal costs, or approved limits pause affected work immediately and notify the human. Identify these through approved windows and thresholds; do not wait for total exhaustion.
+4. Monitor consumption rates, cost per unit of effective progress, and forecast completion cost. Ordinary rate anomalies notify immediately. Sustained overspeed with insufficient progress, forecast overruns, or a hard-rate cap trigger a pause. Approve baselines, windows, durations, and thresholds first; distinguish startup costs and short peaks. Never raise expectations silently.
+5. Approve total limits plus batch/agent subbudgets and triggers. Monitor separately and aggregate parallel use. Subtask anomalies pause corresponding work; total anomalies pause related parallel work. Never increase subbudgets silently.
+6. Count implementation, review, retries, repair, saving, and recovery checks cumulatively with clear task/call attribution; avoid omissions and double counting, and never reset on restart. Separate measurements, estimates, and unavailable telemetry. Report actual electrical energy only if measured; tokens are not electricity measurements.
+7. Inherit Step 2 diagnosis and bounded repair, but propose and approve Step 3-specific round/time/token limits, progress criteria, and triggers. Inform the human while repairing within authority. Every stop condition overrides continued repair.
+8. Use preapproved fallbacks within bounds, log them, and report at the next checkpoint. Unexpected consequences notify immediately; pause and obtain approval before scope or budget expansion.
 
-## 保存与恢复规则
+## Persistence and resumption
 
-- 保存点和开销先由用户批准：每批结束及关键耗时步骤后保存结果、配置、版本与累计资源记录。
-- 资源、速率、进展异常或重复失败暂停后，提交原因、已消耗资源、保留成果、修复方案、剩余预算估算及选项，由用户批准才恢复。
-- 单次临时技术故障仅可在预批准规则、原预算与次数内重试；记录并在检查点报告，不扩预算、不无限重试。
-- 恢复前检查完整性与适用性，只重跑缺失、损坏或失效内容。暂停不自动扩大恢复范围，检查结果不能作为重复运行有效成果的借口。
+Approve save points and overhead: save results, configuration, versions, and cumulative usage at batch ends and after key expensive steps. Resource, rate, progress, and repeated-failure pauses require cause, consumption, saved work, repair proposal, remaining-budget estimate, and options, followed by human approval to resume.
 
-## 角色责任
+A single transient technical fault may retry only under preapproved rules, original budget, and bounded retry count; log and report at the checkpoint. No unlimited retry or budget expansion. Before recovery, check integrity and applicability; rerun only missing, corrupted, or invalid portions. A pause does not expand recovery authority or justify rerunning valid artifacts.
 
-| 角色 | Step 3 责任 |
+## Roles
+
+| Role | Responsibility |
 | --- | --- |
-| 协调者 | 组织批准计划、证据复用、批次和预算分配；汇总用量；监测/通知/暂停/恢复；准备正式执行建议 |
-| 产出者／实现者 | 忠实实现协议；自查和维护对应表；记录运行、错误、修复与保存成果；遵守预留数据边界 |
-| 独立核验者 | 独立检查协议一致性、证据有效性、验证覆盖、通过标准和可复现性；不自证自批，不重复有效测试 |
-| 方法专家／质疑者（按需） | 分析偏差是否涉及方法或结论边界；指出证据局限和结果风险；提出针对性前序审查，不擅改协议 |
+| Coordinator | Approved plan, evidence reuse, batch/budget allocation, aggregate usage, monitoring/notification/pause/recovery, formal-execution proposal |
+| Producer / implementer | Faithful implementation, self-check and mapping, execution/error/repair/checkpoint records, reserved-data boundaries |
+| Independent verifier | Protocol conformity, evidence applicability, coverage, pass criteria, reproducibility; never self-approve or duplicate valid tests |
+| Methods specialist / challenger, as needed | Assess method/conclusion impacts, evidence limits, result risks, and targeted upstream review; never silently alter the protocol |
 
-## 质量门槛与最终交付
+## Gates and delivery
 
-| 门槛 | 条件 |
+| Gate | Condition |
 | --- | --- |
-| Step 3 获准启动 | 范围、材料、时间/token 预算、通过标准，以及批次/子预算/监测/停止/保存恢复规则获批；已有明确授权可复用 |
-| 实现符合协议 | 自查和独立核验完成，对应表可追溯；协议歧义和方法变更不得擅自解决 |
-| 覆盖适当 | 正常与决策关键异常已覆盖或明确报告缺口；材料用途及预留数据隔离明确；无无理由重复验证 |
-| 批次可继续 | 达到本批通过标准、有有效进展、未触发暂停条件且后续仍在批准范围内 |
-| 可复现性 | 满足批准的一致性或误差/重复/记录要求，允许复用有效证据 |
-| 决策材料齐备 | 如实报告通过、未通过、未解决项及风险；不能将未通过标为通过 |
-| 正式执行启动 | 用户明确批准范围、规模、预算、检查点、停止规则及未解决问题处理；验证通过不自动授权 |
+| Step 3 authorized | Scope, materials, time/token budget, pass criteria, batches/subbudgets, monitoring, stops, and save/recovery rules approved; reuse explicit existing authorization |
+| Implementation conforms | Self-check and independent traceable mapping complete; no silent resolution of ambiguity or method changes |
+| Appropriate coverage | Normal and critical exceptions covered or gaps disclosed; material uses and reserved-data isolation clear; no unjustified duplicate validation |
+| Batch may continue | Batch pass criteria and effective progress met, no pause condition, remaining work authorized |
+| Reproducibility | Approved consistency or tolerance/repetition/record requirements met, including valid reused evidence |
+| Decision package ready | Passes, failures, unresolved issues and risks honestly reported; failures are not relabeled passes |
+| Formal execution authorized | Human explicitly approves scope, scale, budget, checkpoints, stop rules, and unresolved-issue treatment; validation never automatically authorizes execution |
 
-最终提供决策摘要＋完整验证记录：是否建议正式执行、通过/未通过项、风险、协议对应表、复用证据及新增检查理由、完整资源记录、正式执行计划。协议已定稿、实现已验证、正式执行已授权是不同状态，分别记录。
+Deliver a decision summary plus complete records: recommendation on formal execution, passes/failures, risks, protocol mapping, reused evidence and new-check reasons, resource records, and a formal-execution plan. Record protocol finalized, implementation validated, and formal execution authorized as separate states.
 
-使用 [Step 3 计划](../templates/step-3-plan.yaml) 与 [Step 3 验证记录](../templates/step-3-report.md)。这些文件是规则与模板，不是已实现的运行时监控器。
+Use the [Step 3 plan](../templates/step-3-plan.yaml) and [validation report](../templates/step-3-report.md). These are policies and templates, not an implemented runtime monitor.
 
-## 跨阶段控制（v0.8）
+## Shared controls (v0.8)
 
-遵循[共享控制](shared-controls.md)：复用匹配的明确授权，仅对未覆盖的变更申请批准。统一门槛适用性、检查 ID、派发前预算预留和按产物划分的角色独立性。复用检查不能解除暂停或授权新工作。
+Follow [shared controls](shared-controls.md): reuse matching explicit authorization; request approval only for uncovered changes. Apply gate applicability, check IDs, pre-dispatch budget reservations and artifact-level role independence. A reused check never overrides a pause or authorizes new work.

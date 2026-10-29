@@ -9,6 +9,8 @@
 | D05 | Earlier assistant shortlist | KLM / Ingka / Albert Heijn / Holcim | proposed; neither selected nor verified under the new contract |
 | D06 | User: “use english”; request to make the repo English or use en/ | English-first team navigation, English project records, reuse existing en/ workflow | accepted; language/layout only; no research approval |
 
+Layout revision D07 (2026-10-29): the user requested reorganization without repetition. Promote the existing English workflow into root paths, remove duplicate en/ files and the now-unneeded translation manifest, retain originals in Git history at 9bf701b. This supersedes D06's directory choice, not its English-language preference. Brief and contract v0.3 change references only; no research scope or budget is approved.
+
 Current stage: Step 1, candidate refinement. No accepted contract or independent verification result.
 Next action: user answers Q1 about AI-use levels; record the answer, then ask one remaining question.
 Language revision: brief and contract v0.2 translate v0.1 without approving scope or filling unresolved budget fields.

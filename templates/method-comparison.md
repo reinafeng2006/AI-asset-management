@@ -1,32 +1,32 @@
-# Step 2 方法比较
+# Method comparison — Step 2
 
-问题及已接受目标／版本:
-获批比较范围、预算、预期产出与检查点:
+Question and accepted goals/version:
+Approved comparison scope, budget, expected outcomes, and checkpoints:
 
-| 方法 | 能建立的结论 | 不能建立的结论 | 假设／检查方式／失败影响 | 证据 | 可行性 | 取舍与可比性限制 |
+| Approach | Can establish | Cannot establish | Assumptions / how checked / failure impact | Evidence | Feasibility | Tradeoffs and limits to comparability |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
-推荐与理由:
-不确定性与不同立场:
-建议的可选初步检查（尚未授权）:
-用户入选清单（一个或多个）:
-有限测试计划与批准记录:
+Recommendation and rationale:
+Uncertainty and competing positions:
+Proposed optional preliminary checks (not yet authorized):
+Human shortlist (one or multiple):
+Bounded test plans and approval references:
 
-## 独立小测试之后
+## After independent small tests
 
-| 方法 | 预批准标准 | 结果与证据 | 局限 | 对推荐的影响 |
+| Approach | Preapproved criteria | Results and evidence | Limits | Recommendation effect |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-建议组合：新增价值、复杂度、取舍、预期收益与已验证收益的区分:
-全部未达标时：诊断方法／数据／测试充分性／可回答性，不自动降低标准:
-用户选择及获批详细设计范围、预算、预期产出:
+Proposed combinations: added value, added complexity, tradeoffs, expected versus demonstrated benefit:
+If all fail: diagnose method/data/test adequacy/answerability; no automatic lowering of standards:
+Human choice and approved detailed-design scope, budget, and expected outcomes:
 
-## 共享记录引用
+## Shared record references
 
-授权 ID 及覆盖的版本／行动：
-检查 ID（新增／复用／失效）、适用性及依据：
-角色分工及独立性：
-任务启动预留及累计用量：
-未决事项及人类决定（不计为核验通过）：
+Authorization IDs and covered versions/actions:
+Check IDs (new / reused / invalidated), applicability and basis:
+Role assignments and independence:
+Task launch reservations and cumulative usage:
+Unresolved items and human decisions (not verified passes):

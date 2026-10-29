@@ -1,6 +1,6 @@
 status: draft
 id: STEP1-FEASIBILITY
-version: 0.2
+version: 0.3
 objective: Prepare a reviewable data-feasibility decision package for human-selected company/application candidates; do not preselect the company or method.
 entry_route: C
 scope_and_exclusions:
@@ -9,7 +9,7 @@ scope_and_exclusions:
   - Exclude implementation, formal calculations, CFD searches, extra candidate expansion, and policy research.
 input_artifact_versions:
   - workflow_commit: 18608d8f9a70783935662f82df8951d9db2f0e3a
-  - project_brief: v0.2
+  - project_brief: v0.3
   - source_manifest: project/sources.json
 assumptions:
   - AI levels, activity and geography remain open; coverage is not an accepted default.

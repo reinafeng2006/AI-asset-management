@@ -1,213 +1,213 @@
-# Step 6 — 必要交付、归档与项目收尾
+# Step 6 — Required delivery, archiving and project closure
 
-状态：已由用户校准并批准保存。本文为可复用规则，不授权具体项目运行、实际提交、发布或维护。主线是明确必交要求 → 完成必要交付与归档 → 按获批标准收尾；再提出可选后续建议。可选后续不阻碍当前项目收尾。
+Status: human-calibrated and approved as reusable policy, not authorization for a project run, submission, publication or maintenance. The main sequence is required-delivery requirements → necessary delivery and archive → closure against the approved criterion, then optional follow-up suggestions. Optional work must not block closure.
 
-## 目标与 Step 5／6 边界
+## Objective and Step 5/6 boundary
 
-Step 5 批准交付物的内容、结论边界和准确版本。Step 6 根据项目性质和接收方要求确定提交清单，完成必要适配、交付准备、获授权的实际提交与归档。
+Step 5 approves content, conclusion boundaries and exact deliverable versions. Step 6 uses project type and recipient requirements to identify required submissions, adapt materials, prepare delivery, perform explicitly authorized submission and archive necessary records.
 
-输入包含 Step 5 批准版本、项目性质和目标、接收方要求、材料限制、有效成果与审查记录、未决问题。先读已有信息，只澄清缺失项，不重新询问已明确事项。按接收方要求明确成果清单、格式、提交方式、截止时间与验收标准，建立要求—成果对应表。
+Inputs include approved Step 5 versions, project type/goals, recipient requirements, material restrictions, valid outputs/reviews and unresolved issues. Read existing information and clarify gaps only; do not re-ask settled questions. Identify required items, formats, submission method, deadlines and acceptance requirements, then map requirements to outputs.
 
-复用版本、输入、假设、依赖与适用范围仍有效的成果和记录；检查适用性不等于重复运行。只检查新增、变更、失效或受影响部分，说明理由，不默认重做研究核验或新增分析。未决问题继承原状态。
+Reuse outputs and records whose versions, inputs, assumptions, dependencies and scope remain valid. Applicability review is not rerunning checks. Check only new, changed, invalidated or affected portions, with reasons; no default research reverification or new analysis. Inherit unresolved status unchanged.
 
-## 完整流程图
+## Complete workflow
 
 ```mermaid
 flowchart TD
-    DELIVERY["接收方已知要求：Step 1 记录；<br/>Step 2 映射设计；Step 5 检查交付物；<br/>Step 6 核对增量；实质性未知保持未决"]
-    IN["Step 5 批准版本、项目性质与接收方要求<br/>有效成果、记录及未决问题"]
-    REQ["明确必交清单、格式、方式与期限<br/>必要归档及验收要求<br/>复用已有信息，只澄清缺口"]
-    PLAN["提出交付与归档计划及完成标准<br/>范围、产出、理由、取舍<br/>总体与子预算、独立核验、进展及停止条件"]
-    AP{"用户批准计划"}
-    MAP["建立要求—成果对应表<br/>复用有效成果与核验记录<br/>识别缺失和差异"]
-    GAP{"是否存在交付差异？"}
-    AUTH{"修正是否在预批准范围与预算内？"}
-    FIX["调整并记录准确版本，保留原版本<br/>只检查变更及受影响部分"]
-    ASK["暂停受影响部分<br/>最小补齐方案、影响、选项及预算"]
-    DECIDE{"用户决定"}
-    BACK["批准后返回 Step 5 或相关阶段<br/>不自动新增分析或重跑"]
-    HOLD["保存成果与未决状态<br/>未完成项不标为完成"]
-    PREP["完成必要交付准备与归档<br/>按批准深度保存版本、索引<br/>依赖、访问限制和续接说明"]
-    SELF["执行者自查"]
-    VERIFY["独立 verifier 按获批方案核验<br/>必交要求、归档可用性与续接性<br/>准确版本与授权对应<br/>复用有效证据，不重复检查"]
-    ISSUE{"验收问题分类"}
-    BLOCK["相关部分不得标为完成<br/>影响、最小处理方案与预算"]
-    MINOR["记录影响、处理范围、负责人及解决时点<br/>由用户决定是否接受"]
-    READY["记录准备与验收状态<br/>已通过且不受影响部分可单独确认"]
-    CRITERION{"获批完成标准"}
-    SUBAUTH{"明确授权是否覆盖当前准确版本与提交动作？"}
-    WAIT["保持已准备／待授权状态<br/>不提交，不声称已完成提交"]
-    SUBMIT["执行获授权提交<br/>记录实际结果与凭据"]
-    RESULT{"提交结果"}
-    REPORT["如实报告失败或结果不明<br/>提交最小处理选项<br/>不擅自重复提交或扩权"]
-    RECEIVE["仅在获批范围、期限与预算内<br/>跟踪接收确认"]
-    PACKAGE["决策摘要＋完整交接包<br/>要求完成情况、验收及实际提交状态<br/>版本、归档、授权与凭据<br/>未决问题、资源和续接说明"]
-    CLOSE{"达到获批完成标准并由用户确认收尾？"}
-    PENDING["保留未完成状态，提出后续选项<br/>不自动放宽标准"]
-    DONE["当前项目收尾<br/>保留已接受局限与未决状态"]
-    OPTIONS["提出可选后续建议<br/>价值、成本与取舍<br/>不自动纳入目标或执行"]
-    CHOOSE{"用户选择后续工作？"}
-    END["保留建议，当前项目仍已收尾"]
-    NEW["另行批准范围、预算与产出<br/>及发布／维护规则后启动"]
+    DELIVERY["Known recipient requirements: Step 1 capture;<br/>Step 2 design mapping; Step 5 deliverable check;<br/>Step 6 reconcile deltas; preserve material unknowns"]
+    IN["Approved Step 5 version, project type and recipient requirements<br/>Valid outputs, records and open issues"]
+    REQ["Identify required items, formats, submission method and deadline<br/>Necessary archive and acceptance requirements<br/>Reuse known information; clarify gaps only"]
+    PLAN["Propose delivery/archive plan and completion criterion<br/>Scope, outcomes, reasons and tradeoffs<br/>Total/subbudgets, independent review, progress and stops"]
+    AP{"Human approves plan"}
+    MAP["Map requirements to outputs<br/>Reuse valid artifacts and verification<br/>Identify gaps and mismatches"]
+    GAP{"Delivery mismatch?"}
+    AUTH{"Repair within preapproved scope and budget?"}
+    FIX["Adjust and record exact version; preserve original<br/>Check changed and affected portions only"]
+    ASK["Pause affected work<br/>Minimal completion plan, impact, options and budget"]
+    DECIDE{"Human decision"}
+    BACK["Return to Step 5 or relevant stage after approval<br/>No automatic new analysis or reruns"]
+    HOLD["Preserve work and open status<br/>Do not mark unfinished items complete"]
+    PREP["Prepare required delivery and archive<br/>Save approved-depth versions, index<br/>Dependencies, access limits and resumption instructions"]
+    SELF["Executor self-check"]
+    VERIFY["Independent verifier follows approved plan<br/>Required delivery, archive usability and continuity<br/>Exact-version and authorization correspondence<br/>Reuse valid evidence without duplicate checks"]
+    ISSUE{"Classify acceptance issues"}
+    BLOCK["Affected portions cannot be complete<br/>Impact, minimal remedy and budget"]
+    MINOR["Record impact, handling bounds, owner and deadline<br/>Human decides acceptance"]
+    READY["Record preparation and acceptance states<br/>Passed unaffected portions may be accepted separately"]
+    CRITERION{"Approved completion criterion"}
+    SUBAUTH{"Explicit authority covers exact version and submission action?"}
+    WAIT["Remain prepared / awaiting authority<br/>No submission or claim of submission completion"]
+    SUBMIT["Perform authorized submission<br/>Record actual outcome and receipt"]
+    RESULT{"Submission outcome"}
+    REPORT["Report failure or unknown outcome honestly<br/>Propose minimal options<br/>No unauthorized resubmission or expanded authority"]
+    RECEIVE["Track recipient confirmation only<br/>Within approved scope, duration and budget"]
+    PACKAGE["Decision summary and full handoff package<br/>Requirements met, acceptance and actual submission state<br/>Versions, archive, authority and receipts<br/>Open issues, resources and resumption"]
+    CLOSE{"Approved completion criterion met and human closes project?"}
+    PENDING["Retain incomplete status and offer options<br/>Never relax criteria automatically"]
+    DONE["Current project closed<br/>Retain accepted limits and open status"]
+    OPTIONS["Offer optional follow-up ideas<br/>Value, costs and tradeoffs<br/>No automatic adoption or execution"]
+    CHOOSE{"Human selects follow-up work?"}
+    END["Retain suggestions; current project remains closed"]
+    NEW["Start only after separate scope, budget and outcome approval<br/>And applicable publication/maintenance rules"]
     IN --> REQ
     REQ --> PLAN
-    PLAN --> COVERED{"已有授权完整匹配？"}
-    COVERED -->|是：引用 ID| MAP
-    COVERED -->|否：审批增量| AP
-    AP -->|修改| PLAN
-    AP -->|批准| MAP
+    PLAN --> COVERED{"Matching existing authority?"}
+    COVERED -->|Yes: cite ID| MAP
+    COVERED -->|No: approve delta| AP
+    AP -->|Revise| PLAN
+    AP -->|Approve| MAP
     MAP --> GAP
-    GAP -->|无| PREP
-    GAP -->|非实质差异| AUTH
-    AUTH -->|是，且无停止条件| FIX
-    AUTH -->|否| ASK
-    GAP -->|新增分析或改变结论、限定、署名、披露| ASK
+    GAP -->|None| PREP
+    GAP -->|Nonmaterial mismatch| AUTH
+    AUTH -->|Yes; no stop condition| FIX
+    AUTH -->|No| ASK
+    GAP -->|New analysis or conclusion, qualification, authorship or disclosure change| ASK
     ASK --> DECIDE
-    DECIDE -->|批准有限调整| FIX
-    DECIDE -->|批准返回前序| BACK
+    DECIDE -->|Approve bounded adjustment| FIX
+    DECIDE -->|Approve upstream return| BACK
     BACK --> MAP
-    DECIDE -->|调整交付要求或范围| PLAN
-    DECIDE -->|暂缓或停止| HOLD
+    DECIDE -->|Change requirements or scope| PLAN
+    DECIDE -->|Defer or stop| HOLD
     FIX --> PREP
     PREP --> SELF
     SELF --> VERIFY
     VERIFY --> ISSUE
-    ISSUE -->|实质问题| BLOCK
+    ISSUE -->|Material issue| BLOCK
     BLOCK --> AUTH
-    ISSUE -->|其他问题| MINOR
+    ISSUE -->|Other issues| MINOR
     MINOR --> READY
-    ISSUE -->|通过| READY
+    ISSUE -->|Pass| READY
     READY --> CRITERION
-    CRITERION -->|材料就绪| PACKAGE
-    CRITERION -->|提交成功或接收确认| SUBAUTH
-    SUBAUTH -->|否| WAIT
+    CRITERION -->|Materials ready| PACKAGE
+    CRITERION -->|Successful submission or recipient confirmation| SUBAUTH
+    SUBAUTH -->|No| WAIT
     WAIT --> PACKAGE
-    SUBAUTH -->|是| SUBMIT
+    SUBAUTH -->|Yes| SUBMIT
     SUBMIT --> RESULT
-    RESULT -->|失败或不明| REPORT
+    RESULT -->|Failed or unknown| REPORT
     REPORT --> DECIDE
-    RESULT -->|成功且标准为提交成功| PACKAGE
-    RESULT -->|成功但需接收确认| RECEIVE
+    RESULT -->|Success; criterion is submission success| PACKAGE
+    RESULT -->|Success; confirmation required| RECEIVE
     RECEIVE --> PACKAGE
     PACKAGE --> CLOSE
-    CLOSE -->|未达到或要求补充| PENDING
+    CLOSE -->|Not met or additions requested| PENDING
     PENDING --> DECIDE
-    CLOSE -->|达到并确认| DONE
+    CLOSE -->|Met and confirmed| DONE
     DONE --> OPTIONS
     OPTIONS --> CHOOSE
-    CHOOSE -->|否或暂缓| END
-    CHOOSE -->|是| NEW
+    CHOOSE -->|No or defer| END
+    CHOOSE -->|Yes| NEW
 ```
 
 
-所有工作与回路都受批准范围、预算和停止条件约束。图中审批点允许停止或暂缓，不要求无限修订。已准备不等于已授权，已授权不等于实际成功；图中的箭头不自动授权提交、分析、重跑或预算扩展。
+All work and loops obey approved scope, budget and stop rules. Approval points allow stopping or deferral, not endless revision. Prepared is not authorized; authorized is not successful. Arrows never grant automatic submission, analysis, rerun or budget-expansion authority.
 
-## 必要交付与归档计划
+## Required delivery and archive plan
 
-智能体根据项目性质、接收方要求及材料限制，提出必交范围、预算、预期产出、理由和取舍，由用户批准。发布／提交前检查按渠道、受众和材料限制分级，提出检查项目、深度、预算及待决事项并取得批准；复用有效记录，不重做研究核验。
+Agents propose required scope, budget, outcomes, reasons and tradeoffs based on project type, recipient requirements and material restrictions for human approval. Scale prepublication/submission checks to channel, audience and material restrictions; propose checks, depth, budget and decision items for approval. Reuse valid records without repeating research verification.
 
-归档深度按未来复用和续接需求、保存成本及材料限制提出，明确范围、预算和验收标准，由用户批准。按获批深度保存准确版本、归档索引、数据／材料位置、访问限制、配置与环境依赖、运行／审查记录和恢复说明；这些是可按需求选择的项目，不强制每个项目采用最大归档清单，不默认重新运行验证。
+Propose archive depth from future reuse/resumption needs, storage cost and material restrictions, with scope, budget and acceptance criteria for approval. At the approved depth, retain exact versions, archive index, data/material locations, access restrictions, configuration/environment dependencies, execution/review records and resumption instructions. These are selectable according to need, not a mandatory maximal archive checklist; do not rerun validation by default.
 
-提出以材料就绪、提交成功、接收确认或其他明确项目状态为完成标准，说明理由，由用户批准。未取得的状态如实保留。材料就绪可在未提交时成为获批收尾标准，但必须记录未提交；若要求接收确认，提交成功不足以完成。变更标准由用户决定，不能因为预算耗尽或等待太久而自动放宽。
+Propose materials-ready, successful-submission, recipient-confirmation or another explicit project state as the completion criterion, explaining why for approval. Record unachieved states honestly. Materials-ready may permit closure without submission if approved, but record that no submission occurred. If recipient confirmation is required, submission success alone is insufficient. Only the human may change the criterion; budget exhaustion or delay never automatically relaxes it.
 
-## 交付差异、修订和问题分级
+## Mismatches, revisions and issue classification
 
-- 格式、排版、文件组织等不改变内容含义的调整，可在预批准范围和预算内完成并记录，保留原版本，只检查修改及受影响部分。
-- 新增分析，或改变结论、限定条件、署名、材料披露范围时，暂停受影响部分，说明最小补齐方案、影响、选项和预算，由用户决定，必要时返回 Step 5 或更早阶段。超出授权的其他修正也先批准。
-- 影响必交要求、归档可用性、发布／提交授权准确性或维护边界的问题，阻止相关部分标为完成。其他问题记录影响、处理范围、负责人和解决时点，由用户决定是否接受。
-- 已通过且不受影响的部分可单独确认完成；局部问题不要求重查全部成果。保留未决状态，接受例外不改标为核验通过。
+- Formatting, layout and file-organization changes preserving content meaning may be made within preapproved scope/budget with records. Preserve original versions and check changed/affected portions only.
+- New analysis or changes to conclusions, qualifications, authorship or disclosure scope pause affected work. Explain the minimal completion plan, impact, options and budget for human decision, returning to Step 5 or earlier if approved. Other repairs outside authority also require approval first.
+- Issues affecting required delivery, archive usability, submission/publication authorization accuracy or maintenance boundaries block affected portions being marked complete. Other issues require impact, handling bounds, owner and deadline for human acceptance.
+- Passed, unaffected portions may be accepted separately. Local issues never justify rechecking everything. Preserve unresolved status; an accepted exception is not a verification pass.
 
-## 自查与独立核验
+## Self-check and independent verification
 
-执行者自查后，由独立 verifier 按获批标准核验。智能体根据项目提出范围、深度、分工、理由与预算，由用户批准。覆盖必交要求满足情况、归档完整性／可用性／可续接性、准确版本与提交／发布授权对应，以及获批维护的范围、预算、期限和启动边界。
+After executor self-check, an independent verifier checks against approved criteria. Agents propose project-specific scope, depth, assignments, reasons and budget for human approval. Cover required-delivery compliance, archive completeness/usability/resumability, exact-version/authorization correspondence and approved maintenance scope, budget, duration and activation boundaries.
 
-只审本阶段新增、变更或受影响内容，复用已有有效检查；核验者不验收自己编写的内容。计划、核验记录和最终交接都以准确版本为对象。
+Review new, changed or affected content only and reuse valid checks. A verifier never accepts work it authored. Plans, review records and handoffs identify exact versions.
 
-| 角色／职责 | 责任与反应 | 存在理由 |
+| Role/duty | Responsibilities and reactions | Why present |
 | --- | --- | --- |
-| 协调者 | 明确必交要求与收尾标准，提出计划、分工和预算，维护授权及实际状态；触发条件满足时暂停报告 | 使必要交付优先，不让可选后续占用收尾权限与预算 |
-| 执行者 | 准备材料、整理归档、自查，仅执行明确获授权动作；记录版本、用量与实际结果 | 保证交付可追溯，不把意图当作完成 |
-| 独立核验者 | 按获批范围检查要求、归档、授权与维护边界；复用有效记录，不自证自批 | 发现交接遗漏和授权／版本不一致 |
-| 方法专家／质疑者（按需） | 判断差异是否影响结论、证据或方法，提出最小前序修复建议 | 防止交付适配悄然改变研究内容；不自动开展研究 |
+| Coordinator | Requirements, closure criterion, plan/assignments/budgets, authority and actual states; pause and report at triggers | Prioritize required delivery; prevent optional work consuming closure authority/budget |
+| Executor | Prepare delivery, archive, self-check, perform explicitly authorized actions only; record versions, usage and actual outcomes | Traceable delivery without confusing intent with completion |
+| Independent verifier | Approved checks of requirements, archive, authority and maintenance boundaries; reuse records; no self-approval | Detect handoff gaps and authority/version mismatches |
+| Methods specialist / challenger, as needed | Assess whether mismatches affect conclusions, evidence or methods; propose minimal upstream repair | Prevent delivery adaptation from silently changing research; no automatic research work |
 
-## 实际提交与状态
+## Actual submission and separate states
 
-实际提交或对外发布必须有明确授权，覆盖修改后的准确版本、具体动作、接收方／渠道及适用范围。已有明确且仍适用的授权可直接使用；材料准备、定稿或收尾标准获批不自动授予提交权限。
+Actual submission or external publication requires explicit authority covering the changed exact version, action, recipient/channel and applicable scope. Reuse explicit authorization that still applies; preparation, finalization or approval of a closure criterion alone does not authorize submission.
 
-记录实际结果与凭据。失败或结果不明不能标成功，不擅自重复提交或扩权；先报告最小处理选项。接收确认只在获批范围、期限和预算内跟踪，不由提交成功推断。不得自动撤回或重新发布。
+Record actual outcomes and receipts. Failed or unknown outcomes cannot be marked successful; report minimal options rather than resubmit or expand authority without permission. Track recipient confirmation only within approved scope, duration and budget; never infer it from submission success. Do not automatically retract or republish.
 
-| 状态 | 所需依据 |
+| State | Required basis |
 | --- | --- |
-| 已准备 | 指定版本材料备妥；验收结果和未决项另行列明 |
-| 已授权 | 用户明确批准对应版本、动作、范围和条件 |
-| 已提交／已发布 | 实际成功记录或凭据；失败或结果不明不能算成功 |
-| 已获接收确认 | 接收方的相应确认，不能从提交成功推断 |
-| 当前项目已收尾 | 达到获批完成标准，并由用户确认 |
-| 维护已启动 | 获批维护已实际开始；到期或暂停时更新状态 |
+| Prepared | Specified materials are ready; acceptance and open issues recorded separately |
+| Authorized | Human explicitly approved version, action, scope and conditions |
+| Submitted / published | Actual success records or receipts; failure/unknown is not success |
+| Recipient confirmed | Relevant recipient confirmation, not inferred from successful submission |
+| Current project closed | Approved completion criterion met and human confirmed closure |
+| Maintenance started | Approved maintenance actually began; update state on expiry or pause |
 
-这些状态分别记录，不能互相替代或推断。
+Record these states separately; none substitutes for or implies another.
 
-## 预算、停止和恢复
+## Budgets, stopping and recovery
 
 ```mermaid
 flowchart TD
-    WORK["必要交付准备与归档<br/>以及另获批准的后续工作"]
-    TRACK["统计子预算与总体用量<br/>检查有效进展、期限及停止条件"]
-    CHECK{"达到任一批准停止条件？"}
-    CONT["仅在授权内继续<br/>复用有效成果及记录"]
-    PAUSE["暂停受约束工作并报告<br/>用量、进展、成果、未决问题及选项"]
-    HUMAN{"用户决定"}
-    SAVE["保存准确版本及未决状态"]
-    RESUME["明确恢复范围与剩余预算<br/>不重复检查有效成果"]
+    WORK["Required delivery preparation and archive<br/>And separately approved follow-up"]
+    TRACK["Track subbudgets and total usage<br/>Check progress, duration and stops"]
+    CHECK{"Any approved stop condition reached?"}
+    CONT["Continue within authority<br/>Reuse valid outputs and records"]
+    PAUSE["Pause constrained work and report<br/>Usage, progress, saved work, issues and options"]
+    HUMAN{"Human decision"}
+    SAVE["Save exact versions and unresolved status"]
+    RESUME["Approve recovery scope and remaining budget<br/>No duplicate checks of valid work"]
     WORK --> TRACK
     TRACK --> CHECK
-    CHECK -->|否| CONT
+    CHECK -->|No| CONT
     CONT --> WORK
-    CHECK -->|是| PAUSE
+    CHECK -->|Yes| PAUSE
     PAUSE --> HUMAN
-    HUMAN -->|停止或暂缓| SAVE
-    HUMAN -->|批准恢复或调整| RESUME
+    HUMAN -->|Stop or defer| SAVE
+    HUMAN -->|Approve recovery or change| RESUME
     RESUME --> WORK
 ```
 
 
-必要交付准备／发布准备、归档和获批维护按工作类型分别提出子预算、有效进展标准和停止条件，同时设置总体预算，由用户批准。子项触发条件暂停对应工作；总体触发条件暂停受其约束的工作。任一停止条件触发即暂停报告，剩余预算不抵消其他停止条件。
+Propose separate subbudgets, effective-progress criteria and stop conditions for required delivery/publication preparation, archiving and approved maintenance, together with a total budget for human approval. Subtask conditions pause corresponding work; total conditions pause work constrained by that limit. Any approved stop condition pauses work and triggers reporting; remaining budget does not override other stops.
 
-累计计入准备、自查、独立核验、修正、恢复及维护成本，清楚归属，避免漏算或重复计数。区分测量实际值、估算和不可用信息，说明监测／中断能力，不声称工具不具备的精确或实时控制。报告用量、进展、保留成果、未决问题与选项；恢复前明确批准范围与剩余预算，复用有效成果。
+Cumulatively count preparation, self-check, independent review, repairs, recovery and maintenance with clear attribution and no omissions/double counting. Separate measured actuals, estimates and unavailable telemetry; disclose monitoring/interruption limitations and never claim unsupported precise or real-time enforcement. Report use, progress, saved work, open issues and options; obtain explicit recovery scope and remaining-budget authority while reusing valid work.
 
-可选后续另行批准，不挤占必要交付预算，不成为当前收尾的额外门槛。
+Optional follow-up requires separate approval, must not consume required-delivery budget, and is not an extra closure gate.
 
-## 收尾后的可选建议与维护
+## Optional follow-up and maintenance after closure
 
-当前项目按获批标准收尾后，再提出有边界的后续建议，如成果改写、其他渠道发布、扩展研究或维护，说明价值、成本和取舍。建议不自动成为项目目标，不自动调查、分析、监测或执行；用户选择后另行批准范围、预算与预期产出。拒绝或暂缓后续不影响已确认的收尾。
+After closing against the approved criterion, offer bounded suggestions such as adapting outputs, other publication channels, further research or maintenance, explaining value, costs and tradeoffs. Suggestions do not automatically become goals or start investigation, analysis, monitoring or execution. The human selects and separately approves scope, budget and outcomes. Declining or deferring follow-up does not undo closure.
 
-若选择维护，比较不维护、按需维护和有限定期维护，提出范围、触发条件、频率、期限、预算与停止规则供批准。计划批准不代表已启动，实际开始后才记录启动状态。
+If maintenance is selected, compare none, on-demand and bounded periodic maintenance and propose scope, triggers, frequency, duration, budget and stop rules for approval. Plan approval is not activation; record started only after actual work begins.
 
-有限定期维护累计统计用量，到期停止；续期先批准，不因新一轮运行重置总预算。非实质维护可在预批准规则内完成并记录；可能影响结论、证据有效性、署名或披露范围时暂停受影响工作，说明影响、最小方案和预算，由用户决定。保留原版本，不自动重跑、撤回、重新发布、新增分析或重复有效检查。
+Periodic maintenance counts usage cumulatively and stops at expiry. Renewal requires prior approval; a new run never resets the total budget. Nonmaterial maintenance may follow preapproved rules with records. Potential effects on conclusions, evidence validity, authorship or disclosure pause affected work with impact, minimal remedy and budget for human decision. Preserve originals; no automatic reruns, retractions, republication, new analysis or duplicate valid checks.
 
-## 质量门槛
+## Quality gates
 
-| 门槛 | 条件 |
+| Gate | Condition |
 | --- | --- |
-| 必交要求明确 | 按项目性质与接收方要求明确成果、格式、方式、期限及验收要求，只补缺失信息 |
-| 计划与完成标准获批 | 范围、预算、产出、核验及停止规则明确；用户批准材料就绪、提交成功或接收确认等标准 |
-| 有效成果复用 | 复用有效成果与记录；新增检查针对差异、失效或受影响部分，不重做有效检查 |
-| 差异按影响处理 | 非实质调整在预批准范围内记录完成；新增分析或实质变化暂停并由用户决定 |
-| 必要归档适用 | 深度、范围、预算与标准获批，满足相应可用性与续接要求 |
-| 独立核验完成 | 自查后独立核验，范围、深度、分工和预算获批；不验收自己编写的内容 |
-| 未决问题如实保留 | 实质问题阻止相关部分完成；其他问题列明影响、边界、负责人、时点供用户接受 |
-| 提交明确授权 | 实际提交覆盖修改后的准确版本和具体动作；准备或定稿批准不替代授权 |
-| 资源与期限受控 | 总体与子预算、停止规则有效；维护到期停止，续期先批准且累计用量保留 |
-| 收尾不受可选后续阻碍 | 摘要与完整交接包提交，按批准标准由用户确认收尾；后续另行选择和授权 |
+| Required delivery explicit | Project/recipient-based items, format, method, deadline and acceptance; clarify missing information only |
+| Plan and completion criterion approved | Scope, budget, outcomes, verification and stops clear; human selects materials-ready, submission-success, recipient-confirmation or equivalent criterion |
+| Valid outputs reused | Reuse valid records/outputs; new checks target mismatches, invalidation or affected portions, not duplicate checks |
+| Mismatches handled by impact | Nonmaterial adaptation recorded within preapproval; new analysis/material changes pause for human decision |
+| Necessary archive suitable | Depth, scope, budget and standards approved; usability and continuity requirements met |
+| Independent verification complete | Self-check then independent review under approved scope/depth/assignments/budget; no accepting own work |
+| Unresolved issues retained | Material issues block affected completion; other issues have impact, bounds, owner and deadline for human acceptance |
+| Submission explicitly authorized | Covers changed exact version and action; preparation/finalization does not substitute for authority |
+| Resources and duration controlled | Total/subbudgets and stops apply; maintenance expires and renews only with approval, retaining cumulative usage |
+| Optional follow-up does not block closure | Summary/full handoff provided; human closes against approved criterion; follow-up selected and authorized separately |
 
-## 最终交接
+## Final handoff
 
-先呈现完成情况、验收状态、未决问题和待决定事项，附准确版本、要求—成果对应表、归档索引、授权记录、实际提交／发布结果及接收凭据（如有）、审查记录、资源用量和续接说明。分别记录各状态，由用户确认已完成部分、接受的局限及收尾或后续安排。使用 [Step 6 计划](../templates/step-6-plan.yaml) 和 [交接包](../templates/step-6-handoff.md)。
+Present completion, acceptance status, open issues and decision items first. Attach exact versions, requirement-output mapping, archive index, authorization records, actual submission/publication and recipient receipts where applicable, reviews, usage and resumption instructions. Record states separately; the human confirms completed portions, accepted limitations and closure or subsequent arrangements. Use the [Step 6 plan](../templates/step-6-plan.yaml) and [handoff package](../templates/step-6-handoff.md).
 
-本阶段规则发布不创建任何自动维护任务，不授权具体项目提交或发布。通用六阶段主线已校准，具体项目的预算、阈值与授权仍须按项目确定。
+Publishing this policy creates no scheduled maintenance and authorizes no project submission or publication. The reusable six-stage core is calibrated; project budgets, thresholds and authorizations remain project-specific.
 
-## 跨阶段控制（v0.8）
+## Shared controls (v0.8)
 
-遵循[共享控制](shared-controls.md)：复用匹配的明确授权，仅对未覆盖的变更申请批准。统一门槛适用性、检查 ID、派发前预算预留和按产物划分的角色独立性。复用检查不能解除暂停或授权新工作。
+Follow [shared controls](shared-controls.md): reuse matching explicit authorization; request approval only for uncovered changes. Apply gate applicability, check IDs, pre-dispatch budget reservations and artifact-level role independence. A reused check never overrides a pause or authorizes new work.
 
-适用性澄清：获批收尾标准为 materials_ready 且当前不安排提交时，提交授权对本次收尾记为 not_applicable 并说明依据；这不授权之后的实际提交。维护门槛仅适用于选定的维护。必交要求或归档失败不得改记为不适用。
+Applicability clarification: when approved closure is materials_ready and no submission is planned, submission authority is not_applicable to current closure, with the reason recorded. This does not authorize later submission. Maintenance gates apply only to selected maintenance. Required delivery and archive failures cannot be waived by marking them not_applicable.

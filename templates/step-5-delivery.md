@@ -1,75 +1,75 @@
-# Step 5 决策摘要与完整交付包
+# Step 5 decision summary and full delivery package
 
-状态：draft
-交付包准确版本：
-阶段契约／计划版本与批准记录：
-Step 4 结果包、协议及输入版本：
-项目目标、目标读者和交付用途：
+Status: draft
+Exact package version:
+Stage contract/plan version and approval:
+Step 4 package, protocol and input versions:
+Project goals, intended audience and use:
 
-## 决策摘要
+## Decision summary
 
-主要结论及对研究问题的回答：
-证据强度、适用边界、不确定性和竞争解释：
-推荐决定与理由：
-审查状态与未解决分歧：
-待用户决定的事项、选项及预算：
+Main conclusions and answer to the research question:
+Evidence strength, applicability, uncertainty and competing explanations:
+Recommended decision and reasons:
+Review status and unresolved disagreements:
+Human decision items, options and budgets:
 
-## 交付物与结论—证据对应表
+## Deliverables and conclusion-to-evidence map
 
-交付物路径、格式与准确版本：
+Deliverable paths, formats and exact versions:
 
-| 结论 ID／表述／位置 | 来源或结果 ID 与版本／准确定位 | 原核验状态与有效复用依据 | 新增综合推理 | 强度、边界与局限 | 受影响依赖／未决问题 |
+| Conclusion ID / wording / location | Source or result ID, version and precise locator | Prior verification status and valid reuse basis | New synthesis reasoning | Strength, boundaries and limitations | Affected dependencies / open issues |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-不把未核验标为通过。记录缺口、失效原因和获批最小补充工作；不因进入 Step 5 重跑有效检查。
+Never turn unverified evidence into a pass. Record gaps, invalidation causes and authorized minimal additional work; do not rerun valid checks because Step 5 began.
 
-## 审查与修订记录
+## Review and revision records
 
-| 准确版本 | 审查职责／人员与独立性 | 范围、理由与预算批准 | 证据／记录 | 发现及状态 |
+| Exact version | Review duty / person and independence | Approved scope, rationale and budget | Evidence / records | Findings and status |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-分别记录准确性／可追溯性、解释边界／竞争解释、读者适用性审阅。
+Record accuracy/traceability, interpretation boundaries/competing explanations, and audience-suitability reviews separately.
 
-| 原版本 → 新版本 | 修改及原因 | 结论含义／证据强度／边界是否变化 | 授权依据 | 仅复查新增或受影响内容的记录 |
+| Old → new version | Changes and reasons | Changes to meaning / evidence strength / applicability? | Authorization basis | Review of new or affected content only |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-## 问题分级与定稿门槛
+## Issue classification and finalization gate
 
-| 问题 ID | 影响／分类理由 | 受影响内容／依赖 | 未决状态及是否阻止相关定稿 | 处理边界、负责人、时点 | 限定／删减／补充／返回选项及预算 | 用户决定 |
+| Issue ID | Impact / classification rationale | Affected content / dependencies | Unresolved status and affected finalization block | Handling bounds, owner and deadline | Qualification / omission / addition / upstream options and budgets | Human decision |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
-实质问题阻止相关内容标为定稿；其他问题由用户决定是否接受。限定或删减须批准，不能消除记录中的未决状态。附八项质量门槛逐项证据和判断（使用核验报告模板）；人类例外不等于核验通过。
+Material issues block affected content being marked final; the human accepts or rejects other issues. Qualifications or omissions require approval and do not erase unresolved status. Attach evidence/verdicts for all eight quality gates using the verification-report template; a human exception is not a verification pass.
 
-## 资源与连续性
+## Resources and continuity
 
-预计时间／token 与批准限额：
-测量实际值、估算、不可用遥测分别记录：
-综合／起草／审查／修订／恢复成本及累计用量：
-修订轮数、有效进展、停止条件检查：
-暂停原因、保留成果、未决事项、恢复批准与剩余预算：
-下一行动与续接所需版本：
+Estimated time/tokens and approved limits:
+Measured actuals, estimates and unavailable telemetry, separately:
+Synthesis/drafting/review/revision/recovery costs and cumulative usage:
+Revision rounds, effective progress and stop-condition checks:
+Pause cause, saved work, open issues, recovery approval and remaining budget:
+Next action and versions needed to resume:
 
-## 最终决定
+## Final decision
 
-用户决定及理由：
-批准定稿的准确版本、范围、用途和限定条件：
-接受的其他问题（影响、边界、负责人、解决时点）：
-未解决且不得标为定稿的内容：
-证据核验状态与定稿状态分别记录：
-对外发布授权记录（无则明确尚未授权）：
+Human decision and rationale:
+Exact finalized version, scope, intended use and qualifications:
+Accepted other issues with impact, bounds, owner and deadline:
+Unresolved content that must not be marked final:
+Evidence verification and finalization status, separately:
+External-publication authorization record (explicitly unauthorized if absent):
 
-定稿批准不自动授权对外发布、新增分析或重复检查。后续工作须有明确授权。
+Finalization does not automatically authorize external publication, new analyses or duplicate checks. Follow-up work requires explicit authorization.
 
-## 共享记录引用
+## Shared record references
 
-授权 ID 及覆盖的版本／行动：
-检查 ID（新增／复用／失效）、适用性及依据：
-角色分工及独立性：
-任务启动预留及累计用量：
-未决事项及人类决定（不计为核验通过）：
+Authorization IDs and covered versions/actions:
+Check IDs (new / reused / invalidated), applicability and basis:
+Role assignments and independence:
+Task launch reservations and cumulative usage:
+Unresolved items and human decisions (not verified passes):
 
-接收方要求：ID、来源、已知／未知状态、必交成果、设计影响、负责人及解决时点。Step 1 记录已知约束，Step 2 映射设计影响，Step 5 检查交付物，Step 6 仅核对增量。实质性未知项保持未决，不据此无界调查。
+Recipient requirements: ID, source, known/unknown status, required deliverable, design impact, owner and resolution point. Capture known constraints in Step 1, map design implications in Step 2, check deliverables in Step 5 and reconcile only deltas in Step 6. Material unknowns remain open; no speculative full investigation.

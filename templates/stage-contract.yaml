@@ -31,7 +31,7 @@ resource_budget:
   hard_tokens: null
   review_reserve: null
   telemetry_or_estimation_method: null
-  # 按项目选择限额；3 / 2 / 0.80 只是未批准的初始提案。
+  # Select limits per project; 3 / 2 / 0.80 are unapproved starter proposals.
   max_revision_cycles: null
   consecutive_cycles_without_progress: null
   budget_review_fraction: null
@@ -58,7 +58,7 @@ human_authorization:
   approved_scope: []
   approved_budget: null
   expected_outcomes: []
-  # 仅为摘要；须匹配具体授权记录。
+  # Summary only; matching authorization record required.
   next_stage_explicitly_included: false
 
 shared_control_records:

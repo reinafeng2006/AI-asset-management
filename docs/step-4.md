@@ -1,130 +1,130 @@
-# Step 4 — 正式执行与预先规定的分析
+# Step 4 — Formal execution and prespecified analysis
 
-状态：已由用户校准并批准保存。本文是可复用规则，不是具体研究运行的授权。Step 6 已校准。
+Status: calibrated and approved for publication. This reusable policy does not authorize a specific research run. Step 6 is calibrated.
 
-## 目标与阶段边界
+## Objective and boundary
 
-按批准协议完成正式执行和预先规定的分析，核查结果及当前表述的解释边界。全面综合讨论留到下一阶段。负面、不显著或不确定结果如实报告；结果是否理想不是执行质量的通过标准。
+Complete formal execution and prespecified analyses under the approved protocol, and check results and the interpretation boundaries of current statements. Comprehensive synthesis belongs to the next stage. Report negative, nonsignificant, and inconclusive findings honestly; desirable outcomes are not an execution-quality criterion.
 
-输入为批准的协议、Step 3 实现版本、有效验证证据、未决问题与正式执行授权。复用仍适用的证据，不因进入新阶段重复检查；有效性检查不等于重新运行原测试。
+Inputs are the approved protocol, Step 3 implementation version, valid validation evidence, unresolved issues, and formal-execution authorization. Reuse applicable evidence rather than repeat checks because of a stage transition. Applicability review does not mean rerunning the original test.
 
-## 完整流程图
+## Workflow
 
 ```mermaid
 flowchart TD
-    IN["输入：批准协议、Step 3 实现<br/>验证证据及未决问题"] --> PLAN
-    PLAN["提出正式执行计划<br/>范围、规模、批次、预算和停止阈值<br/>查看规则、关键结果清单及抽查方案"] --> COVERED{"已有授权匹配版本、范围、<br/>预算、产出和条件？"}
-    COVERED -->|是：引用 ID| REUSE
-    COVERED -->|否| APPROVE{"批准未覆盖的增量"}
-    APPROVE -->|修改| PLAN
-    APPROVE -->|批准| REUSE["检查证据适用性<br/>有效证据直接复用，不重测"]
-    REUSE --> RUN["按批准协议分批执行与分析<br/>保存结果、版本和累计用量"]
-    RUN --> MON["监测运行质量、资源及有效进展<br/>研究中间结果仅按获批规则查看"]
-    MON --> STATE{"本批状态"}
-    STATE -->|正常通过| MORE{"还有计划内批次？"}
-    MORE -->|有| RUN
-    MORE -->|无| REVIEW
-    STATE -->|资源／速率／进展异常或重复失败| PAUSE
-    STATE -->|发现数据或实现问题| DIAG
-    STATE -->|意外查看受限制结果| EXP
-    PAUSE["暂停受影响工作并通知你<br/>原因、用量、保留成果<br/>修复方案与剩余预算估算"] --> RESUME{"你的决定"}
-    RESUME -->|批准恢复| RESTORE["检查保存成果完整性和适用性<br/>只重跑缺失、损坏或失效部分"]
+    IN["Approved protocol, implementation, validation evidence and unresolved issues"] --> PLAN["Propose scope, scale, batches, budget, stops, access rules, critical results and sampling"]
+    PLAN --> COVERED{"Existing authority matches version, scope,<br/>budget, outcomes and conditions?"}
+    COVERED -->|Yes: cite ID| REUSE
+    COVERED -->|No| APPROVE{"Approve uncovered delta"}
+    APPROVE -->|Revise| PLAN
+    APPROVE -->|Approve| REUSE["Check applicability; reuse valid evidence without retesting"]
+    REUSE --> RUN["Execute and analyze in approved batches; save results, versions and cumulative usage"]
+    RUN --> MON["Monitor operations, resources and progress; view interim research results only as authorized"]
+    MON --> STATE{"Batch state"}
+    STATE -->|Normal pass| MORE{"Planned batches remain?"}
+    MORE -->|Yes| RUN
+    MORE -->|No| REVIEW
+    STATE -->|Resource, rate, progress anomaly or repeated failure| PAUSE
+    STATE -->|Data or implementation issue| DIAG
+    STATE -->|Accidental restricted-result exposure| EXP
+    PAUSE["Pause affected work; notify cause, usage, saved work, repair and remaining estimate"] --> RESUME{"Human decision"}
+    RESUME -->|Approve recovery| RESTORE["Check integrity/applicability; rerun only missing, corrupted or invalid portions"]
     RESTORE --> RUN
-    RESUME -->|停止／暂缓| PACKAGE
-    EXP{"符合预批准低影响规则？"}
-    EXP -->|是| LOG["记录并在检查点报告<br/>继续遵守原协议"]
+    RESUME -->|Stop or defer| PACKAGE
+    EXP{"Covered by preapproved low-impact rule?"}
+    EXP -->|Yes| LOG["Log and report at checkpoint; retain original protocol"]
     LOG --> RUN
-    EXP -->|否或可能影响方法选择／验证有效性| ED["暂停相关决策或受影响工作<br/>说明影响和最小补救方案"]
+    EXP -->|No or potential method/validation impact| ED["Pause affected work or decisions; explain impact and minimal remedies"]
     ED --> RESUME
-    DIAG["仅在预批准范围和预算内诊断<br/>不理想结果本身不是错误"] --> ERROR{"确认影响结果的错误？"}
-    ERROR -->|未确认且无停止条件| RUN
-    ERROR -->|确认| IMPACT["保留原结果，标记受影响部分和依赖<br/>说明错误及影响"]
-    IMPACT --> AUTH{"修复及重跑是否已明确获批？"}
-    AUTH -->|是| FIX["最小范围修复与重跑<br/>保留不受影响结果，记录验证证据"]
-    AUTH -->|否或需大范围重跑| ASK["提交范围、理由、影响和预算<br/>先由你批准"]
-    ASK -->|批准| FIX
-    ASK -->|暂缓／不批准| PACKAGE
+    DIAG["Diagnose only within preapproved scope/budget; unfavorable outcomes alone are not errors"] --> ERROR{"Result-impacting error confirmed?"}
+    ERROR -->|No and no stop condition| RUN
+    ERROR -->|Yes| IMPACT["Preserve originals; mark affected results/dependencies; explain impact"]
+    IMPACT --> AUTH{"Repair and rerun explicitly authorized?"}
+    AUTH -->|Yes| FIX["Minimal repair/rerun; preserve unaffected results; record verification"]
+    AUTH -->|No or broad rerun needed| ASK["Submit scope, reasons, impact and budget for approval"]
+    ASK -->|Approve| FIX
+    ASK -->|Defer or decline| PACKAGE
     FIX --> RUN
-    REVIEW["独立核验者 分层复核<br/>全面核查关键结果，其他按获批方案抽查<br/>复用证据，不默认重跑"] --> EXTRA{"新增关键结果或<br/>需要扩大检查的异常？"}
-    EXTRA -->|是| REQUEST["说明重要性／影响、范围、理由和预算<br/>申请补充复核"]
-    REQUEST -->|批准| CHECK["仅做必要的补充检查"]
+    REVIEW["Independent tiered review: all critical results, approved sampling of others; reuse evidence"] --> EXTRA{"New critical result or anomaly needs expanded checks?"}
+    EXTRA -->|Yes| REQUEST["Explain importance/impact, scope, reasons and budget; request approval"]
+    REQUEST -->|Approve| CHECK["Necessary supplementary checks only"]
     CHECK --> REVIEW
-    REQUEST -->|不批准／暂缓| BOUND
-    EXTRA -->|否| BOUND
-    BOUND["质疑者 检查解释边界<br/>是否支持当前表述<br/>不确定性和竞争解释"] --> NEED{"需要新增分析或方法调整？"}
-    NEED -->|是| PROPOSE["仅提出建议<br/>理由、影响、范围和预算"]
-    PROPOSE --> DECIDE{"你的决定"}
-    DECIDE -->|批准| ADD["按批准范围开展，与原计划分开记录<br/>方法改变进入相应协议修订"]
+    REQUEST -->|Decline or defer| BOUND
+    EXTRA -->|No| BOUND
+    BOUND["Challenger checks support for current wording, uncertainty and competing explanations"] --> NEED{"Additional analysis or method change needed?"}
+    NEED -->|Yes| PROPOSE["Proposal only: reasons, impact, scope and budget"]
+    PROPOSE --> DECIDE{"Human decision"}
+    DECIDE -->|Approve| ADD["Perform authorized work separately from original plan; revise protocol for method changes"]
     ADD --> REVIEW
-    DECIDE -->|不批准／暂缓| CLASS
-    NEED -->|否| CLASS
-    CLASS["分类保留未决问题<br/>关键正确性／表述有效性存疑：不得标为已核验<br/>其他局限明确记录"] --> PACKAGE
-    PACKAGE["决策摘要＋完整结果包<br/>结果、不确定性、偏差、核验状态<br/>执行资源记录、未决问题及下一阶段建议"] --> FINAL{"你的决定"}
-    FINAL -->|批准必要补充工作| REQUEST
-    FINAL -->|带限定结论进入下一阶段| NEXT["仅在明确批准的范围、预算<br/>及预期产出内继续"]
-    FINAL -->|停止／暂缓| STOP["保存成果与未决问题"]
+    DECIDE -->|Decline or defer| CLASS
+    NEED -->|No| CLASS
+    CLASS["Retain unresolved issues; material correctness/wording doubts block affected verified status; record other limits"] --> PACKAGE
+    PACKAGE["Decision summary and full results, uncertainty, deviations, status, records, usage and next-stage proposal"] --> FINAL{"Human decision"}
+    FINAL -->|Approve supplementary work| REQUEST
+    FINAL -->|Qualified continuation| NEXT["Continue only within explicit scope, budget and expected outcomes"]
+    FINAL -->|Stop or defer| STOP["Preserve outputs and unresolved concerns"]
 ```
 
-所有回路遵守批准范围、预算及停止规则，不自动授权新工作。提前停止仍可交付结果包，但须标明未完成工作。未确认错误不代表问题已解决，未决疑虑必须保留；触发停止条件仍须暂停。
+Every loop obeys approved scope, budget, and stop rules; it grants no new authority. Early stopping may still produce a results package, clearly identifying incomplete work. An unconfirmed error is not a resolved concern: retain unresolved issues and pause whenever a stop condition applies.
 
-## 正式执行与中间结果
+## Execution and interim access
 
-- 执行与分析遵循批准协议。不因中间结果、效果方向或显著性改变方法、标准或停止条件。
-- 额外探索或方法调整先说明理由、影响、范围、预算，经用户批准后开展。与原计划分析分开记录，保存原标准和原结果；方法调整走相应协议修订流程。
-- 沿用 Step 3 分批、资源监测、保存和暂停恢复机制，但按正式执行规模重新提出批次、预算和停止阈值供批准；不能直接假定小规模阈值适用。
-- 正常批次按计划继续。运行质量和资源指标可以持续监测；研究中间结果按预批准查看时间、指标、使用边界及处理规则查看。不要借质量监测绕过查看限制。
-- 不默认封存全部研究结果。智能体 根据项目解释提前查看的具体风险，再提出规则由用户批准。
-- 意外查看：符合预批准低影响规则时记录并继续，在检查点报告；可能影响方法选择或验证有效性时，暂停相关决策或受影响工作，说明影响与最小补救方案，让用户决定。不自动判定研究作废或重跑；不把已发生的查看抹去，不把影响不明默认归为低影响。
+- Follow approved procedures and analyses. Do not change methods, criteria, or stopping rules because of interim outcomes, effect direction, or significance.
+- Additional exploration or method adjustments require reasons, impact, scope, budget, and approval before work. Record separately from planned analysis; preserve original standards/results, and use the appropriate protocol amendment process for method changes.
+- Inherit Step 3 batching, monitoring, saving, and pause/recovery rules, but propose and approve formal-scale batches, budgets, and thresholds. Do not assume small-scale thresholds fit formal execution.
+- Normal batches continue as planned. Operational quality and resource metrics may be monitored continuously. Research interim results are viewed only at approved times, through approved metrics, use boundaries, and actions; operational monitoring cannot bypass viewing limits.
+- Do not seal all research results by default. Explain project-specific early-viewing risks and propose rules for human approval.
+- Accidental exposure covered by preapproved low-impact rules may continue, with logging and checkpoint reporting. Potential method-selection or validation impact pauses affected decisions/work; explain impact and minimal remedies for human choice. Do not automatically invalidate the study or rerun it. Do not erase exposure history or assume unknown impact is low impact.
 
-## 资源保护与复用
+## Resources, reuse, and errors
 
-引用 [Step 3](step-3.md) 中总体与批次/智能体 子预算、速率基准/窗口、有效进展、预计完成成本、有限修正/重试、备用方案、保存完整性和恢复审批规则。完整计入审查、重试、修正、保存与恢复成本，避免漏算或重复计数。所有具体限额按正式规模批准，不擅自上调基准或清零累计用量。
+Apply [Step 3](step-3.md) rules for total and batch/agent budgets, rate baselines/windows, effective progress, forecast completion cost, bounded repairs/retries, fallbacks, checkpoint integrity, and recovery approval. Count review, retry, repair, saving, and recovery without omission or double counting. Formal-scale limits need approval; never raise baselines silently or reset cumulative usage.
 
-一般速率异常立即提醒；批准的暂停条件触发时暂停受影响工作并通知用户。资源/速率/进展异常或重复失败后的恢复须提交原因、已耗资源、保留成果、修复方案及剩余估算，先获批准。单次临时故障仅按预批准规则有限重试。说明实际监测与中断能力，不声称具备不存在的实时保护。
+Ordinary rate anomalies notify immediately. Approved pause conditions stop affected work and notify the human. Resource/rate/progress anomalies or repeated failures require cause, usage, saved work, repair proposal, remaining estimate, and human approval before recovery. A single transient fault retries only under bounded preapproval. Disclose actual monitoring and interruption capabilities; never claim nonexistent real-time protection.
 
-证据版本、输入条件、依赖、假设及范围仍有效时直接复用。复核不是默认重算。确认错误后保留原结果并标记受影响部分与依赖，说明错误和影响；明确获批的修复/重跑在原范围预算内执行，否则提交最小方案。影响确实广泛时可提出大范围重跑，由用户批准；保留不受影响结果。可能影响结果的问题先告知用户，不擅改协议。
+Reuse evidence when versions, inputs, dependencies, assumptions, and scope remain applicable; review is not automatic recomputation. For confirmed errors, preserve originals, mark affected portions and dependencies, and explain impact. Repair/rerun within explicitly approved scope and budget; otherwise propose a minimal plan. Broad impact may justify a broad rerun with human approval. Preserve unaffected results. Notify possible result-impacting issues first; never silently change the protocol.
 
-## 分层复核与关键结果
+Negative, nonsignificant, or inconclusive findings must be reported and the original protocol completed unless approved stop rules apply. Bounded data or implementation diagnosis is allowed only within preapproval. Do not alter standards to obtain favorable results.
 
-执行前由 智能体 根据协议提出关键结果清单及其他结果的抽查方案，解释理由并让用户批准。
+## Tiered verification
 
-独立核验者 全面核查支撑主要结论的关键结果；其他结果按批准方案抽查。关键性依据对主要结论的影响，不依据结果是否理想。过程中发现其他结果有实质影响时，说明原因、补充复核范围与预算，先获批准再开展新增检查。抽查异常需扩大检查时同样先说明影响、范围、理由与预算并取得批准。复用有效证据，不重复检查。
+Before execution, agents propose a protocol-derived critical-results list and sampling plan for other results, explain reasons, and obtain approval.
 
-## 解释边界与未解决问题
+An independent verifier fully checks results supporting major conclusions; other results use the approved sampling plan. Criticality follows consequence for main conclusions, never outcome desirability. If additional consequential results emerge, explain why and approve supplementary scope and budget before new checks. Anomalies requiring expanded checks also need impact, scope, reasons, budget, and prior approval. Reuse valid evidence; do not repeat checks.
 
-质疑者 检查结果是否支持当前表述、是否充分说明重要不确定性与竞争解释。仅使用获准查看的证据，不自动新增分析；补充分析先申请批准。全面综合讨论不在本阶段完成。
+## Interpretation and unresolved issues
 
-区分三种状态：执行是否完成；具体结果是否已核验；下一阶段是否获准启动。可能影响关键结果正确性或主要表述有效性的未决问题，阻止相关结果被标为已核验。其他局限明确记录。智能体 说明影响、补充工作选项与预算，用户选择继续核查、停止或带限定结论进入下一阶段。批准继续不把疑虑变成已通过。
+The challenger checks whether results support current wording and whether important uncertainty and competing explanations are explicit. Use only evidence authorized for viewing; do not automatically add analyses. Request approval for additional analysis. Comprehensive synthesis is outside this stage.
 
-## Agent 职责
+Keep three statuses separate: execution completion, individual result verification, and authorization for the next stage. Unresolved concerns affecting critical-result correctness or the validity of major statements block affected results being marked verified. Record other limitations. Agents explain impact, additional-work options, and budget; the human decides further verification, stopping, or qualified continuation. Approval to proceed does not turn a concern into a pass.
 
-| 角色 | 责任 |
+## Roles
+
+| Role | Responsibility |
 | --- | --- |
-| 协调者 | 维护协议版本、正式授权、分批资源计划和查看规则；组织异常处理、复核请求与结果包；区分三个状态 |
-| 产出者／执行者 | 按协议执行和分析，自查、保存版本及原始结果，如实报告负面/不确定结果和偏差；仅在授权内修复 |
-| 独立核验者 | 按获批清单核查关键结果及抽查其他结果；评估适用性、追踪错误依赖；不自证自批或重复有效检查 |
-| 质疑者 | 检查当前表述的证据边界、不确定性与竞争解释；不绕过查看限制或自动开展额外分析 |
-| 方法专家（按需） | 解释偏差、错误及方法调整的影响，提出最小诊断或修订方案；无权以结果理想与否改变标准 |
+| Coordinator | Protocol versions, formal authorization, resource/batch/access plans, anomaly response, review requests, results package and three distinct statuses |
+| Producer / executor | Approved execution/analysis, self-checks, versions and original results, honest adverse/inconclusive outcomes and deviations; authorized repairs only |
+| Independent verifier | Approved critical-result review and sampling, evidence applicability, error dependencies; no self-approval or duplicate valid checks |
+| Challenger | Current wording's evidence boundaries, uncertainty, and competing explanations; no access bypass or unapproved analysis |
+| Methods specialist, as needed | Explain deviations, errors and method-change impacts; propose minimal diagnosis/amendment; never adjust criteria according to outcome desirability |
 
-## 质量门槛
+## Gates and delivery
 
-| 门槛 | 条件 |
+| Gate | Condition |
 | --- | --- |
-| 正式执行启动 | 协议/实现版本明确，正式规模批次/预算/监测/停止阈值、查看规则、关键结果清单与抽查方案已批准 |
-| 执行分析符合协议 | 程序、标准和查看规则遵循协议，偏差留痕；负面、不显著、不确定结果不被隐去或当作改变标准的理由 |
-| 适当复核 | 独立关键结果核查及批准的抽查完成，追加检查获批；复用有效证据 |
-| 解释不越界 | 当前表述有支持，不确定性与竞争解释明确；只用获准证据，无擅自新分析 |
-| 未决状态准确 | 有实质疑虑的相关结果不标已核验，其他局限明确保留 |
-| 下一阶段获准启动 | 用户依据结果包决定补查、停止或带限定结论继续；继续有明确范围、预算、预期产出授权 |
+| Formal execution authorized | Protocol/implementation versions clear; formal batches, budgets, monitoring/stops, viewing rules, critical list and sampling approved |
+| Execution/analysis conform | Approved procedures, criteria and access rules followed; deviations recorded; adverse/inconclusive results neither hidden nor used to justify criterion changes |
+| Appropriate review | Independent critical-result review and approved sampling complete; supplementary checks authorized; valid evidence reused |
+| Interpretation bounded | Current wording supported, uncertainty and competing explanations explicit; authorized evidence only, no unapproved new analysis |
+| Accurate unresolved status | Material concerns block affected verified status; other limitations retained |
+| Next stage authorized | Human chooses further checks, stop, or qualified continuation from the package; continuation has explicit scope, budget and outcomes |
 
-## 最终交付
+Present a decision summary first: major results, uncertainty, protocol deviations, verification status, unresolved issues, and required decisions. Attach full traceable results, tiered review and interpretation records, reused evidence, execution/resource records, and a proposed next-stage scope, budget, and expected outcomes. Use the [execution/review plan](../templates/step-4-plan.yaml) and [results package](../templates/step-4-results.md).
 
-先呈现决策摘要：主要结果、不确定性、协议偏差、核验状态、未决问题和待决定事项。附完整可追溯结果、分层复核及解释边界记录、复用证据、执行与资源记录，以及下一阶段范围、预算、预期产出建议。使用 [执行与复核计划](../templates/step-4-plan.yaml) 和 [结果包](../templates/step-4-results.md)。
+## Handoff to Step 5
 
-## 与 Step 5 衔接
+Pass the exact results-package version, protocol, evidence and verification states, open issues, goals and intended use to [Step 5](step-5.md). Step 5 adds cross-result synthesis and delivery-suitability review, not duplicate verification of valid results. Additional analysis or return to this stage requires explicit authorization. Continuation does not verify unresolved results; Step 5 finalization does not authorize external publication.
 
-将准确版本的结果包、协议、证据及核验状态、未决问题、目标与用途交给 [Step 5](step-5.md)。Step 5 仅新增跨结果综合与交付适用性审查，不重复有效结果核验；补充分析或返回本阶段须明确授权。批准继续不使未决结果通过核验；Step 5 定稿也不授权对外发布。
+## Shared controls (v0.8)
 
-## 跨阶段控制（v0.8）
-
-遵循[共享控制](shared-controls.md)：复用匹配的明确授权，仅对未覆盖的变更申请批准。统一门槛适用性、检查 ID、派发前预算预留和按产物划分的角色独立性。复用检查不能解除暂停或授权新工作。
+Follow [shared controls](shared-controls.md): reuse matching explicit authorization; request approval only for uncovered changes. Apply gate applicability, check IDs, pre-dispatch budget reservations and artifact-level role independence. A reused check never overrides a pause or authorizes new work.

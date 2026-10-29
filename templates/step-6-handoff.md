@@ -1,99 +1,99 @@
-# Step 6 决策摘要与完整交接包
+# Step 6 decision summary and full handoff package
 
-状态：draft
-交接包准确版本：
-阶段契约／计划版本及批准记录：
-Step 5 批准版本及输入记录：
+Status: draft
+Exact handoff version:
+Contract/plan version and approval:
+Approved Step 5 version and input records:
 
-## 决策摘要
+## Decision summary
 
-项目性质、接收方和必交要求：
-获批完成标准、理由及批准记录：
-完成情况与验收状态（不得以准备代替提交或接收确认）：
-未决问题、待决定事项、最小方案和预算：
-建议确认的完成部分、局限及收尾决定：
+Project type, recipient and required delivery:
+Approved completion criterion, rationale and approval:
+Completion and acceptance states (preparation is not submission or confirmation):
+Unresolved issues, decision items, minimal options and budgets:
+Recommended accepted portions, limitations and closure decision:
 
-## 要求—成果—证据对应表
+## Requirement-output-evidence map
 
-| 要求 ID／来源 | 必交项、格式、方式、期限与标准 | 产物准确版本 | 有效记录复用依据／新增检查理由 | 验收状态与证据 | 未决问题及依赖 |
+| Requirement ID / source | Required item, format, method, deadline and criterion | Exact artifact version | Valid reuse basis / new-check reason | Acceptance state and evidence | Open issues and dependencies |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-## 归档与续接
+## Archive and resumption
 
-获批归档深度、范围、成本和材料限制：
+Approved archive depth, scope, cost and material restrictions:
 
-| 归档项／准确版本 | 位置／索引 | 访问限制与依赖 | 对应验收证据或复用记录 | 未决项 |
+| Archive item / exact version | Location / index | Access limits and dependencies | Acceptance evidence or reused record | Open items |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-配置／环境／运行／审查记录（按批准范围选择）：
-恢复和续接说明、下一行动、有效成果位置：
+Configuration/environment/execution/review records selected within scope:
+Resumption instructions, next action and valid artifact locations:
 
-## 自查、独立核验与修订
+## Self-check, independent verification and revisions
 
-执行者自查记录：
-独立核验者及独立性说明：
-核验范围、深度、分工、理由、预算和批准记录：
-十项门槛的逐项证据与判断（附核验报告）：
+Executor self-check records:
+Independent verifier and independence explanation:
+Approved verification scope, depth, assignments, reasons and budget:
+Criterion-level evidence/verdicts for the ten gates (attach verification report):
 
-| 原版本 → 新版本 | 差异、影响及分类理由 | 修正授权／前序返回批准 | 新增或受影响部分的核验 | 原版本保留位置 |
+| Old → new version | Mismatch, impact and classification | Repair authority / approved upstream return | Checks of new or affected parts | Preserved original location |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-## 问题分级与部分完成
+## Issue classification and partial completion
 
-| 问题 ID | 影响与受影响部分 | 是否阻止相关完成及理由 | 处理范围／负责人／解决时点 | 最小方案、选项与预算 | 用户接受或后续决定 |
+| Issue ID | Impact and affected portions | Blocks affected completion? Why? | Handling scope / owner / deadline | Minimal remedies, options and budget | Human acceptance or next decision |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-实质问题不能标为完成，其他问题由用户决定接受与否。已通过且不受影响部分可单独确认；例外不等于通过，未决状态始终保留。
+Material issues cannot be marked complete; the human decides whether to accept other issues. Passed unaffected portions may be confirmed separately. Exceptions are not passes; retain unresolved status.
 
-## 状态、授权与实际结果
+## States, authority and actual outcomes
 
-分别填写，不从一个状态推断另一个。不存在的授权或凭据写明尚未取得。
+Record separately; never infer one state from another. Explicitly identify absent authorization or receipts.
 
-| 状态 | 当前值／时间 | 准确版本、动作、接收方／渠道与范围 | 授权或实际证据 |
+| State | Current value / time | Exact version, action, recipient/channel and scope | Authorization or actual evidence |
 | --- | --- | --- | --- |
-| 已准备 | | | |
-| 已授权 | | | |
-| 已提交／已发布 | | | |
-| 已获接收确认 | | | |
-| 当前项目已收尾 | | | |
-| 维护已启动／已暂停／已到期 | | | |
+| Prepared | | | |
+| Authorized | | | |
+| Submitted / published | | | |
+| Recipient confirmed | | | |
+| Current project closed | | | |
+| Maintenance started / paused / expired | | | |
 
-实际提交／发布记录与凭据：
-失败或结果不明、处理选项及后续授权：
-接收确认跟踪范围、期限、预算与实际记录：
-是否达到获批完成标准及依据：
-用户收尾确认（版本、接受的局限和未决问题）：
+Actual submission/publication records and receipts:
+Failed or unknown outcome, options and subsequent authority:
+Confirmation-tracking scope, duration, budget and actual records:
+Approved completion criterion met? Evidence:
+Human closure confirmation: version, accepted limitations and unresolved issues:
 
-## 资源、停止与恢复
+## Resources, stops and recovery
 
-总体及各工作项批准预算、测量实际用量、估算和不可用遥测：
-准备／自查／核验／修正／恢复成本归属及累计用量：
-有效进展、停止条件检查、触发后的暂停范围：
-保留成果、未决问题、恢复范围与剩余预算批准：
+Approved total/subbudgets, measured usage, estimates and unavailable telemetry:
+Preparation/self-check/review/repair/recovery attribution and cumulative usage:
+Effective progress, stop-condition checks and scope of triggered pauses:
+Saved work, unresolved issues, recovery scope and remaining-budget approval:
 
-## 可选后续（不阻碍当前收尾）
+## Optional follow-up (does not block current closure)
 
-| 建议 | 价值 | 成本／预算与取舍 | 用户选择 | 另行批准的范围、预算与产出 |
+| Suggestion | Value | Cost / budget and tradeoffs | Human selection | Separately approved scope, budget and outcomes |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-维护选择：none / on_demand / bounded_periodic（比较理由及批准）：
-获批维护范围、触发、频率、期限、预算与停止规则：
-实际启动、累计用量、到期停止和续期批准记录：
-预批准非实质维护／实质问题暂停与最小方案记录：
+Maintenance choice: none / on_demand / bounded_periodic, with comparison and approval:
+Approved scope, triggers, frequency, duration, budget and stop rules:
+Actual start, cumulative use, expiry stop and renewal approval:
+Preapproved nonmaterial maintenance / material-issue pause and minimal remedies:
 
-后续建议不自动成为目标或执行任务，不挤占必要交付预算。实际提交须明确授权；不自动新增分析、重复有效检查、重跑、撤回或重新发布。
+Suggestions do not automatically become goals or executable tasks and cannot consume required-delivery budget. Submission requires explicit authority. No automatic new analysis, duplicate valid checks, reruns, retraction or republication.
 
-## 共享记录引用
+## Shared record references
 
-授权 ID 及覆盖的版本／行动：
-检查 ID（新增／复用／失效）、适用性及依据：
-角色分工及独立性：
-任务启动预留及累计用量：
-未决事项及人类决定（不计为核验通过）：
+Authorization IDs and covered versions/actions:
+Check IDs (new / reused / invalidated), applicability and basis:
+Role assignments and independence:
+Task launch reservations and cumulative usage:
+Unresolved items and human decisions (not verified passes):
 
-接收方要求：ID、来源、已知／未知状态、必交成果、设计影响、负责人及解决时点。Step 1 记录已知约束，Step 2 映射设计影响，Step 5 检查交付物，Step 6 仅核对增量。实质性未知项保持未决，不据此无界调查。
+Recipient requirements: ID, source, known/unknown status, required deliverable, design impact, owner and resolution point. Capture known constraints in Step 1, map design implications in Step 2, check deliverables in Step 5 and reconcile only deltas in Step 6. Material unknowns remain open; no speculative full investigation.

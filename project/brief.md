@@ -1,9 +1,9 @@
 # Project brief
 
-Status: draft · v0.2 · 2026-10-29 (English translation and navigation update)
+Status: draft · v0.3 · 2026-10-29 (single English layout; research scope unchanged)
 Starter repository: reinafeng2006/AI-asset-management
 Starter commit: 18608d8f9a70783935662f82df8951d9db2f0e3a; workflow v0.8
-Working language: English; use en/ for workflow instructions and templates, root project/ for shared records.
+Working language: English; use root workflow paths and keep shared records in project/.
 Project: Financial and environmental effects of different levels of AI use.
 Entry route: C — candidate questions; coordinator assessment, not an approved specific question.
 Entry stage: Step 1 — candidate refinement.
@@ -28,7 +28,7 @@ Approved direction count, rationale, and investigation budget: none yet. No subs
 User shortlist: no company selected. KLM, Ingka/IKEA, Albert Heijn, and Holcim are earlier assistant suggestions only.
 Candidate question: how do different AI-use levels affect financial and environmental outcomes within an actual European company? Activity and levels remain unspecified.
 Proposed combinations: none adopted.
-Feasibility contract: stages/step-1-contract.yaml v0.2, draft and unfrozen.
+Feasibility contract: stages/step-1-contract.yaml v0.3, draft and unfrozen.
 
 ## Unanswered questions — one at a time
 

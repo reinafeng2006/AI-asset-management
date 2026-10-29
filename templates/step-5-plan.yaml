@@ -1,4 +1,4 @@
-# 项目使用前补齐字段并取得批准；本模板本身不授权运行或发布。
+# Complete and approve before project use; this template does not authorize execution or publication.
 status: proposed_not_authorized
 stage: step_5
 contract_version: null
@@ -14,7 +14,7 @@ synthesis_and_delivery:
   deliverables_and_formats: []
   rationale_and_tradeoffs: null
   approach: null
-  # 按复杂度、争议及用途选择 framework_first 或 direct_draft，说明成本与取舍。
+  # Choose framework_first or direct_draft based on complexity, disagreement and use; explain costs and tradeoffs.
   complexity_disagreement_use_rationale: null
   approach_cost_and_tradeoffs: null
 evidence_reuse:

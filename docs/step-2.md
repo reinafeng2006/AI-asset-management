@@ -1,142 +1,115 @@
-# Step 2 — 方法比较、有限测试与可执行研究协议
+# Step 2 — Method comparison, bounded tests, and a research protocol
 
-状态：已由用户校准并批准保存。本文是可复用工作流规则，不代表任何具体研究已获测试或实施授权。Step 3 已校准，详见 [Step 3](step-3.md)；Step 4 已校准，Step 6 已校准。
+Status: calibrated and approved for publication. These are reusable policies, not authorization for a particular investigation, test, or implementation. Steps 1–6 are calibrated; Step 6 is calibrated.
 
-## 目标与输入
+## Objective and boundary
 
-输入是 Step 1 批准的具体研究问题、目标、约束、证据与已知局限。输出是经过独立审查、由用户批准的可执行研究协议。协议批准与正式实施授权分别记录；只有批准明确包含实施范围、预算和预期产出时，才能进入已授权的实施工作。
+Inputs are the Step 1 human-approved specific question, goals, constraints, evidence, and known limitations. The output is an independently reviewed, human-approved protocol ready for implementation. Protocol approval and implementation authorization are recorded separately; implementation can start only when approval explicitly covers its scope, budget, and expected outcomes.
 
-沿用 Step 1 的直接来源、决策关键性、全文核验、推断标注和人类最终决策规则。协议定稿就绪不是科学结论已被证实。
+Retain Step 1 rules for directly inspected sources, decision-criticality, full-text verification, labeled inference, and human decisions. A finalized protocol does not establish scientific conclusions.
 
-## 完整流程图
+Step 2 resolves method-selection, assumption, and protocol-design uncertainties. Step 3 implements the protocol and checks actual integration and uncovered end-to-end behavior. Necessary technical checks are not a quota requiring new runs. Reuse valid evidence and pilot artifacts, recording versions, inputs, assumptions, dependencies, and applicability. Only gaps or invalidated portions need rechecking. Protocol approval may include a proposed Step 3 scope, budget, expected outcomes, and pass criteria if the human agrees. Formal execution still requires the human's decision after Step 3 results.
+
+## Workflow
 
 ```mermaid
 flowchart TD
-    DELIVERY["接收方已知要求：Step 1 记录；<br/>Step 2 映射设计；Step 5 检查交付物；<br/>Step 6 核对增量；实质性未知保持未决"]
-    S["输入：Step 1 批准的研究问题<br/>目标、约束、证据与已知局限"] --> P
-    P["提出方法比较计划<br/>范围、时间、token、预期产出<br/>里程碑与预算／进展触发点"] --> AP{"你批准"}
-    AP -->|需修改| P
-    AP -->|批准| C
-    C["比较多个方法并推荐<br/>能与不能建立什么结论<br/>假设、可行性、证据、取舍"] --> EP{"选方法前是否需要<br/>额外的小型可行性检查？"}
-    EP -->|不需要| H
-    EP -->|需要| PP["提出检查目标、范围与预算<br/>预定义正面／负面／不确定结果的含义"]
-    PP --> PA{"你决定是否批准检查"}
-    PA -->|批准| PC["执行有限检查<br/>报告结果及解释边界"]
-    PA -->|不批准，按现有证据比较| H
-    PC --> H
-    H["你选出一个或多个方法"] --> T
-    T["提出各方法的小测试计划<br/>共享评估标准＋方法专属检查<br/>可比性限制、预算与结果解释规则"] --> AT{"你批准测试计划"}
-    AT -->|需修改| T
-    AT -->|批准| RUN
-    RUN["独立测试各入选方法<br/>不开展完整设计或完整实施<br/>保留原始标准与结果"] --> R
-    R["比较测试结果并推荐<br/>说明不确定性与 取舍<br/>有价值的组合仅作为提案"] --> D{"你决定下一步"}
-    D -->|选择方法或组合| DP
-    D -->|补充测试或替代方法| T
-    D -->|研究问题需调整| BACK
-    D -->|停止／暂缓| STOP["停止／暂缓"]
-    DP["提出详细设计计划<br/>范围、预算、预期产出"] --> AD{"你批准"}
-    AD -->|需修改| DP
-    AD -->|批准| DESIGN
-    DESIGN["形成完整研究协议<br/>数据、程序、假设检查、评估标准<br/>验证隔离、停止规则与备用方案"] --> RULES
-    RULES["提交规则与未决选择供你审批<br/>区分重大问题与有边界的轻微问题"] --> REVIEW
-    REVIEW["独立审查<br/>独立核验者：完整性、可复现性<br/>质疑者：设计能否支持预期结论<br/>未参与设计的 智能体：桌面演练"] --> TECH
-    TECH -->|已有有效证据，无新增检查需要| G
-    TECH["提出影响设计决策的必要最小技术检查<br/>检查目标、范围、预算与解释规则"] --> AR{"你批准试运行"}
-    AR -->|需修改／暂缓| TECH
-    AR -->|批准| TR["执行试运行<br/>检查设计可行性，不承担端到端实现验证"]
-    TR --> G{"质量检查结果"}
-    G -->|需修正| FIX["修正并记录版本<br/>复查修改及受影响依赖项<br/>核心方法或结论边界改变则整体复审"]
+    DELIVERY["Known recipient requirements: Step 1 capture;<br/>Step 2 design mapping; Step 5 deliverable check;<br/>Step 6 reconcile deltas; preserve material unknowns"]
+    IN["Approved question, goals, constraints and evidence"] --> PLAN["Propose comparison scope, time, tokens, outcomes and checkpoints"]
+    PLAN --> AP{"Human approval"}
+    AP -->|Revise| PLAN
+    AP -->|Approve| COMP["Compare methods: capabilities, limits, assumptions, feasibility and tradeoffs"]
+    COMP --> NEED{"Preselection feasibility check needed?"}
+    NEED -->|Yes| PILOT["Propose bounded check and interpretations; obtain approval before running"]
+    PILOT --> SHORT
+    NEED -->|No| SHORT["Human shortlists one or more methods"]
+    SHORT --> TESTPLAN["Approve shared and method-specific criteria, limits, budget and interpretations"]
+    TESTPLAN --> TEST["Test each shortlisted method independently on a small scale"]
+    TEST --> REC["Compare results; recommend; propose useful combinations"]
+    REC --> CHOOSE{"Human decision"}
+    CHOOSE -->|More tests or alternatives| TESTPLAN
+    CHOOSE -->|Question revision| BACK["Propose targeted Step 1 return; obtain approval before changes"]
+    CHOOSE -->|Stop or defer| STOP["Preserve records"]
+    CHOOSE -->|Select| DESIGNPLAN["Approve detailed-design scope, budget and outcomes"]
+    DESIGNPLAN --> DESIGN["Write full protocol and submit rules and unresolved choices"]
+    DESIGN --> REVIEW["Independent verification, challenge and uninvolved walkthrough"]
+    REVIEW --> TECH{"Unresolved design decision needs technical evidence?"}
+    TECH -->|Yes| CHECK["Propose minimal check; obtain approval; reuse valid evidence"]
+    CHECK --> GATE
+    TECH -->|No or valid evidence already exists| GATE{"Protocol readiness"}
+    GATE -->|Repair within authority| FIX["Version changes; review affected dependencies; whole review for core changes"]
     FIX --> REVIEW
-    G -->|仍有重大未决问题| ISSUE["解释问题与下一步选项<br/>不得标为协议定稿就绪"]
-    ISSUE --> D
-    G -->|满足门槛| FINAL
-    FINAL["决策摘要＋可追溯完整协议<br/>呈现风险、异议、轻微问题<br/>列明待批准事项"] --> HF{"你的最终决定"}
-    HF -->|要求修订| FIX
-    HF -->|批准协议| DONE["Step 2 完成"]
-    HF -->|停止／暂缓| STOP
-    DONE --> AUTH{"批准是否明确包含<br/>实施范围、预算与预期产出？"}
-    AUTH -->|是| NEXT["在授权范围内进入 Step 3 实施准备"]
-    AUTH -->|否| WAIT["另行请求实施授权"]
-    BACK["提出针对性返回 Step 1<br/>说明证据、失效假设、修订选项与 取舍<br/>你批准后才改变问题或范围"]
+    GATE -->|Material unresolved choices| CHOOSE
+    GATE -->|Ready| PACKAGE["Decision summary and full traceable protocol"]
+    PACKAGE --> FINAL{"Human decision"}
+    FINAL -->|Revise| FIX
+    FINAL -->|Stop or defer| STOP
+    FINAL -->|Approve protocol| AUTH{"Step 3 scope, budget and outcomes explicitly authorized?"}
+    AUTH -->|Yes| NEXT["Start authorized Step 3 work"]
+    AUTH -->|No| WAIT["Request separate authorization"]
 ```
 
-所有回路均受授权范围与停止条件约束。修正回路不自动授权新测试；只需复查受影响部分时，不重复未受影响的试运行。用户可在任何审批点停止或暂缓，图中的修改回路不要求无限修订。
+All loops remain bounded by authority and stop conditions. Repair does not authorize new tests. Recheck only affected portions; do not rerun valid trials. The human may stop or defer at any approval point; revision arrows do not require endless iteration. The diagram incorporates the later Step 2/3 boundary clarification.
 
-## 方法比较、选择和有限测试
+## Comparison and testing
 
-1. 在获批预算内提出多个方法，逐项说明能和不能对研究问题建立哪些结论、这些结论依赖的假设、检查方式、假设失败的后果、可行性及取舍。给出有依据的推荐，最终选择属于用户。
-2. 用户先选出一个或多个方法。必要时可在选择前提出小型可行性检查，但须明确目标、范围、预算和结果解释并先获批准。
-3. 对入选方法分别提出并开展获批的小测试，不直接完成整个方法设计或完整实施。
-4. 测试前提出共享评估标准及必要的方法专属检查，解释适切性与可比性限制，并取得批准。
-5. 每项测试预定义正面、负面和不确定结果如何影响推荐，以及不能建立的结论。报告意外结果，不事后伪装为预设解释。
-6. 比较测试结果、推荐下一步，并披露不确定性。组合须解释新增价值、复杂度与取舍；区分预期收益与已验证收益。扩展范围或预算前先获批准。
-7. 用户选择方法或组合，并批准详细设计的范围、预算和预期产出后，才开始详细设计。
+1. Within the approved budget, compare multiple approaches, explaining what each can and cannot establish, required assumptions, checks, consequences of failed assumptions, feasibility, and tradeoffs. Recommend with reasons; the human chooses.
+2. Let the human shortlist one or more approaches. Optional preselection feasibility checks require a stated objective, scope, budget, interpretations, and prior approval.
+3. Propose and run approved small tests for shortlisted approaches independently, without full design or implementation.
+4. Before testing, approve shared evaluation criteria and necessary approach-specific checks, their suitability, and limits to comparability.
+5. Predefine how positive, negative, and inconclusive results affect recommendations, and what the test cannot establish. Report unexpected outcomes without pretending their interpretation was prespecified.
+6. Compare results and uncertainty. Combinations must explain added value, complexity, and tradeoffs; separate expected from demonstrated benefits. Approve scope or budget expansion first.
+7. Start detailed design only after the human selects an approach or combination and approves its scope, budget, and expected outcomes.
 
-如果全部候选均未达标，先分析方法缺陷、数据限制、测试不足或研究问题的可回答性，再提出补充测试、替代方法或回到 Step 1 的建议。解释依据与 取舍，由用户决定；不自动降低标准，不根据有限失败断言问题不可回答。
+If every candidate fails, distinguish method defects, data limits, insufficient tests, and answerability. Offer additional tests, alternative methods, or a Step 1 return with reasons and tradeoffs. The human decides. Do not lower standards or infer impossibility from limited failures.
 
-若 有限测试 证据动摇研究问题的可回答性，暂停相关方法开发，提出针对性返回 Step 1：证据表明什么、哪些假设失败或仍不确定、可选问题修订及代价。批准前不得改变问题或范围；批准后保留版本并复查受影响的下游工作。
+If pilot evidence undermines answerability, pause affected method development and propose a targeted Step 1 return: evidence, failed or uncertain assumptions, possible question revisions, and costs. Do not change the question or scope before approval. Preserve versions and recheck affected downstream work after approved changes.
 
-## 角色、职责与反应
+## Roles and conduct
 
-| 角色 | 责任 | 工作原则与反应 |
+| Role | Responsibility | Principles and reactions |
 | --- | --- | --- |
-| 协调者 | 组织比较、预算、检查点、审批记录、依赖关系、摘要和推荐 | 尊重有限授权；不强求共识；出现停滞先诊断并告知，触及停止条件则暂停 |
-| 研究者／产出者 | 整理来源、在获批范围内执行测试、保留结果、编写和修正交付物 | 区分证据和推断；不选择性隐藏失败；不在看到结果后静默修改标准 |
-| 方法专家 | 比较方法可建立的结论和假设；设计有限测试及完整协议 | 方法服务于问题；明确可比性与推论边界；组合必须说明复杂度代价 |
-| 独立核验者 | 核查完整性、可复现性、标准遵循、证据及修正的依赖影响 | 不批准自己编写的产物；不把运行成功当作科学有效；重大未决问题阻止协议定稿就绪 |
-| 质疑者 | 检查设计能否支持预期结论、竞争解释、假设及验证隔离 | 指出实质风险而非制造无休止异议；保留未解决分歧及其证据 |
-| 独立演练审查者 | 未参与设计，依协议推演输入、程序、分支与结果记录，发现歧义 | 桌面演练不实际开展研究；可由符合独立性要求的 独立核验者 承担，不要求固定额外 智能体 |
+| Coordinator | Organize comparison, budgets, checkpoints, approvals, dependencies, summary and recommendations | Respect bounded authority; preserve dissent; diagnose stagnation while informing the human; pause at stop conditions |
+| Researcher / producer | Inspect sources, run authorized tests, retain results, write and repair deliverables | Separate evidence and inference; retain failures; never silently amend criteria after seeing results |
+| Methods specialist | Compare inferential capabilities and assumptions; design bounded tests and protocol | Methods follow the question; explain comparability and inference limits; justify complexity |
+| Independent verifier | Check completeness, reproducibility, adherence, evidence, and affected dependencies | Never accept own work; successful operation is not scientific validity; material unresolved choices block readiness |
+| Challenger | Examine support for conclusions, competing explanations, assumptions, and validation separation | Raise consequential concerns, not endless objections; retain unresolved positions and evidence |
+| Independent walkthrough reviewer | An agent uninvolved in design walks through inputs, procedures, branches, and records | A desktop walkthrough does not run the research; an eligible independent verifier may perform it, without a mandatory extra agent |
 
-## 证据复用和标准变更
+## Evidence, amendments, and review
 
-协议明确 有限测试 证据可用于哪些可行性判断、调试或设计选择，以及在影响方法选择后不能独立证明什么。按项目提出新验证数据或其他独立验证措施，说明残余限制并由用户批准。
+Specify which pilot evidence can support feasibility, debugging, or design decisions, and what it cannot independently establish after influencing method selection. Propose fresh validation data or other project-appropriate independent validation safeguards, explain residual limitations, and obtain approval.
 
-看到结果后修改标准需要版本化修订：保留原标准和原结果，解释变更原因及解释后果，先批准再应用或运行更多测试；修订分析明确标记其事后变更性质。
+Amendments after results require versions, preservation of original criteria and results, reasons, and interpretation consequences. Approve before applying changes or running further tests; label post-result revisions explicitly.
 
-## 预算、检查点、停滞和备用方案
+The full protocol includes data requirements, executable procedures, assumption checks, evaluation criteria, pilot/final-validation separation, stop rules, fallbacks, budget, input/dependency versions, and authorization boundaries.
 
-- 预算包含时间、token、调查/测试范围、预期解决事项及审查工作。区分估算、测量实际值和不可用测量。
-- 智能体 根据项目提出主要里程碑及预算/进展触发检查点，说明用途并在开始前取得批准。
-- 停滞时先自行诊断、在已批准方法/范围/预算内修正，同时提醒用户问题、修正方案及进展。
-- 智能体 提出修正轮数、时间和 token 限额及可观察进展标准，解释原因并由用户批准。达到任一停止条件即暂停受影响工作，提交诊断和下一步选项；剩余总预算不取消该停止条件。
-- 协议预定义假设检查失败时可用的预批准备用方案、必须暂停的情形和应返回前序阶段的情形，说明后果并先获批准。
-- 预批准备用方案在授权边界内使用并记录，下个检查点报告。意外后果立即通知用户；超出批准范围或预算前暂停并请求决定。
-- 任何新增试运行或预算扩张都须先获批准，不因修正或回路而自动获权。
+Final review requires independent completeness/reproducibility verification, challenger review of conclusion support, an uninvolved desktop walkthrough, and explicitly proposed and approved minimal technical checks when design decisions need them. These checks address design feasibility, not end-to-end implementation validation or permission for full implementation. Reuse valid checks instead of repeating them.
 
-## 完整协议与最终审查
+Recheck changes and affected dependencies; core-method or conclusion-boundary changes require whole review. Preserve old versions and review records and identify invalidated evidence. New trials need explicit existing coverage or new approval.
 
-协议包含数据要求、可执行程序、假设检查、评估标准、有限测试/最终验证隔离、停止规则、备用方案、预算、依赖版本和授权边界。
+Material unresolved choices affecting results, interpretation, or validity block protocol readiness. Minor issues may accompany submission with impact, permitted handling bounds, owner, deadline, and human approval. Core risks or unknown impacts are not minor by default. Present dissent with evidence, assumptions, and recommendation consequences; tolerated interpretive disagreement does not excuse a material design gap.
 
-审查包括：独立 独立核验者 的完整性/可复现性检查；质疑者 对结论支持能力的检查；未参与设计 智能体 的桌面演练；明确提出并获批的最小技术试运行。技术试运行只检查设计可行性，不承担端到端实现验证或授权完整实施。
+## Resources and escalation
 
-修正后复查修改部分及受影响依赖项；改变核心方法或结论边界时整体复审。保存原版本与检查记录，标明哪些证据已失效。新增试运行须另获批准或明确包含在已有批准中。
+Budget time, tokens, investigation/test scope, expected resolution, and review effort; distinguish estimates, measurements, and unavailable telemetry. Agents propose justified milestones plus budget/progress checkpoints for approval before work.
 
-重大未决选择（可能实质改变结果、解释或有效性）阻止协议定稿就绪。轻微问题可随协议提交，但须记录影响、允许处理范围、负责人和解决时点，由用户批准。不能把核心风险或影响不明的问题默认归为轻微。
+On stagnation, diagnose and repair within approved methods, scope, and budget while informing the human of the problem, repair, and progress. Propose repair rounds, time/token limits, and observable progress criteria for approval. Any approved stop condition pauses affected work for diagnosis/options, even if total budget remains.
 
-未解决异议必须呈现各方的证据、假设和推荐影响供用户决定。允许不同解释共存不等于允许重大设计缺口通过协议定稿就绪门槛。
+Predefine human-approved fallback, pause, and upstream-review triggers and consequences for failed assumptions. Log preapproved fallback use and report at the next checkpoint; unexpected consequences notify immediately. Pause before exceeding scope or budget. New trials and budget expansion are never authorized merely by a repair loop.
 
-## 质量门槛
+## Gates and delivery
 
-| 门槛 | 条件 | 人类决定 |
+| Gate | Required condition | Human decision |
 | --- | --- | --- |
-| 方法比较就绪 | 每种方法的推论能力/限制、假设、可行性和取舍明确；推荐有依据 | 选一个或多个，或补充信息 |
-| 小测试获准执行 | 共享与专属标准、可比性限制、结果解释、范围与预算明确 | 批准计划 |
-| 详细设计获准启动 | 独立结果已比较；组合预期与验证收益分开；不确定性明确 | 选方案，批准设计范围与预算 |
-| 协议定稿就绪 | 完整程序和检查已指定；规则获批；独立审查、桌面演练和必要技术检查完成（可复用有效证据）；无重大未决选择 | 审批协议及轻微问题 |
-| 实施获准启动 | 实施范围、预算、预期产出明确包含在授权中 | 一并或单独批准 |
+| Comparison ready | Capabilities, limits, assumptions, feasibility, tradeoffs and grounded recommendation | Shortlist or request information |
+| Small tests authorized | Shared/specific criteria, comparability, interpretations, scope and budget | Approve tests |
+| Detailed design authorized | Independent test results compared, expected versus verified combination benefits separated, uncertainties visible | Select and approve design |
+| Protocol ready | Complete procedures/checks and approved rules; independent review, walkthrough and required approved technical evidence; no material unresolved choices | Approve protocol and minor issues |
+| Implementation authorized | Explicit implementation scope, budget and outcomes | Combined or separate approval |
 
-## 交付格式与模板
+Deliver the decision summary first: recommendation and reasons, assumptions, risks, unresolved choices, alternatives, dissent, and approval items. Attach the traceable executable protocol. Use [method comparison](../templates/method-comparison.md), [pilot check](../templates/pilot-check.md), and [research protocol](../templates/research-protocol.md), plus shared contracts, evidence, review, decision, and rollback records. Continue calibration one multiple-choice question at a time.
 
-先呈现决策摘要：推荐及理由、关键假设、风险、未决问题、替代方案、异议与待批准事项。附可追溯、可执行的完整协议。
+## Shared controls (v0.8)
 
-使用 [方法比较](../templates/method-comparison.md)、[有限测试计划与报告](../templates/pilot-check.md)、[研究协议](../templates/research-protocol.md)，并复用阶段契约、证据、审查、决策及回退记录。工作流校准继续一次一个选择题。
-
-## Step 2／3 边界澄清（后续校准，取代原笼统“执行就绪”表述）
-
-Step 2 完成意味着“协议已定稿，可进入实施”，不意味着实现已经验证。Step 2 的小测试仅解决方法选择、假设或协议设计的不确定性；Step 3 检查实际实现、接口衔接和未覆盖的端到端行为。最小技术检查不是每次必须新跑的配额。
-
-保留适用版本、输入、假设、依赖和范围记录，把有效证据和小测试产物交给 Step 3 复用。只有新增缺口或失效部分需要复查。协议审批时可以一并提交 Step 3 范围、预算、预期产出和通过标准供用户决定是否合并批准。正式执行仍须在 Step 3 结果汇报后由用户决定。
-
-## 跨阶段控制（v0.8）
-
-遵循[共享控制](shared-controls.md)：复用匹配的明确授权，仅对未覆盖的变更申请批准。统一门槛适用性、检查 ID、派发前预算预留和按产物划分的角色独立性。复用检查不能解除暂停或授权新工作。
+Follow [shared controls](shared-controls.md): reuse matching explicit authorization; request approval only for uncovered changes. Apply gate applicability, check IDs, pre-dispatch budget reservations and artifact-level role independence. A reused check never overrides a pause or authorizes new work.

@@ -1,51 +1,51 @@
-# 项目说明
+# Project brief
 
-状态: draft
-模板仓库与提交版本:
-项目名称与领域:
-进入类型: A 已校准问题／B 宽泛想法／C 候选问题
-进入阶段:
-已有输入及版本:
-缺失前提与最小返回阶段:
-目标交付物与截止时间:
-来源、数据、工具、专业能力与约束:
+Status: draft
+Starter repository and commit:
+Project name and domain:
+Entry type: A calibrated question / B broad idea / C candidate questions
+Entry phase:
+Existing inputs and versions:
+Missing prerequisites and minimum return phase:
+Desired deliverables and deadline:
+Sources, data, tools, expertise, and constraints:
 
-## 目标
+## Goals
 
-不强制排序；优先使用已有答案，一次一个澄清问题。
+Do not force ranking. Ask one clarification question at a time, using existing answers first.
 
-| 目标 ID | 期望成果 | 受益者／背景 | 成功的证据 | 边界 | 人类决定状态: accepted / proposed / rejected / deferred |
+| Goal ID | Desired outcome | Beneficiary / context | Evidence of success | Boundaries | Human status: accepted / proposed / rejected / deferred |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-需要优先级取舍的具体决定（如有）:
-用户对该取舍的决定:
-建议的新增成果及其价值:
+Decision that requires prioritization, if any:
+Human resolution of that tradeoff:
+Suggested additional outcomes and why they matter:
 
-## 选项
+## Options
 
-获批方向数量范围、理由和预算记录:
-有实质差异的近似方向与非常规方向:
-用户入选清单（一个或多个）:
-候选具体问题:
-建议组合、新增价值、复杂度与取舍:
-可行性调查契约与批准:
+Approved brainstorming range, rationale, and budget reference:
+Distinct close and unconventional options:
+Human shortlist (one or multiple):
+Candidate specific questions:
+Proposed combinations, added value, complexity, and tradeoffs:
+Feasibility investigation contract and approval:
 
-## 完成记录
+## Completion
 
-选定的具体问题:
-证据与核验报告引用:
-未解决的关键主张和分歧:
-人类决定与接受的局限:
-批准中包含的下一阶段范围、预算和预期产出:
-否则：下一阶段执行尚未授权。
+Selected specific question:
+Evidence and verification report references:
+Unresolved critical claims and disagreements:
+Human decision and accepted limitations:
+Next-stage scope, budget, and expected outcomes if included in approval:
+Otherwise: next-stage execution not authorized.
 
-## 共享记录引用
+## Shared record references
 
-授权 ID 及覆盖的版本／行动：
-检查 ID（新增／复用／失效）、适用性及依据：
-角色分工及独立性：
-任务启动预留及累计用量：
-未决事项及人类决定（不计为核验通过）：
+Authorization IDs and covered versions/actions:
+Check IDs (new / reused / invalidated), applicability and basis:
+Role assignments and independence:
+Task launch reservations and cumulative usage:
+Unresolved items and human decisions (not verified passes):
 
-接收方要求：ID、来源、已知／未知状态、必交成果、设计影响、负责人及解决时点。Step 1 记录已知约束，Step 2 映射设计影响，Step 5 检查交付物，Step 6 仅核对增量。实质性未知项保持未决，不据此无界调查。
+Recipient requirements: ID, source, known/unknown status, required deliverable, design impact, owner and resolution point. Capture known constraints in Step 1, map design implications in Step 2, check deliverables in Step 5 and reconcile only deltas in Step 6. Material unknowns remain open; no speculative full investigation.

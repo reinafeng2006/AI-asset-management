@@ -1,66 +1,66 @@
-# Step 2 研究协议
+# Research protocol — Step 2
 
-状态: draft / blocked_material_choices / ready_for_human_review / approved_protocol_ready
-协议版本:
-问题及已接受目标／版本:
-获批设计契约与预算:
+Status: draft / blocked_material_choices / ready_for_human_review / approved_protocol_ready
+Protocol version:
+Question and accepted goals/version:
+Approved design contract and budget:
 
-## 决策摘要
+## Decision summary
 
-推荐方法与理由:
-替代选项与取舍:
-关键假设与风险:
-未决疑虑与分歧（立场、证据、假设、影响）:
-需要人类批准的事项:
+Recommended approach and rationale:
+Alternatives and tradeoffs:
+Key assumptions and risks:
+Unresolved concerns and disagreements (positions, evidence, assumptions, effects):
+Items requiring human approval:
 
-## 完整可执行研究协议
+## Full executable protocol
 
-1. 预期结论与禁止的解释:
-2. 数据／输入要求、可用性／访问证据、版本和约束:
-3. 程序、依赖、输出及可复现性说明:
-4. 假设检查、失败影响与处理规则:
-5. 评估标准、共享／专属检查及解释边界:
-6. 设计采用的有限测试证据；允许／禁止复用范围；独立验证保护:
-7. 停止规则、时间／token 预算、进展标准与获批检查点:
-8. 预批准备用方案：触发条件、边界、后果、负责人、记录与报告:
-9. 暂停与针对性前序复查规则:
-10. 证据来源链、版本化修订与授权记录:
+1. Intended conclusions and prohibited interpretations:
+2. Data/input requirements, availability/access evidence, versions and constraints:
+3. Procedures, dependencies, outputs and reproducibility instructions:
+4. Assumption checks, failure implications, and handling rules:
+5. Evaluation criteria, shared/specific checks, and interpretation boundaries:
+6. Pilot evidence used in design; permitted/prohibited reuse; independent validation safeguards:
+7. Stopping rules, time/token budget, progress standards and approved checkpoints:
+8. Preapproved fallbacks: triggers, bounds, consequences, owner, log and reporting:
+9. Pause and targeted upstream-review rules:
+10. Evidence lineage, versioned amendments, and authorization records:
 
-## 未决选择
+## Outstanding choices
 
-| 问题 | 重大／轻微分类及理由 | 对结果／有效性的影响 | 允许处理边界 | 负责人 | 解决时点 | 人类决定 |
+| Issue | Material / minor and rationale | Result/validity impact | Allowed handling bounds | Owner | Resolution time | Human decision |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
-重大未决选择阻止协议定稿就绪；影响不明不能默认归为轻微。
+Material unresolved choices block protocol-ready status. Unknown impact does not default to minor.
 
-## 独立审查与有限技术检查
+## Independent review and bounded technical trial
 
-独立核验者身份、独立性、完整性／可复现性发现:
-质疑者身份与结论支持能力检查:
-未参与设计的桌面演练审查者、场景与发现:
-必要设计技术检查：获批计划、结果、局限、用量或复用的有效证据；不重复检查:
-修正、受影响依赖与失效证据:
-复查（核心方法／结论边界改变时整体审查）:
-新增试运行或扩大预算的批准:
-剩余分歧与建议:
+Verifier identity, independence, completeness/reproducibility findings:
+Challenger identity and conclusion-support findings:
+Walkthrough reviewer uninvolved in design, scenarios, findings:
+Necessary design-focused technical checks: approved plans, results, limits, usage or valid evidence reused; no duplicate checks:
+Corrections, affected dependencies and invalidated evidence:
+Rechecks (whole review when core method/conclusion boundary changes):
+Approval for any new trial or expanded budget:
+Remaining disagreements and recommendations:
 
-## 最终人类决定及独立记录的实施授权
+## Final human decision and separate implementation authority
 
-协议批准／版本／日期:
-获批轻微问题处理安排:
-协议定稿就绪判断与证据:
-批准中明确包含的实施范围、预算和预期产出:
-如缺失：实施未授权，须单独申请批准。
+Protocol approval/version/date:
+Approved minor-issue dispositions:
+Protocol-ready determination and evidence:
+Implementation scope, budget, expected outcomes explicitly included in approval:
+If absent: implementation not authorized; request separate approval.
 
-Step 3 交接：有效证据／产物、版本、假设、依赖、适用边界及已知缺口；可合并审批 Step 3 范围、预算和通过标准。实现验证与后续正式执行仍然分开。
+Step 3 handoff: valid evidence/artifacts, versions, assumptions, dependencies, applicability boundaries, known gaps; optional combined approval of Step 3 scope, budget and pass criteria. Step 3 implementation validation and later formal execution remain distinct.
 
-## 共享记录引用
+## Shared record references
 
-授权 ID 及覆盖的版本／行动：
-检查 ID（新增／复用／失效）、适用性及依据：
-角色分工及独立性：
-任务启动预留及累计用量：
-未决事项及人类决定（不计为核验通过）：
+Authorization IDs and covered versions/actions:
+Check IDs (new / reused / invalidated), applicability and basis:
+Role assignments and independence:
+Task launch reservations and cumulative usage:
+Unresolved items and human decisions (not verified passes):
 
-接收方要求：ID、来源、已知／未知状态、必交成果、设计影响、负责人及解决时点。Step 1 记录已知约束，Step 2 映射设计影响，Step 5 检查交付物，Step 6 仅核对增量。实质性未知项保持未决，不据此无界调查。
+Recipient requirements: ID, source, known/unknown status, required deliverable, design impact, owner and resolution point. Capture known constraints in Step 1, map design implications in Step 2, check deliverables in Step 5 and reconcile only deltas in Step 6. Material unknowns remain open; no speculative full investigation.

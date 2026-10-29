@@ -1,4 +1,4 @@
-# 按项目填写；null 不构成批准。参见 docs/shared-controls.md。
+# Fill project-specific values; null is not approval. See docs/shared-controls.md.
 assignments:
   - artifact_version_and_portion: null
     coordinator: null

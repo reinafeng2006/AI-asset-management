@@ -1,15 +1,15 @@
-# 决策记录
+# Decision log
 
-| 日期 | 阶段／版本 | 决定 | 证据与理由 | 替代选项 | 批准者 | 受影响产物 | 所需复核 |
+| Date | Stage / version | Decision | Evidence and rationale | Alternatives | Approved by | Affected artifacts | Required revalidation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | | |
 
-明确记录未解决异议及用户批准的例外；替代旧决定时仍保留原记录。
+Record unresolved objections and user-authorized exceptions explicitly. Preserve earlier decisions when superseding them.
 
-## 共享记录引用
+## Shared record references
 
-授权 ID 及覆盖的版本／行动：
-检查 ID（新增／复用／失效）、适用性及依据：
-角色分工及独立性：
-任务启动预留及累计用量：
-未决事项及人类决定（不计为核验通过）：
+Authorization IDs and covered versions/actions:
+Check IDs (new / reused / invalidated), applicability and basis:
+Role assignments and independence:
+Task launch reservations and cumulative usage:
+Unresolved items and human decisions (not verified passes):

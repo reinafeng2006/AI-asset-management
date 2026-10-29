@@ -5,7 +5,7 @@ step_3_evidence_and_unresolved_issues: []
 formal_scope_and_scale: null
 prespecified_analyses: []
 formal_resource_control_plan:
-  # 填写适配正式规模的 Step 3 计划模板，不默认沿用原阈值。
+  # Complete a Step 3 plan template adapted to formal scale; no implied reuse of thresholds.
   plan_reference_and_version: null
   batches_budgets_stop_threshold_rationale: null
   human_approval: null
@@ -15,7 +15,7 @@ interim_access:
   approved_viewing_times_and_use_boundaries: []
   prescribed_actions: []
   preapproved_low_impact_exposure_rules: []
-  material_or_uncertain_exposure: 说明影响与最小补救方案，受影响工作继续前由人类决定。
+  material_or_uncertain_exposure: Explain impact and minimal remedy; human decides before affected work continues.
 review:
   critical_results:
     - result_id: null
@@ -26,12 +26,12 @@ review:
   other_results_sampling_plan: null
   rationale_scope_budget: null
   human_approval: null
-  new_critical_results_or_expansion: 说明原因、影响、范围和预算，新增检查前取得批准。
+  new_critical_results_or_expansion: Explain reason, impact, scope and budget; obtain approval before new checks.
 repairs:
   explicitly_preapproved_diagnostics_and_repairs: []
   budget_and_rerun_bounds: null
   preserve_original_and_unaffected_results: true
-  broad_rerun: 说明影响及预算依据，取得人类批准。
+  broad_rerun: Human approval required with impact and budget rationale.
 new_exploration_or_method_changes:
   prior_human_approval_required: true
   separate_from_prespecified_analysis: true
