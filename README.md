@@ -4,7 +4,7 @@ Sustainability and Computing team project. **Start with the [project brief](proj
 
 **Selected company: Albert Heijn.** Current direction: bakery forecasting/baking plus markdown. Read the [input-feasibility inventory](project/artifacts/bakery-feasibility/input-inventory.md); the next decision is acceptable use of proxies and assumptions.
 
-**Next deadline: two-page proposal, 6 November 2026.** Work from [the proposal-stage plan](project/proposal-plan.md) — it holds the work division, the order of work, the group-session worksheet and the individual preparation each member does first. The [decision worksheet](project/team-discussion.md) remains the register of longer-term open items; the [earlier company screen](project/artifacts/company-screening/report.md) is background, not the current selection.
+**Next deadline: two-page proposal, 6 November 2026.** Work from [the proposal-stage plan](project/proposal-plan.md) — it holds the work division, the order of work and the group-session worksheet. Each member then follows [their own step-by-step preparation](project/pre-meeting-workflow.md). The [decision worksheet](project/team-discussion.md) remains the register of longer-term open items; the [earlier company screen](project/artifacts/company-screening/report.md) is background, not the current selection.
 
 ## Repository map
 
@@ -13,6 +13,7 @@ Sustainability and Computing team project. **Start with the [project brief](proj
 | [project/brief.md](project/brief.md) | Current project definition and open questions |
 | [project/decisions.md](project/decisions.md) | Decision history and next action |
 | [project/proposal-plan.md](project/proposal-plan.md) | Course deliverables, proposal work division, order and session worksheet |
+| [project/pre-meeting-workflow.md](project/pre-meeting-workflow.md) | Step-by-step preparation instructions for each role |
 | [project/stages/](project/stages/) | Project-specific contracts and approvals |
 | [project/sources.json](project/sources.json) | Input provenance; historical local paths may require the original workspace |
 | [docs/](docs/) | Reusable workflow policies, one document per stage |

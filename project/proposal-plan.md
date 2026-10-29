@@ -135,7 +135,7 @@ Roughly three hours including breaks. Two rules make the order hold: no section 
 
 ## 7. Individual work before the session
 
-Requires the preparation contract to be approved first. Everyone reads [the brief](brief.md), [the input inventory](artifacts/bakery-feasibility/input-inventory.md), [its verification report](reviews/bakery-feasibility.md) and the guidelines PDF before starting; that alone turns worksheet item 1 into a five-minute confirmation.
+Requires the preparation contract to be approved first. Step-by-step instructions per role are in [pre-meeting-workflow.md](pre-meeting-workflow.md); the table below is the summary. Everyone reads [the brief](brief.md), [the input inventory](artifacts/bakery-feasibility/input-inventory.md), [its verification report](reviews/bakery-feasibility.md) and the guidelines PDF before starting; that alone turns worksheet item 1 into a five-minute confirmation.
 
 | Role | Work before the session | Brings |
 | --- | --- | --- |
@@ -173,3 +173,4 @@ The ACM conference template is required for the December 10 writeup, not for thi
 - [Bakery input inventory](artifacts/bakery-feasibility/input-inventory.md), with the S1 to S6 source ledger referenced throughout this document
 - [Verification report](reviews/bakery-feasibility.md)
 - [Draft preparation contract](stages/proposal-prep-contract.yaml)
+- [Pre-meeting workflow](pre-meeting-workflow.md): step-by-step instructions for each role
