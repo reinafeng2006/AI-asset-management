@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "policy_version": "0.8",
+  "authoritative_language": "zh-CN",
+  "reference_language": "en",
+  "source_commit": "947dfe3ef4225e8e91110f21fd76fe6b6ce87832",
+  "synchronized_on": "2026-10-28",
+  "status": "synchronized",
+  "note": "Hashes detect drift, not semantic equivalence. Both language policies reviewed together.",
+  "files": [
+    {
+      "zh": "README.md",
+      "en": "en/README.md",
+      "zh_sha256": "375e071a4c68861f23898a31b2cba8821583eddead15091bf0f0cc8702e60033",
+      "en_sha256": "b6f9d2c6a902a17ea6b675fbdecdccb8794df14e749fd2a12c44e71adb90cc90"
+    },
+    {
+      "zh": "AGENTS.md",
+      "en": "en/AGENTS.md",
+      "zh_sha256": "a39cb747fc584ed00918d55aaea7bebad4fdf50c1698dc36693f5b81a73cf5be",
+      "en_sha256": "116416384576faca5354be142ca1e00b8ef7dc16dc29081740554eccbb2c381f"
+    },
+    {
+      "zh": "research-workflow.yaml",
+      "en": "en/research-workflow.yaml",
+      "zh_sha256": "d1ca332cc417186b882c4bcef5e5d242b2d5945c0314d42fecb1b8373771e4ce",
+      "en_sha256": "a2d4eb9c59627b13d0341572ffb1321d9f6acd22875c5170fbc685d21d01d450"
+    },
+    {
+      "zh": "docs/calibration-decisions.md",
+      "en": "en/docs/calibration-decisions.md",
+      "zh_sha256": "af8eb56e8b178e69117d4d055d6bd34f652139cdee01ce8a6d408590b35fd89b",
+      "en_sha256": "5bcd586c87924f3a8ebc4afce919326329840e09e6d8aa56e8afbaac5f192b8d"
+    },
+    {
+      "zh": "docs/control-walkthrough.md",
+      "en": "en/docs/control-walkthrough.md",
+      "zh_sha256": "0971fd87adbd3a3cd7d474c3b70d473bd3dce6d6a4f16a3b69faca97c8779282",
+      "en_sha256": "6d48e2b182a73e01c66a41f9c73ff78c618bd6a86d6a2bb74245474771608824"
+    },
+    {
+      "zh": "docs/language-policy.md",
+      "en": "en/docs/language-policy.md",
+      "zh_sha256": "d278005fbfee0559a9a17a1adbd5eed9ac8c3f76f9ecbbce8decf99541ea4aec",
+      "en_sha256": "64f6b83e6239ce679d1f857f36341a02576966545a1bcf8c54ef4bb3d0a0278d"
+    },
+    {
+      "zh": "docs/shared-controls.md",
+      "en": "en/docs/shared-controls.md",
+      "zh_sha256": "50a2b27a749b67c8a5f7b9a9a2df3fc05496cabd7e867ecb3dba25ec97d12618",
+      "en_sha256": "7d00b3b3818342cc8546020e168d76f3fc6c210d6d0e67a5e3b1ab55e4aef0c7"
+    },
+    {
+      "zh": "docs/step-1.md",
+      "en": "en/docs/step-1.md",
+      "zh_sha256": "3383ab88bf8c982f6f9213270463d35ad9360f7a9f259c18b989d8f65316b6d1",
+      "en_sha256": "4b8f94eb1761da3eb2f216250a6a581135d1abe23bbd31d86bb558bc8da75c88"
+    },
+    {
+      "zh": "docs/step-2.md",
+      "en": "en/docs/step-2.md",
+      "zh_sha256": "873866959046da2822f3243d7be9dc22c6608f66189e6ed1d8909a0a9017097a",
+      "en_sha256": "250676947d27a8fe18bc594adf387ac20ea94761271b375720daa2af9bdeb43b"
+    },
+    {
+      "zh": "docs/step-3.md",
+      "en": "en/docs/step-3.md",
+      "zh_sha256": "bca68f5dd105139d11682bcb3fd4aae263c27e5b3458f6bf4bb4c9a7d3b10638",
+      "en_sha256": "886cd7da29b28e44eefb9dc5ea5692af9fdf8045fdfec67a51ec8f17f304fb7e"
+    },
+    {
+      "zh": "docs/step-4.md",
+      "en": "en/docs/step-4.md",
+      "zh_sha256": "215e38718fdeda426d618799a6c4f53df4cbe7efcc0f5f1ad42d3d2df6d55960",
+      "en_sha256": "9606b426238f4d8cfc75430db5cd5e65ec7b16371d497e1fb47c2f3bb44f9122"
+    },
+    {
+      "zh": "docs/step-5.md",
+      "en": "en/docs/step-5.md",
+      "zh_sha256": "ca2c475d36df2c373dfba3f5d44b5c902a9ca93a830857a7306dec9eed2e00ec",
+      "en_sha256": "6842baf3eeb3b9c25f871892534737eaf2787f341f9208d12ab6be0fad4ff51c"
+    },
+    {
+      "zh": "docs/step-6.md",
+      "en": "en/docs/step-6.md",
+      "zh_sha256": "c719fa253fb58f17ec8eb08886c68ac1f05e45c6caeb47b27821f4d0142900e4",
+      "en_sha256": "55829cde0bd1402957cb1ed8c5153a799055d9b2e741e478cde106ab93d8edf8"
+    },
+    {
+      "zh": "templates/authorization-record.yaml",
+      "en": "en/templates/authorization-record.yaml",
+      "zh_sha256": "9461696ba6795da6f060956c9a394bbec82e7629e74543e124dfb72c44878d70",
+      "en_sha256": "6c7dea4928c3263dc5f64a0d18918da4b1bf726653d0d95bc47dc68f3d2f6bf7"
+    },
+    {
+      "zh": "templates/check-registry.yaml",
+      "en": "en/templates/check-registry.yaml",
+      "zh_sha256": "6ee1494ede6469759b38fcbc76478b1b9641577ae1bc415e48cd9267ee84985a",
+      "en_sha256": "5aed5133a250040f9afbe78a22a046ea534a51c82e53c0f41a9357b3dbd78196"
+    },
+    {
+      "zh": "templates/decision-brief.md",
+      "en": "en/templates/decision-brief.md",
+      "zh_sha256": "fd4a65e6e8480ed278ca21b64687191572680d25e2ab7825edf12dc3ee5dd736",
+      "en_sha256": "da27572ff7e1f5ee9c1257d3bf138252d102d6e9c8a64e3b396dd005ee65bd00"
+    },
+    {
+      "zh": "templates/decision-log.md",
+      "en": "en/templates/decision-log.md",
+      "zh_sha256": "bbe226b48a9940bd8b6ea5222ffaae0ba7c0d2bc68f340af0962fe411e583b00",
+      "en_sha256": "a0cc18b4843f63c13d388ec5c74080b3e7e26f7f71d04b03a302ae4405ebd845"
+    },
+    {
+      "zh": "templates/evidence-ledger.csv",
+      "en": "en/templates/evidence-ledger.csv",
+      "zh_sha256": "0d735b620ed68de2380a8dbccf031f40f82e08e0e70c63a9b44aeb2e2b1a154b",
+      "en_sha256": "0d735b620ed68de2380a8dbccf031f40f82e08e0e70c63a9b44aeb2e2b1a154b"
+    },
+    {
+      "zh": "templates/method-comparison.md",
+      "en": "en/templates/method-comparison.md",
+      "zh_sha256": "91bb95991c0afc6aec23d742b0e784583029c451e14b21a920603d824857c7e8",
+      "en_sha256": "2dcc2f301e4e37204f68fd55262a14f7e45b9a2226fbaf2b1fee8b036421998a"
+    },
+    {
+      "zh": "templates/pilot-check.md",
+      "en": "en/templates/pilot-check.md",
+      "zh_sha256": "d99a07368b7cfdb67631ca1c303cfe18957f1080613759a3a1e8cd6450fa829a",
+      "en_sha256": "2ed829938093dbe7b712218186a33a981a75a6f48081f9416f49bbaa520e7569"
+    },
+    {
+      "zh": "templates/project-brief.md",
+      "en": "en/templates/project-brief.md",
+      "zh_sha256": "105599943353f7d1f44f0d0a06b7228d171f77ccae469228aabcd29997b9bda7",
+      "en_sha256": "2ee5180febc8eaaa6d4d8cd4f407b891b332e6c2d79506e5481f8404a7de379c"
+    },
+    {
+      "zh": "templates/research-protocol.md",
+      "en": "en/templates/research-protocol.md",
+      "zh_sha256": "1befb58b384ce31a4928133f2edf6fd80f939f208e87001193e2bd27d3ffe72d",
+      "en_sha256": "3111fecba102c3afe7f893da3c407a65207bc70309bc5e55912be1ac68f72745"
+    },
+    {
+      "zh": "templates/role-assignments.yaml",
+      "en": "en/templates/role-assignments.yaml",
+      "zh_sha256": "46e4f12a9d55461076462deb4796121921b5526d46c5aeecd80813cc0233896a",
+      "en_sha256": "c827f489cd0bf47c62636c0e248993f5572a22982b6bccb05fdcd435fe492dd2"
+    },
+    {
+      "zh": "templates/stage-contract.yaml",
+      "en": "en/templates/stage-contract.yaml",
+      "zh_sha256": "320a6b4adacb118b43c5c1e91c791fd8d9db67ecfb30b30d5377187e4309696e",
+      "en_sha256": "01ad709c9b2a96093959d913054646ccbda0c10ea2cf32b263192915c1450590"
+    },
+    {
+      "zh": "templates/step-3-plan.yaml",
+      "en": "en/templates/step-3-plan.yaml",
+      "zh_sha256": "4c660dd39dc7bb9b866f3a3929a24d024edabca0964090f4407fd21af3206cfd",
+      "en_sha256": "2e3be7d59606ea07256a97e9374309f2c6fd47f4d9edd830b3fd4a4c4a31d089"
+    },
+    {
+      "zh": "templates/step-3-report.md",
+      "en": "en/templates/step-3-report.md",
+      "zh_sha256": "b059221a526c042c7ee4bb41f8b3a82e6b7a577a69148305f1d6fe4c1a88d8d9",
+      "en_sha256": "b7756d883bd9b928c483336b9eef54ca33b5b548e44148c6d1b607a6b4a74435"
+    },
+    {
+      "zh": "templates/step-4-plan.yaml",
+      "en": "en/templates/step-4-plan.yaml",
+      "zh_sha256": "c0bb7b75312c4eaac64179b2c2f5ffa5694c891f6cae140cebc0f92688bf8a4f",
+      "en_sha256": "21e053dbcb86455b258a824f9da1619bb89c82288762d3d329641603f60426bc"
+    },
+    {
+      "zh": "templates/step-4-results.md",
+      "en": "en/templates/step-4-results.md",
+      "zh_sha256": "c5f6c692da86103c3128dab18a33439ffb0990af8ed0ec61f4bbc5bc91c76936",
+      "en_sha256": "adc947c754de5f9f4274cd8dfcdbbadc39169e46ff67faef8504fee84c7d5be9"
+    },
+    {
+      "zh": "templates/step-5-delivery.md",
+      "en": "en/templates/step-5-delivery.md",
+      "zh_sha256": "3a718384fcce7ad38abb79ec71b396ebe2e70b76b5b585a4271325ec4e270933",
+      "en_sha256": "dc2905da29d3a0b70321563468df935d690d3290b70dea19a18f88a10228d819"
+    },
+    {
+      "zh": "templates/step-5-plan.yaml",
+      "en": "en/templates/step-5-plan.yaml",
+      "zh_sha256": "2077c27983c3454b9b0ef976b98f0394c31637fc93d1b5710ea04043297cf154",
+      "en_sha256": "b457d76ad02f075bac0a7a59c9c9e21bd3cfcaff277cd3ed61d4f0deec4822b2"
+    },
+    {
+      "zh": "templates/step-6-handoff.md",
+      "en": "en/templates/step-6-handoff.md",
+      "zh_sha256": "19a4de8c86bb3d5420c65c11ab3b9b1daa3afff2f76ce550fb90e5af38fe6738",
+      "en_sha256": "b34022dddb644e49738762eb400e9a9296b400b992e89dea4a948896ff0c8c98"
+    },
+    {
+      "zh": "templates/step-6-plan.yaml",
+      "en": "en/templates/step-6-plan.yaml",
+      "zh_sha256": "54fcd4db0cbd25b7784a780375c675cc61f107535b79248fbc68aab12ab90178",
+      "en_sha256": "9758be5f3b4afd48df4be94ac920f6d51768a6ef184840175628d45337be8e49"
+    },
+    {
+      "zh": "templates/task-launch.yaml",
+      "en": "en/templates/task-launch.yaml",
+      "zh_sha256": "ad0af63a78b6d9c72f16e408541b82184416af7759f8be9b82f16001836e41a9",
+      "en_sha256": "cdd39130ab8e7c2e93756fb7d4af151c5dc087673bcce9083568cfa0e7d40122"
+    },
+    {
+      "zh": "templates/upstream-review.md",
+      "en": "en/templates/upstream-review.md",
+      "zh_sha256": "15df43206abff4f528ccac44ebf258a2b4727899da4c23a29cea72c815b92dde",
+      "en_sha256": "626eeba2827c41cb4bc0818e499236324de4c9fd8571bda3f226040d6232798e"
+    },
+    {
+      "zh": "templates/verification-report.md",
+      "en": "en/templates/verification-report.md",
+      "zh_sha256": "0d042579f931fd372efbaf669dc1a21528c2967b98a9e0a2eb74f0f714e53c8c",
+      "en_sha256": "2ff3d836f976f8ebacc16e66e8e22088f86a699d72da3d8990cedfef76a80dfe"
+    }
+  ]
+}
