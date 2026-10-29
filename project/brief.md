@@ -1,6 +1,6 @@
 # Project brief
 
-Status: bakery workflow feasibility checked; proxy boundary pending · v0.6 · 2026-10-29
+Status: bakery workflow feasibility checked; course deliverables established; proxy boundary pending · v0.7 · 2026-10-29
 Starter repository: reinafeng2006/AI-asset-management
 Starter commit: 18608d8f9a70783935662f82df8951d9db2f0e3a; workflow v0.8
 Working language: English; use root workflow paths and keep shared records in project/.
@@ -8,8 +8,8 @@ Project: Financial and environmental effects of different levels of AI use.
 Entry route: C — candidate questions; coordinator assessment, not an approved specific question.
 Entry stage: Step 1 — candidate refinement.
 Existing inputs: conversation through the AI-level clarification and repository initialization; historical local files indexed in sources.json.
-Missing prerequisites: definition of AI levels, analysis boundaries, proxy-data tolerance, current delivery requirements, and next-stage budget.
-Deliverables/deadline: three-person Sustainability and Computing course project; current required formats and dates are unknown. Do not inherit outdated submission dates.
+Missing prerequisites: definition of AI levels, analysis boundaries, proxy-data tolerance, and next-stage budget. Delivery requirements are now established under D15.
+Deliverables/deadline: three-person Sustainability and Computing course project (Chien, Autumn 2026; 450 points). Two-page proposal due 6 November 2026; check-in presentation 19 November; 15-minute project presentation 3 December; final writeup in the ACM conference template, approximately 10 to 15 pages, due 10 December. Source: `Project-Guidelines-26.pdf` under D15. The proposal-stage plan, work division and session worksheet are in [proposal-plan.md](proposal-plan.md).
 Resources: public disclosures preferred; GitHub, persistent files, and separate agents available. Exact aggregate token/cost telemetry is unavailable; do not claim technically enforced limits.
 
 ## Goals
@@ -48,4 +48,4 @@ Authorization INIT-20261029 covered initialization; AUTH-SCREEN-01 additionally 
 Coordinator/producer: root. Independent verifier: /root/verify_company_screen. Company selection is confirmed under D13; model implementation is not authorized.
 Checks: source-based producer screening and independent critical-source review of SAP and TeamViewer; reserve candidates not independently reverified.
 Resource use: estimates and reservations are recorded in screening-control.md; exact token/cost telemetry is unavailable.
-Recipient requirements: course instructor and three-person team; required outputs, formats, dates, and criteria remain open. User and coordinator own clarification.
+Recipient requirements: course instructor and three-person team. Required outputs, formats and dates are established under D15 from the course guidelines; grading criteria beyond the point allocation and the listed required content remain open. User and coordinator own clarification.

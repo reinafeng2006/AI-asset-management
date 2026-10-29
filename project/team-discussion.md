@@ -27,7 +27,7 @@ These choices define what we authorize researchers to investigate. We do **not**
 
 | ID | Decision | Options / discussion prompts | Team answer |
 | --- | --- | --- | --- |
-| T01 | What should the project ultimately deliver? | A comparative case study; a reproducible scenario model plus analysis; or both. Confirm course-required report, presentation, code/data, and submission dates. | Open |
+| T01 | What should the project ultimately deliver? | A comparative case study; a reproducible scenario model plus analysis; or both. Confirm course-required report, presentation, code/data, and submission dates. | **Decided** on required outputs and dates under D15: two-page proposal 6 Nov, check-in 19 Nov, 15-minute presentation 3 Dec, ACM-format writeup 10 Dec. Whether the study is a case study, a reproducible model, or both still follows from the Block B decisions |
 | T02 | How broad should the company model be? | One service/workflow from the selected company, to keep modeling manageable. | Decided |
 | T03 | What does “European company” mean? | European operations only; a company headquartered in Europe with global operations; or one named European business unit/site. Decide whether EU-only is required. | Open |
 | T04 | Which kinds of AI applications interest us? | Operational forecasting/optimization, employee/customer-facing generative AI, or both. Is a material physical environmental effect necessary, or is productivity versus added computing impact also worthwhile? | Open |
@@ -65,7 +65,7 @@ These belong to the later method/protocol stage; they are not prerequisites for 
 | T20 | Credibility and acceptance | Source quality, baseline checks, calibration/validation, sensitivity checks, reproducibility, and what would count as an inconclusive result. Keep observed, company-reported and modeled findings separate. | Deferred |
 | T21 | Financial/environmental comparison | Present both outcomes without ranking; identify dominated alternatives or trade-offs; or introduce an explicitly chosen decision criterion. No automatic weighting, carbon price, optimal balance, or equilibrium assumption. | Open |
 | T22 | Execution and team ownership | Name one owner per artifact, independent reviewer, handoff requirements, milestones and execution budget. Coordinator maintains shared context; authors cannot independently approve their own outputs. | Deferred |
-| T23 | Final delivery and sharing | Required format, audience, deadline, citation/data/code packaging, limitations, and permission for actual submission or publication. Record known course requirements under T01 now and refine later. | Open |
+| T23 | Final delivery and sharing | Required format, audience, deadline, citation/data/code packaging, limitations, and permission for actual submission or publication. Record known course requirements under T01 now and refine later. | **Partly decided** under D15: formats, audience and deadlines established from the course guidelines. Data and code packaging, limitations wording and permission for actual submission remain open |
 
 ## 5. Record the discussion
 
@@ -80,3 +80,5 @@ Copy a row for each choice the team makes; leave unresolved items visible. Accep
 Company-selection update: D13 supersedes the provisional shortlist recommendation. Before choosing a workflow, establish what data are specific to Albert Heijn versus broader group reporting; neither availability nor allocation is assumed verified.
 
 Current evidence checkpoint: [bakery input inventory](artifacts/bakery-feasibility/input-inventory.md). Resolve T07 (proxies/ranges) before treating the case as quantitatively calibrated. Four comparison configurations are proposed, not a finalized protocol.
+
+Proposal-stage update (D15, D16): course deliverables are established and the two-page proposal is due 6 November 2026. Use the ordered session worksheet in [proposal-plan.md](proposal-plan.md) section 6 rather than this worksheet for the next meeting; it folds T07, scope, baseline, markdown treatment and the dataset decision into one sequence with the evidence each needs. This worksheet remains the register of longer-term open items T10 to T23.

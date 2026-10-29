@@ -1,6 +1,15 @@
 {
   "workflow_commit": "18608d8f9a70783935662f82df8951d9db2f0e3a",
   "chat_cutoff": "2026-10-29 initialization request",
+  "requirement_documents": [
+    {
+      "path": "~/Downloads/Project-Guidelines-26.pdf",
+      "sha256": "71dd536af6c32f7143ad021c80cd896cb8f16d0cad63a59bdde80b84fa9c5b45",
+      "title": "Course Project guidelines, Sustainability and Computing, Chien, Autumn 2026",
+      "read_date": "2026-10-29",
+      "use": "Authority for required deliverables, formats, dates and point allocation under D15. All three pages read. Instructor handout; not committed to this repository."
+    }
+  ],
   "historical_files": [
     {
       "path": "../computing-asset-management/README.md",

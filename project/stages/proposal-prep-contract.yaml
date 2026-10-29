@@ -1,0 +1,138 @@
+status: draft
+id: PROPOSAL-PREP
+version: 1
+objective: Produce the evidence needed to answer the five material proposal decisions
+  (proxy tolerance, scope, baseline, markdown treatment, dataset go/no-go) and draft
+  the two-page November 6 proposal. Do not build or run the model.
+entry_route: C
+scope_and_exclusions: &id001
+- Inspect one candidate forecasting dataset against real sample rows; one naive baseline
+  on a chronological split is permitted as a feasibility demonstration.
+- Retrieve and read the Knox et al. markdown field experiment through the university
+  library; record a yes-or-no verdict on whether markdown response is identifiable.
+- Source one bread emission factor with its lifecycle boundary, surplus destination
+  categories, several real bread SKU prices and weights, and a documented or bounded
+  bread gross margin.
+- Read the 4 May 2026 Albert Heijn announcement in full and separate company claims
+  from established effects.
+- No model building, no training, no paid data, no 820 MB archive download, no national
+  extrapolation, no parameter values fixed by one person alone.
+- No scope expansion beyond the bakery forecasting, baking and markdown workflow.
+input_artifact_versions:
+- workflow_commit: 18608d8f9a70783935662f82df8951d9db2f0e3a
+- project_brief: v0.7
+- proposal_plan: v1.0
+- input_inventory: v1.0
+- source_manifest: project/sources.json
+assumptions:
+- Course requirements are taken from Project-Guidelines-26.pdf; the October 23 team
+  submission is assumed made but not yet confirmed.
+- The non-AI comparator will be a modeled counterfactual, because S1 indicates Albert
+  Heijn already deploys AI in this workflow.
+- Absolute store demand scale is unlikely to be recoverable from normalized public
+  datasets; this is expected to remain an explicit assumption rather than a resolved
+  input.
+upstream_dependencies:
+- D13
+- D14
+- D15
+- D16
+missing_prerequisites:
+- Proxy tolerance (T07) undecided; scope, baseline and markdown treatment undecided.
+  These are group decisions scheduled for the session in proposal-plan.md section 6,
+  not outcomes of this preparation.
+deliverables: &id002
+- 'Framework v0.1: workflow diagram, four comparison configurations, required-input
+  list with empty value column'
+- One-page dataset go/no-go memo with inspected fields, one baseline error number and
+  a fallback trigger condition
+- Parameter rows classified as company data, proxy or assumption, plus the markdown-response
+  verdict and a ranked list of the five most consequential uncertainties
+- Completed session worksheet with the five material decisions recorded or explicitly
+  left open
+- Two-page proposal, frozen one day before the deadline
+acceptance_criteria_and_check_methods:
+- id: C1
+  requirement: Every data-availability and parameter claim in the proposal is either
+    traceable to a directly inspected source or labelled an assumption.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Cross-review ring; each reviewer checks the parameter table rather
+    than the prose.
+- id: C2
+  requirement: The proposal does not present proxy-based or modeled figures as Albert
+    Heijn's actual financial or environmental outcomes.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Reviewer uninvolved in authoring a section checks its claim strength
+    against the input inventory and verification report.
+- id: C3
+  requirement: The WUR bread loss rate is used either as a calibration anchor or as
+    a validation target, not both.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Single recorded decision in the session worksheet, item 13; check
+    that the drafted method matches it.
+- id: C4
+  requirement: No proposal section is drafted before worksheet items 8 to 10 are answered.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Compare draft timestamps against the recorded decision entries.
+- id: C5
+  requirement: All graded proposal elements are present, including dated milestones,
+    success criteria, the creativity question and the red-team assessment.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Checklist against the required content listed in proposal-plan.md
+    section 1.
+resource_budget:
+  status: proposed
+  complexity_rationale: Three human team members working in parallel on bounded evidence
+    tasks, one group session, one drafting and review pass. The binding constraint
+    is the November 6 deadline, not tokens. Assistant involvement is limited to drafting
+    and record keeping.
+  expected_runtime_minutes: 180
+  hard_runtime_minutes: 240
+  expected_tokens: 20000
+  hard_tokens: null
+  review_reserve: One cross-review ring and one fix round within the total
+  telemetry_or_estimation_method: Exact aggregate tokens and costs are unavailable;
+    estimates only. Human working hours are self-reported and not metered.
+  max_revision_cycles: 1
+assigned_roles:
+  coordinator: Role A, framework and integration
+  producer: Roles A, B and C for their own sections
+  verifier: Cross-review ring; each section reviewed by a member who did not author
+    it
+  challenger: Role A owns the red-team assessment
+  methods_specialist: Not activated
+freeze_record:
+  agreed_by: null
+  date: null
+  contract_revision: null
+human_authorization:
+  decision_record: null
+  approved_scope: *id001
+  approved_budget: null
+  next_stage_explicitly_included: false
+  expected_outcomes: *id002
+usage_record:
+  measured_tokens: null
+  unavailable_telemetry:
+  - Exact aggregate tokens
+  - Costs
+  - Human working hours
+shared_control_records:
+  authorization_ids:
+  - INIT-20261029
+  - AUTH-SCREEN-01
+  - D14
+  task_launch_records: []
+  notes: Earlier authorizations covered the company screen and the four-input audit
+    only. They do not extend to the work scoped here; this contract requires its own
+    approval before the section 7 preparation begins.
