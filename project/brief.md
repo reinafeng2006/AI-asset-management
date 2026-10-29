@@ -1,6 +1,6 @@
 # Project brief
 
-Status: Albert Heijn selected; workflow pending · v0.5 · 2026-10-29
+Status: bakery workflow feasibility checked; proxy boundary pending · v0.6 · 2026-10-29
 Starter repository: reinafeng2006/AI-asset-management
 Starter commit: 18608d8f9a70783935662f82df8951d9db2f0e3a; workflow v0.8
 Working language: English; use root workflow paths and keep shared records in project/.
@@ -8,7 +8,7 @@ Project: Financial and environmental effects of different levels of AI use.
 Entry route: C — candidate questions; coordinator assessment, not an approved specific question.
 Entry stage: Step 1 — candidate refinement.
 Existing inputs: conversation through the AI-level clarification and repository initialization; historical local files indexed in sources.json.
-Missing prerequisites: definition of AI levels, analysis boundaries, selected workflow, current delivery requirements, and next-stage budget.
+Missing prerequisites: definition of AI levels, analysis boundaries, proxy-data tolerance, current delivery requirements, and next-stage budget.
 Deliverables/deadline: three-person Sustainability and Computing course project; current required formats and dates are unknown. Do not inherit outdated submission dates.
 Resources: public disclosures preferred; GitHub, persistent files, and separate agents available. Exact aggregate token/cost telemetry is unavailable; do not claim technically enforced limits.
 
@@ -25,24 +25,26 @@ No goal ranking is assumed. Policy analysis, equilibrium optimization, and compu
 ## Options
 
 Approved screening: up to five European SaaS-oriented companies, strongest two inspected more deeply; 30 minutes elapsed and approximately 15,000 aggregate tokens including independent review. The bounded screen is complete; see [findings](artifacts/company-screening/report.md).
-Selected company: **Albert Heijn**, by explicit team decision. This supersedes the earlier SaaS preference and provisional SAP/TeamViewer recommendations. Model exactly one service/workflow; that workflow is not yet selected. The completed SaaS screen does not verify Albert Heijn data feasibility.
-Candidate question: how do different AI-use levels affect financial and environmental outcomes within one Albert Heijn workflow? Activity and levels remain unspecified.
-Proposed combinations: none adopted.
+Selected company: **Albert Heijn**, by explicit team decision. This supersedes the earlier SaaS preference and provisional SAP/TeamViewer recommendations. Selected direction for feasibility: bakery demand forecasting, within-day baking and markdowns, treated as one workflow. The completed SaaS screen does not verify Albert Heijn data feasibility.
+Candidate question: how do different forecasting and markdown configurations affect operating profit, food losses and lifecycle emissions in an Albert Heijn bakery workflow? Exact product/store scope and scenarios remain proposals.
+Proposed comparison: conventional baseline, forecasting change only, markdown change only, combined. Detailed design not frozen.
+
+Current evidence: [bakery input inventory](artifacts/bakery-feasibility/input-inventory.md). Public sources support the workflow and sector proxies; AH-specific demand, price response, forecast errors and unit costs remain unverified.
 Feasibility contract: stages/step-1-contract.yaml v1, approved for screening only under AUTH-SCREEN-01.
 
 ## Team discussion and open decisions
 
 Use [the consolidated discussion worksheet](team-discussion.md) as the single agenda for open choices. The user requested all decisions in one document instead of one-question-at-a-time initialization.
 
-Current preference: multiple company-dependent AI scenarios, with autonomy and computing intensity as tentative dimensions. Activity breadth is now one service/workflow. Efficiency definition, workflow selection and later investigation budgets remain open. See the worksheet for choices and the decision log for accepted answers.
+Current preference: multiple company-dependent AI scenarios, with autonomy and computing intensity as tentative dimensions. Activity breadth is now one service/workflow. Efficiency definition, proxy acceptance and later investigation budgets remain open. See the worksheet for choices and the decision log for accepted answers.
 
 ## Completion and shared records
 
 Specific question: not frozen.
-Evidence/review: [independent source review](reviews/company-screening.md) supports presenting the shortlist; quantitative workflow feasibility remains unverified.
+Evidence/review: [bakery source review](reviews/bakery-feasibility.md) verifies selected proxy-source claims; AH-specific quantitative feasibility remains unverified. Earlier company-screen review is historical.
 Unresolved critical claims: whether Albert Heijn discloses adequate application-level financial, environmental, and AI-use data. Do not assume this is established.
 Human decisions: see decisions.md. Next-stage execution is not authorized.
-Authorization INIT-20261029 covered initialization; AUTH-SCREEN-01 additionally covered the completed bounded screen.
+Authorization INIT-20261029 covered initialization; AUTH-SCREEN-01 additionally covered the completed bounded screen. D14 authorizes the subsequent bakery input-feasibility check; no numeric budget or implementation approval is inferred.
 Coordinator/producer: root. Independent verifier: /root/verify_company_screen. Company selection is confirmed under D13; model implementation is not authorized.
 Checks: source-based producer screening and independent critical-source review of SAP and TeamViewer; reserve candidates not independently reverified.
 Resource use: estimates and reservations are recorded in screening-control.md; exact token/cost telemetry is unavailable.

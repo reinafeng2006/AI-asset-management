@@ -11,8 +11,8 @@
 
 Layout revision D07 (2026-10-29): the user requested reorganization without repetition. Promote the existing English workflow into root paths, remove duplicate en/ files and the now-unneeded translation manifest, retain originals in Git history at 9bf701b. This supersedes D06's directory choice, not its English-language preference. Brief and contract v0.3 change references only; no research scope or budget is approved.
 
-Current stage: Step 1, Albert Heijn selected; workflow and data feasibility pending.
-Next action: identify one Albert Heijn workflow and establish the acceptable evidence and estimation boundaries.
+Current stage: Step 1, bakery workflow input audit complete; proxy tolerance and detailed scope pending.
+Next action: decide whether to accept a representative-store scenario study using explicit external proxies and assumptions.
 Language revision: brief and contract v0.2 translate v0.1 without approving scope or filling unresolved budget fields.
 Repository changes in this language update are intended for GitHub sharing. Publication of the repository documents does not authorize substantive research or external course submission.
 
@@ -32,3 +32,6 @@ Screening result (not a team selection): report v1.1 provisionally favors SAP/in
 
 
 D13 — User: “we've chosen albert heijn”. Albert Heijn is the selected company. This supersedes the earlier SaaS preference and assistant company recommendations; the one-workflow boundary and separate financial/environmental outcomes remain. No workflow, geography, baseline, AI scenarios or method is selected by this decision. Prior SAP/TeamViewer verification does not establish Albert Heijn data feasibility. This update records the decision; no new substantive research or implementation is performed.
+
+
+D14 — User says “ok, proceed” following the bakery workflow assessment and proposed four-input feasibility check. Proceed with bakery forecasting/baking plus markdown as the workflow direction for feasibility; audit sales/surplus, discount response, forecast errors and product costs. Exact numerical scenarios, representative-store scale and proxy acceptance remain open. Current inventory: artifacts/bakery-feasibility/input-inventory.md. No full-model execution or separately approved numeric resource budget is asserted.
