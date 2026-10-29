@@ -7,6 +7,10 @@ A reusable starter for research and study projects driven by multiple agents, fi
 
 **Status: v0.8 — Steps 1–6 calibrated; project controls require approval.** This repository contains instructions and templates, not an executable orchestration service. Quality thresholds and resource budgets must be calibrated for each project. Token accounting depends on the host's telemetry.
 
+## This team’s project
+
+Start with the [shared project brief](../project/brief.md), [decision log](../project/decisions.md), and [unapproved contract draft](../project/stages/step-1-contract.yaml). All project outputs and team discussions use English. Keep one shared `project/` directory at the repository root; do not create a second copy under `en/`. The sections below describe the reusable workflow, not permission to begin this project's research.
+
 ## Minimal startup
 
 1. On GitHub, select **Use this template** to create a new project repository, then open it in an agent environment that can read project files. Keep project outputs in the new repository, separate from this reusable starter.

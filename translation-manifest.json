@@ -4,21 +4,21 @@
   "authoritative_language": "zh-CN",
   "reference_language": "en",
   "source_commit": "947dfe3ef4225e8e91110f21fd76fe6b6ce87832",
-  "synchronized_on": "2026-10-28",
+  "synchronized_on": "2026-10-29",
   "status": "synchronized",
-  "note": "Hashes detect drift, not semantic equivalence. Both language policies reviewed together.",
+  "note": "Hashes detect drift, not semantic equivalence. English-first project navigation added; existing calibrated workflow rules retained. Root project/ records are English-only and are not translation pairs.",
   "files": [
     {
       "zh": "README.md",
       "en": "en/README.md",
-      "zh_sha256": "375e071a4c68861f23898a31b2cba8821583eddead15091bf0f0cc8702e60033",
-      "en_sha256": "b6f9d2c6a902a17ea6b675fbdecdccb8794df14e749fd2a12c44e71adb90cc90"
+      "zh_sha256": "9e8b78446f31f1c6ea8cc9ab85239a725014e33b9cf134c13730419323a1fe0c",
+      "en_sha256": "7e2cc056f0a2b1fe10ed0bae36f88822363688059c61efc664c1bb7ced2e695f"
     },
     {
       "zh": "AGENTS.md",
       "en": "en/AGENTS.md",
-      "zh_sha256": "a39cb747fc584ed00918d55aaea7bebad4fdf50c1698dc36693f5b81a73cf5be",
-      "en_sha256": "116416384576faca5354be142ca1e00b8ef7dc16dc29081740554eccbb2c381f"
+      "zh_sha256": "6f76172a2bba935aad44e50cc5d672a489afe44e00ecfa1d4c5d84d4bd7ce78b",
+      "en_sha256": "c8c524bc503360611f277d1b8ee39cbe223577e7dca72dd5d903fe9ec407e1ab"
     },
     {
       "zh": "research-workflow.yaml",

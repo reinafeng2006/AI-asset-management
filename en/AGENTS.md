@@ -5,6 +5,10 @@ English reference of the [authoritative Chinese AGENTS.md](../AGENTS.md). Both v
 
 Read research-workflow.yaml before initializing or continuing a research project. It indexes role responsibilities and stage policy. For Step 1, read docs/step-1.md, the detailed calibrated specification. For Step 2, read docs/step-2.md. For Step 3, read docs/step-3.md. For Step 4, read docs/step-4.md. For Step 5, read docs/step-5.md. For Step 6, read docs/step-6.md. The six-stage core is calibrated; project controls require approval. Follow the user's explicit preferences and applicable higher-priority instructions.
 
+## Project language preference — 2026-10-29
+
+The user has selected English for this team's work. Use this file, `research-workflow.yaml`, `docs/`, and `templates/` (relative to `en/`) together. Store the single shared set of English project records in root `project/`, not in a duplicate `en/project/`. Preserve the Chinese rules as the original reference; this preference changes navigation and output language only, not research authorization. Do not restart substantive research or treat a draft contract as approved.
+
 ## Initialize
 
 1. Read any existing project brief, contracts, decisions, and reviews before asking questions.

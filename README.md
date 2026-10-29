@@ -1,3 +1,42 @@
+# AI Use, Finance, and Environmental Impact
+
+A Sustainability and Computing team project comparing **different levels of AI use in an actual European company**. We will assess financial and environmental effects separately, without assuming AI is beneficial or that an equilibrium exists.
+
+## Start here
+
+- [Current project brief](project/brief.md)
+- [Decisions and open questions](project/decisions.md)
+- [Initial stage contract — unapproved draft](project/stages/step-1-contract.yaml)
+- [English workflow guide](en/README.md)
+- [English operating instructions](en/AGENTS.md)
+- [English workflow configuration](en/research-workflow.yaml)
+- [Step 1: defining and choosing the question](en/docs/step-1.md)
+- [English templates](en/templates/)
+
+**Current status:** Step 1, candidate-question refinement. The company, application, and definition of AI-use levels remain open. No substantive research is authorized before approval of the initial contract.
+
+## Team language and layout
+
+Use English for team discussion and all files in `project/`. Reuse the existing English workflow in `en/`; keep one shared set of project records at the repository root in `project/`.
+
+The Chinese workflow remains the original rule reference. Its English counterpart expresses the same rules; language selection does not change scope, budgets, or approval requirements. The GitHub repository name is retained, but the current project has moved beyond the earlier synthetic-company asset-management study.
+
+For an agent starting here:
+
+```text
+Read AGENTS.md, then use en/AGENTS.md, en/research-workflow.yaml,
+en/docs/shared-controls.md, and the applicable English stage specification.
+Read project/brief.md, project/decisions.md, and existing contracts first.
+Keep shared project records in project/ and write in English.
+Ask one unanswered multiple-choice question at a time.
+Do not start substantive research before the initial contract is approved.
+```
+
+## Original workflow documentation
+
+<details>
+<summary>Chinese reference — original workflow README</summary>
+
 # 研究工作流
 
 用于研究与学习项目的可复用多智能体工作流：固定阶段目标、独立核验、质量门槛，以及受预算约束的修正和前序阶段复查。
@@ -112,3 +151,5 @@ agents 应先读取 `AGENTS.md`、`research-workflow.yaml`、`docs/shared-contro
 使用 [Step 6 计划](templates/step-6-plan.yaml) 和 [交接包](templates/step-6-handoff.md)。实际提交必须明确授权准确版本与动作；准备、授权、提交、接收确认、收尾和维护启动分别记录。
 
 各阶段同时遵循[共享控制](docs/shared-controls.md)，使用授权记录、统一检查记录、任务启动和角色分工模板。已有授权仅在记录的边界内复用，人类保留决策权。
+
+</details>

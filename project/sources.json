@@ -1,0 +1,23 @@
+{
+  "workflow_commit": "18608d8f9a70783935662f82df8951d9db2f0e3a",
+  "chat_cutoff": "2026-10-29 initialization request",
+  "historical_files": [
+    {
+      "path": "../computing-asset-management/README.md",
+      "sha256": "f2afd70a63cd31721a9bd4364a9171367f1e7c17d54f81f4985a4d3f91c94cf0",
+      "use": "Historical only; not current company assumptions or evidence for European AI effects"
+    },
+    {
+      "path": "../computing-asset-management/docs/baseline-assumptions.md",
+      "sha256": "259766e09a82d0dea1b7e8a7c3bb89bba6edaeb6b99a941a697adf7e154c2359",
+      "use": "Historical only; not current company assumptions or evidence for European AI effects"
+    },
+    {
+      "path": "../computing-asset-management/experiments/drivaernet-feasibility/metrics.json",
+      "sha256": "5d38ef1912cbad493ef254a92b19f474348e6a06684740650b44c5ffd0543632",
+      "use": "Historical only; not current company assumptions or evidence for European AI effects"
+    }
+  ],
+  "project_language": "en",
+  "workflow_paths": "en/"
+}

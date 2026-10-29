@@ -1,0 +1,76 @@
+status: draft
+id: STEP1-FEASIBILITY
+version: 0.2
+objective: Prepare a reviewable data-feasibility decision package for human-selected company/application candidates; do not preselect the company or method.
+entry_route: C
+scope_and_exclusions:
+  - Inspect public evidence only after the user selects candidates, scope and budget and approves this contract.
+  - Assess company context, definability of AI levels, financial and environmental inputs, and the non-AI baseline separately.
+  - Exclude implementation, formal calculations, CFD searches, extra candidate expansion, and policy research.
+input_artifact_versions:
+  - workflow_commit: 18608d8f9a70783935662f82df8951d9db2f0e3a
+  - project_brief: v0.2
+  - source_manifest: project/sources.json
+assumptions:
+  - AI levels, activity and geography remain open; coverage is not an accepted default.
+  - Earlier corporate disclosure leads are inputs awaiting verification.
+upstream_dependencies: [D01, D02, D03, D04]
+missing_prerequisites:
+  - Q1 and subsequent scope choices
+  - Human-selected candidates and current delivery requirements
+  - Approval of complete budget and review scope
+deliverables:
+  - Candidate data inventory, source locators, access status and gaps
+  - Comparison of goal fit and evidence strength, uncertainties and alternatives
+  - Independent verification report and human decision summary
+acceptance_criteria_and_check_methods:
+  - id: C1
+    requirement: Assess only the explicitly selected candidates and scope.
+    mandatory: true
+    applicability: applicable
+    verification_verdict: pending
+    check_method: Compare against human decisions, brief and version records.
+  - id: C2
+    requirement: Every decision-critical availability claim has a directly inspected source and relevant full-text locator; inaccessible evidence remains unverified.
+    mandatory: true
+    applicability: applicable
+    verification_verdict: pending
+    check_method: Independent verifier inspects underlying evidence and records access, applicability and gaps separately.
+  - id: C3
+    requirement: Do not treat assistant suggestions as approval or modeling inference/company statements as established causal effects.
+    mandatory: true
+    applicability: applicable
+    verification_verdict: pending
+    check_method: Check critical claims, assumptions and permitted uses individually.
+resource_budget:
+  status: proposed_not_authorized
+  complexity_rationale: Candidate count and scope remain open; no executable investigation budget yet.
+  expected_runtime_minutes: null
+  hard_runtime_minutes: null
+  expected_tokens: null
+  hard_tokens: null
+  review_reserve: null
+  max_revision_cycles: null
+  telemetry_or_estimation_method: Exact aggregate tokens/cost unavailable; approve conservative estimates, task limits and save checkpoints.
+assigned_roles:
+  coordinator: root
+  producer: root or a separate producer agent, assigned before dispatch
+  verifier: Separate agent uninvolved in artifact authorship; not dispatched
+  challenger: May combine with independent verifier within approved scope
+  methods_specialist: Not activated
+freeze_record:
+  agreed_by: null
+  date: null
+  contract_revision: null
+human_authorization:
+  decision_record: INIT-20261029 covers initialization only, not substantive investigation
+  approved_scope: []
+  approved_budget: null
+  next_stage_explicitly_included: false
+usage_record:
+  measured_tokens: null
+  unavailable_telemetry: [Exact aggregate tokens, Costs]
+shared_control_records:
+  authorization_ids: [INIT-20261029]
+  task_launch_records: []
+

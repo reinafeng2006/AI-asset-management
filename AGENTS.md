@@ -1,3 +1,7 @@
+## Project language preference — 2026-10-29
+
+The user has selected English for this team's work. Use `en/AGENTS.md`, `en/research-workflow.yaml`, and `en/docs/` and `en/templates/` together. Store the single shared set of English project records in root `project/`, not in a duplicate `en/project/`. Preserve the Chinese rules as the original reference; this preference changes navigation and output language only, not research authorization. Do not restart substantive research or treat a draft contract as approved.
+
 # 研究工作流操作指令
 
 开始或继续项目之前，读取 research-workflow.yaml，并按当前阶段读取 docs/step-1.md 至 docs/step-6.md。六阶段主线已校准，具体项目规则仍须批准。遵循用户明确偏好与更高优先级指令。
