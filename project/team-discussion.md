@@ -10,14 +10,14 @@ Use this document as the shared discussion agenda. Options are prompts, not comm
 
 | Topic | Current position |
 | --- | --- |
-| Company | An actual European company, prioritizing useful public disclosure; none selected yet |
-| Comparison | Multiple plausible AI-use scenarios, rather than only AI versus no AI |
+| Company | An actual European company, prioritizing SaaS, strong potential for AI use, and extensive useful public disclosure; none selected yet |
+| Comparison | Multiple plausible AI-use scenarios within ONE selected service/workflow; select the company first |
 | AI dimensions | Tentative preference for autonomy and model/computing intensity; exact scenarios depend on the company's activity |
 | Efficiency | Company-dependent; no fixed-output or fixed-resource comparison selected |
 | Outcomes | Evaluate financial and environmental effects separately, then examine their relationship |
 | Interpretation | Do not assume more AI is better, or that an equilibrium exists |
 | Project context | Three-person Sustainability and Computing course project; team-facing materials in English |
-| Current boundary | Initialization only; no substantive investigation before the initial contract is approved |
+| Current boundary | Bounded company screen authorized and completed; company selection and implementation remain open |
 
 The earlier synthetic U.S. CFD company is historical work, not the current company setting. Prior company suggestions are leads, not verified or selected cases.
 
@@ -28,14 +28,14 @@ These choices define what we authorize researchers to investigate. We do **not**
 | ID | Decision | Options / discussion prompts | Team answer |
 | --- | --- | --- | --- |
 | T01 | What should the project ultimately deliver? | A comparative case study; a reproducible scenario model plus analysis; or both. Confirm course-required report, presentation, code/data, and submission dates. | Open |
-| T02 | How broad should the company model be? | One activity with several AI configurations; several activities and their interactions; or one initial activity with expansion requiring a later decision. | Open |
+| T02 | How broad should the company model be? | One service/workflow from the selected company, to keep modeling manageable. | Decided |
 | T03 | What does “European company” mean? | European operations only; a company headquartered in Europe with global operations; or one named European business unit/site. Decide whether EU-only is required. | Open |
 | T04 | Which kinds of AI applications interest us? | Operational forecasting/optimization, employee/customer-facing generative AI, or both. Is a material physical environmental effect necessary, or is productivity versus added computing impact also worthwhile? | Open |
-| T05 | Which candidates may the first investigation examine? | Choose from the earlier suggestions—KLM, Ingka/IKEA, Albert Heijn, Holcim—or authorize a bounded search for alternatives. Define a maximum number; do not assume earlier rankings are validated. | Open |
+| T05 | Which candidates may the first investigation examine? | Prioritize actual European SaaS companies with strong potential AI use and substantial workflow-relevant disclosure. Earlier non-SaaS leads are historical, not the default shortlist. SAP, TeamViewer, Sage, Nemetschek and Dassault Systèmes screened; see the linked findings below. | Screen completed; selection open |
 | T06 | What kind of result would answer our question? | Model plausible company scenarios; assess observed historical deployment effects; or use reported observations to calibrate scenarios. Causal claims require evidence beyond ordinary before/after comparisons. | Open |
 | T07 | How much reliance on assumptions is acceptable? | Require company-specific values for key inputs; allow clearly identified external proxies; or allow bounded ranges for unavailable inputs. Decide when missing evidence means narrowing scope or changing company. | Open |
 | T08 | What practical constraints apply? | Team time, skills, available compute, paid-data/API budget, permitted sources, privacy/licensing restrictions, and access to experts. Unknowns can remain explicitly open. | Open |
-| T09 | What is the first investigation's scope and approval package? | Candidate count, inputs to audit, time/token estimates, spending limit, producer/verifier roles, review reserve, stop rules, and expected decision brief. Ask the coordinator to propose numbers once scope is chosen, then approve the exact contract. | Open |
+| T09 | First investigation scope and approval | Up to five candidates, strongest two deeper; public sources, independent review; 30 minutes and approximately 15,000 aggregate tokens. See screening-control.md. | Approved and completed; no implementation authority |
 
 **Useful outcome of today's discussion:** agreed investigation boundaries, delivery constraints, an authorized candidate set (or bounded alternative-search scope), and enough information to draft an approvable feasibility contract. Uncertainty is an acceptable recorded outcome.
 
@@ -75,4 +75,4 @@ Copy a row for each choice the team makes; leave unresolved items visible. Accep
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-**Next checkpoint:** review one concrete initial investigation contract covering scope, expected outputs, acceptance criteria, roles, budget and stopping conditions. Approval authorizes only that work—not automatic implementation or a full study.
+**Next checkpoint:** review the [company-screening findings](artifacts/company-screening/report.md), choose a company/workflow, and decide how much reliance on estimated inputs is acceptable. The initial screen was authorized under AUTH-SCREEN-01; subsequent design and implementation require their own scope and approval.

@@ -11,8 +11,8 @@
 
 Layout revision D07 (2026-10-29): the user requested reorganization without repetition. Promote the existing English workflow into root paths, remove duplicate en/ files and the now-unneeded translation manifest, retain originals in Git history at 9bf701b. This supersedes D06's directory choice, not its English-language preference. Brief and contract v0.3 change references only; no research scope or budget is approved.
 
-Current stage: Step 1, candidate refinement. No accepted contract or independent verification result.
-Next action: collect team choices using the consolidated discussion worksheet, then prepare the initial contract for approval.
+Current stage: Step 1, company selection pending after the authorized screen.
+Next action: review the shortlist, choose a company/workflow and acceptable use of estimated inputs.
 Language revision: brief and contract v0.2 translate v0.1 without approving scope or filling unresolved budget fields.
 Repository changes in this language update are intended for GitHub sharing. Publication of the repository documents does not authorize substantive research or external course submission.
 
@@ -22,3 +22,10 @@ D08 — Team discussion, tentative preference: combine B (autonomy) and C (model
 D09 — Team clarification: AI use and efficiency should be company-dependent; model multiple plausible possibilities. Neither fixed output nor fixed resources is selected. B+C remain tentative dimensions. Activity breadth remains undecided. This is a scope preference, not authorization for substantive investigation.
 
 D10 — User requests all remaining decisions in one document for team discussion, superseding the one-question-at-a-time interaction preference for this project. Use project/team-discussion.md; no substantive research or new budget is authorized.
+
+D11 — User prioritizes selecting the company first, then modeling only one service/workflow for tractability. Prefer European SaaS companies, strong potential AI use, and extensive public data disclosure. SaaS is a priority, not an explicit absolute exclusion of other companies. No company chosen; candidate investigation contract remains unapproved.
+
+
+D12 — User authorizes the bounded company screen with “do research (preferably the company has actual digital reports that we can go through)”. STEP1-FEASIBILITY v1 and AUTH-SCREEN-01 cover five candidates, two deeper inspections and independent verification.
+
+Screening result (not a team selection): report v1.1 provisionally favors SAP/internal support, with TeamViewer/session documentation as an alternative. Independent review of v1.0 supports decision-readiness, not quantitative feasibility; v1.1 applies the two precision edits and simplifies one reserve-company page locator. Final company choice and model design remain open. See artifacts/company-screening/report.md and reviews/company-screening.md.

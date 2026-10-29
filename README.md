@@ -2,7 +2,7 @@
 
 Sustainability and Computing team project. **Start with the [project brief](project/brief.md)** for the research goal, scope, and unanswered questions.
 
-For the current team meeting, use the [decision worksheet](project/team-discussion.md).
+For the current team meeting, read the [company shortlist and digital reports](project/artifacts/company-screening/report.md), then use the [decision worksheet](project/team-discussion.md).
 
 ## Repository map
 
@@ -21,7 +21,7 @@ For the current team meeting, use the [decision worksheet](project/team-discussi
 
 Use English and keep live records in `project/`. Edit the relevant record instead of copying its contents into multiple documents. Templates are blank starting points, not project decisions.
 
-The current contract is an **unapproved draft**. No substantive research begins before approval. See the [decision log](project/decisions.md) for the next unanswered question.
+The bounded company screen is complete under the approved Step 1 contract. Company selection and model design remain open. See the [decision log](project/decisions.md) and [independent review](project/reviews/company-screening.md).
 
 For agent initialization, read `AGENTS.md`, `research-workflow.yaml`, [shared controls](docs/shared-controls.md), and the current stage policy, then read existing project records and follow the current interaction preference in `AGENTS.md`.
 

@@ -1,76 +1,95 @@
-status: draft
+status: approved
 id: STEP1-FEASIBILITY
-version: 0.3
-objective: Prepare a reviewable data-feasibility decision package for human-selected company/application candidates; do not preselect the company or method.
+version: 1
+objective: Prepare a reviewable data-feasibility decision package for human-selected
+  company/application candidates; do not preselect the company or method.
 entry_route: C
-scope_and_exclusions:
-  - Inspect public evidence only after the user selects candidates, scope and budget and approves this contract.
-  - Assess company context, definability of AI levels, financial and environmental inputs, and the non-AI baseline separately.
-  - Exclude implementation, formal calculations, CFD searches, extra candidate expansion, and policy research.
+scope_and_exclusions: &id001
+- Screen at most five European SaaS-oriented companies; inspect strongest two in more
+  depth.
+- Prioritize actual digital annual and sustainability reports and one modelable workflow
+  per company.
+- No model building, paid data or scope expansion.
 input_artifact_versions:
-  - workflow_commit: 18608d8f9a70783935662f82df8951d9db2f0e3a
-  - project_brief: v0.3
-  - source_manifest: project/sources.json
+- workflow_commit: 18608d8f9a70783935662f82df8951d9db2f0e3a
+- project_brief: v0.3
+- source_manifest: project/sources.json
 assumptions:
-  - The team prefers multiple company-dependent AI-use possibilities, with autonomy and model/computing intensity as tentative dimensions; exact scenarios, activity breadth, geography and efficiency criteria remain open.
-  - Earlier corporate disclosure leads are inputs awaiting verification.
-upstream_dependencies: [D01, D02, D03, D04]
+- The team prefers multiple company-dependent AI-use possibilities, with autonomy
+  and model/computing intensity as tentative dimensions; one service/workflow is selected
+  as the modeling boundary; exact scenarios, geography and efficiency criteria remain
+  open.
+- Earlier corporate disclosure leads are inputs awaiting verification.
+upstream_dependencies:
+- D01
+- D02
+- D03
+- D04
 missing_prerequisites:
-  - Company-dependent AI scenarios, activity breadth, and subsequent scope choices
-  - Human-selected candidates and current delivery requirements
-  - Approval of complete budget and review scope
-deliverables:
-  - Candidate data inventory, source locators, access status and gaps
-  - Comparison of goal fit and evidence strength, uncertainties and alternatives
-  - Independent verification report and human decision summary
+- Final company and workflow selected after this screen; Europe interpreted as headquarters
+  for screening, UK included, not an approved final operations boundary.
+deliverables: &id002
+- Candidate data inventory, source locators, access status and gaps
+- Comparison of goal fit and evidence strength, uncertainties and alternatives
+- Independent verification report and human decision summary
 acceptance_criteria_and_check_methods:
-  - id: C1
-    requirement: Assess only the explicitly selected candidates and scope.
-    mandatory: true
-    applicability: applicable
-    verification_verdict: pending
-    check_method: Compare against human decisions, brief and version records.
-  - id: C2
-    requirement: Every decision-critical availability claim has a directly inspected source and relevant full-text locator; inaccessible evidence remains unverified.
-    mandatory: true
-    applicability: applicable
-    verification_verdict: pending
-    check_method: Independent verifier inspects underlying evidence and records access, applicability and gaps separately.
-  - id: C3
-    requirement: Do not treat assistant suggestions as approval or modeling inference/company statements as established causal effects.
-    mandatory: true
-    applicability: applicable
-    verification_verdict: pending
-    check_method: Check critical claims, assumptions and permitted uses individually.
+- id: C1
+  requirement: Assess only the explicitly selected candidates and scope.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Compare against human decisions, brief and version records.
+- id: C2
+  requirement: Every decision-critical availability claim has a directly inspected
+    source and relevant full-text locator; inaccessible evidence remains unverified.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Independent verifier inspects underlying evidence and records access,
+    applicability and gaps separately.
+- id: C3
+  requirement: Do not treat assistant suggestions as approval or modeling inference/company
+    statements as established causal effects.
+  mandatory: true
+  applicability: applicable
+  verification_verdict: pending
+  check_method: Check critical claims, assumptions and permitted uses individually.
 resource_budget:
-  status: proposed_not_authorized
-  complexity_rationale: Candidate count and scope remain open; no executable investigation budget yet.
-  expected_runtime_minutes: null
-  hard_runtime_minutes: null
-  expected_tokens: null
+  status: approved
+  complexity_rationale: Five-company screen plus deeper source inspection of two and
+    independent review; exact token telemetry unavailable.
+  expected_runtime_minutes: 30
+  hard_runtime_minutes: 30
+  expected_tokens: 15000
   hard_tokens: null
-  review_reserve: null
-  max_revision_cycles: null
-  telemetry_or_estimation_method: Exact aggregate tokens/cost unavailable; approve conservative estimates, task limits and save checkpoints.
+  review_reserve: Up to 4000 estimated tokens and 8 minutes within the total
+  max_revision_cycles: 1
+  telemetry_or_estimation_method: Exact aggregate tokens/cost unavailable; approve
+    conservative estimates, task limits and save checkpoints.
 assigned_roles:
   coordinator: root
-  producer: root or a separate producer agent, assigned before dispatch
-  verifier: Separate agent uninvolved in artifact authorship; not dispatched
+  producer: root
+  verifier: Separate agent, to be dispatched for draft source audit
   challenger: May combine with independent verifier within approved scope
   methods_specialist: Not activated
 freeze_record:
-  agreed_by: null
-  date: null
-  contract_revision: null
+  agreed_by: user
+  date: '2026-10-29'
+  contract_revision: 1
 human_authorization:
-  decision_record: INIT-20261029 covers initialization only, not substantive investigation
-  approved_scope: []
-  approved_budget: null
+  decision_record: 'AUTH-SCREEN-01: user says do research, preferably actual digital
+    reports, in response to bounded screening proposal'
+  approved_scope: *id001
+  approved_budget: 30 minutes elapsed, approximately 15000 aggregate tokens; no paid
+    data
   next_stage_explicitly_included: false
+  expected_outcomes: *id002
 usage_record:
   measured_tokens: null
-  unavailable_telemetry: [Exact aggregate tokens, Costs]
+  unavailable_telemetry:
+  - Exact aggregate tokens
+  - Costs
 shared_control_records:
-  authorization_ids: [INIT-20261029]
+  authorization_ids:
+  - INIT-20261029
   task_launch_records: []
-
