@@ -1,5 +1,7 @@
 # European SaaS company screen
 
+> Subsequent team decision (D13): Albert Heijn selected. This report remains a historical screen of other candidates; its recommendations are superseded and its verification does not cover Albert Heijn.
+
 Version: 1.1 · reviewed shortlist; minor precision edits applied · 2026-10-29
 Contract: STEP1-FEASIBILITY v1; authorization AUTH-SCREEN-01.
 

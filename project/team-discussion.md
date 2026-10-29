@@ -2,7 +2,7 @@
 
 Status: discussion worksheet, not an approved research plan · 2026-10-29
 
-**Working focus:** How do different ways of using AI affect the financial and environmental outcomes of an actual European company?
+**Working focus:** How do different ways of using AI affect the financial and environmental outcomes of one workflow within Albert Heijn?
 
 Use this document as the shared discussion agenda. Options are prompts, not commitments; combine them or write your own. Mark an item **decided**, **tentative**, **deferred pending evidence**, or **open**. Do not force an answer where a bounded feasibility investigation is needed. The decision log records accepted choices; the stage contract records authorized work.
 
@@ -10,14 +10,14 @@ Use this document as the shared discussion agenda. Options are prompts, not comm
 
 | Topic | Current position |
 | --- | --- |
-| Company | An actual European company, prioritizing SaaS, strong potential for AI use, and extensive useful public disclosure; none selected yet |
-| Comparison | Multiple plausible AI-use scenarios within ONE selected service/workflow; select the company first |
+| Company | Albert Heijn selected by the team; earlier SaaS preference superseded |
+| Comparison | Multiple plausible AI-use scenarios within ONE selected service/workflow; company selected; workflow still open |
 | AI dimensions | Tentative preference for autonomy and model/computing intensity; exact scenarios depend on the company's activity |
 | Efficiency | Company-dependent; no fixed-output or fixed-resource comparison selected |
 | Outcomes | Evaluate financial and environmental effects separately, then examine their relationship |
 | Interpretation | Do not assume more AI is better, or that an equilibrium exists |
 | Project context | Three-person Sustainability and Computing course project; team-facing materials in English |
-| Current boundary | Bounded company screen authorized and completed; company selection and implementation remain open |
+| Current boundary | Bounded company screen authorized and completed; Albert Heijn selected; workflow investigation and implementation remain open |
 
 The earlier synthetic U.S. CFD company is historical work, not the current company setting. Prior company suggestions are leads, not verified or selected cases.
 
@@ -45,7 +45,7 @@ Discuss preferences now if helpful, but finalize these after the approved eviden
 
 | ID | Decision | What needs to be established | Team answer |
 | --- | --- | --- | --- |
-| T10 | Final company and activity | Which candidate supports a meaningful comparison with accessible application-level data, rather than only aggregate corporate reporting? | Deferred pending evidence |
+| T10 | Final company and activity | Albert Heijn selected. Which single workflow supports a meaningful comparison with accessible activity-level data? | Company decided; workflow open |
 | T11 | Specific AI scenarios | Define the task, autonomy, model/compute requirements, human oversight and exceptions for each scenario. Treat autonomy and computing intensity as separate dimensions; they need not increase together. Decide which combinations are realistic. | Deferred pending evidence |
 | T12 | Comparison baseline | Actual current practice, conventional non-AI software/statistics, manual workflow, or more than one comparator. If current practice already includes AI, identify how a non-AI counterfactual can be supported. | Deferred pending evidence |
 | T13 | Comparable output and quality | What is held comparable: demand, service quality, accuracy, safety, or deadline? Can AI change throughput or output? If so, report those changes rather than interpret raw cost differences as equivalent-service savings. | Open |
@@ -75,4 +75,6 @@ Copy a row for each choice the team makes; leave unresolved items visible. Accep
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-**Next checkpoint:** review the [company-screening findings](artifacts/company-screening/report.md), choose a company/workflow, and decide how much reliance on estimated inputs is acceptable. The initial screen was authorized under AUTH-SCREEN-01; subsequent design and implementation require their own scope and approval.
+**Next checkpoint:** review the [company-screening findings](artifacts/company-screening/report.md), use the team’s Albert Heijn selection to identify one workflow, and decide how much reliance on estimated inputs is acceptable. The initial screen was authorized under AUTH-SCREEN-01; subsequent design and implementation require their own scope and approval.
+
+Company-selection update: D13 supersedes the provisional shortlist recommendation. Before choosing a workflow, establish what data are specific to Albert Heijn versus broader group reporting; neither availability nor allocation is assumed verified.
