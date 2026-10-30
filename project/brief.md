@@ -9,7 +9,7 @@ Entry route: C — candidate questions; coordinator assessment, not an approved 
 Entry stage: Step 1 — candidate refinement.
 Existing inputs: conversation through the AI-level clarification and repository initialization; historical local files indexed in sources.json.
 Missing prerequisites: definition of AI levels, analysis boundaries, proxy-data tolerance, and next-stage budget. Delivery requirements are now established under D15.
-Deliverables/deadline: three-person Sustainability and Computing course project (Chien, Autumn 2026; 450 points). Two-page proposal due 6 November 2026; check-in presentation 19 November; 15-minute project presentation 3 December; final writeup in the ACM conference template, approximately 10 to 15 pages, due 10 December. Source: `Project-Guidelines-26.pdf` under D15. The proposal-stage plan, work division and session worksheet are in [proposal-plan.md](proposal-plan.md).
+Deliverables/deadline: three-person Sustainability and Computing course project (Chien, Autumn 2026; 450 points). Two-page proposal due 6 November 2026; check-in presentation 19 November; 15-minute project presentation 3 December; final writeup in the ACM conference template, approximately 10 to 15 pages, due 10 December. Source: `Project-Guidelines-26.pdf` under D15. Dates and the proposal-stage sequence are in [schedule.md](schedule.md); required content is in [proposal-requirements.md](proposal-requirements.md).
 Resources: public disclosures preferred; GitHub, persistent files, and separate agents available. Exact aggregate token/cost telemetry is unavailable; do not claim technically enforced limits.
 
 ## Goals

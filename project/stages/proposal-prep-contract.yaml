@@ -21,7 +21,9 @@ scope_and_exclusions: &id001
 input_artifact_versions:
 - workflow_commit: 18608d8f9a70783935662f82df8951d9db2f0e3a
 - project_brief: v0.7
-- proposal_plan: v1.0
+- proposal_requirements: v1.0
+- schedule: v1.0
+- roles: v1.0
 - input_inventory: v1.0
 - source_manifest: project/sources.json
 assumptions:
@@ -39,8 +41,8 @@ upstream_dependencies:
 - D16
 missing_prerequisites:
 - Proxy tolerance (T07) undecided; scope, baseline and markdown treatment undecided.
-  These are group decisions scheduled for the session in proposal-plan.md section 6,
-  not outcomes of this preparation.
+  These are group decisions scheduled for the session in session-agenda.md, not
+  outcomes of this preparation.
 deliverables: &id002
 - 'Framework v0.1: workflow diagram, four comparison configurations, required-input
   list with empty value column'
@@ -48,7 +50,7 @@ deliverables: &id002
   a fallback trigger condition
 - Parameter rows classified as company data, proxy or assumption, plus the markdown-response
   verdict and a ranked list of the five most consequential uncertainties
-- Completed session worksheet with the five material decisions recorded or explicitly
+- Completed session agenda with the five material decisions recorded or explicitly
   left open
 - Two-page proposal, frozen one day before the deadline
 acceptance_criteria_and_check_methods:
@@ -74,10 +76,11 @@ acceptance_criteria_and_check_methods:
   mandatory: true
   applicability: applicable
   verification_verdict: pending
-  check_method: Single recorded decision in the session worksheet, item 13; check
-    that the drafted method matches it.
+  check_method: Single recorded decision in session-agenda.md, item 13; check that
+    the drafted method matches it.
 - id: C4
-  requirement: No proposal section is drafted before worksheet items 8 to 10 are answered.
+  requirement: No proposal section is drafted before session-agenda.md items 8 to 10
+    are answered.
   mandatory: true
   applicability: applicable
   verification_verdict: pending
@@ -88,8 +91,7 @@ acceptance_criteria_and_check_methods:
   mandatory: true
   applicability: applicable
   verification_verdict: pending
-  check_method: Checklist against the required content listed in proposal-plan.md
-    section 1.
+  check_method: Checklist against the required content listed in proposal-requirements.md.
 resource_budget:
   status: proposed
   complexity_rationale: Three human team members working in parallel on bounded evidence
