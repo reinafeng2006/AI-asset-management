@@ -30,7 +30,7 @@ Candidate question: how do different forecasting and markdown configurations aff
 Proposed comparison: conventional baseline, forecasting change only, markdown change only, combined. Detailed design not frozen.
 
 Current evidence: [bakery input inventory](artifacts/bakery-feasibility/input-inventory.md). Public sources support the workflow and sector proxies; AH-specific demand, price response, forecast errors and unit costs remain unverified.
-Feasibility contract: stages/step-1-contract.yaml v1, approved for screening only under AUTH-SCREEN-01.
+Feasibility contract: stages/step-1-contract.yaml v1, approved for screening only under AUTH-SCREEN-01. Proposal preparation contract: stages/proposal-prep-contract.yaml v1, approved under AUTH-PREP-01 for the bounded evidence work in prep/ and the two-page proposal; no model implementation is authorized.
 
 ## Team discussion and open decisions
 

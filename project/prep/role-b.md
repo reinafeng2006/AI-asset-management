@@ -4,7 +4,7 @@ Your objective: decide, with inspected evidence, whether available data supports
 
 ## Before you start
 
-1. Confirm [the preparation contract](../stages/proposal-prep-contract.yaml) is approved. It is draft until the team approves it, and earlier authorizations do not cover this work.
+1. [The preparation contract](../stages/proposal-prep-contract.yaml) is **approved** at revision 1 under AUTH-PREP-01, so this work is authorized. Stay inside its scope: no model building, no paid data, no dataset download beyond a sample. Anything outside it needs its own approval.
 2. Read [the brief](../brief.md), [the bakery input inventory](../artifacts/bakery-feasibility/input-inventory.md) and [its verification report](../reviews/bakery-feasibility.md). The source labels S1 to S6 used below come from the inventory's access ledger.
 3. Note the rule that governs all three roles: a number without a source is an assumption, and must be written down as one.
 4. You need role A's parameter-table skeleton before step 3 is meaningful. Steps 1 and 2 can start without it.

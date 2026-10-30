@@ -37,4 +37,4 @@
 
 ## One standing rule
 
-Work that gathers or produces evidence needs an approved stage contract first. [The proposal preparation contract](stages/proposal-prep-contract.yaml) is currently **draft and unapproved**; approve it before anyone starts the work in `prep/`. Earlier authorizations covered the company screen and the four-input audit only, and do not extend.
+Work that gathers or produces evidence needs an approved stage contract first. [The proposal preparation contract](stages/proposal-prep-contract.yaml) is **approved** at revision 1 under AUTH-PREP-01, so the work in `prep/` is authorized — within its recorded scope and budget. It does not cover model building, paid data, dataset downloads beyond a sample, or anything after the proposal; those need separate approval.

@@ -4,7 +4,7 @@ Your objective: define what the study can answer, so that every quantity the oth
 
 ## Before you start
 
-1. Confirm [the preparation contract](../stages/proposal-prep-contract.yaml) is approved. It is draft until the team approves it, and earlier authorizations do not cover this work.
+1. [The preparation contract](../stages/proposal-prep-contract.yaml) is **approved** at revision 1 under AUTH-PREP-01, so this work is authorized. Stay inside its scope: no model building, no paid data, no dataset download beyond a sample. Anything outside it needs its own approval.
 2. Read [the brief](../brief.md), [the bakery input inventory](../artifacts/bakery-feasibility/input-inventory.md) and [its verification report](../reviews/bakery-feasibility.md). The source labels S1 to S6 used below come from the inventory's access ledger.
 3. Note the rule that governs all three roles: a number without a source is an assumption, and must be written down as one.
 4. Work in `../artifacts/proposal/framework-v0.1.md`.

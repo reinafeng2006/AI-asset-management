@@ -1,4 +1,4 @@
-status: draft
+status: approved
 id: PROPOSAL-PREP
 version: 1
 objective: Produce the evidence needed to answer the five material proposal decisions
@@ -93,7 +93,7 @@ acceptance_criteria_and_check_methods:
   verification_verdict: pending
   check_method: Checklist against the required content listed in proposal-requirements.md.
 resource_budget:
-  status: proposed
+  status: approved
   complexity_rationale: Three human team members working in parallel on bounded evidence
     tasks, one group session, one drafting and review pass. The binding constraint
     is the November 6 deadline, not tokens. Assistant involvement is limited to drafting
@@ -114,13 +114,16 @@ assigned_roles:
   challenger: Role A owns the red-team assessment
   methods_specialist: Not activated
 freeze_record:
-  agreed_by: null
-  date: null
-  contract_revision: null
+  agreed_by: user
+  date: '2026-10-29'
+  contract_revision: 1
 human_authorization:
-  decision_record: null
+  decision_record: 'AUTH-PREP-01: user says "approve the prep contract" in response to
+    this contract at revision 1, recorded as D18'
   approved_scope: *id001
-  approved_budget: null
+  approved_budget: Approximately 180 minutes of combined human working time, 240 minutes
+    hard; approximately 20000 estimated assistant tokens; one cross-review ring and
+    one fix round. No paid data, no 820 MB archive download, no model building.
   next_stage_explicitly_included: false
   expected_outcomes: *id002
 usage_record:
@@ -134,7 +137,9 @@ shared_control_records:
   - INIT-20261029
   - AUTH-SCREEN-01
   - D14
+  - AUTH-PREP-01
   task_launch_records: []
   notes: Earlier authorizations covered the company screen and the four-input audit
-    only. They do not extend to the work scoped here; this contract requires its own
-    approval before the section 7 preparation begins.
+    only and do not extend to this work. AUTH-PREP-01 covers the scope and budget
+    recorded here and nothing beyond it. Model building, dataset downloads beyond a
+    sample, paid data and the post-proposal milestones each require separate approval.
