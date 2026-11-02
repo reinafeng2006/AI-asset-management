@@ -1,0 +1,95 @@
+status: draft
+id: STEP-2-3-BUILD
+version: 0.1
+objective: Turn the proposal's method (proposal.md §3) into a fixed protocol, then
+  run two forecasting methods end to end on a small, representative slice of real
+  sales data, in time for the 19 November check-in. Not the full study.
+entry_route: C
+scope_and_exclusions: &id001
+- 'Step 2 (protocol): confirm Favorita fields by direct inspection; fix the censoring
+  rule, bake rule and buffer range, chronological train/test split, measures (WAPE,
+  bias, waste %, stockout %), energy-metering method, and the carbon and water factors
+  read in full. Written down before any test-period results are seen.'
+- 'Step 3 (small run): load the data; run seasonal naive and exponential smoothing
+  on a small set of stores; compute waste and stockouts; meter energy; draw the first
+  error-waste curve.'
+- Downloads limited to the Favorita competition files (a person accepts Kaggle's terms)
+  and the FreshRetailNet-50K files. No paid data or paid compute.
+- No gradient boosting or neural network runs, no national extrapolation, no markdown
+  modeling.
+input_artifact_versions:
+- proposal: artifacts/proposal/proposal.md v1.0
+- accounting_inputs: artifacts/inputs/accounting-inputs.md v1.0
+- data_register: artifacts/inputs/data-availability.md v2.2
+assumptions:
+- Favorita has no stockout flags; censoring is handled by a stated rule and checked
+  against FreshRetailNet, which has them.
+- Energy for small models on a laptop is small and may be hard to meter; a measured
+  bound is acceptable if labelled.
+upstream_dependencies:
+- D21
+- D22
+missing_prerequisites:
+- Proposal submitted 6 November.
+- Team approval of this contract, including the budget below.
+deliverables: &id002
+- Protocol (one file) with every choice above fixed and justified
+- Code in the repository that reproduces the small run
+- First error-waste curve for two methods, with waste, stockout and energy figures
+- Short check-in summary of what worked, what didn't, and what Step 4 needs
+acceptance_criteria_and_check_methods:
+- id: C1
+  requirement: The protocol is written and dated before test-period results are looked at.
+  mandatory: true
+  verification_verdict: pending
+  check_method: Compare protocol commit time with the first results commit.
+- id: C2
+  requirement: Data fields used are confirmed from the data itself, not from descriptions.
+  mandatory: true
+  verification_verdict: pending
+  check_method: Protocol quotes the inspected column names and row counts.
+- id: C3
+  requirement: Running the code twice gives the same numbers.
+  mandatory: true
+  verification_verdict: pending
+  check_method: Second run by a teammate who did not write the code.
+- id: C4
+  requirement: Energy figures are labelled measured, estimated or unavailable, with
+    the tool output saved.
+  mandatory: true
+  verification_verdict: pending
+  check_method: Check saved meter logs against reported figures.
+- id: C5
+  requirement: A teammate who did not write the code maps each protocol choice to
+    the code and the result.
+  mandatory: true
+  verification_verdict: pending
+  check_method: Filled verification report (templates/verification-report.md).
+resource_budget:
+  status: proposed
+  complexity_rationale: Two simple methods on a few stores; the main effort is data
+    preparation and the censoring rule. Figures are a proposal, not calibrated limits.
+  expected_human_hours_combined: 8
+  hard_human_hours_combined: 12
+  expected_tokens: 150000
+  hard_tokens: 250000
+  compute: Personal laptops or free notebooks only
+  review_reserve: One independent walkthrough and one fix round within the total
+  telemetry_or_estimation_method: Human hours self-reported; tokens estimated, not
+    metered.
+  max_revision_cycles: 1
+stop_conditions:
+- Any hard limit reached.
+- Favorita bakery data proves unusable (then propose the FreshRetailNet fallback named
+  in proposal.md §8 before switching).
+- A protocol choice would change the research question or what we can conclude.
+assigned_roles:
+  coordinator: Whoever runs the session; the team works together
+  producer: Team with AI assistance
+  verifier: A teammate who did not write the part being checked
+  challenger: Not activated
+  methods_specialist: Not activated
+freeze_record: null
+human_authorization: null
+usage_record:
+  measured_tokens: null

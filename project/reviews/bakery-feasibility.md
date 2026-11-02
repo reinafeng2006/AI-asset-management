@@ -1,7 +1,7 @@
 # Verification report: bakery input feasibility
 
 Stage: bounded four-input feasibility check, user authorization “ok, proceed.” No numerical resource budget was approved; the previous company-screening contract is not reused as authority.
-Artifact and exact version: `project/artifacts/bakery-feasibility/input-inventory.md`, version 1.0, 2026-10-29.
+Artifact and exact version: `project/artifacts/step-1/bakery-feasibility/input-inventory.md`, version 1.0, 2026-10-29.
 Producer: root. Verifier: independent agent `/root/verify_company_screen`.
 Cycle: 1.
 Independence: verifier did not author or edit the inventory. Review covers S2 definitions/denominator, S3 fields and normalization, S4 metadata exclusions, and related inference limits. S1, S5 and S6 were not independently inspected during this review. No dataset archive download, training or simulation.

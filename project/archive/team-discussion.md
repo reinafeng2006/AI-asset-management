@@ -75,10 +75,10 @@ Copy a row for each choice the team makes; leave unresolved items visible. Accep
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-**Next checkpoint:** review the [company-screening findings](artifacts/company-screening/report.md), use the team’s Albert Heijn selection to identify one workflow, and decide how much reliance on estimated inputs is acceptable. The initial screen was authorized under AUTH-SCREEN-01; subsequent design and implementation require their own scope and approval.
+**Next checkpoint:** review the [company-screening findings](../artifacts/step-1/company-screening/report.md), use the team’s Albert Heijn selection to identify one workflow, and decide how much reliance on estimated inputs is acceptable. The initial screen was authorized under AUTH-SCREEN-01; subsequent design and implementation require their own scope and approval.
 
 Company-selection update: D13 supersedes the provisional shortlist recommendation. Before choosing a workflow, establish what data are specific to Albert Heijn versus broader group reporting; neither availability nor allocation is assumed verified.
 
-Current evidence checkpoint: [bakery input inventory](artifacts/bakery-feasibility/input-inventory.md). Resolve T07 (proxies/ranges) before treating the case as quantitatively calibrated. Four comparison configurations are proposed, not a finalized protocol.
+Current evidence checkpoint: [bakery input inventory](../artifacts/step-1/bakery-feasibility/input-inventory.md). Resolve T07 (proxies/ranges) before treating the case as quantitatively calibrated. Four comparison configurations are proposed, not a finalized protocol.
 
 Proposal-stage update (D15, D16): course deliverables are established and the two-page proposal is due 6 November 2026. Use [the ordered session agenda](session-agenda.md) rather than this worksheet for the next meeting; it folds T07, scope, baseline, markdown treatment and the dataset decision into one sequence with the evidence each needs. This worksheet remains the register of longer-term open items T10 to T23.

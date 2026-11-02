@@ -1,42 +1,16 @@
 # Project records — start here
 
-**Where we are.** Albert Heijn selected; one bakery workflow (demand forecasting, within-day baking, markdowns). The input-feasibility audit is complete and independently reviewed. The specific research question is not frozen, and proxy tolerance is the open decision that blocks everything downstream.
+**Where we are (2 Nov 2026).** We study one link: **does better forecasting mean less bread waste, and is the computing cost of a more complex forecaster small next to the waste it avoids?** The plan is the two-page [proposal](artifacts/proposal/proposal.md) (D21, confirmed D22). Freeze 5 November, submit 6 November.
 
-**Next deadline.** Two-page proposal, **6 November 2026**. See [the schedule](schedule.md).
-
-## Who reads what
-
-| If you are… | Read |
+| File | Open it to… |
 | --- | --- |
-| New to the project | This file, then [the brief](brief.md) |
-| Looking for dates and deliverables | [schedule.md](schedule.md) |
-| Wondering what your job is | [roles.md](roles.md), then your own instructions in [prep/](prep/) |
-| Preparing for the group session | [prep/role-a.md](prep/role-a.md), [prep/role-b.md](prep/role-b.md) or [prep/role-c.md](prep/role-c.md) |
-| Running the group session | [session-agenda.md](session-agenda.md) |
-| Writing the proposal | [proposal-requirements.md](proposal-requirements.md) |
-| Checking what data exists and how far to trust it | [artifacts/data-availability.md](artifacts/data-availability.md) — the standing reference, by workflow stage and parameter row |
-| Checking the reviewed four-input audit | [artifacts/bakery-feasibility/input-inventory.md](artifacts/bakery-feasibility/input-inventory.md) and [its review](reviews/bakery-feasibility.md) |
-| Checking what has been decided | [decisions.md](decisions.md) |
+| [artifacts/proposal/proposal.md](artifacts/proposal/proposal.md) | Read the plan |
+| [proposal-requirements.md](proposal-requirements.md) | See what the course asks for and what to fix before submitting |
+| [schedule.md](schedule.md) | See dates, which research stage we are in, and what needs approval next |
+| [brief.md](brief.md) | See the scope in one page: what we model, what we leave out, what we can't claim |
+| [artifacts/inputs/](artifacts/inputs/) | Check a number or a source: [accounting inputs](artifacts/inputs/accounting-inputs.md) (prices, emission factor, formulas) and the [data register](artifacts/inputs/data-availability.md) (every source and how far to trust it) |
+| [decisions.md](decisions.md) | See what was decided and when |
+| [stages/](stages/) | See the contracts: what is approved, what is still a draft |
+| [artifacts/step-1/](artifacts/step-1/), [archive/](archive/), [reviews/](reviews/) | Look up earlier work, old process files and independent checks |
 
-## File map
-
-| File | Purpose |
-| --- | --- |
-| [brief.md](brief.md) | Project definition, goals, boundaries, open prerequisites |
-| [schedule.md](schedule.md) | Course deadlines, the proposal-stage sequence, who leads each gate |
-| [roles.md](roles.md) | The three-way work split, overlaps and who decides each |
-| [prep/](prep/) | Step-by-step preparation instructions, one file per role |
-| [session-agenda.md](session-agenda.md) | Group decision meeting: context we already have, then 28 decisions in dependency order; the answer column is the record |
-| [proposal-requirements.md](proposal-requirements.md) | Required proposal content, the focus statement, the two-page budget |
-| [decisions.md](decisions.md) | Decision log, current stage, next action |
-| [team-discussion.md](team-discussion.md) | Register of longer-term open items T01–T23 |
-| [stages/](stages/) | Stage contracts and their authorization status |
-| [artifacts/data-availability.md](artifacts/data-availability.md) | **Data availability register**: sources, company context, every parameter's best evidence, datasets, method precedents and constraints |
-| [artifacts/](artifacts/) | Produced evidence: company screen, bakery feasibility, proposal working files |
-| [reviews/](reviews/) | Independent verification reports |
-| [screening-control.md](screening-control.md) | Authorization and task control for the completed company screen |
-| [sources.json](sources.json) | Input provenance |
-
-## One standing rule
-
-Work that gathers or produces evidence needs an approved stage contract first. [The proposal preparation contract](stages/proposal-prep-contract.yaml) is **approved** at revision 1 under AUTH-PREP-01, so the work in `prep/` is authorized — within its recorded scope and budget. It does not cover model building, paid data, dataset downloads beyond a sample, or anything after the proposal; those need separate approval.
+**One rule.** Work that produces evidence needs an approved contract. The current one ([proposal prep](stages/proposal-prep-contract.yaml)) covers finishing the proposal only. Training models, metering energy and downloading full datasets wait for the [Step 2–3 contract](stages/step-2-3-contract.yaml), which is a draft.

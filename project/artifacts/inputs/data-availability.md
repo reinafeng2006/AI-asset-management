@@ -1,12 +1,14 @@
 # Data availability register
 
-Version 2.0 · 2026-11-02 · role A · authorized under AUTH-PREP-01 as extended by D19
+Version 2.2 · 2026-11-02 · authorized under AUTH-PREP-01 as extended by D19
 
-**What this is.** The project's standing reference for what data exists for the Albert Heijn bakery workflow study, where it comes from, how far it can be trusted, and what it may be used for. It is organized around the **workflow and the parameter table** (P01–P32 in [framework v0.1](proposal/framework-v0.1.md)), so that later decisions — scope, baseline, method formulation, sensitivity design — can cite it directly.
+**Under the current design (D21).** Still used: demand and forecasting (§4.1), financial (§4.3), environmental (§4.4), computing (§4.5), datasets (§5), method precedents (§6) and constraints 1, 2, 5, 6, 7 and 8 (§7). Markdown entries (§4.2, constraint 3) are background only. The open gaps that matter for the proposal fix list are Favorita fields, Huber et al., and the RIVM bread factor (§8).
 
-**What this is not.** It makes no decisions. Choices that depend on it are taken in [session-agenda.md](../session-agenda.md) and recorded in [decisions.md](../decisions.md). Agenda decisions that lean most on this register: #6 national band, #7 scope, #8 bake-off, #9 waste definition, #11 baseline markdown policy, #17 citing waste totals.
+**What this is.** The project's standing reference for what data exists for the Albert Heijn bakery workflow study, where it comes from, how far it can be trusted, and what it may be used for. It is organized around the **workflow and the parameter table** (P01–P32 in [framework v0.1](../step-1/framework-v0.1.md)), so that later decisions — scope, baseline, method formulation, sensitivity design — can cite it directly.
 
-**Relation to earlier work.** The [bakery input inventory](bakery-feasibility/input-inventory.md) (v1.0, independently reviewed) remains authoritative for what it covers; this register keeps its source labels S1–S6 and extends them from S7. Version 1.0 of this document was a scan organized around the scope decision; see §9.
+**What this is not.** It makes no decisions. Choices that depend on it are taken in [session-agenda.md](../../archive/session-agenda.md) and recorded in [decisions.md](../../decisions.md). Agenda decisions that lean most on this register: #6 national band, #7 scope, #8 bake-off, #9 waste definition, #11 baseline markdown policy, #17 citing waste totals.
+
+**Relation to earlier work.** The [bakery input inventory](../step-1/bakery-feasibility/input-inventory.md) (v1.0, independently reviewed) remains authoritative for what it covers; this register keeps its source labels S1–S6 and extends them from S7. Version 1.0 of this document was a scan organized around the scope decision; see §9.
 
 ---
 
@@ -34,11 +36,11 @@ Version 2.0 · 2026-11-02 · role A · authorized under AUTH-PREP-01 as extended
 
 ## 2. Source ledger
 
-S1–S6 are defined in the [input inventory](bakery-feasibility/input-inventory.md#source-access-ledger). Short reminders only:
+S1–S6 are defined in the [input inventory](../step-1/bakery-feasibility/input-inventory.md#source-access-ledger). Short reminders only:
 
 | ID | Source | Access | Notes |
 | --- | --- | --- | --- |
-| S1 | Albert Heijn press release on AI in the bread department, 4 May 2026 | Direct | Claims table in [framework §4](proposal/framework-v0.1.md) |
+| S1 | Albert Heijn press release on AI in the bread department, 4 May 2026 | Direct | Claims table in [framework §4](../step-1/framework-v0.1.md) |
 | S2 | WUR 2025 Dutch retail food-waste monitor | Direct (reviewed) | Sector loss rates; definitions |
 | S3 | FreshRetailNet-50K dataset card | Direct | See also S14 |
 | S4 | Grasmann & Musliu Zenodo dataset metadata | Direct | See also S15 |
@@ -289,5 +291,6 @@ What the evidence implies for any method the team chooses. Each is a constraint,
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-02 | Desk scan organized around the scope decision (options B and C), at `artifacts/proposal/data-availability-scan.md` |
-| 2.0 | 2026-11-02 | Reorganized around the workflow and parameter table as a project reference; moved to `artifacts/data-availability.md`. Decision content moved to [session-agenda.md](../session-agenda.md). Added source ledger S7–S27; datasets; method precedents; method constraints; P33–P34. New evidence: FreshRetailNet scale and benchmark (S14); Austrian dataset origin (S15); bakery forecasting literature (S16); Dutch markdown simulation (S17); 2019 pilot depth and technology (S18); bread LCA ranges (S19); grid factor (S21); oven energy (S22); wage agreement (S23); group margin (S24); Ahold Delhaize store and market-share figures parsed from S10 |
+| 2.0 | 2026-11-02 | Reorganized around the workflow and parameter table as a project reference; moved to `artifacts/data-availability.md`. Decision content moved to [session-agenda.md](../../archive/session-agenda.md). Added source ledger S7–S27; datasets; method precedents; method constraints; P33–P34. New evidence: FreshRetailNet scale and benchmark (S14); Austrian dataset origin (S15); bakery forecasting literature (S16); Dutch markdown simulation (S17); 2019 pilot depth and technology (S18); bread LCA ranges (S19); grid factor (S21); oven energy (S22); wage agreement (S23); group margin (S24); Ahold Delhaize store and market-share figures parsed from S10 |
 | 2.1 | 2026-11-02 | S5 (Knox et al.) located on SSRN as a free working paper; abstract summary recorded. Open-gap routes changed: no library where a free copy exists, no contacting Albert Heijn |
+| 2.2 | 2026-11-02 | Moved to `artifacts/inputs/`; added a note on which sections the current design (D21) uses. No evidence changed |

@@ -1,5 +1,8 @@
 # Framework v0.1 — role A
 
+> **Superseded by D21 (2 Nov 2026).** The four configurations and markdown modeling are no longer in scope; the current design is in the [proposal](../proposal/proposal.md). The workflow picture, parameter list and the S1 claims table (§4) remain useful background.
+
+
 Draft for circulation, 2026-10-30. Authorized under AUTH-PREP-01.
 
 **This is deliberately provisional.** It exists so B and C can start, not because it is right. Challenge any part of it; the group session settles the contested items.
@@ -145,7 +148,7 @@ Source: Albert Heijn press release, 4 May 2026, 08:00 CET, [nieuws.ah.nl](https:
 | Bread waste in own stores fell by **815,000 kg in H2 2025**, attributed to Bak | *Bak-applicatie* | Company claim, achieved result, **no baseline stated** | Plausibility context for the forecasting arm only. Not a per-store effect, not an effect size, not causally identified. No denominator is given |
 | Leftover bread is marked down automatically in steps during the day, **up to 70%** | *Slim afprijzen*, *Laatste Kans Koopjes* | Company claim, mechanism and ceiling | Markdown is stepped and automated, with a 70% ceiling. **Not** a typical depth and **not** a price response |
 | Markdowns appear in the AH app under *Laatste Kans Koopjes* and on electronic shelf labels | *Laatste Kans Koopjes* | Company claim, mechanism | Execution requires ESL infrastructure — relevant to P19 technology cost. Not a cost figure |
-| Nationwide dynamic markdown rollout **for bread** starts 4 May 2026 in all Dutch stores | *Slim bakken én slim afprijzen* | Company claim, **planned start, written in future tense** | No realized outcome for the **bread** rollout. Dynamic discounting itself is older: it cut 250,000 kg across categories in 2023 — see the [data availability register](../data-availability.md) §3.5 |
+| Nationwide dynamic markdown rollout **for bread** starts 4 May 2026 in all Dutch stores | *Slim bakken én slim afprijzen* | Company claim, **planned start, written in future tense** | No realized outcome for the **bread** rollout. Dynamic discounting itself is older: it cut 250,000 kg across categories in 2023 — see the [data availability register](../inputs/data-availability.md) §3.5 |
 | The combined approach is **expected** to prevent **over 2 million kg** of food waste per year | Subheading, *Slim bakken én slim afprijzen* | Company **projection**, not a result | An expectation for the combined arms. Cannot be compared with, or added to, the 815,000 kg figure |
 | Target: **50% less food waste in own operations by 2030, against a 2016 baseline** | *Samen tegen verspilling* | Corporate **target** | Context for why the workflow exists. Carries no information about this workflow's effect |
 | Holleman says combining smart baking and dynamic markdowns both cuts waste and improves affordability for customers | *Slim bakken én slim afprijzen* | Executive statement | Evidence of stated intent. Not evidence of either outcome |
@@ -189,10 +192,10 @@ Draft for agenda #21. These are the real weaknesses, strongest first, not comfor
 
 | # | Attack | Our response | What the response does not fix |
 | --- | --- | --- | --- |
-| R1 | **Your inputs are not Albert Heijn's.** Demand comes from Chinese or Austrian retail data. Shelf prices are real ah.nl prices, but the margin is an assumption (20–40%) and the emission factor a Dutch sector average ([accounting inputs](accounting-inputs.md) §4, §6, §7). The result describes a hypothetical store, not Albert Heijn. | Correct, and stated up front: this is a scenario study grounded in Albert Heijn's disclosed workflow, not an estimate of Albert Heijn's outcomes. Every parameter is classed company / proxy / derived / assumption. Conclusions are tested across more than one proxy (register §7.7) and reported as relative changes, or conditional on an assumed scale (§7.1). | Absolute euros and kilograms for Albert Heijn. We do not claim them. |
+| R1 | **Your inputs are not Albert Heijn's.** Demand comes from Chinese or Austrian retail data. Shelf prices are real ah.nl prices, but the margin is an assumption (20–40%) and the emission factor a Dutch sector average ([accounting inputs](../inputs/accounting-inputs.md) §4, §6, §7). The result describes a hypothetical store, not Albert Heijn. | Correct, and stated up front: this is a scenario study grounded in Albert Heijn's disclosed workflow, not an estimate of Albert Heijn's outcomes. Every parameter is classed company / proxy / derived / assumption. Conclusions are tested across more than one proxy (register §7.7) and reported as relative changes, or conditional on an assumed scale (§7.1). | Absolute euros and kilograms for Albert Heijn. We do not claim them. |
 | R2 | **Your baseline is invented.** C0 is built by you, so any "AI saving" is partly a choice of how weak to make C0. | C0 is pinned to evidence where it exists: a documented conventional markdown policy (*Brood van Gisteren*), a pre-treatment conventional depth of 31.5% from Knox et al. (another chain, other categories), and a standard statistical forecaster rather than a strawman. Its parameters are varied in the sensitivity analysis. | No observed pre-AI data. If C0 is too weak or too strong, the level of every saving moves, though rankings may hold. |
-| R3 | **Markdown price response is not identified.** Without it, C2 and C3 are just assumptions run through a model. | Agreed, and now confirmed: Knox et al. was read and covers no bread, is not randomized and estimates no response to depth ([accounting inputs](accounting-inputs.md) §8). Markdown is bounded sensitivity over a stated response range, varying **coverage** as well as depth, since Knox et al. find coverage drives waste reduction. C2/C3 are reported as conditional ranges. Correlation in proxy data is not presented as identification. | We cannot say how much of Albert Heijn's markdown benefit is real. |
-| R4 | **Your environmental result double-counts or overstates.** Markdown sells bread that already exists, so it avoids no production emissions unless orders fall. If bread is bake-off and supplier orders don't change, forecasting doesn't avoid them either. The 1.7 kgCO₂e/kg factor has no stated boundary (literature 0.5–6.6). WUR's 5.2% may already include AH's AI. Albert Heijn's own waste totals change definition between 2023 and 2024. | The emissions identity separates production, in-store finishing and end-of-life, and makes "do orders adjust?" a yes/no switch (agenda #8; [accounting inputs](accounting-inputs.md) §3). The factor is reported with its range. Waste definition fixed once (#9); Albert Heijn totals cited with the discrepancy shown (#17). | The size of the upstream effect rests on an assumption about supplier ordering. |
+| R3 | **Markdown price response is not identified.** Without it, C2 and C3 are just assumptions run through a model. | Agreed, and now confirmed: Knox et al. was read and covers no bread, is not randomized and estimates no response to depth ([accounting inputs](../inputs/accounting-inputs.md) §8). Markdown is bounded sensitivity over a stated response range, varying **coverage** as well as depth, since Knox et al. find coverage drives waste reduction. C2/C3 are reported as conditional ranges. Correlation in proxy data is not presented as identification. | We cannot say how much of Albert Heijn's markdown benefit is real. |
+| R4 | **Your environmental result double-counts or overstates.** Markdown sells bread that already exists, so it avoids no production emissions unless orders fall. If bread is bake-off and supplier orders don't change, forecasting doesn't avoid them either. The 1.7 kgCO₂e/kg factor has no stated boundary (literature 0.5–6.6). WUR's 5.2% may already include AH's AI. Albert Heijn's own waste totals change definition between 2023 and 2024. | The emissions identity separates production, in-store finishing and end-of-life, and makes "do orders adjust?" a yes/no switch (agenda #8; [accounting inputs](../inputs/accounting-inputs.md) §3). The factor is reported with its range. Waste definition fixed once (#9); Albert Heijn totals cited with the discrepancy shown (#17). | The size of the upstream effect rests on an assumption about supplier ordering. |
 
 R4 was a reserve; role C's findings make it at least as strong as R2. The course asks for the strongest attacks, so the group picks three of the four at #21.
 
@@ -215,21 +218,21 @@ Draft for 5 November, to be pruned at agenda #27 to whatever the session leaves 
 
 ## 10. Session preparation (step 9)
 
-The meeting works through everything together, and assumes no preparation is done. See [the agenda](../../session-agenda.md). Before it starts:
+The meeting works through everything together, and assumes no preparation is done. See [the agenda](../../archive/session-agenda.md). Before it starts:
 
 - [ ] One person brings the laptop with Claude open and the agenda.
 - [ ] Everyone pulls the latest `main`.
 
 A message you can send as is or edit:
 
-> Meeting today — the plan is in `project/session-agenda.md` on main, pull first. We go through it together in order; nothing needs to be prepared. Who's bringing the laptop?
+> Meeting today — the plan is in `project/archive/session-agenda.md` on main, pull first. We go through it together in order; nothing needs to be prepared. Who's bringing the laptop?
 
 ## 11. Still mine, in progress
 
 | Step | Status |
 | --- | --- |
 | 4 · S1 claims table | **Done** — section 4 |
-| 5 · Scope options | **Done** — options in [session-agenda.md](../../session-agenda.md) #7; evidence in the [data availability register](../data-availability.md). Not chosen |
+| 5 · Scope options | **Done** — options in [session-agenda.md](../../archive/session-agenda.md) #7; evidence in the [data availability register](../inputs/data-availability.md). Not chosen |
 | 6 · Baseline statement | **Drafted** — section 6; markdown policy left open for #11 |
 | 7 · Red team and creativity answer | **Drafted** — sections 7 and 8, for #21 and #22 |
 | 8 · Questions for the instructor | **Drafted** — section 9, pruned at #27 |

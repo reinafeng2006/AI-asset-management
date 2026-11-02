@@ -1,7 +1,7 @@
 # Verification report: company screening
 
 Stage and contract version: Step 1, STEP1-FEASIBILITY v1; AUTH-SCREEN-01.
-Artifact paths and exact versions: `project/artifacts/company-screening/report.md`, v1.0 draft, 2026-10-29 (reviewed before producer repairs).
+Artifact paths and exact versions: `project/artifacts/step-1/company-screening/report.md`, v1.0 draft, 2026-10-29 (reviewed before producer repairs).
 Producer: root.
 Verifier: separate agent `/root/verify_company_screen`.
 Independence and review limitations: did not author or edit the producer report. Directly reopened linked primary sources for decision-critical SAP and TeamViewer claims, reading relevant passages and footnotes. This is a bounded review, not an audit of whole reports. Three reserve candidates were checked for scope and evidence-label consistency only; their substantive claims were not independently reverified. No additional companies or model tests.

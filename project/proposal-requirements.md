@@ -1,55 +1,36 @@
-# Proposal requirements and focus
+# Proposal requirements and fix list
 
-Version 1.0 · 2026-10-29 · requirements taken from the course guidelines, recorded as D15. Dates are in [the schedule](schedule.md).
+v2.0 · 2026-11-02 · replaces v1.0. Required content is from the course guidelines (D15). The draft is [proposal.md](artifacts/proposal/proposal.md) v1.0.
 
-## Objective of this stage
+## Does the draft cover what the course asks?
 
-Establish a credible plan, not a finished model. A proposal that states honestly what the study can and cannot answer is a stronger submission than one implying a calibrated result we do not have.
-
-## Required content
-
-Taken directly from the guidelines:
-
-- Team members with email addresses
-- Team name
-- Project idea in one paragraph, with background and related work, and why we think it is possible
-- Project plan covering:
-  - what data we need
-  - how we will get it
-  - what analysis or study we will do
-  - whether we need new ideas or creativity, and in what area
-  - how we will know when we have succeeded, and what benefit we expect
-  - how we will execute: major steps, timeline with milestones and dates
-  - what the result will look like — study and conclusions as a skeleton
-
-The guidelines also ask what a red team would say about the methodology. [The agenda](session-agenda.md) assigns that at #21, because it is a graded prompt rather than an optional reflection.
-
-The ACM conference template applies to the 10 December writeup, not to this proposal.
-
-## Project focus
-
-> Our project examines the financial and environmental effects of different AI-use configurations in Albert Heijn's bakery forecasting, baking and markdown workflow. We ask how changes in forecasting and markdown decisions affect operating profit, store-level food losses and the associated upstream greenhouse-gas emissions, including a bounded estimate of the added computing cost and energy. We will develop a scenario model grounded in company disclosures and public retail data, distinguish company-specific evidence from external proxies, and use sensitivity analysis to assess how uncertain inputs affect the findings.
-
-Two wording constraints behind this version:
-
-- The computing term is a **bounded estimate** rather than a full account, because the four-input audit did not quantify compute energy and noted that demand forecasting is not necessarily an LLM or token workload.
-- The environmental term names **store-level losses and associated upstream emissions** rather than lifecycle emissions generally, because [the verification report](reviews/bakery-feasibility.md) found that the WUR footprint-of-lost-food indicator is an accounting convention and not a causal estimate of emissions avoided by markdowns.
-
-## Two-page budget
-
-Proposals overrun here, so the allocation is explicit: roughly 1,130 words plus one compact table and one small figure.
-
-| Section | Words | Author |
+| Required | Where in the draft | Covered? |
 | --- | --- | --- |
-| Header: team name, three members, email addresses | 40 | A |
-| Project idea, background and related work, why it is possible | 300 | A |
-| Data needed and how it will be obtained | 180 | B |
-| Analysis and method | 150 | B |
-| Outcome metrics and accounting boundaries | 150 | C |
-| Where creativity is needed | 60 | A |
-| Success criteria | 80 | A with C |
-| Milestones, as a table | table | A |
-| Results skeleton | 80 | A |
-| Risks, fallback and red team | 90 | B and A |
+| Team name, members, emails | Header | **No** — placeholders |
+| Idea in one paragraph, background, related work, why it's possible | §1 | Yes, with claims to check (below) |
+| What data we need, how we'll get it | §2 | Yes |
+| What analysis we'll do | §3 | Yes |
+| Where creativity is needed | §4 | Yes |
+| How we'll know we succeeded; expected benefit | §5 | Yes |
+| Major steps, timeline with dated milestones | §6 | Yes |
+| What the results will look like | §7 | Yes |
+| What a red team would say about the method | §8 | Yes |
+| Two pages | — | **Check** — about 1,300 words plus two tables; the old budget was ~1,130 words and one table |
 
-Roles are defined in [roles.md](roles.md).
+## Fix list
+
+Before the 5 November freeze. Tick when done.
+
+- [ ] **Header:** THE CHILI · Reina Feng (reinafeng2006@uchicago.edu) · Steven Zhang (stevenz66@uchicago.edu) · David Lee (djlee2@uchicago.edu).
+- [ ] **Focus change:** one sentence saying the focus differs from our 23 October submission, and why.
+- [ ] **Length:** cut to two pages in the submission format.
+- [ ] **§1 "Every link … is measured on real data or taken from a published source":** the bake rule is our assumption and the emission factor's boundary is unconfirmed. Soften.
+- [ ] **§1 "As far as we know, no study links …":** no search was done for this. Search, or soften to "we have not found".
+- [ ] **§1 related work:** Huber & Stuckenschmidt (2017, 2020, 2021) and Wang et al.'s "about 7%" have been seen only through summaries ([data register](artifacts/inputs/data-availability.md) S14, S16). Check years and the figure against the papers, or cite more cautiously.
+- [ ] **§2 Favorita:** fields (BREAD/BAKERY family, unit_sales, onpromotion) come from third-party descriptions; the table already says "to be confirmed". Keep that wording.
+- [ ] **§2 water factors:** sources identified but not read ([accounting inputs](artifacts/inputs/accounting-inputs.md) §11). Keep "values to verify".
+- [ ] **Instructor questions** for 5 November, if any.
+
+## Optional, not decided
+
+- **National illustration.** Multiply the per-kg result by the derived 220–290 million kg/yr band ([data register](artifacts/inputs/data-availability.md) §3.2), clearly labelled as a rough range. The draft currently reports relative changes only.

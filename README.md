@@ -1,25 +1,20 @@
 # AI Use, Finance, and Environmental Impact
 
-Sustainability and Computing team project. **Start with the [project brief](project/brief.md)** for the research goal, scope, and unanswered questions.
+Sustainability and Computing team project, team THE CHILI.
 
-**Selected company: Albert Heijn.** Current direction: bakery forecasting/baking plus markdown. Read the [input-feasibility inventory](project/artifacts/bakery-feasibility/input-inventory.md); the next decision is acceptable use of proxies and assumptions.
+**Current focus:** does better forecasting mean less bread waste at Albert Heijn's bakeries, and is the computing cost of a more complex forecaster small next to the waste it avoids? Read the [proposal](project/artifacts/proposal/proposal.md).
 
-**Next deadline: two-page proposal, 6 November 2026.** Open [project/README.md](project/README.md) — it indexes the schedule, the role split and each member's own preparation instructions. The [decision worksheet](project/team-discussion.md) remains the register of longer-term open items; the [earlier company screen](project/artifacts/company-screening/report.md) is background, not the current selection.
+**Next deadline: proposal, 6 November 2026.** Start at [project/README.md](project/README.md).
 
 ## Repository map
 
 | Location | Purpose |
 | --- | --- |
 | [project/README.md](project/README.md) | **Index of all project records; start here** |
-| [project/brief.md](project/brief.md) | Current project definition and open questions |
-| [project/schedule.md](project/schedule.md) | Course deadlines and the proposal-stage sequence |
-| [project/roles.md](project/roles.md) | Three-way work split, overlaps and who decides each |
-| [project/prep/](project/prep/) | Step-by-step preparation, one file per role |
-| [project/session-agenda.md](project/session-agenda.md) | Fill-in worksheet for the group decision meeting |
-| [project/proposal-requirements.md](project/proposal-requirements.md) | Required proposal content, focus statement, two-page budget |
+| [project/artifacts/](project/artifacts/) | The proposal, shared inputs, and earlier work by stage |
+| [project/schedule.md](project/schedule.md) | Deadlines and the plan by research stage |
 | [project/decisions.md](project/decisions.md) | Decision history and next action |
 | [project/stages/](project/stages/) | Project-specific contracts and approvals |
-| [project/sources.json](project/sources.json) | Input provenance; historical local paths may require the original workspace |
 | [docs/](docs/) | Reusable workflow policies, one document per stage |
 | [templates/](templates/) | Blank forms for creating project records |
 | [AGENTS.md](AGENTS.md) | Agent operating instructions |
@@ -29,7 +24,7 @@ Sustainability and Computing team project. **Start with the [project brief](proj
 
 Use English and keep live records in `project/`. Edit the relevant record instead of copying its contents into multiple documents. Templates are blank starting points, not project decisions.
 
-The bounded company screen is complete under the approved Step 1 contract. Albert Heijn bakery is the current direction; detailed scope and model design remain open. See the [decision log](project/decisions.md) and [independent review](project/reviews/company-screening.md).
+The research question is decided (D21, D22). Detailed method choices come in Step 2, under a contract that is still a draft. See the [decision log](project/decisions.md).
 
 For agent initialization, read `AGENTS.md`, `research-workflow.yaml`, [shared controls](docs/shared-controls.md), and the current stage policy, then read existing project records and follow the current interaction preference in `AGENTS.md`.
 

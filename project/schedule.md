@@ -1,47 +1,35 @@
 # Schedule
 
-Version 1.0 · 2026-10-29 · dates from the course guidelines, recorded as D15.
+v2.0 · 2026-11-02 · replaces v1.0. Course dates are from the guidelines (D15); milestones from the [proposal](artifacts/proposal/proposal.md) §6.
 
 ## Course deadlines
 
 | Deliverable | Date | Points | Form | Status |
 | --- | --- | --- | --- | --- |
-| Project team: members, team name, focus in 2–3 sentences | 23 October 2026 | 50 | Short submission | Submitted — **confirm**, see below |
-| **Project proposal** | **6 November 2026** | **100** | **2 pages** | In progress |
-| Check-in presentation | 19 November 2026 | 50 | In class; staff meetings if needed | Not yet planned |
-| Project presentation | 3 December 2026 | 150 | 15 minutes: ~12 presenting, 3 discussion; all members participate | Not yet planned |
-| Final writeup | 10 December 2026 | 150 | ACM conference template, ~10–15 pages plus references | Not yet planned |
+| Team, name, focus | 23 Oct | 50 | Short submission | Submitted; focus has since changed — the proposal says so in one sentence (fix list) |
+| **Proposal** | **6 Nov** | **100** | 2 pages | Draft v1.0; fix round this week |
+| Check-in | 19 Nov | 50 | In class | Planned below |
+| Presentation | 3 Dec | 150 | 15 min (~12 + 3), everyone presents | Planned below |
+| Final writeup | 10 Dec | 150 | ACM template, ~10–15 pages + references | Planned below |
 
-450 points total. Course: Sustainability and Computing (CMSC-29520/39520, CCSG 22301, BPRO 29520, ENST 29520, CEGU 29520), Chien, Autumn 2026.
+## This week
 
-**Open administrative item.** Confirm the 23 October submission was made, and whether its stated focus matches the Albert Heijn direction. The company selection under D13 superseded an earlier European SaaS preference; if the submitted focus differs, name the change in one sentence in the proposal rather than leaving the instructor to notice it.
+| Date | What | Done when |
+| --- | --- | --- |
+| Mon 2 Nov | Focus switched; proposal v1.0 drafted; records restructured | ✓ |
+| Tue 3 – Wed 4 Nov | Work through the [fix list](proposal-requirements.md#fix-list); one person who didn't write a section checks it | Every claim traces to a source or is labelled an assumption |
+| Thu 5 Nov | Ask the instructor open questions in class. **Freeze** | Fits two pages |
+| Fri 6 Nov | Submit the frozen version | Team has OK'd the exact file |
 
-The three later milestones get planned after the proposal is in. Planning them now would be guessing, because what we can present on 19 November depends on decisions the group has not yet made.
+## Plan by research stage
 
-## Proposal stage
+Each stage needs its own approval of scope, budget and expected output before work starts. Steps 2 and 3 are combined into one contract because the timeline is short.
 
-Class meets on Thursdays, so 5 November is an opportunity to ask the instructor the open questions in person.
-
-| Date | What happens | Who | Gate to clear |
+| Stage | What it means here | Dates | Approval |
 | --- | --- | --- | --- |
-| Thu 29 Oct | Preparation contract approved. Role A circulates the workflow diagram and the parameter-table skeleton. Role C files the library request. | A, C | B and C cannot start until A's input list exists |
-| Fri 30 Oct – Sun 1 Nov | Individual preparation in parallel, following [prep/](prep/) | A, B, C | B's go/no-go memo and C's classified parameter rows are in hand before the session |
-| Mon 2 Nov | **Group decision session** — [the agenda](session-agenda.md) | All | Agenda decisions #1–#14 recorded — framing, the two verdicts, proxy tolerance, scope and model structure |
-| Tue 3 Nov | Each member drafts their own sections | A, B, C | No section is drafted before agenda #1–#14 are recorded |
-| Wed 4 Nov | A integrates; then cross-review — B checks A for implementability, C checks B for accounting implications, A checks C for whether the outcomes answer the question | All | Every claim traces to a parameter-table row or a source |
-| Thu 5 Nov | Fix round. Open questions asked in class. **Freeze.** | A | Two pages, length verified |
-| Fri 6 Nov | Submit | A | No new content |
-
-**The freeze is 5 November, not 6 November.** The buffer day is the point: overflow lands on Thursday, not on the deadline.
-
-## Dependencies
-
-The one serial chain is: framework circulated → markdown-response verdict → configurations frozen → prose written. Everything else runs in parallel.
-
-Three things not to parallelize:
-
-- Writing before the session. If the configurations change, all three members' sections are invalidated at once.
-- Role C fixing parameter values before role B reports whether absolute scale is recoverable. Per-item euros are meaningless against normalized sales.
-- Role A freezing the four configurations before C's markdown verdict. If response is not identifiable, markdown stops being a scenario dimension and becomes bounded sensitivity analysis.
-
-See [roles.md](roles.md) for who owns what and [session-agenda.md](session-agenda.md) for the decisions themselves.
+| 1 · Question | Choose the question; write the proposal | → 6 Nov | Question decided (D21, D22). Proposal work under [AUTH-PREP-01](stages/proposal-prep-contract.yaml) |
+| 2 · Protocol | Fix the details before running anything: Favorita fields checked, censoring rule, bake rule and buffer range, train/test split, error and waste measures, energy-metering method, carbon and water factors read in full | 7 – 13 Nov | [Step 2–3 contract](stages/step-2-3-contract.yaml) — **draft** |
+| 3 · Small run | Data loaded; naive and smoothing methods run end to end; first error–waste curve for two methods | 13 Nov, shown at the **19 Nov check-in** | Same draft contract |
+| 4 · Full run | All four methods, energy metered, sensitivity on buffer, price, margin and emission factor | 20 – 26 Nov | Needs its own approval after the check-in |
+| 5 · Write-up | Presentation, then the ACM writeup | 3 Dec, 10 Dec | Needs its own approval |
+| 6 · Submit and archive | Submit the writeup; tidy the repository | 10 Dec | Submission of the exact final version needs the team's OK |

@@ -53,6 +53,6 @@ Writing overlaps resolve the same way: one author per section, one named reviewe
 ## Do not do before the session
 
 - **Do not write proposal prose.** The configurations can still change, which would invalidate all three members' sections at once.
-- **Do not fill a parameter value you cannot source.** An honest "assumption" is worth more than a plausible number; the [verification report](reviews/bakery-feasibility.md) already records which quantities cannot be established.
+- **Do not fill a parameter value you cannot source.** An honest "assumption" is worth more than a plausible number; the [verification report](../reviews/bakery-feasibility.md) already records which quantities cannot be established.
 - **Do not download the 820 MB fallback archive** unless the trigger condition has actually fired.
 - **Do not add the two reported waste figures together**, or divide either by a store count to get a per-store effect. The audit found no baseline, denominator or causal identification behind them.

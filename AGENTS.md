@@ -10,7 +10,7 @@ Use English throughout this repository. Read the root configuration, docs, and t
 
 ## Current project interaction preference
 
-For this project, the user requested a consolidated team discussion document instead of one-question-at-a-time initialization. Use `project/team-discussion.md`, record the team's answers, and ask follow-up questions only for remaining gaps. This explicit preference overrides the generic question sequence below; it does not authorize substantive research before contract approval.
+For this project, start from `project/README.md`; the team works on everything together rather than by role. Ask follow-up questions only for remaining gaps. This does not authorize substantive research before contract approval.
 
 ## Initialize
 
