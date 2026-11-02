@@ -26,7 +26,7 @@
 | [schedule.md](schedule.md) | Course deadlines, the proposal-stage sequence, who leads each gate |
 | [roles.md](roles.md) | The three-way work split, overlaps and who decides each |
 | [prep/](prep/) | Step-by-step preparation instructions, one file per role |
-| [session-agenda.md](session-agenda.md) | Ordered worksheet for the group decision meeting; fill in the answer column |
+| [session-agenda.md](session-agenda.md) | Group decision meeting: context we already have, then 28 decisions in dependency order; the answer column is the record |
 | [proposal-requirements.md](proposal-requirements.md) | Required proposal content, the focus statement, the two-page budget |
 | [decisions.md](decisions.md) | Decision log, current stage, next action |
 | [team-discussion.md](team-discussion.md) | Register of longer-term open items T01–T23 |

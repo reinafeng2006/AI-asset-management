@@ -171,7 +171,7 @@ No store-level volumes, no SKU-level demand, no forecast accuracy figures, no un
 | Step | Status |
 | --- | --- |
 | 4 · S1 claims table | **Done** — section 4 |
-| 5 · Scope options | **Evidence gathered** — options A, B, C and A + C are in [session-agenda.md](../../session-agenda.md) SC1; evidence in the [data availability register](../data-availability.md). Not chosen |
+| 5 · Scope options | **Evidence gathered** — options A, B, C and A + C are in [session-agenda.md](../../session-agenda.md) #7; evidence in the [data availability register](../data-availability.md). Not chosen |
 | 6 · Baseline statement | Sketched in section 2 and sharpened by S1 dates; needs writing out |
 | 7 · Red team and creativity answer | Not started |
 | 8 · Questions for the instructor | Not started |

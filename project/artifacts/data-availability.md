@@ -4,7 +4,7 @@ Version 2.0 · 2026-11-02 · role A · authorized under AUTH-PREP-01 as extended
 
 **What this is.** The project's standing reference for what data exists for the Albert Heijn bakery workflow study, where it comes from, how far it can be trusted, and what it may be used for. It is organized around the **workflow and the parameter table** (P01–P32 in [framework v0.1](proposal/framework-v0.1.md)), so that later decisions — scope, baseline, method formulation, sensitivity design — can cite it directly.
 
-**What this is not.** It makes no decisions. Choices that depend on it are recorded in [session-agenda.md](../session-agenda.md) (SC1–SC6) and [decisions.md](../decisions.md).
+**What this is not.** It makes no decisions. Choices that depend on it are taken in [session-agenda.md](../session-agenda.md) and recorded in [decisions.md](../decisions.md). Agenda decisions that lean most on this register: #6 national band, #7 scope, #8 bake-off, #9 waste definition, #11 baseline markdown policy, #17 citing waste totals.
 
 **Relation to earlier work.** The [bakery input inventory](bakery-feasibility/input-inventory.md) (v1.0, independently reviewed) remains authoritative for what it covers; this register keeps its source labels S1–S6 and extends them from S7. Version 1.0 of this document was a scan organized around the scope decision; see §9.
 
@@ -109,7 +109,7 @@ Market share is by **value**, not bread volume.
 | Target | −50% by 2030 vs 2016 | Company | Summary | S8, S9 |
 | Baseline quality | 2016 baseline is **estimated**; more precise data from 2022 | Company | Summary | S9 |
 
-> **⚠ Discontinuity.** Absolute waste falls 39% (55 → 33.6 M kg) in a year when intensity improves only 8% and sales rise. The likely cause is a definition change: S7 counts 10 M kg of bread sent to **animal feed** inside the 2023 total, whereas WUR (S2) excludes feed from waste. **Unconfirmed** — no 2024 page fetched defines food waste, and S10 defers food-waste reporting to the sustainability statements. Do not compute a trend across these two totals. Decision pending: SC3.
+> **⚠ Discontinuity.** Absolute waste falls 39% (55 → 33.6 M kg) in a year when intensity improves only 8% and sales rise. The likely cause is a definition change: S7 counts 10 M kg of bread sent to **animal feed** inside the 2023 total, whereas WUR (S2) excludes feed from waste. **Unconfirmed** — no 2024 page fetched defines food waste, and S10 defers food-waste reporting to the sustainability statements. Do not compute a trend across these two totals. Decision pending: agenda #9 and #17.
 
 ### 3.4 Bread-specific company results
 
@@ -143,7 +143,7 @@ Evidence suggests in-store "baking" is **bake-off** — finishing par-baked or f
 - industrial bakeries supply supermarkets and are switched on price (S11);
 - Bakkersland has baked bread for Albert Heijn, and another source names Goedhart (S25 — low quality, dates differ).
 
-**Class: inference from company wording plus proxies. Supplier and current process unconfirmed.** Decision pending: SC5.
+**Class: inference from company wording plus proxies. Supplier and current process unconfirmed.** Decision pending: agenda #8.
 
 ---
 
@@ -160,7 +160,7 @@ Each row of the parameter table, with the best evidence currently known. "Owner"
 | P03 | Forecast error by method | FreshRetailNet benchmark: censoring biases forecasts down by **7.37%**; latent-demand recovery removes the bias and improves accuracy **2.73%** (S14). Huber et al.: ML beats classical methods for bakery daily and hourly demand; metrics not in abstracts (S16) | Proxy | Summary | Relative ordering of methods; no transferable absolute error. B's own chronological baseline will be the first measured figure | B |
 | P04 | Forecast horizon and cadence | Bak forecasts **within the day** (S1); horizon unstated | Company | Direct | Establishes intraday re-forecasting; cadence is an assumption | B |
 | P05 | Stockout censoring rate | FreshRetailNet annotates stockouts hourly (S3, S14); share not stated in the abstract | Proxy | Direct; summary | Measurable from the sample — B's field audit | B |
-| P06 | Shelf life | *Brood van Gisteren* implies leftover bread is saleable until 11:00 next morning (S7); an *Extra Lang Lekker* longer-life range exists, no durations (S7) | Company | Summary | Day-one plus a morning tail; exact durations an assumption. Interacts with SC4 | B |
+| P06 | Shelf life | *Brood van Gisteren* implies leftover bread is saleable until 11:00 next morning (S7); an *Extra Lang Lekker* longer-life range exists, no durations (S7) | Company | Summary | Day-one plus a morning tail; exact durations an assumption. Interacts with agenda #11 | B |
 | P07 | Batch size | Missing | Missing | — | Assumption; vendor oven capacities (S22) can bound it | B |
 | P08 | Re-bake decision points | Bak adjusts within the day (S1); count and times not stated | Company; assumption | Direct | Existence established; count an assumption | B |
 | P09 | Capacity ceiling | Missing | Missing | — | Assumption | B |
@@ -208,14 +208,14 @@ Each row of the parameter table, with the best evidence currently known. "Owner"
 
 | ID | Parameter | Best available evidence | Class | Access | Permitted use and limitation | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
-| P29 | Stores in scope | ~1,195 Dutch stores, derived (§3.1) | Derived | — | Scaling context; decision SC1 | A |
+| P29 | Stores in scope | ~1,195 Dutch stores, derived (§3.1) | Derived | — | Scaling context; agenda #7 | A |
 | P30 | Assortment | *Afbakbrood* range exists online; per-store assortment not disclosed | Company (existence only) | Summary | Choose a narrow SKU set from S6 | A |
 | P31 | Study period | Timeline in §3.5 fixes the candidate pre-AI and post-AI periods per arm | Company | Mixed | Design choice; must match the arm being compared | A |
 | P32 | Held comparable | No external evidence; a design choice | Assumption | — | Must be stated explicitly | A |
 
 ### 4.7 Candidate rows not yet in the table
 
-If SC5 adopts the bake-off model, the parameter table needs:
+If agenda #8 adopts the bake-off model, the parameter table needs:
 
 | Proposed | Parameter | Best available evidence |
 | --- | --- | --- |
@@ -273,9 +273,9 @@ What the evidence implies for any method the team chooses. Each is a constraint,
 | --- | --- | --- | --- |
 | Knox et al. full text | P12; possibly the whole markdown treatment | UChicago library proxy or interlibrary loan | Role C, filed in preparation |
 | RIVM bread factor | P22 | RIVM database or StatLine 50060NED — retry from a browser | Small |
-| Albert Heijn's food-waste definition, 2024 | §3.3 discontinuity; SC3 | Ahold Delhaize sustainability statements; AH methodology notes | Medium |
-| Netherlands-only store count and AH franchise split | P29; SC1 | Full Ahold Delhaize Annual Report 2025, segment and store notes | Small, opened locally |
-| Current bake-off supplier and process | §3.6; SC5 | Packaging; asking Albert Heijn | Small to medium |
+| Albert Heijn's food-waste definition, 2024 | §3.3 discontinuity; agenda #9, #17 | Ahold Delhaize sustainability statements; AH methodology notes | Medium |
+| Netherlands-only store count and AH franchise split | P29; agenda #7 | Full Ahold Delhaize Annual Report 2025, segment and store notes | Small, opened locally |
+| Current bake-off supplier and process | §3.6; agenda #8 | Packaging; asking Albert Heijn | Small to medium |
 | Huber et al. error metrics | P03 benchmarks | Full papers or thesis | Medium |
 | Buisman et al. full paper | Response assumptions used in Dutch simulation | Library | Medium |
 | Part-baked vs conventional energy paper | P33 | Library | Small |
@@ -289,4 +289,4 @@ What the evidence implies for any method the team chooses. Each is a constraint,
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-02 | Desk scan organized around the scope decision (options B and C), at `artifacts/proposal/data-availability-scan.md` |
-| 2.0 | 2026-11-02 | Reorganized around the workflow and parameter table as a project reference; moved to `artifacts/data-availability.md`. Decision content moved to [session-agenda.md](../session-agenda.md) SC1–SC6. Added source ledger S7–S27; datasets; method precedents; method constraints; P33–P34. New evidence: FreshRetailNet scale and benchmark (S14); Austrian dataset origin (S15); bakery forecasting literature (S16); Dutch markdown simulation (S17); 2019 pilot depth and technology (S18); bread LCA ranges (S19); grid factor (S21); oven energy (S22); wage agreement (S23); group margin (S24); Ahold Delhaize store and market-share figures parsed from S10 |
+| 2.0 | 2026-11-02 | Reorganized around the workflow and parameter table as a project reference; moved to `artifacts/data-availability.md`. Decision content moved to [session-agenda.md](../session-agenda.md). Added source ledger S7–S27; datasets; method precedents; method constraints; P33–P34. New evidence: FreshRetailNet scale and benchmark (S14); Austrian dataset origin (S15); bakery forecasting literature (S16); Dutch markdown simulation (S17); 2019 pilot depth and technology (S18); bread LCA ranges (S19); grid factor (S21); oven energy (S22); wage agreement (S23); group margin (S24); Ahold Delhaize store and market-share figures parsed from S10 |

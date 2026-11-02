@@ -51,7 +51,7 @@ Every row in column three should read "company claim." The audit found no baseli
 
 One short paragraph each, as store scale × assortment breadth × geography. For example: one representative store with a narrow bread assortment in the Netherlands; a store cluster with the full bakery assortment; national with bread only.
 
-For each, state what becomes possible, what becomes unsupportable, and which input it most depends on. **Do not pick one** — that is a group decision, [agenda](../session-agenda.md) item 4.
+For each, state what becomes possible, what becomes unsupportable, and which input it most depends on. **Do not pick one** — that is a group decision, [agenda](../session-agenda.md) #7.
 
 ## 6. Draft the baseline statement
 

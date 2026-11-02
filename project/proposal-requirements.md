@@ -22,7 +22,7 @@ Taken directly from the guidelines:
   - how we will execute: major steps, timeline with milestones and dates
   - what the result will look like — study and conclusions as a skeleton
 
-The guidelines also ask what a red team would say about the methodology. [The agenda](session-agenda.md) assigns that at item 17, because it is a graded prompt rather than an optional reflection.
+The guidelines also ask what a red team would say about the methodology. [The agenda](session-agenda.md) assigns that at #21, because it is a graded prompt rather than an optional reflection.
 
 The ACM conference template applies to the 10 December writeup, not to this proposal.
 

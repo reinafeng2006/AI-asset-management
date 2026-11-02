@@ -26,8 +26,8 @@ Class meets on Thursdays, so 5 November is an opportunity to ask the instructor 
 | --- | --- | --- | --- |
 | Thu 29 Oct | Preparation contract approved. Role A circulates the workflow diagram and the parameter-table skeleton. Role C files the library request. | A, C | B and C cannot start until A's input list exists |
 | Fri 30 Oct – Sun 1 Nov | Individual preparation in parallel, following [prep/](prep/) | A, B, C | B's go/no-go memo and C's classified parameter rows are in hand before the session |
-| Mon 2 Nov | **Group decision session** — [the agenda](session-agenda.md) | All | Five decisions recorded: proxy tolerance, scope, baseline, markdown treatment, dataset go/no-go |
-| Tue 3 Nov | Each member drafts their own sections | A, B, C | No section is drafted before the five decisions are recorded |
+| Mon 2 Nov | **Group decision session** — [the agenda](session-agenda.md) | All | Agenda decisions #1–#14 recorded — framing, the two verdicts, proxy tolerance, scope and model structure |
+| Tue 3 Nov | Each member drafts their own sections | A, B, C | No section is drafted before agenda #1–#14 are recorded |
 | Wed 4 Nov | A integrates; then cross-review — B checks A for implementability, C checks B for accounting implications, A checks C for whether the outcomes answer the question | All | Every claim traces to a parameter-table row or a source |
 | Thu 5 Nov | Fix round. Open questions asked in class. **Freeze.** | A | Two pages, length verified |
 | Fri 6 Nov | Submit | A | No new content |
