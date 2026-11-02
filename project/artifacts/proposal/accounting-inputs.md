@@ -1,6 +1,6 @@
 # Accounting inputs — role C
 
-Draft for the session, 2026-11-02. Authorized under AUTH-PREP-01 (proposal prep contract, revision 1). No model was built, no paid data used, nothing downloaded beyond reading pages.
+**Final for the proposal, v1.0, 2026-11-02.** Section 11 applies these inputs to the narrowed design (forecast accuracy → bread waste) recorded as D21. Authorized under AUTH-PREP-01 (proposal prep contract, revision 1). No model was built, no paid data used, nothing downloaded beyond reading pages.
 
 Rule used throughout: **a number without a source is an assumption**, and is labelled as one.
 
@@ -273,6 +273,53 @@ Ranked by how much they could move the result, which drives the sensitivity sect
 5. **P13/P14 substitution and waiting.** If discounted bread mainly replaces full-price sales, or customers learn to wait, markdown revenue is cannibalised and profit can fall even as losses fall.
 
 (Base demand level P01 also moves absolute numbers a lot, but it is B's row and mostly scales results rather than reordering them.)
+
+---
+
+---
+
+## 11. Accounting under the narrowed design (D21)
+
+The team narrowed the study to one relationship: **forecast accuracy → bread waste**, with stockouts as the guardrail and the computing cost of each forecasting method as the counterweight. Markdown is out of the modeled scope (verdict in §8) and is discussed qualitatively using Knox et al.
+
+**Per store-day, for each forecasting method *f* and safety buffer *b*:**
+
+```
+bake_t      = forecast_t(f) × (1 + b)
+waste_t     = max(0, bake_t − demand_t)          units left over
+shortfall_t = max(0, demand_t − bake_t)          units customers wanted but couldn't buy
+```
+
+`demand_t` is observed sales on days without a stockout. Stockout days are flagged and treated as censored, following role B's method.
+
+**Conversions (unchanged from sections 1–7):**
+
+| Output | Formula | Inputs (row) | Class |
+| --- | --- | --- | --- |
+| Waste, kg | waste × unit mass | P21: 0.8 kg/loaf (800 g stated for one SKU; others ~770 g implied) | Company |
+| Loss rate, % | waste / (sold + waste) | WUR denominator, so it is comparable with 5.2% | Proxy check |
+| Waste cost, € | waste × unit cost | P16: 20–40% gross margin on ex-VAT price | Assumption |
+| Lost margin, € | shortfall × (price − unit cost) | P15, P16 | Company; assumption |
+| Food emissions, kgCO₂e | waste kg × 1.7 | P22, boundary to confirm | Proxy |
+| Compute emissions, kgCO₂e | measured kWh × Dutch grid factor | P25–P26 measured; P28 | Measured; proxy |
+
+**Rules that still apply:**
+
+- Lost sales appear once, as lost margin. No separate penalty is added.
+- A loaf that is never baked shows up as lower waste cost. It is not also counted as "avoided write-off".
+- Food emissions and compute emissions are reported side by side, **not netted into one score**.
+- Food emissions for avoided waste count as avoided production **only if supplier orders adjust** (#8). We report both readings.
+- The WUR 5.2% rate is used as a **validation check** on the baseline method, not to calibrate it.
+
+**Rows dropped from the core model:** P10–P14 (markdown), P18 (disposal cost, small), P19–P20 (technology and oversight cost; discussed, not modeled) and P23–P24 (destination split, discussed).
+
+**Top uncertainties for the narrowed design**, replacing §10 for the proposal:
+
+1. **Transferability of demand.** The proxy demand is not AH's, so results are reported as relative changes.
+2. **Unit cost (P16).** It scales every euro figure.
+3. **The bake rule.** Real stores re-bake during the day and mark bread down, so "bake = forecast + buffer" probably overstates waste. We treat it as an upper bound.
+4. **Do supplier orders adjust?** This decides whether waste avoided is also production emissions avoided.
+5. **The emission factor's boundary (P22).**
 
 ---
 
