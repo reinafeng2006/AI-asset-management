@@ -12,7 +12,7 @@ Access note: sources were read on 2026-11-02 through a web reader. Pages it coul
 
 | Item | Status |
 | --- | --- |
-| Knox et al. library request (step 1) | **Not filed yet — Steven to file and record the time.** Full title and coauthors confirmed (see §8) |
+| Knox et al. (step 1) | **Obtained** 2026-11-02 from SSRN and read (§8) |
 | WUR figures (step 2) | Verified: values and wording. Page numbers are off by one from role-c.md; check with the PDF open |
 | Profit identity (step 3) | Written, §2 |
 | Loss and emissions accounting (step 4) | Written, §3. Boundary question for #8/#10 |
@@ -20,7 +20,7 @@ Access note: sources were read on 2026-11-02 through a web reader. Pages it coul
 | Surplus destinations (step 6) | Range proposed, §5 |
 | SKU prices (step 7) | Five SKUs recorded, §6. Shelf prices, not costs |
 | Margin (step 8) | No documented bread gross margin found. Range 20–40% of ex-VAT price, **assumption** bounded by LEI 2014, §7 |
-| Markdown verdict (step 9) | **Not established in time.** Markdown goes to bounded sensitivity, §8 |
+| Markdown verdict (step 9) | **No.** Knox et al. read: no bread, not randomized, no price-response estimate. Markdown goes to bounded sensitivity, §8 |
 | Parameter cells (step 10) | P10–P24 filled, §9 |
 | Top five uncertainties | §10 |
 
@@ -197,13 +197,32 @@ Illustration only: for SKU #1 (€0.91 ex-VAT), unit cost would be €0.55–0.7
 
 ## 8. Markdown verdict (P12)
 
-**Not established in time.**
+**No.**
 
-Knox, Cruijssen, van Lin and Wagenaar, *Navigating the Waste-Markdown Tradeoff: A Field Experiment Comparing Price and Information Interventions* (working paper; full title and coauthors from [Knox's page](https://sites.google.com/site/georgeknox/), SSRN 7048139) is the only lead that could identify a price response for this setting, and its full text has not been obtained. Observational data, including FreshRetailNet's discount field, can't identify it: discounts are applied when bread is older, stock is high and the day is ending, so discount depth is confounded with freshness, inventory and time of day. P12 therefore stays missing, and markdown moves to **bounded sensitivity analysis**. C2 and C3 are reported as conditional ranges over an assumed response, not as calibrated savings.
+Knox, Cruijssen, van Lin & Wagenaar, *Navigating the Waste–Markdown Tradeoff: A Field Experiment Comparing Price and Information Interventions* (SSRN 7048139), was obtained and read on 2026-11-02. It estimates the effects of whole interventions (three vendor dynamic-pricing systems and a centralized discount bin) with a difference-in-differences design. It does not estimate how sales respond to discount depth, it covers seven fresh departments with **no bakery or bread** (cheese, dairy, deli meats, fish, meat, produce, prepared meals; §3.2), and store assignment was **not randomized** (§4.1). So the paper gives us no identified price response for bread, and observational price–sales data can't supply one either, because discount depth moves together with freshness, inventory and time of day. P12 stays an assumption, and markdown is treated as **bounded sensitivity analysis**; C2 and C3 are reported as conditional ranges.
 
-What would change this: the Knox paper reports an experimental (randomized) effect of discount depth on bakery or comparable fresh sales. If it does, revisit #4 and #12.
+Filed / obtained: 2026-11-02, ~15:05 CT, full text downloaded from SSRN by Steven.
 
-**Action for Steven:** file the request through the UChicago Library (proxy or interlibrary loan) and write the filing time here: `Filed: ____`.
+### What Knox et al. *does* give us (use as bounds and design guidance, not as a calibration)
+
+Setting: one European chain of ~135 stores (not identified, and not Albert Heijn, which has far more stores), weeks 35/2024–21/2025. Each dynamic-pricing system ran in only five stores, for 8–18 weeks; the bin ran in 18 stores for 7 weeks. Table 4, pp. 19–21:
+
+| Finding | Number | Use for us |
+| --- | --- | --- |
+| Pre-treatment discount depth | 31.5% average (Table 3) | Plausible conventional depth for C0 (P11), from a different category mix |
+| Pre-treatment write-off rate | 1.23%; value wasted 1.84% of revenue (Table 3) | Context only; fresh departments, not bread |
+| System A ("scale-up": discounts **more products**, shallower) | Stickering +0.49 pp, depth −3.8 pp, rescue rate +12.2 pp, waste value −16.1%, total loss −9.8% | Upper-ish bound for a markdown arm's effect on waste; mechanism is **coverage**, not depth |
+| Systems B and C (shallower discounts only) | Depth −9.7 / −4.3 pp; no significant waste change; savings come from markdown cost | Cutting depth alone saved money on discounts but did not reduce waste |
+| Centralized bin (information only) | Waste value −8.8%, total loss −6.1% | Shows salience matters; relevant to AH's app/ESL "Laatste Kans" channel |
+
+Three design implications for the model:
+1. **Coverage matters more than depth.** Our markdown sensitivity should vary *which/how many* loaves get marked down, not only how deep the discount is.
+2. **"AI markdown" is a family of systems, not one effect.** Results depend on the objective coded into the algorithm, so C2 should be stated as a specific policy, not as "AI pricing".
+3. **Its caveats carry over:** short windows, Hawthorne effects, a single retailer and country, five stores per system.
+
+### New lead for bread specifically
+
+Sanders R.E. (2024), "Dynamic pricing and organic waste bans: A study of grocery retailers' incentives to reduce food waste," *Marketing Science* 43(2):289–316. Knox et al. (p. 5) describe it as a structural model of the **artisanal bread category** at a U.S. grocer: dynamic pricing simulated to cut waste 21% and raise gross margin 3% versus the best static policy. It is model-based and from the U.S., so at most it is a proxy for P12. Worth a library request if anyone has time before 6 November.
 
 ---
 
@@ -216,8 +235,8 @@ Classes follow agenda #18: company / proxy / derived / assumption.
 | ID | Parameter | Source | Class | Limitation | Owner |
 | --- | --- | --- | --- | --- | --- |
 | P10 | Markdown trigger | S1 (bread 2026: stepped during the day); S7 (*Brood van Gisteren*: next morning until 11:00); S18 (2019 pilot: by time to discard) | Company | Mechanisms only; exact step times are an assumption | C |
-| P11 | Markdown depth | S1: up to 70%, stepped. S18: 10–60% in 2019 pilot (poultry, fish) | Company | Ceiling and structure, **not** a typical depth. Test e.g. 20/35/50/70% steps | C |
-| P12 | Price response | None. Knox et al. (S5) not obtained | Assumption | Not identified. Bounded sensitivity only; no elasticity from observational data | C |
+| P11 | Markdown depth | S1: up to 70%, stepped. S18: 10–60% in 2019 pilot (poultry, fish). S5: 31.5% average pre-treatment depth, fresh departments, other European chain | Company; proxy | Ceiling and structure, **not** a typical AH bread depth. Test e.g. 20/35/50/70% steps | C |
+| P12 | Price response | None identified. S5 read: intervention-level DiD effects, no bread, not randomized; Sanders 2024 (bread, U.S., structural) not yet read | Assumption | Bounded sensitivity only. S5's −16% waste (System A) is a plausibility bound for the arm, not an elasticity | C |
 | P13 | Substitution | None | Assumption | Range 0–50% of markdown sales displacing full-price sales | C |
 | P14 | Strategic waiting | None | Assumption | Range 0–20% of customers delaying; interacts with P13 | C |
 
@@ -247,7 +266,7 @@ Classes follow agenda #18: company / proxy / derived / assumption.
 
 Ranked by how much they could move the result, which drives the sensitivity section.
 
-1. **P12 price response.** Without it, the size and even the sign of the markdown arm's profit effect depend entirely on an assumed response, so C2 and C3 can only be reported as ranges.
+1. **P12 price response and markdown coverage.** Knox et al. show the effect depends on how many products get marked down, not only on depth. Without an identified response, the size and even the sign of the markdown arm's profit effect depend entirely on an assumed response, so C2 and C3 can only be reported as ranges.
 2. **P16 unit cost / margin.** Profit from cutting overproduction scales with unit cost, and the 20–40% range roughly doubles or halves the value of each unsold loaf avoided.
 3. **Do supplier orders adjust? (#8, P22 split).** This decides whether forecasting gains reduce upstream production emissions at all, or only in-store finishing and losses.
 4. **P22 emission factor and its boundary.** The literature range spans more than 10×, so the emissions result is uncertain in absolute terms even if the ranking of configurations holds.
