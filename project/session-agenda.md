@@ -1,245 +1,218 @@
-# Group session agenda
+# Group meeting plan
 
-Version 2.0 · 2026-11-02 · decision meeting before the 6 November proposal. **This file is the record**: fill in the Answer column as you go.
+Version 3.0 · 2026-11-02 · for the meeting before the 6 November proposal. **This file is also the meeting record**: fill in the Answer column as you go.
 
-Part 1 is what we already know — read it, don't re-decide it. Part 2 is what we decide, **in order**: each decision depends only on decisions above it.
+How to read it:
 
----
-
-# Part 1 — Context we already have
-
-## 1.1 What the course requires
-
-From the course guidelines, recorded as D15. Full detail in [proposal-requirements.md](proposal-requirements.md) and [schedule.md](schedule.md).
-
-| Deliverable | Date | Form |
-| --- | --- | --- |
-| **Proposal** | **6 November** (freeze 5 November) | 2 pages: idea, background, why possible; data needed and how obtained; analysis; where creativity is needed; success criteria; dated milestones; results skeleton |
-| Check-in presentation | 19 November | In class |
-| Final presentation | 3 December | 15 minutes, all members speak |
-| Writeup | 10 December | ACM template, ~10–15 pages |
-
-The guidelines also ask what a red team would say about our methodology.
-
-## 1.2 Already decided — do not reopen
-
-| Decided | Record |
-| --- | --- |
-| Company: **Albert Heijn** | D13 |
-| One workflow: **bakery demand forecasting, within-day baking, and markdowns** | D14, T02 |
-| Financial and environmental effects are assessed **separately** first; no equilibrium is assumed | D02 |
-| Compare **several levels** of AI use, not AI vs no AI | D03 |
-| Autonomy and computing intensity are tentative, **separate** dimensions of AI use | D08, D09 |
-| Preparation work is authorized; **model building is not** | D18 |
-
-## 1.3 What the evidence shows
-
-Full detail, sources and access levels: [data availability register](artifacts/data-availability.md).
-
-- **The workflow is real and dated.** Bak (AI forecasting and within-day baking) went to all stores in summer 2025; AI markdowns for bread — automatic, stepped, up to 70% — began 4 May 2026. Dynamic discounting in other categories dates back to a 2019 pilot. → register §3.5
-- **A conventional markdown policy is documented.** *Brood van Gisteren*: leftover bread sold next morning until 11:00 at a discount. → §3.4–3.5
-- **Store baking is probably bake-off** of par-baked product from industrial bakeries, not production from scratch. Unconfirmed. → §3.6
-- **No Albert Heijn store-level demand data exists publicly.** Proxy datasets exist (Chinese fresh grocery, hourly, normalized; Austrian perishables, anonymized), but none gives Dutch bread demand at absolute scale. → §5
-- **National scale is only a derived band**: roughly 220–290 M kg of bread a year through Albert Heijn, from three uncertain links. → §3.2
-- **Albert Heijn's own waste totals don't reconcile**: 55 M kg (2023) vs 33.6 M kg (2024), while intensity improved only 8%. Likely a definition change around animal feed. → §3.3
-- **Price response to markdowns is not identified** by anything we have. The one directly relevant study (Knox et al. 2026) has not yet been read. → §4.2, §6
-- **The company's waste claims are claims.** 815,000 kg (Bak, H2 2025) has no stated baseline; >2 M kg/year is a projection. → [framework §4](artifacts/proposal/framework-v0.1.md)
-
-Eight constraints these facts put on any method are listed in register §7.
-
-## 1.4 What preparation produced
-
-Have these open:
-
-| Document | From | Status |
-| --- | --- | --- |
-| [Framework v0.1](artifacts/proposal/framework-v0.1.md): workflow, four configurations, parameter table P01–P32, S1 claims table | Role A | Done |
-| [Data availability register](artifacts/data-availability.md) | Role A | Done |
-| `artifacts/proposal/data-go-no-go.md`: dataset verdict | Role B | **Check before starting** |
-| `artifacts/proposal/accounting-inputs.md`: identities, factors, markdown verdict | Role C | **Check before starting** |
-
-If B's or C's verdict is missing, decisions #3 and #4 record **"not established"** — that is a real answer, and the meeting continues.
-
-## 1.5 Ground rules
-
-- Options in this agenda are **not ranked**. Nothing here is a recommendation.
-- **"Open" is a valid answer.** An item that can't be answered honestly stays open rather than getting an invented value — especially #5, #12 and #16.
-- **#3 and #4 are owned by roles B and C.** The group records them and may question the evidence; it doesn't overrule them by vote.
-- **No proposal section is drafted until #1–#14 are answered.**
+- **Human** = the three of us. Every decision is a human decision.
+- **AI** = Claude. It prepares material, looks things up, writes down what we decide and checks the text. It only acts when one of us asks, and it never decides, contacts anyone or submits anything.
+- Steps are in time order. Each decision only needs the ones above it.
+- Choices are listed in no particular order. Nothing here is a recommendation.
+- **"Not decided yet" is an allowed answer.** It's better than making something up.
 
 ---
 
-# Part 2 — Decisions, in order
+## Part 1 — What the proposal needs, and what is still missing
 
-## Stage 1 · Frame
+The course asks for these parts ([details](proposal-requirements.md)). The last column says which meeting step fills the gap.
 
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 1 | **Research question** | One sentence naming the workflow, what varies, and both outcome families. Start from the focus statement in [proposal-requirements.md](proposal-requirements.md) | — | |
-| 2 | **Workflow map** | Confirm or change [framework §1](artifacts/proposal/framework-v0.1.md). Includes whether demand is exogenous — the configurations change the response to demand, not demand itself | #1 | |
-
-## Stage 2 · Hear the two individual verdicts
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 3 | **Dataset go/no-go** | Role B's verdict on the candidate dataset, the fields inspected, one baseline error figure, and the fallback trigger | B's memo | |
-| 4 | **Is markdown price response identifiable?** | Role C's yes / no / not established in time | C's inputs; Knox et al. if obtained | |
-
-## Stage 3 · How much proxy evidence, and what scope
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 5 | **Proxy tolerance** (T07) | Accept a proxy-based scenario study for a representative store, or not — and what that forbids us to claim | #3, #4 | |
-| 6 | **Use of the derived national band** | Not used / context only / scaling range. [Details](#6--use-of-the-derived-national-band) | #5 | |
-| 7 | **Scope** | A one store · B store cluster · C national · A + C. [Details](#7--scope) | #5, #6 | |
-
-## Stage 4 · Model structure
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 8 | **Bake-off or in-store production** | Bake-off of supplied product / in-store production / both as sensitivity — and whether supplier orders adjust. [Details](#8--bake-off-or-in-store-production) | #2 | |
-| 9 | **Definition of waste** | Whether surplus sent to animal feed counts as waste. WUR excludes it; Albert Heijn's 2023 total apparently includes it. Applies to model output and every comparison | — | |
-| 10 | **Outcome metrics** | Profit identity and emissions identity, written separately, with the no-double-count rules; food losses reported separately from emissions | #8, #9 | |
-| 11 | **Baseline (C0)** | Modeled non-AI comparator — and which markdown policy it uses. [Details](#11--baseline-markdown-policy) | #2, #8 | |
-| 12 | **Markdown treatment** | Calibrated price response, or bounded sensitivity over an assumed response | #4, #5 | |
-| 13 | **Configurations** | Confirm or change C0–C3 in [framework §2](artifacts/proposal/framework-v0.1.md); autonomy and compute kept separate; savings not additive | #11, #12 | |
-| 14 | **Computing boundary** | In or out; if in, training, inference and hosting counted separately; not assumed to be an LLM workload | #10 | |
-
-**Gate: #1–#14 recorded → drafting may start.**
-
-## Stage 5 · Inputs and how we use evidence
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 15 | **Unit convention** | How normalized proxy sales reconcile with euros and kilograms per item, or that they can't | #3 | |
-| 16 | **Role of the WUR 5.2% bread loss rate** | Calibration anchor **or** validation target — not both | #5, #9 | |
-| 17 | **How to cite Albert Heijn's waste totals** | 2024 only with caveat / both years with the discrepancy explained / intensity series only. [Details](#17--citing-albert-heijns-waste-totals) | #9 | |
-| 18 | **Parameter table** | Confirm P01–P32; add P33–P34 if #8 is bake-off; every row classified company / proxy / derived / assumption | #8–#16 | |
-
-## Stage 6 · Standards
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 19 | **Success criteria** | What counts as a meaningful result — including that a clear trade-off counts, and "insufficient evidence for a robust conclusion" counts | #5, #13 | |
-| 20 | **Top five uncertainties** | The parameters that most move the result, ranked; these define the sensitivity analysis | #18 | |
-
-## Stage 7 · Graded proposal elements
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 21 | **Red team** | Three strongest attacks and our response to each. Candidates: proxy inputs for company values; a constructed baseline; unidentified price response; Albert Heijn's unreconciled waste totals | #5–#17 | |
-| 22 | **Where creativity is needed** | Likely: recovering latent demand under stockouts; attributing computing impact to one workflow | #13, #14 | |
-| 23 | **Results skeleton** | The exact tables and figures of the final paper, axes labelled, cells empty | #7, #10, #13 | |
-
-## Stage 8 · Execution
-
-| # | Decision | On the table | Needs | Answer |
-| --- | --- | --- | --- | --- |
-| 24 | **Section ownership** | One author per section with a word budget, one integrator, one reviewer per section. Budget in [proposal-requirements.md](proposal-requirements.md) | — | |
-| 25 | **Evidence to chase before 6 November** | Which open gaps are worth the time, and who. [Details](#25--evidence-to-chase) | #24 | |
-| 26 | **Milestones** | Dated steps toward 19 November, 3 December and 10 December | #13, #23 | |
-| 27 | **Questions for the instructor** | Everything still open after this meeting, to ask in class on 5 November | all | |
-| 28 | **Record** | Write the answers into [decisions.md](decisions.md) from **D21** onward, plus a stage contract for what comes next | all | |
-
----
-
-# Details for the decisions with several options
-
-Options are not ranked; the register does not recommend.
-
-### #6 — Use of the derived national band
-
-**Question.** What do we do with the estimate of roughly **220–290 M kg/year** of bread through Albert Heijn?
-
-| Option | Use | Consequence |
-| --- | --- | --- |
-| (a) Do not use | — | Results stay per-store; no national context |
-| (b) Context only | One sentence of scale in the introduction or discussion | Labelled as derived; never compared with model output |
-| (c) Scaling range | The multiplier for scope C or A + C | All three links shown and carried as a sensitivity range |
-
-**Evidence.** National ~900 M kg inferred from a 2020 news figure; supermarket channel share has three inconsistent measures (66%, 85%, craft <10%); 37–38% is Albert Heijn's **value** share, not its bread volume share. Register §3.2.
-
-**Changes.** What the proposal may say about scale. Option (c) only makes sense if #7 is C or A + C.
-
-### #7 — Scope
-
-**Question.** How much of Albert Heijn's bread operation does the model cover?
-
-| Option | What it is | Requires | Forbids claiming |
+| Proposal part | What we already have | What is still missing | Filled at |
 | --- | --- | --- | --- |
-| A | One representative store, 3–5 bread SKUs | One store-volume assumption | Anything about Albert Heijn as a whole |
-| B | A store cluster, full bakery assortment | Store-level data — **not found**; pastry shelf lives differ | Not supportable on current evidence |
-| C | National, bread only | National bread volume — **only a wide derived band** | A calibrated national result |
-| A + C | One store in detail; national scale reported as a range | A's assumption plus #6 option (c) | A national point estimate |
+| Header: team name, members, emails | Our names | Team name and emails written down; whether our 23 October submission named the same focus | #0 |
+| The idea in one paragraph | A draft focus statement | The final research question | #1, #2 |
+| Background, and why it is doable | Facts about Albert Heijn's AI bakery tools ([data register](artifacts/data-availability.md)) | How much borrowed data we accept; how big the study is; how we quote AH's waste numbers | #5–#7, #17 |
+| Related work | Five relevant studies, mostly seen only as summaries | Which ones to cite | #22a |
+| What data we need and how we get it | A list of every number the model needs (P01–P34); candidate datasets | Which dataset; whether discount effects can be measured; how to turn data into euros and kg | #3, #4, #15, #18 |
+| What analysis we do | A workflow picture; four AI setups (draft) | How the model works: baking, waste, results, the "no AI" case, discounts, computing | #8–#14, #16 |
+| Where creativity is needed | A two-sentence draft | Agreement | #22 |
+| How we know we succeeded, and the expected benefit | — | What counts as a result; the expected benefit; the biggest uncertainties | #19, #20 |
+| Plan with dated milestones | Course deadlines | Our own steps and dates | #26 |
+| What the results will look like | — | Empty tables and charts | #23 |
+| What critics would say (red team) | Three draft criticisms | Agreement | #21 |
 
-**Evidence.** ~1,195 Dutch stores (derived: 1,276 NL + BE minus 81 BE). No published Albert Heijn bread volume; no store-level data. Register §3.1–3.2, rows P29–P31.
+---
 
-**Changes.** #23 results skeleton; rows P29–P31; whether the results may mention national figures at all.
+## Part 2 — Before the meeting
 
-### #8 — Bake-off or in-store production
+| AI work (done) | Human work |
+| --- | --- |
+| Data register: what is known, where it comes from, what is missing | Pick who brings the laptop and fills in this file |
+| Draft workflow picture, four setups, list of numbers | Everyone pulls the latest `main` |
+| Albert Heijn press release read in full; company claims kept separate from proven effects | B and C bring whatever they have — finished or not |
+| Drafts of: the "no AI" case, criticisms, creativity, questions for the teacher — all in [framework v0.1](artifacts/proposal/framework-v0.1.md) | |
 
-**Question.** Is in-store "baking" modeled as finishing par-baked product supplied by an industrial bakery?
+---
 
-| Option | Model | Consequence |
+## Part 3 — In the meeting, step by step
+
+In every row, the humans decide. The AI column lists what is already prepared, and what Claude can do on the spot if it is open during the meeting.
+
+### Step 0 · Quick check
+
+| # | Question | AI | Answer |
+| --- | --- | --- | --- |
+| 0 | Team name and everyone's email. Did our 23 October submission describe the same project? If not, we add one sentence to the proposal. | — | |
+
+### Step 1 · What is the project?
+
+| # | Question | Choices | AI | Answer |
+| --- | --- | --- | --- | --- |
+| 1 | **Our research question, in one sentence** | Start from the focus statement in [proposal-requirements.md](proposal-requirements.md) | Ready: the draft statement. Live: rewrite the wording as we talk | |
+| 2 | **Does the workflow picture look right?** Forecast → bake → discount → what happens to leftovers. We also assume AI changes how stores *react* to demand, not how much people want to buy | Keep / change | Ready: [the picture](artifacts/proposal/framework-v0.1.md) | |
+
+### Step 2 · What data do we actually have?
+
+Owned by one person each. The group asks questions but doesn't outvote them. If the owner isn't ready, write "not decided yet" and keep going.
+
+| # | Question | Owner | AI | Answer |
+| --- | --- | --- | --- | --- |
+| 3 | **Which outside dataset do we use for bread demand, if any?** No public data comes from Albert Heijn itself | B | Ready: the dataset list (register §5). Live: open a small sample of a dataset if B asks | |
+| 4 | **Can we find out how much more bread sells when it's discounted?** | C | Ready: what's known (register §4.2, §6). The key study (Knox et al. 2026) hasn't been read yet | |
+
+### Step 3 · How far can we go with borrowed data?
+
+| # | Question | Choices | AI | Answer |
+| --- | --- | --- | --- | --- |
+| 5 | **Are we OK modeling an "example Albert Heijn store" using other countries' data?** And what does that stop us from claiming? | Yes, with clear labels / No | Ready: list of what's borrowed vs. company data | |
+| 6 | **Do we use our rough estimate of Albert Heijn's national bread sales** (about 220–290 million kg a year, a calculated guess)? | Not at all / one sentence for context / as a range to scale up results | Ready: how the estimate was built ([details](#6--the-rough-national-estimate)) | |
+| 7 | **How big is the study?** | One store / a group of stores / the whole country / one store plus a national range ([details](#7--how-big-is-the-study)) | Ready: what each choice needs and rules out | |
+
+### Step 4 · How the model works
+
+| # | Question | Choices | AI | Answer |
+| --- | --- | --- | --- | --- |
+| 8 | **Do stores bake from scratch, or just finish half-baked bread from a factory?** And if the AI says "bake less", does the factory also make less? ([details](#8--baking-from-scratch-or-finishing)) | Finishing / from scratch / try both | Ready: evidence (probably finishing — not confirmed) | |
+| 9 | **Does bread sent to animal feed count as waste?** WUR says no; AH's 2023 total seems to say yes | Counts / doesn't count | Ready: the numbers on both sides (register §3.3) | |
+| 10 | **What results do we calculate?** Profit, greenhouse-gas emissions, and kg of bread lost — each kept separate so nothing is counted twice | Confirm the list | Live: write the formulas down as we agree them | |
+| 11 | **What does "no AI" look like?** Which old-style discount rule do we use? ([details](#11--the-no-ai-discount-rule)) | Next-morning discount AH really used / a fixed evening discount / both | Ready: draft in [framework §6](artifacts/proposal/framework-v0.1.md) | |
+| 12 | **How do we handle discounts in the model?** | Use a real measured effect (only if #4 found one) / try a range of guesses | — | |
+| 13 | **Are the four setups right?** No AI · AI forecasting only · AI discounting only · both. The savings from "both" are not just the two added together | Keep / change | Ready: [framework §2](artifacts/proposal/framework-v0.1.md) | |
+| 14 | **Do we count the computer electricity the AI uses?** If yes: training, running and hosting counted separately | In / out | Ready: what's known (register §4.5) | |
+
+**Stop here and check: #1–#14 all have an answer (or "not decided yet"). Only then can anyone start writing.**
+
+### Step 5 · The numbers
+
+| # | Question | Choices | AI | Answer |
+| --- | --- | --- | --- | --- |
+| 15 | **How do we turn the dataset's numbers into euros and kg?** Many datasets are rescaled, so the real amounts are hidden | A method / we can't | — | |
+| 16 | **What do we do with the WUR figure (5.2% of bread is wasted)?** | Use it to set up the model / use it to check the model — not both | — | |
+| 17 | **How do we quote Albert Heijn's own waste numbers?** 2023 and 2024 don't add up ([details](#17--quoting-albert-heijns-waste-numbers)) | 2024 only, with a warning / both years, explained / percentages only | Ready: the numbers | |
+| 18 | **Go through the list of numbers (P01–P34).** Mark each one: from AH / borrowed / calculated / guessed | — | Live: update the list as we go | |
+
+### Step 6 · What counts as success
+
+| # | Question | AI | Answer |
+| --- | --- | --- | --- |
+| 19 | **What counts as a good result, and what benefit do we expect?** A clear trade-off counts. So does "the evidence isn't strong enough to say" | — | |
+| 20 | **Which five numbers could change our answer the most?** These are what we test | Live: suggest a shortlist from the list of numbers | |
+
+### Step 7 · Graded written parts
+
+| # | Question | AI | Answer |
+| --- | --- | --- | --- |
+| 21 | **What would critics say, and how do we answer?** | Ready: three criticisms plus one backup ([framework §7](artifacts/proposal/framework-v0.1.md)) | |
+| 22 | **Where do we need new ideas?** | Ready: two sentences ([framework §8](artifacts/proposal/framework-v0.1.md)) | |
+| 22a | **Which related studies do we cite?** | Ready: the list (register §6). Most were seen only as summaries, so we can't make strong claims from them | |
+| 23 | **What will the final results look like?** Sketch the tables and charts, with labels but no numbers | Live: turn the sketch into a clean draft | |
+
+### Step 8 · Who does what, and when
+
+| # | Question | AI | Answer |
+| --- | --- | --- | --- |
+| 24 | **Who writes which section?** One writer each, one person combines, one checker per section ([word budget](proposal-requirements.md)) | — | |
+| 25 | **What do we still look up before 5 November, and who does it?** ([list](#25--what-to-still-look-up)) | Can do: online lookups. Human only: library, emailing Albert Heijn, checking packaging | |
+| 26 | **Our dates toward 19 November, 3 December and 10 December** | — | |
+| 27 | **What do we ask the teacher on 5 November?** | Ready: six draft questions ([framework §9](artifacts/proposal/framework-v0.1.md)) | |
+| 28 | **Write it all down** | Writes the answers into [decisions.md](decisions.md) as D21 onward, after the meeting | |
+
+---
+
+## Part 4 — After the meeting
+
+| Date | Human work | AI work (when asked) |
 | --- | --- | --- |
-| (a) Bake-off of supplied product | Central production upstream; in-store finishing | P16 becomes purchase price plus bake-off energy and labor; P22 splits central from in-store emissions; add P33–P34 |
-| (b) In-store production | All production in the store | Simpler, but the evidence points against it |
-| (c) Both, as a sensitivity | — | Shows how much the answer depends on it |
+| Tue 3 Nov | Each person writes their own sections | Records decisions as D21+; updates the list of numbers and the framework; draws the workflow figure; drafts a first version for a writer to rewrite if they want one |
+| Wed 4 Nov | One person combines; we check each other's sections | Checks that every claim has a source, numbers match the data register, and nothing claims more than the evidence shows; counts words. **This doesn't replace our own checks** |
+| Thu 5 Nov | Fix; ask the teacher in class; **freeze** | Makes the agreed fixes; checks it fits on two pages |
+| Fri 6 Nov | **Submit** | Nothing. Claude does not submit |
 
-**The sub-question that matters most.** If better forecasting avoids a bake-off but supplier orders don't change, the par-baked bread is still produced. Do we assume orders adjust? **This decides how much of any waste reduction counts as an emissions reduction.**
+---
 
-**Evidence.** The S1 executive quote uses *afbakken*; Albert Heijn sells an *afbakbrood* range; industrial bakeries supply supermarkets and are switched on price (NBC 2025); supplier sources are low quality and dated. **Unconfirmed.** Register §3.6, §4.7, §7.6.
+## Background for the harder choices
 
-**Changes.** #10, #14, #18; rows P16, P17, P22; how the environmental result can be interpreted.
+### #6 — The rough national estimate
 
-### #11 — Baseline markdown policy
+**About 220–290 million kg of bread a year** goes through Albert Heijn. It's our own calculation, built from three uncertain steps:
 
-**Question.** Which conventional, non-AI clearance policy does C0 use?
+1. The Dutch eat about 900 million kg of bread a year. This is worked out from a 2020 news report.
+2. Supermarkets sell 66–85% of it. Different sources disagree.
+3. Albert Heijn has a 37–38% share. But that's its share of *money spent* at supermarkets, not of bread.
 
-| Option | Policy | Implication |
+Using it "as a range to scale up" only makes sense if #7 includes the whole country. Register §3.2.
+
+### #7 — How big is the study?
+
+| Choice | What we'd need | What we couldn't say |
 | --- | --- | --- |
-| (a) *Brood van Gisteren* | Leftover bread sold next morning until 11:00 at a discount — a policy Albert Heijn **actually ran** | Documented and defensible. But it is **next-day**, so bread must be saleable on day two, which changes P06 |
-| (b) Generic same-day fixed schedule | A fixed evening discount | Invented, but structurally comparable with the same-day stepped markdowns of C2 and C3 |
-| (c) Both, as baseline variants | C0a and C0b | Honest about baseline sensitivity; one more scenario |
+| One store, 3–5 bread types | A guess at one store's sales | Anything about Albert Heijn as a whole |
+| A group of stores, all bakery products | Store-level data, which we **didn't find** | Not doable with what we have |
+| Whole country, bread only | National sales, which we have **only as a rough range** | An exact national result |
+| One store plus a national range | The one-store guess plus #6 as a range | A single national number |
 
-**The trade-off.** With (a), moving from C0 to C2 changes markdown **timing** (next day → same day) and **depth** together, so the comparison can't separate the two.
+There are about 1,195 Dutch stores. That's also our own calculation. Register §3.1–3.2.
 
-**Evidence.** *Brood van Gisteren* cut bread waste by 1.3 M kg against 2022 (AH 2023 report). Dynamic discounting predates the 2026 bread rollout. Register §3.4–3.5, §7.4.
+### #8 — Baking from scratch, or finishing?
 
-**Changes.** #13; rows P06, P10, P11.
+Albert Heijn probably finishes ("bakes off") half-baked bread made in factories:
 
-### #17 — Citing Albert Heijn's waste totals
+- its own announcement says *afbakken*;
+- it sells a bake-off range;
+- supermarkets switch between bread factories based on price.
 
-**Question.** How do we cite Albert Heijn's own waste figures, given 2023 and 2024 don't reconcile?
+None of this confirms it.
 
-Absolute waste falls **39%** (55 → 33.6 M kg) while intensity improves only **8%** per € sold. Likely cause: 2023 counts 10 M kg of bread sent to animal feed inside the total. **A hypothesis** — no 2024 page defines food waste.
+**The question that matters most:** suppose the AI tells a store to bake less, but the factory keeps making the same amount. Then the bread is still produced, and less waste in the store doesn't mean fewer emissions. Register §3.6.
 
-| Option | What we cite | Risk |
+### #11 — The "no AI" discount rule
+
+| Choice | What it is | The catch |
 | --- | --- | --- |
-| (a) 2024 only, with a definition caveat | 33.6 M kg; 2.24 t per €1 M | Silently drops the inconsistency |
-| (b) Both years, discrepancy explained | 55 and 33.6 M kg | Takes space; makes the uncertainty visible |
-| (c) Intensity series only | −35.4% (2023), −40.5% (2024) per € vs 2016 | Avoids absolute totals; rests on an estimated 2016 baseline |
+| Next-morning discount | Albert Heijn really did this (*Brood van Gisteren*: yesterday's bread, cheaper, until 11:00) | It differs from the AI discount in *when* and *how much* at the same time, so we can't tell which one made the difference. And bread has to last into a second day |
+| Fixed evening discount | A same-day discount at a set hour | We made it up, but it's easy to compare with the AI version |
+| Both | Run two versions of "no AI" | One more scenario to model |
 
-**Also decide.** Whether to describe the 815,000 kg Bak claim as about **2.4%** of 2024's total. That compares bread with all food, under definitions that may differ.
+Register §3.4–3.5.
 
-**Changes.** The background section; #21 red team; whether #16 uses Albert Heijn's figures alongside WUR's. Register §3.3.
+### #17 — Quoting Albert Heijn's waste numbers
 
-### #25 — Evidence to chase
+Albert Heijn reports 55 million kg of food waste in 2023 and 33.6 million kg in 2024. That's a 39% drop. But its waste per euro sold improved only 8% that year, so the two numbers don't fit together.
 
-**Question.** Is any of this worth the time before the 5 November freeze, and who does it?
+The likely reason: 2023 included 10 million kg of bread sent to animal feed, and 2024 may not. **This is our guess, not confirmed.**
 
-| Gap | Would settle | Effort |
+Also decide whether to say Albert Heijn's 815,000 kg bread claim is about 2.4% of its total waste. That compares bread against all food, possibly measured in different ways. Register §3.3.
+
+### #25 — What to still look up
+
+| What | Would help with | Who can do it |
 | --- | --- | --- |
-| Knox et al. full text | #4, #12 | Role C's library request |
-| Albert Heijn's 2024 waste definition | #9, #17 | Ahold Delhaize sustainability statements |
-| Current bake-off supplier and process | #8 | Packaging, or asking Albert Heijn |
-| Netherlands-only store count | #7 | Full Ahold Delhaize Annual Report 2025, opened locally |
-| RIVM bread emission factor | P22 | RIVM database, retried from a browser |
+| The Knox et al. paper, in full | #4, #12 | Human, through the library |
+| How Albert Heijn defined waste in 2024 | #9, #17 | AI online lookup; human if it needs a login |
+| Which factory bakes for Albert Heijn, and how | #8 | Human: product packaging, or asking Albert Heijn |
+| Exact number of Dutch stores | #7 | AI, from the annual report |
+| Dutch bread emission factor (RIVM) | the number list | AI retry; human from a browser if blocked |
 
-The full list is in register §8. **None of these blocks the proposal**: each can be stated as an open item with its consequence.
+None of these blocks the proposal. If we don't find something, the proposal says so and what difference it makes. Full list: register §8.
 
 ---
 
 ## Note on numbering
 
-Version 1.0 of this agenda numbered items differently, and the approved [preparation contract](stages/proposal-prep-contract.yaml) cites that numbering. Its criterion **C4** ("items 8 to 10") means proxy tolerance, markdown treatment and dataset go/no-go — now **#5, #12 and #3**. Its criterion **C3** ("item 13") means the role of the WUR figure — now **#16**. The contract's meaning is unchanged.
+The numbers #1–#28 are the same as in version 2.0 of this file. Other files point to them, so they stay. Two items are new: #0 and #22a.
+
+The approved [preparation contract](stages/proposal-prep-contract.yaml) uses the numbering of version 1.0:
+
+- Its rule **C4** ("items 8 to 10") means #5, #12 and #3 here.
+- Its rule **C3** ("item 13") means #16 here.
+
+The contract's meaning is unchanged.

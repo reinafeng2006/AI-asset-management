@@ -224,7 +224,7 @@ Things only a person can do, so they are listed here rather than done:
 
 A message you can send as is or edit:
 
-> Session today — agenda is in `project/session-agenda.md` on main, pull first. Part 1 is context, Part 2 is 28 decisions in order; we can't draft anything until #1–#14 are recorded. B: please push `data-go-no-go.md` before we start; C: `accounting-inputs.md`, and where is the Knox request? If either isn't ready, we record "not established" and keep going. Who's bringing the laptop to fill in the answers?
+> Session today — agenda is in `project/session-agenda.md` on main, pull first. It lists the gaps the proposal still has, then the decisions in order; we can't draft anything until #1–#14 are recorded. B: please push `data-go-no-go.md` before we start; C: `accounting-inputs.md`, and where is the Knox request? If either isn't ready, we record "not established" and keep going. Who's bringing the laptop to fill in the answers?
 
 ## 11. Still mine, in progress
 
