@@ -32,7 +32,7 @@ The course asks for these parts ([details](proposal-requirements.md)). The last 
 | What the results will look like | — | Empty tables and charts | #23 |
 | What critics would say (red team) | Three draft criticisms | Agreement | #21 |
 
-**Already in the repository, as AI drafts nobody has checked yet:** the [data register](artifacts/data-availability.md) and the [framework draft](artifacts/proposal/framework-v0.1.md) — workflow, four setups, the list of numbers, the press release read in full, and drafts of the "no AI" case, criticisms, creativity and teacher questions. **Not done:** none of our individual preparation tasks — no dataset checked, Knox paper not read, money and emissions numbers not looked up. All of that happens in the meeting.
+**Already in the repository, as AI drafts nobody has checked yet:** the [data register](artifacts/data-availability.md) and the [framework draft](artifacts/proposal/framework-v0.1.md) — workflow, four setups, the list of numbers, the press release read in full, and drafts of the "no AI" case, criticisms, creativity and teacher questions. **Not done:** no dataset checked yet. **Since then:** one teammate added [C's notes](artifacts/proposal/accounting-inputs.md) (Knox paper read, prices, margin, emissions and leftover numbers). It's unchecked, and we go through it at #2a, #4, #16 and #18.
 
 ---
 
@@ -60,13 +60,13 @@ The course asks for these parts ([details](proposal-requirements.md)). The last 
 
 ### Step 2 · Find out what data we actually have
 
-This is work, not just discussion. Start the paper download first, because the AI needs a few minutes to read it.
+This is work, not just discussion. One teammate has already read the Knox paper and written up the findings in [C's notes](artifacts/proposal/accounting-inputs.md). Those notes aren't checked yet, so we go through them together here.
 
 | # | Task or question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
-| 2a | 👤 **Download the Knox et al. paper** from [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139). Free; SSRN blocks bots, so a person clicks Download. Keep it out of the repository | — | Reads it in full while we do #3, then reports what it says about discounts | |
+| 2a | **Check what the Knox paper found** ([C's notes](artifacts/proposal/accounting-inputs.md) §8). Done already: a teammate downloaded and read it. The results:<br>• It tested several discount systems in about 135 stores of one European chain — **no bread or bakery**, and stores weren't randomly picked.<br>• It doesn't measure how much more sells per extra % off.<br>• Discounting **more products** cut waste (−16% in value); just making discounts **shallower** saved money but didn't cut waste.<br>• Making discounts easier to see cut waste −9%.<br>• The average discount before the test was 31.5%. | Agree with the reading / disagree | Opens the paper's key tables if we want to check a number | |
 | 3 | **Which outside dataset do we use for bread demand, if any?** No public data comes from Albert Heijn itself | One of the candidates in register §5 / none | Opens the candidates and shows a small sample of real rows: what's in it, what's missing, and whether it has real amounts or only rescaled ones | |
-| 4 | **Can we find out how much more bread sells when it's discounted?** | Yes, here's the number / no / not clear yet | Reports the Knox paper (#2a) and the other studies in register §6 | |
+| 4 | **Can we find out how much more bread sells when it's discounted?** The notes say **no**: the Knox paper doesn't measure it, and our own data can't either, because discounts come together with older bread and end-of-day timing. So discounts would be tested over a range of guesses. Possible bread lead: Sanders (2024), a U.S. model of artisan bread — not read yet | Yes / no / not clear yet | Can look for the Sanders paper | |
 
 ### Step 3 · How far can we go with borrowed data?
 
@@ -95,9 +95,9 @@ This is work, not just discussion. Start the paper download first, because the A
 | # | Question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
 | 15 | **How do we turn the dataset's numbers into euros and kg?** Many datasets are rescaled, so the real amounts are hidden | A method / we can't | Shows what the dataset from #3 allows | |
-| 16 | **What do we do with the WUR figure (5.2% of bread is wasted)?** | Use it to set up the model / use it to check the model — not both | Opens the WUR report and confirms the figure and its page | |
+| 16 | **What do we do with the WUR figure (5.2% of bread is wasted)?** From [C's notes](artifacts/proposal/accounting-inputs.md) §1:<br>• It's an average over Dutch supermarkets, not Albert Heijn's own rate. It may already include AH's AI, depending on the year it covers (not yet confirmed).<br>• It's 5.2% of bread **bought in** (sold + lost), not of bread sold, so our model must use the same base.<br>• Discounted, donated and stolen bread is taken out before it's counted.<br>• WUR counts bread sent to animal feed as "lost" but not "wasted".<br>• Page numbers still need checking with the PDF open. | Use it to set up the model / use it to check the model — not both | Opens the WUR report to confirm page numbers | |
 | 17 | **How do we quote Albert Heijn's own waste numbers?** 2023 and 2024 don't add up ([details](#17--quoting-albert-heijns-waste-numbers)) | 2024 only, with a warning / both years, explained / percentages only | Shows the numbers | |
-| 18 | **Go through the list of numbers (P01–P34).** Mark each one: from AH / borrowed / calculated / guessed | — | Looks up what's still empty — bread prices and weights on ah.nl, a bread emission factor, a profit margin — and fills the list as we go | |
+| 18 | **Go through the list of numbers (P01–P34).** Mark each one: from AH / borrowed / calculated / guessed. The notes have already filled P10–P24 ([C's notes](artifacts/proposal/accounting-inputs.md) §9). The ones to agree on:<br>• **Prices:** five AH loaves on ah.nl, €0.99–2.69, including 9% VAT. Only one label shows a weight (800 g); the rest are probably ~770–800 g.<br>• **Profit margin:** no real figure found. Guess 20–40% of the price before tax, based on a 2014 Dutch study.<br>• **Emissions:** 1.7 kg CO₂e per kg of bread (WUR, using Dutch RIVM data). But we don't know how far along the chain that number counts. Other studies range from 0.5 to 6.6.<br>• **Where leftovers go:** most goes to animal feed (60–90%), some to biogas (10–40%), very little donated (0–5%).<br>• **Pure guesses still:** disposal cost, staff time, AI system cost, and how many customers just wait for the discount. | — | Fills the list as we go; can look up the RIVM bread number and the loaf weights | |
 
 ### Step 6 · What counts as success
 
@@ -196,11 +196,11 @@ Also decide whether to say Albert Heijn's 815,000 kg bread claim is about 2.4% o
 
 | What | Would help with | Who |
 | --- | --- | --- |
-| The Knox et al. paper, in full, if not done at #2a | #4, #12 | 👤 Download from SSRN (two minutes); AI reads it |
+| Sanders (2024), U.S. artisan-bread pricing model | #4, #12 | AI looks for a free copy; otherwise skip |
+| Exact RIVM bread emission factor and which part of the chain it covers | #18 | AI; a human opens it in a browser only if the site blocks bots |
 | How Albert Heijn defined waste in 2024 | #9, #17 | AI |
 | Which factory bakes for Albert Heijn, and how | #8 | AI, from ah.nl product pages and trade news. If nothing is published, it stays an assumption |
 | Exact number of Dutch stores | #7 | AI, from the annual report |
-| Dutch bread emission factor (RIVM) | the number list | AI; a human opens it in a browser only if the site blocks bots |
 
 None of these blocks the proposal. If we don't find something, the proposal says so and what difference it makes. Full list: register §8.
 
