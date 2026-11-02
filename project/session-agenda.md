@@ -32,7 +32,7 @@ The course asks for these parts ([details](proposal-requirements.md)). The last 
 | What the results will look like | — | Empty tables and charts | #23 |
 | What critics would say (red team) | Three draft criticisms | Agreement | #21 |
 
-**Already in the repository:** the [data register](artifacts/data-availability.md) and the [framework draft](artifacts/proposal/framework-v0.1.md) — workflow, four setups, the list of numbers, the press release read in full, and drafts of the "no AI" case, criticisms, creativity and teacher questions. **Not done:** checking a dataset, reading the Knox paper, looking up money and emissions numbers. Those happen in the meeting.
+**Already in the repository, as AI drafts nobody has checked yet:** the [data register](artifacts/data-availability.md) and the [framework draft](artifacts/proposal/framework-v0.1.md) — workflow, four setups, the list of numbers, the press release read in full, and drafts of the "no AI" case, criticisms, creativity and teacher questions. **Not done:** none of our individual preparation tasks — no dataset checked, Knox paper not read, money and emissions numbers not looked up. All of that happens in the meeting.
 
 ---
 
