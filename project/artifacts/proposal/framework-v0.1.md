@@ -166,13 +166,73 @@ No store-level volumes, no SKU-level demand, no forecast accuracy figures, no un
 - **C:** P10–P24, plus a yes or no on P12.
 - **Both:** tell me which rows you think are wrong, missing or not worth their cost. The table is a draft.
 
-## 6. Still mine, in progress
+## 6. Baseline statement (step 6)
+
+Draft for agenda #11. It fixes what C0 *is*; it does not choose its markdown policy, which stays open between the bracketed variants.
+
+> The non-AI comparator, C0, is a **modeled counterfactual**, not observed practice. Albert Heijn deployed AI forecasting and within-day baking (Bak) in all stores in summer 2025 and AI markdowns for bread from 4 May 2026, so earlier periods were genuinely pre-AI. But no store-level data describing them is public, so C0 has to be constructed. C0 consists of a conventional statistical forecast — a seasonal-naive or exponential-smoothing forecast by SKU and daypart, with a fixed morning bake and no AI-driven re-bake — combined with **[(a) *Brood van Gisteren*, the next-morning discount Albert Heijn actually ran | (b) a fixed same-day evening discount | (c) both, as C0a and C0b]**. Every result is reported as a difference from C0 under stated assumptions, and C0's own parameters enter the sensitivity analysis.
+
+What each variant costs:
+
+- **(a)** Documented company practice, but it changes timing and depth at once relative to C2/C3, and it needs a day-two shelf life in P06.
+- **(b)** Comparable in structure with C2/C3, but invented.
+- **(c)** Honest about how much depends on the choice, at the cost of one more scenario.
+
+Two choices in the draft are mine and open to challenge at #11:
+
+- "Seasonal-naive or exponential smoothing" — B's dataset baseline should replace this if it differs.
+- "No AI-driven re-bake" — whether C0 has *any* within-day re-bake, such as a manual midday check, is an assumption.
+
+## 7. Red team (step 7)
+
+Draft for agenda #21. These are the real weaknesses, strongest first, not comfortable ones.
+
+| # | Attack | Our response | What the response does not fix |
+| --- | --- | --- | --- |
+| R1 | **Your inputs are not Albert Heijn's.** Demand comes from Chinese or Austrian retail data; prices, margins and emission factors from proxies. The result describes a hypothetical store, not Albert Heijn. | Correct, and stated up front: this is a scenario study grounded in Albert Heijn's disclosed workflow, not an estimate of Albert Heijn's outcomes. Every parameter is classed company / proxy / derived / assumption. Conclusions are tested across more than one proxy (register §7.7) and reported as relative changes, or conditional on an assumed scale (§7.1). | Absolute euros and kilograms for Albert Heijn. We do not claim them. |
+| R2 | **Your baseline is invented.** C0 is built by you, so any "AI saving" is partly a choice of how weak to make C0. | C0 is pinned to evidence where it exists: a documented conventional markdown policy (*Brood van Gisteren*) and a standard statistical forecaster rather than a strawman. Its parameters are varied in the sensitivity analysis. | No observed pre-AI data. If C0 is too weak or too strong, the level of every saving moves, though rankings may hold. |
+| R3 | **Markdown price response is not identified.** Without it, C2 and C3 are just assumptions run through a model. | Agreed, unless Knox et al. supplies an estimate. Markdown is then treated as bounded sensitivity over a stated response range, and C2/C3 results are reported as conditional ranges, not point savings. Correlation in proxy data is not presented as identification. | We cannot say how much of Albert Heijn's markdown benefit is real. |
+| R4 *(reserve)* | **Your environmental result double-counts or overstates.** If bread is bake-off of supplied product and supplier orders don't change, avoiding a bake-off doesn't avoid production emissions. Albert Heijn's own waste totals change definition between 2023 and 2024. | The emissions identity separates upstream production from in-store bake-off and makes "do orders adjust?" an explicit assumption (agenda #8). Waste definition fixed once (#9); Albert Heijn totals cited with the discrepancy shown (#17). | The size of the upstream effect rests on an assumption about supplier ordering. |
+
+R4 is a reserve because its force depends on decisions #8, #9 and #17. If the group chooses in-store production, it weakens; if bake-off without order adjustment, it may displace R2.
+
+## 8. Where creativity is needed (step 7)
+
+Draft for agenda #22:
+
+> The first novel element is recovering latent bread demand from sales that stockouts censor — essential because the AI configurations differ precisely in how often they run out — and doing it on proxy data whose absolute scale is unknown. The second is attributing computing energy to a single retail workflow, separating training, inference and hosting for a forecasting model that is not an LLM workload, and setting that bounded cost against the food-loss emissions it is meant to avoid.
+
+## 9. Questions for the instructor (step 8)
+
+Draft for 5 November, to be pruned at agenda #27 to whatever the session leaves open. Ordered by how much the answer would change the proposal.
+
+1. **Proxy tolerance.** Is a scenario study of a *representative* Albert Heijn store — workflow from company disclosures, demand and costs from non-Dutch proxy data — an acceptable project, provided every input is labelled by evidence class?
+2. **A null-ish result.** If markdown price response can't be identified, is "a bounded range, plus a statement of what evidence would narrow it" an acceptable finding for that arm?
+3. **Computing depth.** Is a literature-bounded estimate of compute energy enough, or should we train and meter a comparable model on the proxy data to produce a measured bound?
+4. **Scale claims.** May we report national context as an order-of-magnitude range, explicitly derived from three uncertain links, or should we stay at store level?
+5. **Focus change.** *Only if the 23 October submission named a different focus:* is one sentence in the proposal enough to flag the change to Albert Heijn's bakery workflow?
+6. **Proposal format.** Do references count toward the two pages, and is one compact table plus one small figure within expectations?
+
+## 10. Session preparation (step 9)
+
+Things only a person can do, so they are listed here rather than done:
+
+- [ ] Confirm who brings the laptop that holds [the agenda](../../session-agenda.md) and fills in the Answer column.
+- [ ] Remind B and C: their files `data-go-no-go.md` and `accounting-inputs.md` are **not in the repository yet** as of 2026-11-02. If they are not there at the start, #3 and #4 are recorded as "not established" and the meeting continues.
+- [ ] Remind C: is the Knox et al. library request in flight? It is the one lookup that could change #4 and #12.
+- [ ] Everyone pulls `main` (at `31271a3` or later) before the session.
+
+A message you can send as is or edit:
+
+> Session today — agenda is in `project/session-agenda.md` on main, pull first. Part 1 is context, Part 2 is 28 decisions in order; we can't draft anything until #1–#14 are recorded. B: please push `data-go-no-go.md` before we start; C: `accounting-inputs.md`, and where is the Knox request? If either isn't ready, we record "not established" and keep going. Who's bringing the laptop to fill in the answers?
+
+## 11. Still mine, in progress
 
 | Step | Status |
 | --- | --- |
 | 4 · S1 claims table | **Done** — section 4 |
-| 5 · Scope options | **Evidence gathered** — options A, B, C and A + C are in [session-agenda.md](../../session-agenda.md) #7; evidence in the [data availability register](../data-availability.md). Not chosen |
-| 6 · Baseline statement | Sketched in section 2 and sharpened by S1 dates; needs writing out |
-| 7 · Red team and creativity answer | Not started |
-| 8 · Questions for the instructor | Not started |
-| 9 · Session preparation | Not started |
+| 5 · Scope options | **Done** — options in [session-agenda.md](../../session-agenda.md) #7; evidence in the [data availability register](../data-availability.md). Not chosen |
+| 6 · Baseline statement | **Drafted** — section 6; markdown policy left open for #11 |
+| 7 · Red team and creativity answer | **Drafted** — sections 7 and 8, for #21 and #22 |
+| 8 · Questions for the instructor | **Drafted** — section 9, pruned at #27 |
+| 9 · Session preparation | **Checklist ready** — section 10; the three human actions are yours |
