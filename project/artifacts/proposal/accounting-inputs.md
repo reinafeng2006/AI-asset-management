@@ -302,12 +302,14 @@ shortfall_t = max(0, demand_t − bake_t)          units customers wanted but co
 | Lost margin, € | shortfall × (price − unit cost) | P15, P16 | Company; assumption |
 | Food emissions, kgCO₂e | waste kg × 1.7 | P22, boundary to confirm | Proxy |
 | Compute emissions, kgCO₂e | measured kWh × Dutch grid factor | P25–P26 measured; P28 | Measured; proxy |
+| Food water, L | waste kg × bread water factor | RIVM water indicator; Poore & Nemecek cross-check. **Not yet read** | Proxy |
+| Compute water, L | measured kWh × (on-site WUE + water per kWh generated) | Published WUE and generation water-intensity ranges. **Not yet read** | Proxy |
 
 **Rules that still apply:**
 
 - Lost sales appear once, as lost margin. No separate penalty is added.
 - A loaf that is never baked shows up as lower waste cost. It is not also counted as "avoided write-off".
-- Food emissions and compute emissions are reported side by side, **not netted into one score**.
+- Food and compute impacts are reported side by side on **two indicators, carbon and water**, with matched boundaries (bread: farm to shelf; compute: electricity + overhead + hardware share), and **not netted into one score**. Land, fertilizer runoff and e-waste are one-sided, so they are described, not scored.
 - Food emissions for avoided waste count as avoided production **only if supplier orders adjust** (#8). We report both readings.
 - The WUR 5.2% rate is used as a **validation check** on the baseline method, not to calibrate it.
 

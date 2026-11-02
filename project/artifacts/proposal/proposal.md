@@ -24,6 +24,7 @@ The claim behind tools like Bak is simple: a better forecast means less waste. W
 | Prices and loaf weight | ah.nl, five bread SKUs (€0.99–2.69, about 800 g) | Recorded 2 Nov 2026 |
 | Bread emission factor | 1.7 kgCO₂e/kg (WUR, using RIVM factors); range 0.5–6.6 from EU bread LCAs | Boundary to confirm with RIVM |
 | Grid factor | Dutch grid electricity, CO₂ emissiefactoren list | To verify |
+| Water factors | Bread: RIVM water-use indicator (Poore & Nemecek as cross-check). Computing: published data center water-use effectiveness (L/kWh, on-site cooling) plus water used by power generation | Sources identified; values to verify |
 
 No source gives Dutch supermarket bread demand. We therefore report results as **relative changes** (for example, % waste per % of forecast error) and convert to Albert Heijn's prices and units only as an illustration.
 
@@ -33,7 +34,7 @@ No source gives Dutch supermarket bread demand. We therefore report results as *
 2. **Bake rule and waste.** Each day the store bakes the forecast plus a safety buffer *b*. Waste = baked − demand when positive; shortfall = demand − baked when positive. Days with a stockout are treated as censored demand rather than true demand.
 3. **The relationship.** We plot forecast error against waste rate and stockout rate across stores and methods. We then vary *b* to trace each method's waste–availability frontier, so methods are compared **at the same availability**.
 4. **Computing cost.** We meter the energy used to train and run each method (CodeCarbon or GPU power readings) and convert it with the grid factor.
-5. **Accounting.** Waste becomes kg, € and kgCO₂e using the inputs above. Food emissions and computing emissions are reported **side by side, not netted**. Waste avoided counts as avoided production only if supplier orders adjust, so we report both cases.
+5. **Accounting.** Waste becomes kg, €, kgCO₂e and litres of water using the inputs above. We compare the environmental cost of wasted bread with that of the computing on two indicators, **carbon and water**, using matched boundaries: bread from farm to store shelf, computing including electricity, data center overhead and a share of hardware manufacturing. The two sides are reported **side by side, not netted**. Land use, fertilizer runoff and e-waste fall on only one side, so we describe them rather than score them. Waste avoided counts as avoided production only if supplier orders adjust, so we report both cases.
 
 ## 4. Where creativity is needed
 
@@ -41,7 +42,7 @@ Two problems have no standard answer. First, recovering real demand from sales t
 
 ## 5. Success criteria and expected benefit
 
-The project succeeds if we produce: (1) a measured curve linking forecast error to waste and stockouts, with the spread across stores shown; (2) waste reduction per method at equal availability; and (3) the ratio of computing emissions to food emissions avoided. A small or flat effect counts as a result: it would mean the 815,000 kg claim depends on something other than accuracy. The benefit is a transparent, reproducible estimate of what AI forecasting can and cannot do for bakery waste.
+The project succeeds if we produce: (1) a measured curve linking forecast error to waste and stockouts, with the spread across stores shown; (2) waste reduction per method at equal availability; and (3) the ratio of computing impact to food impact avoided, for carbon and for water, overall and for each step up in method complexity. A small or flat effect counts as a result: it would mean the 815,000 kg claim depends on something other than accuracy. The benefit is a transparent, reproducible estimate of what AI forecasting can and cannot do for bakery waste.
 
 ## 6. Milestones
 
@@ -58,7 +59,7 @@ The project succeeds if we produce: (1) a measured curve linking forecast error 
 
 - **Figure 1:** forecast error (WAPE) vs waste rate, one point per store × method.
 - **Figure 2:** waste–stockout frontier for each method as the buffer varies.
-- **Table 1:** for each method: WAPE, bias, waste %, stockout %, waste kg/€/kgCO₂e per store-year, computing kWh and kgCO₂e.
+- **Table 1:** for each method: WAPE, bias, waste %, stockout %, waste kg/€/kgCO₂e/L water per store-year; computing kWh, kgCO₂e and L water.
 - **Conclusion we can draw:** how much waste a given accuracy gain avoids, and whether the computing cost matters. **Conclusion we cannot draw:** Albert Heijn's actual savings.
 
 ## 8. Risks and red team
