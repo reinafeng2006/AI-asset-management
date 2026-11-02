@@ -20,7 +20,7 @@ Access note: sources were read on 2026-11-02 through a web reader. Pages it coul
 | Surplus destinations (step 6) | Range proposed, §5 |
 | SKU prices (step 7) | Five SKUs recorded, §6. Shelf prices, not costs |
 | Margin (step 8) | No documented bread gross margin found. Range 20–40% of ex-VAT price, **assumption** bounded by LEI 2014, §7 |
-| Markdown verdict (step 9) | **No.** Knox et al. read: no bread, not randomized, no price-response estimate. Markdown goes to bounded sensitivity, §8 |
+| Markdown verdict (step 9) | **No.** Knox et al. read: no price-response estimate, no bread, not fully randomized. Markdown goes to bounded sensitivity, §8 |
 | Parameter cells (step 10) | P10–P24 filled, §9 |
 | Top five uncertainties | §10 |
 
@@ -199,7 +199,7 @@ Illustration only: for SKU #1 (€0.91 ex-VAT), unit cost would be €0.55–0.7
 
 **No.**
 
-Knox, Cruijssen, van Lin & Wagenaar, *Navigating the Waste–Markdown Tradeoff: A Field Experiment Comparing Price and Information Interventions* (SSRN 7048139), was obtained and read on 2026-11-02. It estimates the effects of whole interventions (three vendor dynamic-pricing systems and a centralized discount bin) with a difference-in-differences design. It does not estimate how sales respond to discount depth, it covers seven fresh departments with **no bakery or bread** (cheese, dairy, deli meats, fish, meat, produce, prepared meals; §3.2), and store assignment was **not randomized** (§4.1). So the paper gives us no identified price response for bread, and observational price–sales data can't supply one either, because discount depth moves together with freshness, inventory and time of day. P12 stays an assumption, and markdown is treated as **bounded sensitivity analysis**; C2 and C3 are reported as conditional ranges.
+Knox, Cruijssen, van Lin & Wagenaar, *Navigating the Waste–Markdown Tradeoff: A Field Experiment Comparing Price and Information Interventions* (SSRN 7048139), was obtained and read on 2026-11-02. It estimates the effects of whole interventions (three vendor dynamic-pricing systems and a centralized discount bin) with a difference-in-differences design. It does not estimate how sales respond to discount depth, it covers seven fresh departments with **no bakery or bread** (cheese, dairy, deli meats, fish, meat, produce, prepared meals; §3.2), and store assignment was **not fully randomized** (§4.1: "the assignment was not fully randomized"; identification rests on parallel trends). So the paper gives us no identified price response for bread, and observational price–sales data can't supply one either, because discount depth moves together with freshness, inventory and time of day. P12 stays an assumption, and markdown is treated as **bounded sensitivity analysis**; C2 and C3 are reported as conditional ranges.
 
 Filed / obtained: 2026-11-02, ~15:05 CT, full text downloaded from SSRN by Steven.
 
@@ -236,7 +236,7 @@ Classes follow agenda #18: company / proxy / derived / assumption.
 | --- | --- | --- | --- | --- | --- |
 | P10 | Markdown trigger | S1 (bread 2026: stepped during the day); S7 (*Brood van Gisteren*: next morning until 11:00); S18 (2019 pilot: by time to discard) | Company | Mechanisms only; exact step times are an assumption | C |
 | P11 | Markdown depth | S1: up to 70%, stepped. S18: 10–60% in 2019 pilot (poultry, fish). S5: 31.5% average pre-treatment depth, fresh departments, other European chain | Company; proxy | Ceiling and structure, **not** a typical AH bread depth. Test e.g. 20/35/50/70% steps | C |
-| P12 | Price response | None identified. S5 read: intervention-level DiD effects, no bread, not randomized; Sanders 2024 (bread, U.S., structural) not yet read | Assumption | Bounded sensitivity only. S5's −16% waste (System A) is a plausibility bound for the arm, not an elasticity | C |
+| P12 | Price response | None identified. S5 read: intervention-level DiD effects, no bread, not fully randomized; Sanders 2024 (bread, U.S., structural) not yet read | Assumption | Bounded sensitivity only. S5's −16% waste (System A) is a plausibility bound for the arm, not an elasticity | C |
 | P13 | Substitution | None | Assumption | Range 0–50% of markdown sales displacing full-price sales | C |
 | P14 | Strategic waiting | None | Assumption | Range 0–20% of customers delaying; interacts with P13 | C |
 
