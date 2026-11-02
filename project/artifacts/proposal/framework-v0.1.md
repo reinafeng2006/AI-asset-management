@@ -212,20 +212,17 @@ Draft for 5 November, to be pruned at agenda #27 to whatever the session leaves 
 4. **Scale claims.** May we report national context as an order-of-magnitude range, explicitly derived from three uncertain links, or should we stay at store level?
 5. **Focus change.** *Only if the 23 October submission named a different focus:* is one sentence in the proposal enough to flag the change to Albert Heijn's bakery workflow?
 6. **Proposal format.** Do references count toward the two pages, and is one compact table plus one small figure within expectations?
-7. **Using AI tools.** The guidelines say nothing about it. Is it fine for an AI assistant to do lookups and first drafts, if we decide, edit and take responsibility for the text — and should we disclose it?
 
 ## 10. Session preparation (step 9)
 
-Things only a person can do, so they are listed here rather than done:
+The meeting works through everything together, and assumes no preparation is done. See [the agenda](../../session-agenda.md). Before it starts:
 
-- [ ] Confirm who brings the laptop that holds [the agenda](../../session-agenda.md) and fills in the Answer column.
-- [ ] Remind B and C: their files `data-go-no-go.md` and `accounting-inputs.md` are **not in the repository yet** as of 2026-11-02. If they are not there at the start, #3 and #4 are recorded as "not established" and the meeting continues.
-- [ ] Someone downloads the Knox et al. PDF from [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139) — free, two minutes, no library. It is the one source that could change #4 and #12, and the AI can read it as soon as it is in the folder.
-- [ ] Everyone pulls `main` (at `31271a3` or later) before the session.
+- [ ] One person brings the laptop with Claude open and the agenda.
+- [ ] Everyone pulls the latest `main`.
 
 A message you can send as is or edit:
 
-> Session today — agenda is in `project/session-agenda.md` on main, pull first. It lists the gaps the proposal still has, then the decisions in order; we can't draft anything until #1–#14 are recorded. B: please push `data-go-no-go.md` before we start; C: `accounting-inputs.md`, and can someone grab the Knox PDF from SSRN (free)? If either isn't ready, we record "not established" and keep going. Who's bringing the laptop to fill in the answers?
+> Meeting today — the plan is in `project/session-agenda.md` on main, pull first. We go through it together in order; nothing needs to be prepared. Who's bringing the laptop?
 
 ## 11. Still mine, in progress
 
@@ -236,4 +233,4 @@ A message you can send as is or edit:
 | 6 · Baseline statement | **Drafted** — section 6; markdown policy left open for #11 |
 | 7 · Red team and creativity answer | **Drafted** — sections 7 and 8, for #21 and #22 |
 | 8 · Questions for the instructor | **Drafted** — section 9, pruned at #27 |
-| 9 · Session preparation | **Checklist ready** — section 10; the three human actions are yours |
+| 9 · Session preparation | **Ready** — section 10 |

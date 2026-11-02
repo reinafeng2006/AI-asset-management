@@ -1,34 +1,30 @@
 # Group meeting plan
 
-Version 3.0 · 2026-11-02 · for the meeting before the 6 November proposal. **This file is also the meeting record**: fill in the Answer column as you go.
+Version 4.0 · 2026-11-02 · for the meeting before the 6 November proposal. **This file is also the meeting record**: fill in the Answer column as you go.
 
-How to read it:
+How it works:
 
-- **AI** = Claude. It does all the legwork: looks things up, reads sources, prepares the choices, writes first drafts, writes down what we decide, and checks the text.
-- **Human** = the three of us. We do only what the AI can't or shouldn't:
-  - **decide** — every choice in this file;
-  - **get past things that block bots**, such as downloading a free paper from SSRN;
-  - **ask the teacher**;
-  - **edit and stand behind the final text** — it's our graded work;
-  - **submit**.
-- We can't contact Albert Heijn, and we don't need the library. Anything not published online stays an assumption, and the proposal says so.
-- Steps are in time order. Each decision only needs the ones above it.
-- Choices are listed in no particular order. Nothing here is a recommendation.
+- **We work through everything together, in order.** No one owns a step, and we don't assume anyone has done any preparation.
+- **AI** = Claude, open during the meeting. It does the legwork: looks things up, reads sources, opens data, lays out the choices, writes down answers and drafts text.
+- **We** decide every question. Only a few steps need a person's hands; those are marked **👤**.
+- Each step only needs the steps above it.
+- Choices are listed in no particular order.
 - **"Not decided yet" is an allowed answer.** It's better than making something up.
+- We can't contact Albert Heijn. Anything not published online stays an assumption, and the proposal says so.
 
 ---
 
 ## Part 1 — What the proposal needs, and what is still missing
 
-The course asks for these parts ([details](proposal-requirements.md)). The last column says which meeting step fills the gap.
+The course asks for these parts ([details](proposal-requirements.md)). The last column says which step fills the gap.
 
 | Proposal part | What we already have | What is still missing | Filled at |
 | --- | --- | --- | --- |
-| Header: team name, members, emails | Our names | Team name and emails written down; whether our 23 October submission named the same focus | #0 |
+| Header: team name, members, emails | Our names | Team name and emails; whether our 23 October submission named the same focus | #0 |
 | The idea in one paragraph | A draft focus statement | The final research question | #1, #2 |
 | Background, and why it is doable | Facts about Albert Heijn's AI bakery tools ([data register](artifacts/data-availability.md)) | How much borrowed data we accept; how big the study is; how we quote AH's waste numbers | #5–#7, #17 |
 | Related work | Five relevant studies, mostly seen only as summaries | Which ones to cite | #22a |
-| What data we need and how we get it | A list of every number the model needs (P01–P34); candidate datasets | Which dataset; whether discount effects can be measured; how to turn data into euros and kg | #3, #4, #15, #18 |
+| What data we need and how we get it | A list of every number the model needs (P01–P34); candidate datasets | Which dataset; whether discount effects can be measured; the money and emissions numbers; how to turn data into euros and kg | #3, #4, #15, #18 |
 | What analysis we do | A workflow picture; four AI setups (draft) | How the model works: baking, waste, results, the "no AI" case, discounts, computing | #8–#14, #16 |
 | Where creativity is needed | A two-sentence draft | Agreement | #22 |
 | How we know we succeeded, and the expected benefit | — | What counts as a result; the expected benefit; the biggest uncertainties | #19, #20 |
@@ -36,22 +32,18 @@ The course asks for these parts ([details](proposal-requirements.md)). The last 
 | What the results will look like | — | Empty tables and charts | #23 |
 | What critics would say (red team) | Three draft criticisms | Agreement | #21 |
 
+**Already in the repository:** the [data register](artifacts/data-availability.md) and the [framework draft](artifacts/proposal/framework-v0.1.md) — workflow, four setups, the list of numbers, the press release read in full, and drafts of the "no AI" case, criticisms, creativity and teacher questions. **Not done:** checking a dataset, reading the Knox paper, looking up money and emissions numbers. Those happen in the meeting.
+
 ---
 
-## Part 2 — Before the meeting
+## Part 2 — Before we start
 
-| AI work (done) | Human work (small) |
-| --- | --- |
-| Data register: what is known, where it comes from, what is missing | **Download the Knox et al. paper** from [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139). It's free and takes two minutes, but SSRN blocks bots. Then tell the AI where the file is — it reads it and reports before the meeting. This is the one source that could settle #4 and #12 |
-| Draft workflow picture, four setups, list of numbers | Pick who brings the laptop and fills in this file |
-| Albert Heijn press release read in full; company claims kept separate from proven effects | Everyone pulls the latest `main` |
-| Drafts of: the "no AI" case, criticisms, creativity, questions for the teacher — all in [framework v0.1](artifacts/proposal/framework-v0.1.md) | |
+- 👤 One person brings the laptop with Claude open and this file.
+- 👤 Everyone pulls the latest `main`.
 
 ---
 
 ## Part 3 — In the meeting, step by step
-
-In every row, the humans decide. The AI column lists what is already prepared, and what Claude can do on the spot if it is open during the meeting.
 
 ### Step 0 · Quick check
 
@@ -63,88 +55,87 @@ In every row, the humans decide. The AI column lists what is already prepared, a
 
 | # | Question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
-| 1 | **Our research question, in one sentence** | Start from the focus statement in [proposal-requirements.md](proposal-requirements.md) | Ready: the draft statement. Live: rewrite the wording as we talk | |
-| 2 | **Does the workflow picture look right?** Forecast → bake → discount → what happens to leftovers. We also assume AI changes how stores *react* to demand, not how much people want to buy | Keep / change | Ready: [the picture](artifacts/proposal/framework-v0.1.md) | |
+| 1 | **Our research question, in one sentence** | Start from the focus statement in [proposal-requirements.md](proposal-requirements.md) | Shows the draft; rewrites the wording as we talk | |
+| 2 | **Does the workflow picture look right?** Forecast → bake → discount → what happens to leftovers. We also assume AI changes how stores *react* to demand, not how much people want to buy | Keep / change | Shows [the picture](artifacts/proposal/framework-v0.1.md) | |
 
-### Step 2 · What data do we actually have?
+### Step 2 · Find out what data we actually have
 
-Owned by one person each. The group asks questions but doesn't outvote them. If the owner isn't ready, write "not decided yet" and keep going.
+This is work, not just discussion. Start the paper download first, because the AI needs a few minutes to read it.
 
-| # | Question | Owner | AI | Answer |
+| # | Task or question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
-| 3 | **Which outside dataset do we use for bread demand, if any?** No public data comes from Albert Heijn itself | B | Ready: the dataset list (register §5). Live: open a small sample of a dataset if B asks | |
-| 4 | **Can we find out how much more bread sells when it's discounted?** | C | Ready: what's known (register §4.2, §6). Knox et al. is so far seen only as an abstract summary; if someone downloads it first, the AI's reading is ready here | |
+| 2a | 👤 **Download the Knox et al. paper** from [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139). Free; SSRN blocks bots, so a person clicks Download. Keep it out of the repository | — | Reads it in full while we do #3, then reports what it says about discounts | |
+| 3 | **Which outside dataset do we use for bread demand, if any?** No public data comes from Albert Heijn itself | One of the candidates in register §5 / none | Opens the candidates and shows a small sample of real rows: what's in it, what's missing, and whether it has real amounts or only rescaled ones | |
+| 4 | **Can we find out how much more bread sells when it's discounted?** | Yes, here's the number / no / not clear yet | Reports the Knox paper (#2a) and the other studies in register §6 | |
 
 ### Step 3 · How far can we go with borrowed data?
 
 | # | Question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
-| 5 | **Are we OK modeling an "example Albert Heijn store" using other countries' data?** And what does that stop us from claiming? | Yes, with clear labels / No | Ready: list of what's borrowed vs. company data | |
-| 6 | **Do we use our rough estimate of Albert Heijn's national bread sales** (about 220–290 million kg a year, a calculated guess)? | Not at all / one sentence for context / as a range to scale up results | Ready: how the estimate was built ([details](#6--the-rough-national-estimate)) | |
-| 7 | **How big is the study?** | One store / a group of stores / the whole country / one store plus a national range ([details](#7--how-big-is-the-study)) | Ready: what each choice needs and rules out | |
+| 5 | **Are we OK modeling an "example Albert Heijn store" using other countries' data?** And what does that stop us from claiming? | Yes, with clear labels / No | Lists what's borrowed and what's company data | |
+| 6 | **Do we use our rough estimate of Albert Heijn's national bread sales** (about 220–290 million kg a year, a calculated guess)? | Not at all / one sentence for context / as a range to scale up results | Explains how the estimate was built ([details](#6--the-rough-national-estimate)) | |
+| 7 | **How big is the study?** | One store / a group of stores / the whole country / one store plus a national range ([details](#7--how-big-is-the-study)) | Shows what each choice needs and rules out; can look up the exact Dutch store count | |
 
 ### Step 4 · How the model works
 
 | # | Question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
-| 8 | **Do stores bake from scratch, or just finish half-baked bread from a factory?** And if the AI says "bake less", does the factory also make less? ([details](#8--baking-from-scratch-or-finishing)) | Finishing / from scratch / try both | Ready: evidence (probably finishing — not confirmed) | |
-| 9 | **Does bread sent to animal feed count as waste?** WUR says no; AH's 2023 total seems to say yes | Counts / doesn't count | Ready: the numbers on both sides (register §3.3) | |
-| 10 | **What results do we calculate?** Profit, greenhouse-gas emissions, and kg of bread lost — each kept separate so nothing is counted twice | Confirm the list | Live: write the formulas down as we agree them | |
-| 11 | **What does "no AI" look like?** Which old-style discount rule do we use? ([details](#11--the-no-ai-discount-rule)) | Next-morning discount AH really used / a fixed evening discount / both | Ready: draft in [framework §6](artifacts/proposal/framework-v0.1.md) | |
+| 8 | **Do stores bake from scratch, or just finish half-baked bread from a factory?** And if the AI says "bake less", does the factory also make less? ([details](#8--baking-from-scratch-or-finishing)) | Finishing / from scratch / try both | Shows the evidence (probably finishing — not confirmed); can search ah.nl product pages and trade news | |
+| 9 | **Does bread sent to animal feed count as waste?** WUR says no; AH's 2023 total seems to say yes | Counts / doesn't count | Shows both sides (register §3.3); can look for AH's 2024 definition | |
+| 10 | **What results do we calculate?** Profit, greenhouse-gas emissions, and kg of bread lost — each kept separate so nothing is counted twice | Confirm the list | Writes the formulas down as we agree them | |
+| 11 | **What does "no AI" look like?** Which old-style discount rule do we use? ([details](#11--the-no-ai-discount-rule)) | Next-morning discount AH really used / a fixed evening discount / both | Shows the draft in [framework §6](artifacts/proposal/framework-v0.1.md) | |
 | 12 | **How do we handle discounts in the model?** | Use a real measured effect (only if #4 found one) / try a range of guesses | — | |
-| 13 | **Are the four setups right?** No AI · AI forecasting only · AI discounting only · both. The savings from "both" are not just the two added together | Keep / change | Ready: [framework §2](artifacts/proposal/framework-v0.1.md) | |
-| 14 | **Do we count the computer electricity the AI uses?** If yes: training, running and hosting counted separately | In / out | Ready: what's known (register §4.5) | |
+| 13 | **Are the four setups right?** No AI · AI forecasting only · AI discounting only · both. The savings from "both" are not just the two added together | Keep / change | Shows [framework §2](artifacts/proposal/framework-v0.1.md) | |
+| 14 | **Do we count the computer electricity the AI uses?** If yes: training, running and hosting counted separately | In / out | Shows what's known (register §4.5) | |
 
-**Stop here and check: #1–#14 all have an answer (or "not decided yet"). Only then can anyone start writing.**
+**Stop here and check: #1–#14 all have an answer (or "not decided yet"). Only then do we start writing.**
 
 ### Step 5 · The numbers
 
 | # | Question | Choices | AI | Answer |
 | --- | --- | --- | --- | --- |
-| 15 | **How do we turn the dataset's numbers into euros and kg?** Many datasets are rescaled, so the real amounts are hidden | A method / we can't | — | |
-| 16 | **What do we do with the WUR figure (5.2% of bread is wasted)?** | Use it to set up the model / use it to check the model — not both | — | |
-| 17 | **How do we quote Albert Heijn's own waste numbers?** 2023 and 2024 don't add up ([details](#17--quoting-albert-heijns-waste-numbers)) | 2024 only, with a warning / both years, explained / percentages only | Ready: the numbers | |
-| 18 | **Go through the list of numbers (P01–P34).** Mark each one: from AH / borrowed / calculated / guessed | — | Live: update the list as we go | |
+| 15 | **How do we turn the dataset's numbers into euros and kg?** Many datasets are rescaled, so the real amounts are hidden | A method / we can't | Shows what the dataset from #3 allows | |
+| 16 | **What do we do with the WUR figure (5.2% of bread is wasted)?** | Use it to set up the model / use it to check the model — not both | Opens the WUR report and confirms the figure and its page | |
+| 17 | **How do we quote Albert Heijn's own waste numbers?** 2023 and 2024 don't add up ([details](#17--quoting-albert-heijns-waste-numbers)) | 2024 only, with a warning / both years, explained / percentages only | Shows the numbers | |
+| 18 | **Go through the list of numbers (P01–P34).** Mark each one: from AH / borrowed / calculated / guessed | — | Looks up what's still empty — bread prices and weights on ah.nl, a bread emission factor, a profit margin — and fills the list as we go | |
 
 ### Step 6 · What counts as success
 
 | # | Question | AI | Answer |
 | --- | --- | --- | --- |
 | 19 | **What counts as a good result, and what benefit do we expect?** A clear trade-off counts. So does "the evidence isn't strong enough to say" | — | |
-| 20 | **Which five numbers could change our answer the most?** These are what we test | Live: suggest a shortlist from the list of numbers | |
+| 20 | **Which five numbers could change our answer the most?** These are what we test | Suggests a shortlist from the list of numbers | |
 
 ### Step 7 · Graded written parts
 
 | # | Question | AI | Answer |
 | --- | --- | --- | --- |
-| 21 | **What would critics say, and how do we answer?** | Ready: three criticisms plus one backup ([framework §7](artifacts/proposal/framework-v0.1.md)) | |
-| 22 | **Where do we need new ideas?** | Ready: two sentences ([framework §8](artifacts/proposal/framework-v0.1.md)) | |
-| 22a | **Which related studies do we cite?** | Ready: the list (register §6). Most were seen only as summaries, so we can't make strong claims from them | |
-| 23 | **What will the final results look like?** Sketch the tables and charts, with labels but no numbers | Live: turn the sketch into a clean draft | |
+| 21 | **What would critics say, and how do we answer?** | Shows three criticisms plus one backup ([framework §7](artifacts/proposal/framework-v0.1.md)) | |
+| 22 | **Where do we need new ideas?** | Shows two sentences ([framework §8](artifacts/proposal/framework-v0.1.md)) | |
+| 22a | **Which related studies do we cite?** | Shows the list (register §6). Most were seen only as summaries, so we can't make strong claims from them | |
+| 23 | **What will the final results look like?** Sketch the tables and charts, with labels but no numbers | Turns the sketch into a clean draft | |
 
-### Step 8 · Who does what, and when
+### Step 8 · What's left, and when
 
 | # | Question | AI | Answer |
 | --- | --- | --- | --- |
-| 24 | **Who writes which section?** One writer each, one person combines, one checker per section ([word budget](proposal-requirements.md)) | — | |
-| 25 | **What do we still look up before 5 November?** ([list](#25--what-to-still-look-up)) | Does the lookups. Humans only pick which ones are worth it | |
+| 24 | **How do we finish the writing?** Together in one sitting, or split up and then merged | — | |
+| 25 | **What do we still look up before 5 November?** ([list](#25--what-to-still-look-up)) | Does the lookups. We only pick which ones are worth it | |
 | 26 | **Our dates toward 19 November, 3 December and 10 December** | — | |
-| 27 | **What do we ask the teacher on 5 November?** Include whether using AI this way is fine | Ready: seven draft questions ([framework §9](artifacts/proposal/framework-v0.1.md)) | |
-| 28 | **Write it all down** | Writes the answers into [decisions.md](decisions.md) as D21 onward, after the meeting | |
+| 27 | **What do we ask the teacher on 5 November?** | Shows six draft questions ([framework §9](artifacts/proposal/framework-v0.1.md)) | |
+| 28 | **Write it all down** | Writes the answers into [decisions.md](decisions.md) as D21 onward | |
 
 ---
 
 ## Part 4 — After the meeting
 
-| Date | AI work | Human work |
+| Date | AI work | Our work |
 | --- | --- | --- |
-| Mon 2 Nov, after the meeting | Records decisions as D21+; updates the list of numbers and the framework; does the lookups chosen at #25 | — |
-| Tue 3 Nov | Writes a **first draft of the whole proposal** from our decisions, plus the workflow figure and the milestone table | Each person edits their own sections until they'd defend every sentence |
-| Wed 4 Nov | Puts the edited sections together. Checks that every claim has a source, numbers match the register, nothing claims more than the evidence, and the word count fits | One person reads it all the way through; each of us reviews one other person's section. **The AI check doesn't replace ours** |
-| Thu 5 Nov | Makes the fixes we agree on; checks it fits on two pages | Ask the teacher in class; agree on the final version; **freeze** |
-| Fri 6 Nov | Nothing. The AI doesn't submit | **Submit** |
-
-If the teacher says AI drafting isn't allowed, Tuesday flips: we write, and the AI only checks.
+| Mon 2 Nov, after the meeting | Records the decisions; updates the list of numbers and the framework; does the lookups chosen at #25 | — |
+| Tue 3 Nov | Writes a **first draft of the whole proposal** from our decisions, plus the workflow figure and the milestone table | Edit the draft until we'd defend every sentence |
+| Wed 4 Nov | Checks that every claim has a source, numbers match the register, nothing claims more than the evidence, and the word count fits | Read it all the way through; agree on fixes |
+| Thu 5 Nov | Makes the fixes; checks it fits on two pages | 👤 Ask the teacher in class; agree on the final version; **freeze** |
+| Fri 6 Nov | Nothing. The AI doesn't submit | 👤 **Submit** |
 
 ---
 
@@ -205,7 +196,7 @@ Also decide whether to say Albert Heijn's 815,000 kg bread claim is about 2.4% o
 
 | What | Would help with | Who |
 | --- | --- | --- |
-| The Knox et al. paper, in full | #4, #12 | Human downloads it from SSRN (two minutes); AI reads it |
+| The Knox et al. paper, in full, if not done at #2a | #4, #12 | 👤 Download from SSRN (two minutes); AI reads it |
 | How Albert Heijn defined waste in 2024 | #9, #17 | AI |
 | Which factory bakes for Albert Heijn, and how | #8 | AI, from ah.nl product pages and trade news. If nothing is published, it stays an assumption |
 | Exact number of Dutch stores | #7 | AI, from the annual report |
