@@ -4,8 +4,14 @@ Version 3.0 · 2026-11-02 · for the meeting before the 6 November proposal. **T
 
 How to read it:
 
-- **Human** = the three of us. Every decision is a human decision.
-- **AI** = Claude. It prepares material, looks things up, writes down what we decide and checks the text. It only acts when one of us asks, and it never decides, contacts anyone or submits anything.
+- **AI** = Claude. It does all the legwork: looks things up, reads sources, prepares the choices, writes first drafts, writes down what we decide, and checks the text.
+- **Human** = the three of us. We do only what the AI can't or shouldn't:
+  - **decide** — every choice in this file;
+  - **get past things that block bots**, such as downloading a free paper from SSRN;
+  - **ask the teacher**;
+  - **edit and stand behind the final text** — it's our graded work;
+  - **submit**.
+- We can't contact Albert Heijn, and we don't need the library. Anything not published online stays an assumption, and the proposal says so.
 - Steps are in time order. Each decision only needs the ones above it.
 - Choices are listed in no particular order. Nothing here is a recommendation.
 - **"Not decided yet" is an allowed answer.** It's better than making something up.
@@ -34,11 +40,11 @@ The course asks for these parts ([details](proposal-requirements.md)). The last 
 
 ## Part 2 — Before the meeting
 
-| AI work (done) | Human work |
+| AI work (done) | Human work (small) |
 | --- | --- |
-| Data register: what is known, where it comes from, what is missing | Pick who brings the laptop and fills in this file |
-| Draft workflow picture, four setups, list of numbers | Everyone pulls the latest `main` |
-| Albert Heijn press release read in full; company claims kept separate from proven effects | B and C bring whatever they have — finished or not |
+| Data register: what is known, where it comes from, what is missing | **Download the Knox et al. paper** from [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139). It's free and takes two minutes, but SSRN blocks bots. Then tell the AI where the file is — it reads it and reports before the meeting. This is the one source that could settle #4 and #12 |
+| Draft workflow picture, four setups, list of numbers | Pick who brings the laptop and fills in this file |
+| Albert Heijn press release read in full; company claims kept separate from proven effects | Everyone pulls the latest `main` |
 | Drafts of: the "no AI" case, criticisms, creativity, questions for the teacher — all in [framework v0.1](artifacts/proposal/framework-v0.1.md) | |
 
 ---
@@ -67,7 +73,7 @@ Owned by one person each. The group asks questions but doesn't outvote them. If 
 | # | Question | Owner | AI | Answer |
 | --- | --- | --- | --- | --- |
 | 3 | **Which outside dataset do we use for bread demand, if any?** No public data comes from Albert Heijn itself | B | Ready: the dataset list (register §5). Live: open a small sample of a dataset if B asks | |
-| 4 | **Can we find out how much more bread sells when it's discounted?** | C | Ready: what's known (register §4.2, §6). The key study (Knox et al. 2026) hasn't been read yet | |
+| 4 | **Can we find out how much more bread sells when it's discounted?** | C | Ready: what's known (register §4.2, §6). Knox et al. is so far seen only as an abstract summary; if someone downloads it first, the AI's reading is ready here | |
 
 ### Step 3 · How far can we go with borrowed data?
 
@@ -121,21 +127,24 @@ Owned by one person each. The group asks questions but doesn't outvote them. If 
 | # | Question | AI | Answer |
 | --- | --- | --- | --- |
 | 24 | **Who writes which section?** One writer each, one person combines, one checker per section ([word budget](proposal-requirements.md)) | — | |
-| 25 | **What do we still look up before 5 November, and who does it?** ([list](#25--what-to-still-look-up)) | Can do: online lookups. Human only: library, emailing Albert Heijn, checking packaging | |
+| 25 | **What do we still look up before 5 November?** ([list](#25--what-to-still-look-up)) | Does the lookups. Humans only pick which ones are worth it | |
 | 26 | **Our dates toward 19 November, 3 December and 10 December** | — | |
-| 27 | **What do we ask the teacher on 5 November?** | Ready: six draft questions ([framework §9](artifacts/proposal/framework-v0.1.md)) | |
+| 27 | **What do we ask the teacher on 5 November?** Include whether using AI this way is fine | Ready: seven draft questions ([framework §9](artifacts/proposal/framework-v0.1.md)) | |
 | 28 | **Write it all down** | Writes the answers into [decisions.md](decisions.md) as D21 onward, after the meeting | |
 
 ---
 
 ## Part 4 — After the meeting
 
-| Date | Human work | AI work (when asked) |
+| Date | AI work | Human work |
 | --- | --- | --- |
-| Tue 3 Nov | Each person writes their own sections | Records decisions as D21+; updates the list of numbers and the framework; draws the workflow figure; drafts a first version for a writer to rewrite if they want one |
-| Wed 4 Nov | One person combines; we check each other's sections | Checks that every claim has a source, numbers match the data register, and nothing claims more than the evidence shows; counts words. **This doesn't replace our own checks** |
-| Thu 5 Nov | Fix; ask the teacher in class; **freeze** | Makes the agreed fixes; checks it fits on two pages |
-| Fri 6 Nov | **Submit** | Nothing. Claude does not submit |
+| Mon 2 Nov, after the meeting | Records decisions as D21+; updates the list of numbers and the framework; does the lookups chosen at #25 | — |
+| Tue 3 Nov | Writes a **first draft of the whole proposal** from our decisions, plus the workflow figure and the milestone table | Each person edits their own sections until they'd defend every sentence |
+| Wed 4 Nov | Puts the edited sections together. Checks that every claim has a source, numbers match the register, nothing claims more than the evidence, and the word count fits | One person reads it all the way through; each of us reviews one other person's section. **The AI check doesn't replace ours** |
+| Thu 5 Nov | Makes the fixes we agree on; checks it fits on two pages | Ask the teacher in class; agree on the final version; **freeze** |
+| Fri 6 Nov | Nothing. The AI doesn't submit | **Submit** |
+
+If the teacher says AI drafting isn't allowed, Tuesday flips: we write, and the AI only checks.
 
 ---
 
@@ -194,13 +203,13 @@ Also decide whether to say Albert Heijn's 815,000 kg bread claim is about 2.4% o
 
 ### #25 — What to still look up
 
-| What | Would help with | Who can do it |
+| What | Would help with | Who |
 | --- | --- | --- |
-| The Knox et al. paper, in full | #4, #12 | Human, through the library |
-| How Albert Heijn defined waste in 2024 | #9, #17 | AI online lookup; human if it needs a login |
-| Which factory bakes for Albert Heijn, and how | #8 | Human: product packaging, or asking Albert Heijn |
+| The Knox et al. paper, in full | #4, #12 | Human downloads it from SSRN (two minutes); AI reads it |
+| How Albert Heijn defined waste in 2024 | #9, #17 | AI |
+| Which factory bakes for Albert Heijn, and how | #8 | AI, from ah.nl product pages and trade news. If nothing is published, it stays an assumption |
 | Exact number of Dutch stores | #7 | AI, from the annual report |
-| Dutch bread emission factor (RIVM) | the number list | AI retry; human from a browser if blocked |
+| Dutch bread emission factor (RIVM) | the number list | AI; a human opens it in a browser only if the site blocks bots |
 
 None of these blocks the proposal. If we don't find something, the proposal says so and what difference it makes. Full list: register §8.
 

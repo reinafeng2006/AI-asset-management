@@ -42,7 +42,7 @@ S1–S6 are defined in the [input inventory](bakery-feasibility/input-inventory.
 | S2 | WUR 2025 Dutch retail food-waste monitor | Direct (reviewed) | Sector loss rates; definitions |
 | S3 | FreshRetailNet-50K dataset card | Direct | See also S14 |
 | S4 | Grasmann & Musliu Zenodo dataset metadata | Direct | See also S15 |
-| S5 | Knox et al. 2026 field experiment | Not reached | SSRN returns 403; bibliographic record only |
+| S5 | Knox et al. 2026 field experiment, [SSRN 7048139](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139) | Summary | Abstract seen through a search-engine summary only. SSRN blocks automated access (403, then a bot check); the PDF is a free download for a person in a browser |
 | S6 | Albert Heijn product pages | Direct | Prices and weights; SKU audit incomplete |
 | S7 | [AH sustainability report 2023 — food waste](https://duurzaamheidsverslag.ah.nl/2023/voedselverspilling-tegengaan) | Summary | 2023 totals, bread results, destinations |
 | S8 | AH sustainability report 2024 — [circular](https://duurzaamheidsverslag.ah.nl/2024/circulair) and [at a glance](https://duurzaamheidsverslag.ah.nl/2024/in-een-oogopslag) | Summary | 2024 totals, intensity, store count |
@@ -171,7 +171,7 @@ Each row of the parameter table, with the best evidence currently known. "Owner"
 | --- | --- | --- | --- | --- | --- | --- |
 | P10 | Markdown trigger | Bread 2026: stepped during the day (S1). Conventional: next morning until 11:00 (*Brood van Gisteren*, S7). 2019 pilot: tied to time before discard (S18) | Company | Direct; summary | Three documented timing regimes; exact step times an assumption | C |
 | P11 | Markdown depth | Bread 2026: up to **70%**, stepped (S1). 2019 pilot, poultry and fish: **10% to 60%** (S18). *Brood van Gisteren* depth not stated | Company | Direct; summary | Ceilings and structure, **not** typical depths | C |
-| P12 | **Price response** | No Albert Heijn data. Knox et al. field experiment not reached (S5). Buisman et al. simulation (S17) and Haijema et al. discount-policy work assume a response rather than estimate one. FreshRetailNet's discount field is confounded by freshness, inventory and timing | **Missing** | — | No elasticity may be adopted from current evidence. Bounded sensitivity unless S5 yields an identified estimate | C |
+| P12 | **Price response** | No Albert Heijn data. Knox et al. field experiment seen only as an abstract summary (S5); it compares markdown *systems*, and no elasticity appears in the summary. Buisman et al. simulation (S17) and Haijema et al. discount-policy work assume a response rather than estimate one. FreshRetailNet's discount field is confounded by freshness, inventory and timing | **Missing** | — | No elasticity may be adopted from current evidence. Bounded sensitivity unless S5 yields an identified estimate | C |
 | P13 | Substitution from full-price sales | Missing | Missing | — | Assumption with sensitivity | C |
 | P14 | Strategic waiting | Missing | Missing | — | Assumption with sensitivity | C |
 
@@ -244,7 +244,7 @@ All **orientation only** until read in full.
 
 | Work | Setting | Relevance | What is known | Access |
 | --- | --- | --- | --- | --- |
-| Knox, Cruijssen, van Lin & Wagenaar 2026 (S5) | Field experiment comparing **price and information interventions** for the waste–markdown trade-off; Tilburg, Zero Hunger Lab | The closest evidence for P12; possibly Dutch | Title and authors only | Not reached |
+| Knox, Cruijssen, van Lin & Wagenaar 2026 (S5) | Field experiment comparing **price and information interventions** for the waste–markdown trade-off; Tilburg, Zero Hunger Lab | The closest evidence for P12; possibly Dutch | Working paper, SSRN 7048139, dated 3 July 2026. Abstract seen only through a search-engine summary: a field experiment at a European supermarket chain; of three dynamic-pricing systems, only the one that widens *which* at-risk products get marked down cut waste enough to lower total loss; making markdowns more visible (centralized discounting) achieved about two-thirds of that saving without an algorithm. No elasticity reported in the summary | Summary |
 | Buisman, Haijema & Bloemhof-Ruwaard 2019 (S17) | Dutch retail simulation: discounting near expiry and dynamic shelf life | A precedent for **simulating** markdown policies under assumed response | Discounting: waste reductions up to 60% at an 11% profit loss; dynamic shelf life: ~40% waste reduction without profit loss | Thesis summary |
 | Haijema et al., discount-policy optimization | Stochastic dynamic programming for expiry-based discounts | Policy structure for C2/C3 | Waste falls from 5.6% to 3.6% under the best policy vs no discounting | Summary |
 | Huber & Stuckenschmidt 2020, 2021; Huber, Gossmann & Stuckenschmidt 2017 (S16) | German bakery chain | Method choice for P03: ML vs classical, daily vs hourly, hierarchical | ML outperforms established time-series methods; top-down hierarchical forecasts comparable to direct | Abstracts |
@@ -271,14 +271,14 @@ What the evidence implies for any method the team chooses. Each is a constraint,
 
 | Gap | Would settle | Where to look | Effort |
 | --- | --- | --- | --- |
-| Knox et al. full text | P12; possibly the whole markdown treatment | UChicago library proxy or interlibrary loan | Role C, filed in preparation |
+| Knox et al. full text | P12; possibly the whole markdown treatment | Free PDF on [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139). A person downloads it (SSRN's bot check blocks AI); the AI reads it | Small: two minutes for a person, then AI |
 | RIVM bread factor | P22 | RIVM database or StatLine 50060NED — retry from a browser | Small |
 | Albert Heijn's food-waste definition, 2024 | §3.3 discontinuity; agenda #9, #17 | Ahold Delhaize sustainability statements; AH methodology notes | Medium |
 | Netherlands-only store count and AH franchise split | P29; agenda #7 | Full Ahold Delhaize Annual Report 2025, segment and store notes | Small, opened locally |
-| Current bake-off supplier and process | §3.6; agenda #8 | Packaging; asking Albert Heijn | Small to medium |
+| Current bake-off supplier and process | §3.6; agenda #8 | Product pages on ah.nl and trade press, by AI. We cannot contact Albert Heijn; if nothing is published, it stays an assumption | Small |
 | Huber et al. error metrics | P03 benchmarks | Full papers or thesis | Medium |
-| Buisman et al. full paper | Response assumptions used in Dutch simulation | Library | Medium |
-| Part-baked vs conventional energy paper | P33 | Library | Small |
+| Buisman et al. full paper | Response assumptions used in Dutch simulation | Open-access copy first (WUR repository), by AI; library only if paywalled | Small to medium |
+| Part-baked vs conventional energy paper | P33 | Open-access copy first, by AI; library only if paywalled | Small |
 | Official hourly wage table | P17 | CAO text or Staatscourant | Small |
 | Corporación Favorita fields and bakery coverage | §5 | Kaggle dataset page | Small |
 
@@ -290,3 +290,4 @@ What the evidence implies for any method the team chooses. Each is a constraint,
 | --- | --- | --- |
 | 1.0 | 2026-11-02 | Desk scan organized around the scope decision (options B and C), at `artifacts/proposal/data-availability-scan.md` |
 | 2.0 | 2026-11-02 | Reorganized around the workflow and parameter table as a project reference; moved to `artifacts/data-availability.md`. Decision content moved to [session-agenda.md](../session-agenda.md). Added source ledger S7–S27; datasets; method precedents; method constraints; P33–P34. New evidence: FreshRetailNet scale and benchmark (S14); Austrian dataset origin (S15); bakery forecasting literature (S16); Dutch markdown simulation (S17); 2019 pilot depth and technology (S18); bread LCA ranges (S19); grid factor (S21); oven energy (S22); wage agreement (S23); group margin (S24); Ahold Delhaize store and market-share figures parsed from S10 |
+| 2.1 | 2026-11-02 | S5 (Knox et al.) located on SSRN as a free working paper; abstract summary recorded. Open-gap routes changed: no library where a free copy exists, no contacting Albert Heijn |

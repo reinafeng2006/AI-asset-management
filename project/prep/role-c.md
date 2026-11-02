@@ -11,11 +11,9 @@ Your objective: make model outputs translate into defensible money and emissions
 
 **Step 1 goes first regardless of how you order the rest**, because it is the only item whose turnaround you do not control.
 
-## 1. File the library request now
+## 1. Download the Knox paper now
 
-Knox et al. (2026), *Navigating the Waste-Markdown Tradeoff: A Field Experiment* [S5]. [University record](https://research.tilburguniversity.edu/en/publications/navigating-the-waste-markdown-tradeoff-a-field-experiment-compari/); SSRN abstract 7048139. The full text returned 403 during the earlier audit, so request it through the UChicago library proxy or interlibrary loan.
-
-Record when you filed the request. This is a field experiment on exactly our question and is the highest-value missing document in the project.
+Knox et al. (2026), *Navigating the Waste-Markdown Tradeoff: A Field Experiment* [S5]. [University record](https://research.tilburguniversity.edu/en/publications/navigating-the-waste-markdown-tradeoff-a-field-experiment-compari/); It is a **free working paper** on [SSRN 7048139](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7048139) — no library needed. SSRN's bot check blocks the AI, so a person has to click Download (a free SSRN login may be asked). Save it anywhere on your computer — not in the repository, since we shouldn't republish someone else's paper — and give the AI the file path so it can read it in full. This is a field experiment on exactly our question and is the highest-value missing document in the project.
 
 ## 2. Verify the WUR figures yourself
 
@@ -70,7 +68,7 @@ Answer in one word, yes or no: can a markdown price response be identified for t
 
 Observational price-sales correlation is confounded by freshness, inventory level and time of day, so the co-occurrence of discounts and sales in a dataset is not identification.
 
-If the Knox paper has not cleared the library in time, that is a real answer — **not established in time** — which moves markdown into bounded sensitivity analysis. It does not stall the session.
+If nobody has downloaded the Knox paper in time, that is a real answer — **not established in time** — which moves markdown into bounded sensitivity analysis. It does not stall the session.
 
 ## 10. Fill your cells and rank the uncertainties
 
