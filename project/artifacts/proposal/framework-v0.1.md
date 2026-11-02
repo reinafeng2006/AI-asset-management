@@ -145,7 +145,7 @@ Source: Albert Heijn press release, 4 May 2026, 08:00 CET, [nieuws.ah.nl](https:
 | Bread waste in own stores fell by **815,000 kg in H2 2025**, attributed to Bak | *Bak-applicatie* | Company claim, achieved result, **no baseline stated** | Plausibility context for the forecasting arm only. Not a per-store effect, not an effect size, not causally identified. No denominator is given |
 | Leftover bread is marked down automatically in steps during the day, **up to 70%** | *Slim afprijzen*, *Laatste Kans Koopjes* | Company claim, mechanism and ceiling | Markdown is stepped and automated, with a 70% ceiling. **Not** a typical depth and **not** a price response |
 | Markdowns appear in the AH app under *Laatste Kans Koopjes* and on electronic shelf labels | *Laatste Kans Koopjes* | Company claim, mechanism | Execution requires ESL infrastructure — relevant to P19 technology cost. Not a cost figure |
-| Nationwide dynamic markdown rollout **for bread** starts 4 May 2026 in all Dutch stores | *Slim bakken én slim afprijzen* | Company claim, **planned start, written in future tense** | No realized outcome for the **bread** rollout. Dynamic discounting itself is older: it cut 250,000 kg across categories in 2023 — see the [data scan](data-availability-scan.md) |
+| Nationwide dynamic markdown rollout **for bread** starts 4 May 2026 in all Dutch stores | *Slim bakken én slim afprijzen* | Company claim, **planned start, written in future tense** | No realized outcome for the **bread** rollout. Dynamic discounting itself is older: it cut 250,000 kg across categories in 2023 — see the [data availability register](../data-availability.md) §3.5 |
 | The combined approach is **expected** to prevent **over 2 million kg** of food waste per year | Subheading, *Slim bakken én slim afprijzen* | Company **projection**, not a result | An expectation for the combined arms. Cannot be compared with, or added to, the 815,000 kg figure |
 | Target: **50% less food waste in own operations by 2030, against a 2016 baseline** | *Samen tegen verspilling* | Corporate **target** | Context for why the workflow exists. Carries no information about this workflow's effect |
 | Holleman says combining smart baking and dynamic markdowns both cuts waste and improves affordability for customers | *Slim bakken én slim afprijzen* | Executive statement | Evidence of stated intent. Not evidence of either outcome |
@@ -171,7 +171,7 @@ No store-level volumes, no SKU-level demand, no forecast accuracy figures, no un
 | Step | Status |
 | --- | --- |
 | 4 · S1 claims table | **Done** — section 4 |
-| 5 · Scope options | **Evidence gathered** — [data scan](data-availability-scan.md) section 4 lists A, B, C and a new A + C option; not chosen |
+| 5 · Scope options | **Evidence gathered** — options A, B, C and A + C are in [session-agenda.md](../../session-agenda.md) SC1; evidence in the [data availability register](../data-availability.md). Not chosen |
 | 6 · Baseline statement | Sketched in section 2 and sharpened by S1 dates; needs writing out |
 | 7 · Red team and creativity answer | Not started |
 | 8 · Questions for the instructor | Not started |

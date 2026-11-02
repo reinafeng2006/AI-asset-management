@@ -11,7 +11,7 @@ Version 1.0 · 2026-10-29 · for the decision meeting on 2 November. Fill in the
 
 ## Scan items — discuss at the agenda item shown
 
-Role A's [data availability scan](artifacts/proposal/data-availability-scan.md) raised six questions the group has to settle. They are not a separate meeting segment: take each one **at the agenda item in the second column**, then record the answer here. Details for each are at the end of this file.
+Role A's desk research raised six questions the group has to settle. The evidence behind each lives in the [data availability register](artifacts/data-availability.md), the project's standing data reference. They are not a separate meeting segment: take each one **at the agenda item in the second column**, then record the answer here. Details for each are at the end of this file.
 
 | # | Decision | Take at item | Decision | Owner |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Role A's [data availability scan](artifacts/proposal/data-availability-scan.md) 
 | SC3 | How to cite Albert Heijn's food-waste totals, given they don't reconcile | 13, 17 | | |
 | SC4 | Which conventional markdown policy C0 uses | 5, 11 | | |
 | SC5 | Whether in-store baking is modeled as bake-off of supplied product | 6, 12 | | |
-| SC6 | Whether to chase the evidence the scan could not reach, and who | 22 | | |
+| SC6 | Whether to chase the evidence not yet reached, and who | 22 | | |
 
 ## Block A — settleable without the lookups
 
@@ -73,7 +73,7 @@ Write the five Block B answers into [decisions.md](decisions.md) before anyone d
 
 ## Scan items in detail
 
-Each item states the question, the options, the evidence, and what the answer changes. Options are not ranked; the scan does not recommend.
+Each item states the question, the options, the evidence, and what the answer changes. Options are not ranked; the register does not recommend.
 
 ### SC1 — Scope option
 
@@ -86,7 +86,7 @@ Each item states the question, the options, the evidence, and what the answer ch
 | C | National, bread only | National Albert Heijn bread volume, **only available as a wide derived band** | A calibrated national result |
 | A + C | Model one store in detail; report national scale as a range | Option A's assumption plus SC2 option (c) | A national point estimate |
 
-**Evidence.** About 1,195 Dutch stores (derived, 1,276 NL + BE minus 81 BE). No published Albert Heijn bread volume. No store-level data. Scan §1 and §4.
+**Evidence.** About 1,195 Dutch stores (derived, 1,276 NL + BE minus 81 BE). No published Albert Heijn bread volume. No store-level data. Register §3.1–3.2 and rows P29–P31.
 
 **Changes.** Agenda items 4, 11 and 20; parameter rows P29–P31; whether the results section can mention national figures at all. **Depends on item 8**, so settle it second.
 
@@ -100,7 +100,7 @@ Each item states the question, the options, the evidence, and what the answer ch
 | (b) Context only | One sentence of scale in the introduction or discussion | Must be labeled as derived and not compared with model output |
 | (c) Scaling range | The multiplier for option C or A + C | Each of the three links must be shown and carried as a sensitivity range |
 
-**Evidence.** National ~900 M kg is inferred from a 2020 news figure; supermarket channel share has three inconsistent measures (66%, 85%, and craft <10%); 37–38% is Albert Heijn's **value** share, not its bread volume share. Scan §1.
+**Evidence.** National ~900 M kg is inferred from a 2020 news figure; supermarket channel share has three inconsistent measures (66%, 85%, and craft <10%); 37–38% is Albert Heijn's **value** share, not its bread volume share. Register §3.2.
 
 **Changes.** What the proposal is allowed to say about scale. Option (c) is only coherent if SC1 is C or A + C.
 
@@ -118,7 +118,7 @@ The discrepancy: absolute waste falls **39%** (55 → 33.6 million kg) while Alb
 
 **Also decide.** Whether to describe the 815,000 kg Bak claim as roughly **2.4%** of 2024's total. That compares bread with all food, and two figures whose definitions may differ.
 
-**Changes.** The background section; the red-team list at item 17; whether item 13 uses Albert Heijn's figures alongside WUR's. Scan §2.
+**Changes.** The background section; the red-team list at item 17; whether item 13 uses Albert Heijn's figures alongside WUR's. Register §3.3.
 
 ### SC4 — C0's markdown policy
 
@@ -132,7 +132,7 @@ The discrepancy: absolute waste falls **39%** (55 → 33.6 million kg) while Alb
 
 **The trade-off to see.** Option (a) is more defensible, but then C0 → C2 changes markdown **timing** (next day → same day) and **depth** together, so the comparison cannot separate the two.
 
-**Evidence.** Albert Heijn 2023 sustainability report: *Brood van Gisteren* cut bread waste by 1.3 million kg against 2022. Dynamic discounting cut 250,000 kg across categories in 2023, so it predates the 2026 bread rollout. Scan §2 and §3.
+**Evidence.** Albert Heijn 2023 sustainability report: *Brood van Gisteren* cut bread waste by 1.3 million kg against 2022. Dynamic discounting cut 250,000 kg across categories in 2023, so it predates the 2026 bread rollout. Register §3.4–3.5 and §7.4.
 
 **Changes.** Agenda items 5 and 11; parameter rows P06, P10 and P11.
 
@@ -148,18 +148,20 @@ The discrepancy: absolute waste falls **39%** (55 → 33.6 million kg) while Alb
 
 **The consequential sub-question.** If better forecasting avoids a bake-off but supplier orders don't change, the par-baked bread is still produced. Does our model assume orders adjust? **The answer decides how much of any waste reduction counts as an emissions reduction.**
 
-**Evidence.** The S1 executive quote uses *afbakken*; Albert Heijn sells a separate *afbakbrood* range; Bakkersland has supplied Albert Heijn bread and another source names Goedhart; NBC 2025 says supermarkets switch industrial bakeries readily on price. **Supplier and current process are unconfirmed.** Scan §3.
+**Evidence.** The S1 executive quote uses *afbakken*; Albert Heijn sells a separate *afbakbrood* range; Bakkersland has supplied Albert Heijn bread and another source names Goedhart; NBC 2025 says supermarkets switch industrial bakeries readily on price. **Supplier and current process are unconfirmed.** Register §3.6, §4.7 and §7.6.
 
 **Changes.** Agenda items 6 and 12; parameter rows P16, P17, P22; the environmental result's interpretation.
 
-### SC6 — Evidence the scan could not reach
+### SC6 — Evidence not yet reached
 
 **Question.** Is any of this worth chasing before the 6 November deadline, and who does it?
 
 | Item | Would settle | Effort |
 | --- | --- | --- |
-| Ahold Delhaize Annual Report 2025 | Netherlands-only store count; franchise vs company-operated split | Open the PDF locally — it exceeded the fetch limit |
+| Ahold Delhaize Annual Report 2025, full | Netherlands-only store count; Albert Heijn franchise split | The performance-review extract was read: it gives Europe and franchise totals only. The full report exceeded the fetch limit — open it locally |
 | Albert Heijn's food-waste definition for 2024 | Whether SC3's discrepancy is a definition change | Methodology notes in the annual report or the sustainability report |
 | Current bake-off supplier and process | SC5 | Product packaging, or asking Albert Heijn |
+
+The full list of open gaps, with effort, is in register §8.
 
 **Note.** None of these blocks the proposal. The proposal can state each as an open item with its consequence; whether to resolve them is a choice about time before the 6 November freeze.

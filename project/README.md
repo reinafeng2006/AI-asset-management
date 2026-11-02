@@ -14,7 +14,8 @@
 | Preparing for the group session | [prep/role-a.md](prep/role-a.md), [prep/role-b.md](prep/role-b.md) or [prep/role-c.md](prep/role-c.md) |
 | Running the group session | [session-agenda.md](session-agenda.md) |
 | Writing the proposal | [proposal-requirements.md](proposal-requirements.md) |
-| Checking what the evidence actually supports | [artifacts/bakery-feasibility/input-inventory.md](artifacts/bakery-feasibility/input-inventory.md) and [its review](reviews/bakery-feasibility.md) |
+| Checking what data exists and how far to trust it | [artifacts/data-availability.md](artifacts/data-availability.md) — the standing reference, by workflow stage and parameter row |
+| Checking the reviewed four-input audit | [artifacts/bakery-feasibility/input-inventory.md](artifacts/bakery-feasibility/input-inventory.md) and [its review](reviews/bakery-feasibility.md) |
 | Checking what has been decided | [decisions.md](decisions.md) |
 
 ## File map
@@ -30,6 +31,7 @@
 | [decisions.md](decisions.md) | Decision log, current stage, next action |
 | [team-discussion.md](team-discussion.md) | Register of longer-term open items T01–T23 |
 | [stages/](stages/) | Stage contracts and their authorization status |
+| [artifacts/data-availability.md](artifacts/data-availability.md) | **Data availability register**: sources, company context, every parameter's best evidence, datasets, method precedents and constraints |
 | [artifacts/](artifacts/) | Produced evidence: company screen, bakery feasibility, proposal working files |
 | [reviews/](reviews/) | Independent verification reports |
 | [screening-control.md](screening-control.md) | Authorization and task control for the completed company screen |
