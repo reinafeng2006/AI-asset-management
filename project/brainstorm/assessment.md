@@ -16,7 +16,6 @@ The counts come from the "Count" line in each idea file. Total = varied + fixed;
 
 | # | Idea | Author | Vary / total | Guesses | Parameters | Guesses score | Value | Connects to | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | |
 | 0 | Current v2: forecast accuracy → idle servers, kWh vs kWh ([proposal v2](../artifacts/proposal/proposal-v2.md)) | Steven | | | | | | | Baseline to compare against |
 | 1 | [When does a bigger forecaster pay off, and how does better tech change that?](ideas/reina-efficiency-progress.md) | Reina | 3 / 7 | 3 | | | | 0 | |
 
