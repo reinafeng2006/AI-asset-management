@@ -34,4 +34,4 @@ Before the 5 November freeze. Tick when done.
 ## Optional, not decided
 
 - **National illustration.** Multiply the per-kg result by the derived 220–290 million kg/yr band ([data register](artifacts/inputs/data-availability.md) §3.2), clearly labelled as a rough range. The draft currently reports relative changes only.
-- **Bigger-model rung and scale-up.** Add a large pre-trained forecasting model and compare footprints per forecast, scaled by Albert Heijn's ~1 billion forecasts a day. Drafted in [proposal-v1.1-changes.md](artifacts/proposal/proposal-v1.1-changes.md).
+- **Bigger-model rung and diminishing returns.** Add a large pre-trained forecasting model; report what each step up buys in waste avoided versus extra computing, scaled by Albert Heijn's ~1 billion forecasts a day. Drafted in [proposal-v1.1-changes.md](artifacts/proposal/proposal-v1.1-changes.md).

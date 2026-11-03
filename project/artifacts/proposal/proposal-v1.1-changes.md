@@ -2,9 +2,9 @@
 
 Draft, 2 Nov 2026. **Not adopted.** [proposal.md](proposal.md) stays as v1.0 until the team agrees; then these edits are applied in the fix round together with the [fix list](../../proposal-requirements.md#fix-list).
 
-**The change in one sentence.** Add a fifth, much larger forecasting model, and use Albert Heijn's published forecast volume (~1 billion forecasts a day) to ask whether moving to bigger AI would be worth its own carbon and water footprint.
+**The change in one sentence.** Add a fifth, much larger forecasting model, and ask what each step up in sophistication buys in avoided bread waste — and whether its extra computing, at Albert Heijn's published scale of ~1 billion forecasts a day, ever outweighs that.
 
-**Why.** With four small models, the computing side will almost certainly be negligible, and that is predictable. A large pre-trained model at Albert Heijn's scale makes the trade-off real. Evidence: [data register §3.7](../inputs/data-availability.md#37-forecasting-system-behind-bak), sources S28–S32 (vendor material, orientation only).
+**Why.** With four small models, the study can only say "AI helps". With a fifth, large model it can test **diminishing returns**: whether most of the gain comes from the first step up and little from bigger models. Rough arithmetic (ours, nothing measured) suggests computing stays far smaller than the bread footprint at any realistic forecasting-model size — so the likely finding is that extra computing buys little, not that it costs more than it saves. That is a result we test, not assume. Evidence: [data register §3.7](../inputs/data-availability.md#37-forecasting-system-behind-bak), sources S28–S32 (vendor material, orientation only).
 
 ---
 
@@ -20,7 +20,7 @@ Draft, 2 Nov 2026. **Not adopted.** [proposal.md](proposal.md) stays as v1.0 unt
 
 ### §1 — replace the bold question
 
-> **Our question is how much forecast accuracy actually reduces bread waste and stockouts, and at what model size the computing footprint of forecasting — at Albert Heijn's scale of about a billion forecasts a day — starts to cancel the waste it avoids.**
+> **Our question is how much bread waste and stockouts each step up in forecasting sophistication avoids, and whether the extra computing — at Albert Heijn's scale of about a billion forecasts a day — ever outweighs it.**
 
 ### §2 Data — add two rows
 
@@ -37,7 +37,7 @@ Draft, 2 Nov 2026. **Not adopted.** [proposal.md](proposal.md) stays as v1.0 unt
 
 ### §5 Success criteria — add
 
-> (4) the **break-even**: how much waste each forecast must avoid for the large model's footprint to pay for itself, in carbon and in water.
+> (4) the **gain per step**: waste avoided and extra computing footprint for each step up the ladder, in carbon and water, with the break-even (how much waste a forecast must avoid to pay for its own footprint). A finding that larger models add footprint without reducing waste — or that computing never comes close to outweighing the waste — counts as a result.
 
 ### §6 Milestones — change 26 Nov
 
@@ -45,10 +45,12 @@ Draft, 2 Nov 2026. **Not adopted.** [proposal.md](proposal.md) stays as v1.0 unt
 
 ### §7 Results skeleton — add
 
-- **Figure 3:** computing footprint vs waste avoided, per forecast, for each rung, with the break-even line.
+- **Figure 3:** diminishing returns — waste avoided and computing footprint per forecast as sophistication rises, with the break-even line.
 - **Table 1:** add a row for the large model and a column "yearly footprint at ~1 billion forecasts/day".
 
 ### §8 Red team — add
+
+- **"AI always wins because waste falls."** Only for the steps that actually improve accuracy. A step that doesn't still costs computing, and avoided waste is avoided emissions only if suppliers produce less. We report each step separately.
 
 - **"Albert Heijn doesn't use a large model."** Correct, as far as is published. Rung 5 tests the expensive end of the range, which is the decision retailers now face. It is not a reconstruction of Bak.
 - **"A laptop or notebook GPU isn't Azure."** We report a range using data-center overhead factors, and compare rungs with each other on the same hardware.
