@@ -67,3 +67,6 @@ D22 — 2026-11-02. Reina: "we just switched our focus" and "update everything w
 
 
 D23 — 2026-11-02. Steven: proposed adding a second case rather than switching topics: keep bread and add cloud AI serving (forecast accuracy → idle-server energy, kWh against kWh) as a contrast case, with the same forecasting ladder and without the supplier/factory order extension. **Proposed, not adopted.** Edits are listed for team review in artifacts/proposal/proposal-v2-changes.md, with a full preview at proposal-v2.md. proposal.md stays v1.0.
+
+
+D24 — 2026-11-03. Instructor feedback, as summarised by Reina: we need to make the study interesting, so adding the cloud AI case is necessary at this point; whether it meets his expectation of "interesting" is unclear. The project is expected to be complicated, so assuming parameters from reasonable external sources is acceptable, but more importantly the question should be framed so that such guesses are minimised. Effect: each assumption must name its source and be labelled. Reina proposed to David and Steven that each person brainstorms separately, starting from the cloud case, and pushes each idea with its key variables; folder and template at brainstorm/. D23 is still proposed, not adopted; David's confirmation is not recorded.

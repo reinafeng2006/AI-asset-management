@@ -1,0 +1,27 @@
+# Assessing the ideas
+
+One row per idea. The author adds the row; someone else fills in the scores.
+
+## Scores
+
+| Score | Doability: parameters | Doability: guesses | Value |
+| --- | --- | --- | --- |
+| **3** | We vary ≤ 3 things, ≤ 6 variables in total | ≤ 2 values from external sources or guesses | Surprising, and reusable beyond our two cases |
+| **2** | We vary 4–5, or 7–10 in total | 3–4 | One clear new insight |
+| **1** | More than that | 5 or more | Mostly confirms what people expect |
+
+The counts come from the "Count" line in each idea file.
+
+## Ideas
+
+| # | Idea | Author | Vary / total | Guesses | Parameters | Guesses score | Value | Connects to | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Current v2: forecast accuracy → idle servers, kWh vs kWh ([proposal v2](../artifacts/proposal/proposal-v2.md)) | Steven | | | | | | | Baseline to compare against |
+
+## Combinations
+
+Two or more ideas joined into one study. Count the variables again: combining adds parameters.
+
+| Ideas | What the combination adds | Vary / total | Guesses | Worth it? |
+| --- | --- | --- | --- | --- |
+| | | | | |
