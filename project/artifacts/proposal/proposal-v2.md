@@ -1,6 +1,8 @@
+> **Preview, not adopted.** This is proposal.md v1.0 with the edits in [proposal-v2-changes.md](proposal-v2-changes.md) applied, for team review.
+
 # How Much Forecasting Is Enough? Forecast Accuracy, Waste and the AI's Own Energy in Bakery Bread and Cloud AI Serving
 
-**Team:** [team name] · [Name] ([email]) · [Name] ([email]) · Steven [surname] (stevenz66@uchicago.edu)
+**THE CHILI** · Reina Feng (reinafeng2006@uchicago.edu) · Steven Zhang (stevenz66@uchicago.edu) · David Lee (djlee2@uchicago.edu)
 CMSC 29520 Sustainability and Computing · Project proposal · 6 November 2026
 
 ## 1. Project idea
@@ -16,9 +18,9 @@ We study two cases with the same method:
 
 We expect the AI's energy to be negligible next to bread waste, but large enough in cloud serving that a real threshold appears. Comparing the two shows when "more AI" stops being worth it.
 
-**Related work.** Huber and Stuckenschmidt (2017–2021) show that machine learning beats classical forecasting for a German bakery chain, but report accuracy, not waste. Wang et al. (2025) show that ignoring stockouts biases demand forecasts down by about 7%. Knox et al. (2026) find in a field experiment that AI markdown systems at a European chain range from cutting waste by 16% to increasing it. Stojkovic et al. (DynamoLLM, 2025) and Google's 2025 Gemini study show that idle and over-provisioned capacity is a major part of AI serving energy. As far as we know, no study measures the accuracy–waste link alongside the forecaster's own energy across two settings.
+**Related work.** Huber and Stuckenschmidt (2017–2021) show that machine learning beats classical forecasting for a German bakery chain, but report accuracy, not waste. Wang et al. (2025) show that ignoring stockouts biases demand forecasts down by about 7%. Knox et al. (2026) find in a field experiment that AI markdown systems at a European chain range from cutting waste by 16% to increasing it. Stojkovic et al. (DynamoLLM, 2025) and Google's 2025 Gemini study show that idle and over-provisioned capacity is a major part of AI serving energy. We have not found a study that measures the accuracy–waste link alongside the forecaster's own energy across two settings.
 
-**Why it is feasible.** Both cases use real demand data. Waste follows arithmetically from a simple decision rule. The forecasters' energy is metered while they run. The same forecasting program serves both cases; only the input series and the waste conversion change.
+**Why it is feasible.** Both cases use real demand data. Waste follows arithmetically from a simple decision rule that we state as an assumption. The forecasters' energy is metered while they run. The same forecasting program serves both cases; only the input series and the waste conversion change.
 
 ## 2. Data and how we get it
 
