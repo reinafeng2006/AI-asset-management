@@ -1,6 +1,6 @@
 # Data availability register
 
-Version 2.2 · 2026-11-02 · authorized under AUTH-PREP-01 as extended by D19
+Version 2.3 · 2026-11-02 · authorized under AUTH-PREP-01 as extended by D19
 
 **Under the current design (D21).** Still used: demand and forecasting (§4.1), financial (§4.3), environmental (§4.4), computing (§4.5), datasets (§5), method precedents (§6) and constraints 1, 2, 5, 6, 7 and 8 (§7). Markdown entries (§4.2, constraint 3) are background only. The open gaps that matter for the proposal fix list are Favorita fields, Huber et al., and the RIVM bread factor (§8).
 
@@ -67,6 +67,11 @@ S1–S6 are defined in the [input inventory](../step-1/bakery-feasibility/input-
 | S25 | Bread supplier mentions: [webwoordenboek](https://webwoordenboek.nl/kenniscentrum/welke-bakkerij-levert-aan-albert-heijn), [Zembla 2014](https://www.bnnvara.nl/zembla/artikelen/reactie-albert-heijn-op-vragen-zembla) | Summary | **Low quality**; dates differ |
 | S26 | National bread volume, [LINDA 2020](https://www.linda.nl/nieuws/linda/bijna-50-miljoen-kilo-minder-brood-2020/) | Summary | One news figure, 2020 |
 | S27 | [RetailDetail — AH Belgium store count](https://www.retaildetail.be/nl/news/food/albert-heijn-sluit-het-jaar-af-met-81-winkels-in-vlaanderen) | Summary | 81 stores, end 2024 |
+| S28 | [Xebia customer story — Albert Heijn demand forecasting](https://xebia.com/customer-stories/pioneering-grocery-chain-improves-prediction-accuracy-by-5/) | Summary (fetched page) | **Vendor case study, undated.** Custom ML forecasting replacing a decades-old system; Azure, Airflow, dbt, Spark on Databricks; >27,000 products, >1,100 stores; accuracy ">5%" better, metric undefined. No algorithm named |
+| S29 | [Microsoft customer story — Albert Heijn, 29 Feb 2024](https://www.microsoft.com/en/customers/story/1739352737304784739-albertheijn-azure-open-ai-service-retailers-en-netherlands) | Summary (fetched page) | **Vendor marketing.** >15 M store-item combinations forecast daily, >5 weeks ahead, ~1 billion predictions/day; generative AI (Azure OpenAI) used for customer features, not forecasting; dynamic markdown 250,000 kg/yr |
+| S30 | [Databricks blog, 20 Aug 2025](https://www.databricks.com/blog/how-ai-transforming-way-retailers-connect-consumers) | Summary (fetched page) | **Vendor marketing.** AH on Databricks; ML predicts store-level sales; >1 billion forecasts/day, 1,200+ stores, 30,000 products; claims 3.6 M kg less food waste in one year (no baseline) |
+| S31 | AH Technology job ads: [Jr Data Scientist Operations](https://nl.linkedin.com/jobs/view/jr-data-scientist-operations-at-albert-heijn-3705218195), [Senior Data Scientist](https://startersvacatures.nl/vacatures/albert-heijn/senior-data-scientist), [Sr ML Engineer Operations](https://werk.ah.nl/vacature/38323) | Summary (search results) | In-house operations data-science team (~25 people) builds forecasting for fresh products; production ML on Azure. The AH Technology blog (blog.ah.technology) returned 403 — not reached |
+| S32 | Bak news coverage: [RetailDetail](https://www.retaildetail.nl/news/food/albert-heijn-vermindert-voedselverspilling-op-de-broodafdeling-met-ai/), [Bakkers in Bedrijf](https://www.bakkersinbedrijf.nl/nieuws/albert-heijn-zet-ai-in-tegen-voedselverspilling-op-broodafdeling), [Dutch IT Leaders](https://www.dutchitleaders.nl/news/731104/albert-heijn-strijdt-tegen-broodverspilling-met-ai) | Summary | All repeat S1. **No source names Bak's model type, accuracy or architecture** |
 
 ---
 
@@ -147,6 +152,15 @@ Evidence suggests in-store "baking" is **bake-off** — finishing par-baked or f
 
 **Class: inference from company wording plus proxies. Supplier and current process unconfirmed.** Decision pending: agenda #8.
 
+### 3.7 Forecasting system behind Bak
+
+Searched 2 Nov 2026. **Bak's own model is not published** (S1, S32). What is published, all from vendors or job ads and so **orientation only**:
+
+- Albert Heijn runs a company-wide, in-house machine-learning demand forecast on Azure and Databricks, built with Xebia, using weather, promotions and local events as inputs (S28, S30, S31). The algorithm family is not named. Gradient boosting is the common choice for this kind of setup, but that is **our assumption**.
+- Scale: **about 1 billion forecasts a day**, >15 million store-item combinations, more than 5 weeks ahead (S29, S30).
+- Generative AI is used for customer features, not forecasting (S29).
+- Whether Bak uses this system, a separate model, or both is **not stated** (inference only).
+
 ---
 
 ## 4. Inputs by workflow stage
@@ -204,6 +218,7 @@ Each row of the parameter table, with the best evidence currently known. "Owner"
 | P25 | Training energy | None published for this kind of model | Missing | — | **Measurable**: training a comparable model on the proxy data and metering it would replace an assumption with a measurement — needs its own authorization | B |
 | P26 | Inference energy | None published | Missing | — | Measurable as above | B |
 | P27 | Hosting energy | None published | Missing | — | Assumption | B |
+| P35 | Forecast volume | **~1 billion forecasts/day** across all products, >15 M store-item combinations (S29, S30) | Company (via vendors) | Summary | Scale-up illustration only: energy per forecast × volume. Covers all products, not bread; assumes our per-forecast cost transfers | — |
 | P28 | Grid factor | **0.414 kgCO₂/kWh** grey grid electricity, CO₂ emissiefactoren 2025, with a 4.06% transmission-loss adjustment noted (S21) | Proxy (official Dutch list) | Summary | Verify on co2emissiefactoren.nl; record year and whether losses are included | B |
 
 ### 4.6 Scope and comparability
@@ -294,3 +309,4 @@ What the evidence implies for any method the team chooses. Each is a constraint,
 | 2.0 | 2026-11-02 | Reorganized around the workflow and parameter table as a project reference; moved to `artifacts/data-availability.md`. Decision content moved to [session-agenda.md](../../archive/session-agenda.md). Added source ledger S7–S27; datasets; method precedents; method constraints; P33–P34. New evidence: FreshRetailNet scale and benchmark (S14); Austrian dataset origin (S15); bakery forecasting literature (S16); Dutch markdown simulation (S17); 2019 pilot depth and technology (S18); bread LCA ranges (S19); grid factor (S21); oven energy (S22); wage agreement (S23); group margin (S24); Ahold Delhaize store and market-share figures parsed from S10 |
 | 2.1 | 2026-11-02 | S5 (Knox et al.) located on SSRN as a free working paper; abstract summary recorded. Open-gap routes changed: no library where a free copy exists, no contacting Albert Heijn |
 | 2.2 | 2026-11-02 | Moved to `artifacts/inputs/`; added a note on which sections the current design (D21) uses. No evidence changed |
+| 2.3 | 2026-11-02 | Added S28–S32 and §3.7 on the forecasting system behind Bak; added P35 forecast volume. All new evidence is vendor or press material, summary access |
