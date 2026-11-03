@@ -10,13 +10,15 @@ One row per idea. The author adds the row; someone else fills in the scores.
 | **2** | We vary 4–5, or 7–10 in total | 3–4 | One clear new insight |
 | **1** | More than that | 5 or more | Mostly confirms what people expect |
 
-The counts come from the "Count" line in each idea file.
+The counts come from the "Count" line in each idea file. Total = varied + fixed; results don't count.
 
 ## Ideas
 
 | # | Idea | Author | Vary / total | Guesses | Parameters | Guesses score | Value | Connects to | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | |
 | 0 | Current v2: forecast accuracy → idle servers, kWh vs kWh ([proposal v2](../artifacts/proposal/proposal-v2.md)) | Steven | | | | | | | Baseline to compare against |
+| 1 | [When does a bigger forecaster pay off, and how does better tech change that?](ideas/reina-efficiency-progress.md) | Reina | 3 / 7 | 3 | | | | 0 | |
 
 ## Combinations
 
