@@ -1,0 +1,1 @@
+- `proposal-v2.md` — **proposal v2 (2026-11-02)** under D22: bread plus cloud AI serving as a contrast case, same forecasting ladder, no factory extension. v1 is kept for comparison

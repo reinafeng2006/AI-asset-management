@@ -65,3 +65,5 @@ D22 — 2026-11-02. Reina: "we just switched our focus" and "update everything w
 - **Stages.** Step 2–3 contract drafted at stages/step-2-3-contract.yaml with a proposed budget. **Not approved.** Model training, energy metering and full dataset downloads remain unauthorized.
 - **Open check on PROPOSAL-PREP.** Criterion C4 required agenda items 8–10 to be answered before drafting; the proposal was drafted after D21 made those items moot. This is for the team to accept as an exception; it is not a pass. C3 (WUR 5.2% used once) matches the draft — it is used only as a plausibility check — but this has not been independently checked.
 
+
+D22 — 2026-11-02. Steven (role C), for the team: add a second case rather than switch topics. The study keeps the bread case (forecast accuracy → bread waste) and adds cloud AI serving (forecast accuracy → idle-server energy) as a contrast case, using the same forecasting ladder. The supplier/factory order extension is **not** included. Proposal v2 is at artifacts/proposal/proposal-v2.md; v1 (bread only) stays at proposal.md for comparison. Teammates should confirm which version is submitted.
