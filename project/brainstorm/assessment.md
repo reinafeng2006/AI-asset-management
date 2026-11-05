@@ -18,6 +18,7 @@ The counts come from the "Count" line in each idea file. Total = varied + fixed;
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Current v2: forecast accuracy → idle servers, kWh vs kWh ([proposal v2](../artifacts/proposal/proposal-v2.md)) | Steven | | | | | | | Baseline to compare against |
 | 1 | [When does a bigger forecaster pay off, and how does better tech change that?](ideas/reina-efficiency-progress.md) | Reina | 3 / 7 | 3 | | | | 0 | |
+| 2 | [When is a more complex solar forecaster worth its computing cost?](ideas/david-edp-solar-forecasting.md) | David | 3 / 10 | 8 | | | | 0 | Alternative EDP company case; public portal inspected, raw files not checked; financial and environmental break-even scenarios, not actual company savings |
 
 ## Combinations
 
