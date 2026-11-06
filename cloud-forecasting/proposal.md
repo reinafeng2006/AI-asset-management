@@ -1,69 +1,66 @@
-> **Draft v0.2 · 2026-11-05 · trimmed to two pages · not yet approved by the team.** Based on [combination B](../project/brainstorm/combination-b.md) (D25).
+> **Draft v0.4 · 2026-11-05 · follows the course's required proposal structure · not yet approved by the team.** Based on [combination B](../project/brainstorm/combination-b.md) (D25).
 
 # Bigger AI or Smarter Use of AI? Cutting Idle-Server Energy in Cloud AI Serving
 
-**THE CHILI** · Reina Feng (reinafeng2006@uchicago.edu) · Steven Zhang (stevenz66@uchicago.edu) · David Lee (djlee2@uchicago.edu)
+**Team name:** THE CHILI
+
+**Team members:** Reina Feng (reinafeng2006@uchicago.edu) · Steven Zhang (stevenz66@uchicago.edu) · David Lee (djlee2@uchicago.edu)
+
 CMSC 29520 Sustainability and Computing · Project proposal · 6 November 2026
 
-*Change of focus.* Our 23 October submission proposed studying AI at Albert Heijn. Narrowing to bakery forecasting, we found the forecaster's energy negligible next to wasted bread, leaving no trade-off to study. In cloud AI serving both the waste and the AI's cost are electricity, so we moved there.
+*Change of focus since 23 October.* We first proposed studying AI at Albert Heijn. For bread, a forecasting program's energy is tiny next to the wasted bread, so there was no trade-off to study. In cloud AI services both sides are electricity, so we moved there.
 
 ## 1. Project idea
 
-AI services run on GPU servers that must be on before requests arrive, because starting a server and loading a model takes time. Providers forecast demand and keep a safety margin of extra servers. Idle servers still draw power, about 1.86 kW per 8×H100 node (Latif et al., 2024); too few servers means slow answers or errors.
+AI services such as chatbots run on GPU servers that take time to start, so providers forecast the next few minutes' requests and switch servers on in advance, plus a safety margin. Extra servers sit idle but still use electricity, about 1.86 kW per idle 8-GPU server (Latif et al., 2024); too few servers means slow answers or errors. There are three ways to waste less: **a bigger forecasting model** (more accurate, but it uses electricity itself), **a smarter goal for the model** (aim for "enough servers 99% of the time" instead of the exact number, at no extra computing), and **sharing servers between services** (no forecasting at all). **We ask: at the same reliability, which option saves the most idle electricity, do they add up or overlap, and how much electricity could a bigger forecasting model use before it stops paying for itself, now and as AI becomes more efficient?**
 
-Idle energy can be cut three ways: **a bigger forecaster**, which uses computing itself; **a smarter training goal**, at no extra cost; or **sharing servers between services**, with no forecasting at all. **Our question: at the same reliability, which cuts the most idle energy, do the three add up or replace each other, and how much energy could a bigger forecaster use before it stops paying for itself, now and as AI becomes more efficient?**
+**Background and related work.** Studies of real AI services (DynamoLLM, Stojkovic et al., 2025; Google's 2025 Gemini study) find idle and spare servers a large part of their energy use. AI is getting more efficient fast: Google reports energy per Gemini request fell 33-fold in a year; Epoch AI estimates leading AI chips gain about 40% efficiency a year. Planning for "enough most of the time" rather than the exact number is standard in inventory management. We have not found a study comparing all three options in electricity while counting the forecasting model's own use.
 
-The smarter goal targets a mismatch. Forecasters are trained to be accurate, treating over- and under-forecasts alike, and a fixed margin is added afterwards. A **cost-aware (quantile) forecaster** instead aims for "enough servers 99% of the time", so its margin shrinks when demand is calm and grows when it is volatile. This tests whether the most accurate forecast is the least wasteful.
+**Why we think it is possible.** Microsoft's real request records from two Azure AI services are public, and we have downloaded and checked them. Idle electricity follows from a simple rule and two published numbers. The forecasting models are free and open, and their electricity can be measured while they run.
 
-**Related work.** DynamoLLM (Stojkovic et al., 2025) and Google's 2025 Gemini study show that idle and over-provisioned capacity is a major part of AI serving energy; Google reports a 33× fall in energy per prompt in one year, and Epoch AI estimates leading AI chips gain about 40% energy efficiency a year. Quantile targets are standard in inventory planning (the newsvendor rule). We have not found a study comparing forecaster size, a cost-aware goal and server sharing in idle energy while counting the forecaster's own energy.
+## 2. Project plan
 
-**Feasibility.** Microsoft's public Azure trace gives real request times for two AI services, already downloaded and checked. Idle energy follows from a stated rule and two published numbers, and the forecasters are open models whose energy we meter.
+### 2.1 What data we will need, and 2.2 how we will get it
 
-## 2. Data
-
-| Need | Source |
+| What data we will need | How we will get it |
 | --- | --- |
-| Demand | **Azure LLM Inference Trace 2024** (Microsoft, CC-BY), downloaded and checked: 27.3M requests, 12–18 May 2024; conversation and code traces overlap 12–16 May. BurstGPT (121 days) for training |
-| Idle power | 1.86 kW per idle 8×H100 node (Latif et al., 2024) |
-| Requests per node | Benchmarks (DynamoLLM; ML.ENERGY), tested ×½ to ×2 |
-| Large forecaster | Chronos-Bolt, open pre-trained model (Amazon) |
-| Forecaster energy | Metered (CodeCarbon / GPU power readings) |
+| AI requests over time | **Azure LLM Inference Trace 2024** (Microsoft, free to use), already downloaded and checked: 27.3 million requests, 12–18 May 2024; a chat and a coding service overlap 12–16 May. BurstGPT (121 days, public) for training |
+| Power of an idle server | Published measurement: 1.86 kW per idle 8-GPU server (Latif et al., 2024) |
+| Requests one server can handle | Published tests (DynamoLLM; ML.ENERGY); we try half and double the value |
+| A large forecasting model | Chronos-Bolt, a free pre-trained model from Amazon |
+| The models' own electricity | Our measurement while they run (CodeCarbon / GPU power readings) |
 
-Idle power and requests per node are the only external numbers; everything else is data or our measurement.
+Only idle power and requests per server come from outside sources.
 
-## 3. Analysis
+### 2.3 What analysis we will do
 
-1. **Rule.** Every 5 minutes, servers on = forecast ÷ requests per node + margin; idle energy = unused capacity × idle power. Every set-up is tuned to at most 1% overloaded intervals, so comparisons are **at equal reliability**.
-2. **Baseline.** Separate clusters; seasonal-naive forecast with a fixed margin.
-3. **Levers.** *Model size:* naive, exponential smoothing, gradient boosting, small neural network, Chronos-Bolt, trained for accuracy. *Goal:* the last three as quantile forecasters. *Sharing:* both services in one pool. 3 demand series × 8 forecaster versions = 24 runs, giving each lever's effect alone and whether they add up.
-4. **Headroom** = idle energy saved ÷ the forecaster's own energy; above 1 it pays off. Savings scale with cluster size and efficiency gains divide the forecaster's energy, so we report headroom for 1–1,000 nodes and at 2× and 10× efficiency without extra runs.
+1. **Simulate the provider.** Every 5 minutes: servers on = forecast ÷ requests per server + margin; idle electricity = spare servers × idle power. Each option's margin is tuned so servers run short in at most 1% of 5-minute periods, so all options are compared **at the same reliability**.
+2. **Starting point:** separate servers per service; forecast = "same as this time last week", with a fixed margin.
+3. **The three options.** *Bigger models:* copy last week, exponential smoothing, gradient boosting, a small neural network and Chronos-Bolt, trained to guess the exact number, each with a fixed margin. *Smarter goal:* the three most complex, trained for "enough 99% of the time", so the margin is small when demand is steady and large when it jumps. *Sharing:* both services in one pool. 3 request series (chat, coding, both) × 8 model versions = 24 runs show each option alone and whether they add up.
+4. **Is the bigger model worth it?** For each model, **headroom = electricity it saves ÷ electricity it uses**. Above 1 it pays for itself; 100 means it could use 100 times more and still pay off. We show headroom for fleets of 1 to 1,000 servers and with AI 2× or 10× more efficient, without extra runs.
 
-## 4. Creativity
+**What a critic would say about this method.** *"It all depends on requests per server."* That sets the totals; we try half and double, and expect the ranking to move less. *"The model's electricity is tiny, so it always pays off."* Then headroom says by how much; the ranking of options does not depend on it. *"Services can't always share servers."* We state that assumption, and sharing comes last. *"A good fixed margin may be just as good."* Then that is our finding. *"Your computer isn't Microsoft's."* We report how much a model's electricity would have to change to flip a conclusion.
 
-Putting an organisational change (sharing) and AI changes on one energy scale; condensing "how much AI is worth it" into one measure that moves with technology; and metering a small forecasting workload.
+### 2.4 Where we need new ideas or creativity
 
-## 5. Success criteria and benefit
+Comparing an organisational change (sharing servers) with AI changes on one electricity scale, and summing up "how much AI is worth it" in one number that moves as technology improves.
 
-Success means, at equal reliability: (1) idle energy per forecaster, accurate and cost-aware; (2) each forecaster's headroom across cluster sizes and efficiency gains; (3) at stage 3, the saving from sharing and whether it lowers a bigger forecaster's value. "Accuracy plus a tuned margin is enough" also counts. The benefit is a ranked, reusable answer for providers: what to do first, and when a bigger forecaster is worth its electricity.
+### 2.5 How we will know we have succeeded, and what benefit we expect
 
-## 6. Stages and milestones
+We succeed if, at the same reliability, we have: (1) idle electricity per model, for both goals; (2) each model's headroom by fleet size and efficiency; (3) if time allows, the saving from sharing and whether it makes bigger models less useful. "A simple model with a good margin is enough" also counts as a result. **Expected benefit:** a reusable answer for AI providers on what to try first to cut wasted electricity, and when a bigger forecasting model is worth it.
+
+### 2.6 How we will execute it
+
+**Major steps,** in stages so that a complete result is guaranteed early: **stage 1** compares the exact-number and "enough 99%" goals with the model ladder on the chat service; **stage 2** adds Chronos-Bolt and headroom; **stage 3** adds sharing and all 24 runs. Backups: train on BurstGPT if one week is too short; use the neural network if Chronos-Bolt cannot be run or measured.
 
 | Date | Milestone |
 | --- | --- |
-| 13 Nov | Data loaded; baseline and model ladder on the conversation service |
-| 19 Nov | **Check-in, stage 1 (guaranteed):** accurate vs cost-aware forecasters |
-| 26 Nov | **Stage 2:** Chronos-Bolt and headroom. **Stage 3 if time allows:** sharing and full grid (dropped if stage 2 is not running by 22 Nov) |
-| 3 Dec / 10 Dec | Presentation / final report |
+| 13 Nov | Data loaded; starting point and model ladder running on the chat service |
+| 19 Nov | **Check-in:** stage 1 complete (guaranteed) |
+| 26 Nov | Stage 2 complete; stage 3 if time allows (skipped if stage 2 is not running by 22 Nov) |
+| 3 Dec | Presentation |
+| 10 Dec | Final report (ACM template) |
 
-## 7. Results skeleton
+### 2.7 What the result will look like
 
-**Fig. 1** idle energy saved per lever, net of forecaster energy. **Fig. 2** accuracy rank vs waste rank. **Fig. 3** headroom vs cluster size, with 2× and 10× efficiency. **Fig. 4** (stage 3) largest forecaster's gain on separate vs shared servers. **Table 1** per set-up: error, idle kWh, overloaded intervals, forecaster kWh, headroom. We can conclude the lever ranking and when a bigger forecaster pays off for this workload; we cannot conclude Microsoft's actual savings.
-
-## 8. Red team
-
-- **"Requests per node drives everything."** It sets absolute kWh; we test ×½ and ×2 and expect the ranking to move less.
-- **"Forecaster energy is negligible, so headroom is trivially large."** Then headroom says by how much; the lever ranking does not depend on it, and Chronos-Bolt on small clusters tests the edge.
-- **"Services can't share servers freely."** We state the interchangeable-server assumption; sharing is stage 3.
-- **"A tuned fixed margin may match a quantile model."** Then that is the finding.
-- **"Our hardware isn't Azure's."** We report how far forecaster energy must change to flip a decision.
-- **Fallback.** Train on BurstGPT if one week is too short; use the neural network as the largest model if Chronos-Bolt cannot be run or metered.
+**Fig. 1:** electricity saved by each option, minus the model's own use. **Fig. 2:** models ranked by accuracy vs by waste: is the most accurate one the least wasteful? **Fig. 3:** headroom by fleet size, with 2× and 10× efficiency. **Fig. 4 (stage 3):** a bigger model's gain once servers are shared. **Table 1:** per run: forecast error, idle electricity, periods short of servers, model electricity, headroom. **Conclusions:** we can say which option saves most and when a bigger model pays off, for this traffic and these assumptions; we cannot say how much Microsoft actually wastes or saves.
