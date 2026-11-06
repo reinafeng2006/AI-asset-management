@@ -11,8 +11,8 @@
 
 Layout revision D07 (2026-10-29): the user requested reorganization without repetition. Promote the existing English workflow into root paths, remove duplicate en/ files and the now-unneeded translation manifest, retain originals in Git history at 9bf701b. This supersedes D06's directory choice, not its English-language preference. Brief and contract v0.3 change references only; no research scope or budget is approved.
 
-Current stage: Step 1 closing. The question is decided (D21, D22); the proposal is in its fix round under AUTH-PREP-01. See schedule.md for the stage plan.
-Next action: work through the fix list in proposal-requirements.md, freeze 5 November, submit 6 November with the team's OK of the exact version. Then decide on the draft Step 2–3 contract (stages/step-2-3-contract.yaml).
+Current stage: Step 1 closing. The question is decided (D25); the proposal draft is at ../cloud-forecasting/proposal.md.
+Next action: team review of the proposal draft, submit 6 November with the team's OK of the exact version. Then redraft the Step 2–3 contract for the cloud study.
 Language revision: brief and contract v0.2 translate v0.1 without approving scope or filling unresolved budget fields.
 Repository changes in this language update are intended for GitHub sharing. Publication of the repository documents does not authorize substantive research or external course submission.
 
@@ -70,3 +70,7 @@ D23 — 2026-11-02. Steven: proposed adding a second case rather than switching 
 
 
 D24 — 2026-11-03. Instructor feedback, as summarised by Reina: we need to make the study interesting, so adding the cloud AI case is necessary at this point; whether it meets his expectation of "interesting" is unclear. The project is expected to be complicated, so assuming parameters from reasonable external sources is acceptable, but more importantly the question should be framed so that such guesses are minimised. Effect: each assumption must name its source and be labelled. Reina proposed to David and Steven that each person brainstorms separately, starting from the cloud case, and pushes each idea with its key variables; folder and template at brainstorm/. D23 is still proposed, not adopted; David's confirmation is not recorded.
+
+
+D25 — 2026-11-05. Reina, for the team: "we will formally use combination-b, we'll work on the project in a new folder directly below main". Adopted: [combination B](brainstorm/combination-b.md), cloud only and staged — at equal reliability on the Azure LLM Inference Trace 2024, compare three levers for cutting idle-server energy (forecaster size up to Chronos-Bolt; accurate vs cost-aware quantile goal; separate vs shared servers) and report each forecaster's headroom (energy saved ÷ its own energy) across cluster sizes and efficiency gains. Stage 1 (Steven's idea 4) is the guaranteed deliverable. Bread, Albert Heijn and the supplier question are dropped; this supersedes D21's and D23's bread case and the D01 preference for a European company as the case. Work moves to the new top-level folder `cloud-forecasting/`; `project/` is kept as history. Proposal draft at cloud-forecasting/proposal.md (v0.1), not yet approved by the team. The draft Step 2–3 contract (stages/step-2-3-contract.yaml) no longer matches and must be redrafted before any downloads beyond the checked traces, model runs or metering.
+

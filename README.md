@@ -2,15 +2,16 @@
 
 Sustainability and Computing team project, team THE CHILI.
 
-**Current focus:** does better forecasting mean less bread waste at Albert Heijn's bakeries, and is the computing cost of a more complex forecaster small next to the waste it avoids? Read the [proposal](project/artifacts/proposal/proposal.md).
+**Current focus (since 5 Nov, D25):** in cloud AI serving, which cuts idle-server energy most — a bigger forecaster, a cost-aware training goal, or sharing servers — and when is a bigger forecaster worth its own electricity? Start at [cloud-forecasting/](cloud-forecasting/README.md).
 
-**Next deadline: proposal, 6 November 2026.** Start at [project/README.md](project/README.md).
+**Next deadline: proposal, 6 November 2026.** Draft: [cloud-forecasting/proposal.md](cloud-forecasting/proposal.md).
 
 ## Repository map
 
 | Location | Purpose |
 | --- | --- |
-| [project/README.md](project/README.md) | **Index of all project records; start here** |
+| [cloud-forecasting/](cloud-forecasting/README.md) | **Current project: start here** |
+| [project/README.md](project/README.md) | Earlier work (Albert Heijn, bread), brainstorm and decision log |
 | [project/artifacts/](project/artifacts/) | The proposal, shared inputs, and earlier work by stage |
 | [project/schedule.md](project/schedule.md) | Deadlines and the plan by research stage |
 | [project/decisions.md](project/decisions.md) | Decision history and next action |
@@ -24,7 +25,7 @@ Sustainability and Computing team project, team THE CHILI.
 
 Use English and keep live records in `project/`. Edit the relevant record instead of copying its contents into multiple documents. Templates are blank starting points, not project decisions.
 
-The research question is decided (D21, D22). Detailed method choices come in Step 2, under a contract that is still a draft. See the [decision log](project/decisions.md).
+The research question is decided (D25). Detailed method choices come in Step 2, under a contract that is still a draft. See the [decision log](project/decisions.md).
 
 For agent initialization, read `AGENTS.md`, `research-workflow.yaml`, [shared controls](docs/shared-controls.md), and the current stage policy, then read existing project records and follow the current interaction preference in `AGENTS.md`.
 

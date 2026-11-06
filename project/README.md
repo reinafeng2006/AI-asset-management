@@ -1,6 +1,6 @@
 # Project records — start here
 
-**Where we are (2 Nov 2026).** We study one link: **does better forecasting mean less bread waste, and is the computing cost of a more complex forecaster small next to the waste it avoids?** The plan is the two-page [proposal](artifacts/proposal/proposal.md) (D21, confirmed D22). Freeze 5 November, submit 6 November.
+**Superseded (5 Nov 2026, D25).** The current project is in [../cloud-forecasting/](../cloud-forecasting/README.md). This folder keeps the earlier Albert Heijn bread work, the [brainstorm](brainstorm/) that led to the new question, and the [decision log](decisions.md).
 
 | File | Open it to… |
 | --- | --- |

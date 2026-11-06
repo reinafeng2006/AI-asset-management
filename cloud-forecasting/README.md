@@ -1,0 +1,11 @@
+# Cloud forecasting project — start here
+
+**Where we are (5 Nov 2026).** The team adopted [combination B](../project/brainstorm/combination-b.md) (D25): in cloud AI serving, which cuts idle-server energy most — a bigger forecaster, a cost-aware training goal, or sharing servers — and when is a bigger forecaster worth its own electricity? Bread and Albert Heijn are dropped. Proposal due 6 November.
+
+| File | Open it to… |
+| --- | --- |
+| [proposal.md](proposal.md) | Read the plan (draft v0.2, two pages, needs the team's OK) |
+| [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
+| [../project/decisions.md](../project/decisions.md) | See what was decided and when (D25 onward is this project) |
+
+Earlier work (Albert Heijn, bread) stays in [../project/](../project/) as history; its data register and inputs are not used here unless a file says so.
