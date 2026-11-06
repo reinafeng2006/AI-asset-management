@@ -1,3 +1,5 @@
+> **What this file is for:** the agreed meaning and limits of every term the research question depends on, so that the protocol, code and report use them the same way. **New so far:** demand is measured in tokens (output-only in the main analysis, a weighted input + output sum as a sensitivity check), because server load depends on tokens, not request count.
+
 # Definitions and boundaries
 
 Working record of the terms the research question depends on. Agreed with Reina on 6 Nov 2026, one term at a time. **Draft, not yet confirmed by the team.** Each entry gives the definition, the boundary (what is excluded or assumed), and why.
