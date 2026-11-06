@@ -81,10 +81,10 @@ B is built in stages, so a smaller result is guaranteed even if later stages run
 
 | Stage | What it adds | Answer it gives | When |
 | --- | --- | --- | --- |
-| **1. Must deliver** (Steven's idea 4) | Baseline; v2's model ladder; accurate vs cost-aware goal; one service (conversation) | Is the most accurate forecaster the least wasteful one? | Baseline and ladder by 13 Nov; goal comparison at the **19 Nov check-in** |
-| **2. Planned** | Chronos-Bolt as the large model; headroom, by cluster size and with 2× and 10× efficiency | Does a much bigger forecaster pay off, and for how long as AI gets more efficient? | By 26 Nov |
-| **3. If time allows** | Shared servers (code + conversation); the full 24-run grid | Which lever comes first, and do they add up? | By 26 Nov, only if stages 1–2 are done |
+| **1. Must deliver** (Steven's idea 4) | Baseline; v2's model ladder; accurate vs cost-aware goal; one service (conversation) | Is the most accurate forecaster the least wasteful one? | Baseline and ladder running by 10 Nov; complete by 13 Nov |
+| **2. Planned** | Chronos-Bolt as the large model; headroom, by cluster size and with 2× and 10× efficiency | Does a much bigger forecaster pay off, and for how long as AI gets more efficient? | By 18 Nov; stages 1–2 shown at the **19 Nov check-in** |
+| **3. If time allows** | Shared servers (code + conversation); the full 24-run grid | Which lever comes first, and do they add up? | By 23 Nov, only if stage 2 is done by 18 Nov |
 
-**Cut-off rule.** If stage 2 is not running by 22 Nov, we drop stage 3 and finish stage 2. If Chronos-Bolt cannot be run or metered, stage 2 uses the neural net as the largest model and says so. The presentation (3 Dec) and writeup (10 Dec) report the highest stage completed.
+**Cut-off rule.** If stage 2 is not done by 18 Nov, we drop stage 3 and finish stage 2. 24–30 Nov is kept free for fixes and reruns; results are frozen on 30 Nov, and the full report draft is due 7 Dec (schedule moved earlier on 6 Nov, D26). If Chronos-Bolt cannot be run or metered, stage 2 uses the neural net as the largest model and says so. The presentation (3 Dec) and writeup (10 Dec) report the highest stage completed.
 
 **What the proposal promises:** stage 1 for certain; stages 2 and 3 as planned extensions with this cut-off.
