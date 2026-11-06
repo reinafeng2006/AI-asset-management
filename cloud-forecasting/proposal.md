@@ -1,4 +1,4 @@
-> **Draft v0.5 · 2026-11-06 · v0.4 cut to two pages, schedule moved earlier with buffer · not yet approved by the team.** Based on [combination B](../project/brainstorm/combination-b.md) (D25).
+> **Draft v0.5 · 2026-11-06 · v0.4 cut to two pages, schedule moved earlier with buffer, related work checked · not yet approved by the team.** Based on [combination B](../project/brainstorm/combination-b.md) (D25).
 
 # Bigger AI or Smarter Use of AI? Cutting Idle-Server Energy in Cloud AI Serving
 
@@ -12,7 +12,7 @@ CMSC 29520 Sustainability and Computing · Project proposal · 6 November 2026
 
 AI services such as chatbots run on GPU servers that take time to start, so providers forecast the next few minutes' requests and switch servers on in advance, plus a safety margin. Idle servers still use electricity, about 1.86 kW per idle 8-GPU server (Latif et al., 2024); too few servers means slow answers or errors. There are three ways to waste less: **a bigger forecasting model** (more accurate, but uses electricity itself), **a smarter goal for the model** (aim for "enough servers 99% of the time" instead of the exact number, at no extra computing), and **sharing servers between services** (no forecasting at all). **We ask: at the same reliability, which option saves the most idle electricity, do they add up or overlap, and how much electricity could a bigger forecasting model use before it stops paying for itself, now and as AI becomes more efficient?**
 
-**Background and related work.** Studies of real AI services (DynamoLLM, Stojkovic et al., 2025; Google's 2025 Gemini study) find idle and spare servers a large share of energy use. AI is getting more efficient: Google reports energy per Gemini request fell 33-fold in a year; Epoch AI estimates leading AI chips gain about 40% efficiency a year. Planning for "enough most of the time" is standard in inventory management; we have not found a study comparing all three options in electricity while counting the forecasting model's own use.
+**Background and related work.** Google's 2025 Gemini study counts reserved idle machines as 10% of energy per prompt; DynamoLLM (Stojkovic et al., 2025) finds that provisioning for peak load leaves GPUs heavily underused. AI is getting more efficient: Google reports energy per median Gemini text prompt fell 33-fold in a year; Epoch AI estimates leading AI chips gain about 40% efficiency a year. Planning for "enough most of the time" is standard in inventory management; we have not found a study comparing all three options in electricity while counting the forecasting model's own use.
 
 **Why we think it is possible.** Microsoft's request records from two Azure AI services are public, and we have downloaded and checked them. Only two numbers come from outside sources (idle power, requests per server). The forecasting models are free, and we can measure their electricity.
 
@@ -24,7 +24,7 @@ AI services such as chatbots run on GPU servers that take time to start, so prov
 | ------------ | ---------------------------------------- |
 | AI requests over time | **Azure LLM Inference Trace 2024** (Microsoft, free), downloaded and checked: 27.3 million requests, 12–18 May 2024; chat and coding overlap 12–16 May. BurstGPT (121 days, public) for training |
 | Power of an idle server | 1.86 kW per idle 8-GPU server (Latif et al., 2024) |
-| Requests one server can handle | Published tests (DynamoLLM; ML.ENERGY); we also try half and double |
+| Requests one server can handle | Published benchmarks (ML.ENERGY, DynamoLLM), value to be confirmed; we also try half and double |
 | A large forecasting model | Chronos-Bolt, a free pre-trained model from Amazon |
 | The models' own electricity | Our measurement while they run (CodeCarbon / GPU power readings) |
 ### 2.3 What analysis we will do
