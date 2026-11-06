@@ -84,3 +84,9 @@ D27 — 2026-11-06. Related-work check for proposal v0.5, done by Claude from th
 - Epoch AI ("Leading ML hardware becomes 40% more energy-efficient each year", R. Rahman, 23 Oct 2024; FP16 FLOP/s per watt, doubling about every 2 years). **Confirmed.**
 - ML.ENERGY: the leaderboard page did not render, so this is **not checked**.
 - Change-of-focus sentence against the 23 Oct submission: **not checked**, because the submission text is not in the repo.
+
+D28 — 2026-11-06. Merge. Steven's v0.5 (main, 02d873a: the two AI options defined, a no-AI hour-of-day control, 27 runs, and review-notes-steven.md) was written in parallel with Reina's v0.5 branch (D26–D27: two-page cut, earlier schedule, related-work fixes). They are merged as **cloud-forecasting/proposal.md v0.6**. Steven's content is kept in full. To fit two pages, it is shortened, and two lines were removed:
+- the separate "starting point" item, now folded into the first rung of the model ladder;
+- the critic line "Services can't always share servers", which remains a stated assumption of the sharing option.
+
+With the assumed format (D26), the draft fits two pages with no slack. Steven's five open points in review-notes-steven.md are **not resolved** by this merge. Epoch's 40% figure is now checked in full (D27). The team has not yet approved v0.6.
