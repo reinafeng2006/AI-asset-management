@@ -90,6 +90,19 @@ flowchart TD
 - (b) report results as idle server-hours, which convert to electricity if switched off or to capacity if reused;
 - (c) both.
 
+### Issue raised by David: freed capacity is not automatically saved electricity
+
+**Open issue, 6 Nov 2026; recommendation for team discussion, not a settled method.** A reduction in servers reserved for an AI service does not prove an equal reduction in physical servers drawing electricity. Capacity might be reassigned to another workload, kept warm, or actually powered down. These cases support different sustainability conclusions.
+
+**Proposed reporting:**
+
+- Report **spare capacity in server-hours** as the primary modeled outcome, using an explicit definition of whole spare servers versus proportional unused capacity (decision B1).
+- Report **conditional electricity savings** only for the scenario in which reduced provisioning allows physical servers to be powered down. Calculate avoided idle electricity as eligible server-hours × idle kW; state the assumed off-state power and excluded switching costs (B2).
+- For reassignment, report **capacity freed for other work**, not electricity avoided. A system-wide energy benefit would require a counterfactual showing what equipment would otherwise have served that work.
+- Use the same baseline, time window and shutdown assumption when comparing forecasting overhead with avoided electricity. Label headroom as conditional on those boundaries, not as an observed provider saving.
+
+**Decision needed before interpreting results:** choose (a), (b) or (c) above and state whether the simulation controls physical power states or only service allocations. Link the outcome to B1/B2 and the headroom boundary in [definitions.md](definitions.md). No new numerical estimate or claim about actual provider savings is established here.
+
 ---
 
 ## 3. One company's data, or general?
