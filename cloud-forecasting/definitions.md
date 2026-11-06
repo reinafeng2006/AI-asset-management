@@ -36,10 +36,32 @@ Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) se
 
 ## 1. Demand
 
+*Main-analysis choice reopened as A1, pending the decision below.*
+
 **Definition.** Demand is the number of **tokens** a service must process in a 5-minute interval, taken from the Azure LLM Inference Trace 2024. It is not the number of requests.
 
 - **Main analysis:** output tokens only. Server capacity is then output tokens per second per server, from one sourced benchmark.
 - **Sensitivity check:** weighted tokens, w × input tokens + output tokens. Here w = c_in / c_out, the cost of one input token relative to one output token. In practice w = decode throughput ÷ prefill throughput, measured on the same hardware and model, so w < 1. The value of w must come from a sourced measurement. The check shows whether the coding service's conclusions change, since that service has long inputs.
+
+**Evidence for A1: check on 6 Nov 2026** ([checks/token_check.py](checks/token_check.py)). Run by Claude on the full traces, 7 days per service, 2,016 five-minute intervals each. Descriptive only, not independently verified.
+
+| | Coding | Conversation |
+| --- | --- | --- |
+| Requests, dates | 16.8 M, 10–16 May | 27.3 M, 12–18 May |
+| Input tokens per request: median / mean | 1,930 / 2,511 | 928 / 1,632 |
+| Output tokens per request: median / mean | **8** / 23 | 41 / 106 |
+| Input ÷ output, all tokens | **111** | 15.5 |
+| Input ÷ output per interval: median (5th–95th percentile); CV | 106 (82–129); 0.14 | 15.4 (14.0–16.6); 0.05 |
+| Correlation, input vs output: levels / 5-min changes / deviations from the time-of-day mean | 0.993 / **0.60** / 0.989 | 0.989 / 0.93 / 0.990 |
+| Top-1% peak intervals shared by input and output | **7 of 20** | 15 of 20 |
+| Peak ÷ mean: input / output / requests | 3.42 / 3.14 / 3.24 | 1.74 / 1.62 / 1.79 |
+
+**Reading.**
+
+- **Conversation:** input and output move together almost exactly. The ratio barely varies, short-term changes correlate at 0.93, and most peaks coincide. Which token measure we pick changes the scale but hardly the shape, and scale is already covered by the half/double capacity check.
+- **Coding:** the median output is 8 tokens, so the load is almost all input (prefill and KV memory). Output-only would describe the wrong bottleneck. The two series agree on the daily pattern, but their 5-minute changes correlate at only 0.60, and they share only 7 of 20 peak intervals. Since margins are set by peaks, the choice can change results for coding.
+
+**Side finding:** the proposal's "27.3 million requests, 12–18 May" is the conversation trace alone. Both traces together hold 44.1 M requests, and the coding trace runs 10–16 May.
 
 **Why tokens.** Server load depends on tokens, not request count. LLM requests vary widely in length, and the trace records input and output tokens for every request.
 
