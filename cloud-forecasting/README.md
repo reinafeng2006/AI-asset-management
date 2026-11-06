@@ -4,7 +4,7 @@
 
 | File | Open it to… |
 | --- | --- |
-| [proposal.md](proposal.md) | Read the plan (draft v0.4, course structure, needs the team's OK) |
+| [proposal.md](proposal.md) | Read the plan (draft v0.5, two pages, schedule moved earlier, needs the team's OK) |
 | [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
 | [../project/decisions.md](../project/decisions.md) | See what was decided and when (D25 onward is this project) |
 
