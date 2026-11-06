@@ -1,10 +1,38 @@
-> **What this file is for:** the agreed meaning and limits of every term the research question depends on, so that the protocol, code and report use them the same way. **New so far:** demand is measured in tokens (output-only in the main analysis, a weighted input + output sum as a sensitivity check), because server load depends on tokens, not request count.
+> **What this file is for:** the agreed meaning and limits of every term the research question depends on, plus the list of decisions still open, so the protocol, code and report all use the terms the same way. **New so far:** demand is measured in tokens rather than requests, because server load depends on tokens; which token count to use (A1) was reopened after Microsoft's SageServe turned out to forecast input tokens. The other 16 decisions (A2–A6, B1–B5, C1–C4) are listed below in the order we will take them.
 
 # Definitions and boundaries
 
 Working record of the terms the research question depends on. Agreed with Reina on 6 Nov 2026, one term at a time. **Draft, not yet confirmed by the team.** Each entry gives the definition, the boundary (what is excluded or assumed), and why.
 
 Research question (proposal v0.6): *At the same reliability, which option saves the most idle electricity, do they add up or overlap, and how much electricity could a bigger forecasting model use before it stops paying for itself, now and as AI becomes more efficient?*
+
+## Open decisions
+
+Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) search. 🆕 marks items raised or reopened by that search. They are taken in order A1 → A2 → A5 → A3/A4 → A6, then B, then C. Tick each one when it is decided and move its result into the matching term below.
+
+**A. What we run** (shapes the simulation; decide first)
+
+- [ ] **A1 🆕 Which tokens measure demand** (term 1; B3 was chosen earlier and is now reopened). Options: output only, input only, a weighted sum, or keep B3. Reason for reopening: SageServe forecasts *input* tokens per second, which suggests input is the bottleneck for prompt-heavy traffic.
+- [ ] **A2 🆕 Lead time and decision interval** (term 3). Options: 5, 10 or 15 min, or one in the main analysis and another as a check. SageServe reports about 10 min to redeploy and re-provisioning about every 15 min. A longer lead time makes forecasting matter more.
+- [ ] **A3 🆕 Baseline** (term 9). Options: "same time last week + fixed margin" only, or also a reactive baseline driven by utilization thresholds, which is the real industry baseline.
+- [ ] **A4 🆕 How many no-AI controls** (term 5). Options: the hour-of-day margin only, or also a margin set as a percentage of recent load, as SageServe does.
+- [ ] **A5 Reliability definition and where margins are tuned** (term 6). What counts as "short"? Is the margin tuned on a separate calibration span or on the test data (the latter is leakage)? Steven's point: at 5-min resolution, 1% is only about 3 short intervals a day; options are 1-min intervals or more test days.
+- [ ] **A6 Training data.** Options: BurstGPT, or the first Azure days with BurstGPT as a fallback. Steven's point: BurstGPT comes from a different service.
+
+**B. How electricity is counted**
+
+- [ ] **B1 Counting waste** (term 2). Options: whole spare servers only; unused capacity counted proportionally; or whole spare servers in the main analysis with rounding waste reported separately.
+- [ ] **B2 Server default boundaries** (term 2): servers that are off use 0 W; switching on or off costs no energy; 1.86 kW was measured on a training node; sharing assumes both services run the same model.
+- [ ] **B3 Data-centre overhead (PUE).** Exclude it, or multiply by a PUE factor.
+- [ ] **B4 What the model's own electricity includes** (term 11). Training and forecasting are included. Are tuning and Chronos pre-training included? Over what period is training energy spread?
+- [ ] **B5 Headroom time window** (term 12). Saved and used electricity must cover the same span.
+
+**C. How results are interpreted**
+
+- [ ] **C1 Definition of "add up / overlap"** (term 10), e.g. the saving from two options together compared with the sum of their savings alone.
+- [ ] **C2 Fleet-size scaling** (term 13). Options: scale results proportionally, or simulate scaled demand. Larger fleets see smoother demand, so proportional scaling may overstate savings.
+- [ ] **C3 What "AI becomes more efficient" scales** (term 14). Options: the forecaster's energy only, or idle server power as well. Scaling only the forecaster favours bigger models.
+- [ ] **C4 CO₂ conversion** (Steven's point). None, or one line using a grid emission factor.
 
 ## 1. Demand
 
