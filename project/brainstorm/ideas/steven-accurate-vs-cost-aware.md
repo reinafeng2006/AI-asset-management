@@ -2,6 +2,38 @@
 
 Author: Steven · Date: 2026-11-05 · Builds on: proposal v2 (row 0)
 
+## In plain words (read this first)
+
+**The basic problem.** A cloud company has to decide how many servers to switch on for the next few minutes, before the requests arrive. The forecast can be wrong in two directions:
+
+- **Too high:** extra servers sit idle and waste electricity. Annoying, but cheap.
+- **Too low:** not enough servers, so users get slow answers or errors. Much worse.
+
+The two mistakes don't cost the same.
+
+**What normal models do.** Standard forecasting models are trained to be *accurate*: guessing 100 too high is penalized the same as 100 too low. They don't know one mistake is worse. Companies fix that with a **fixed safety margin**: "always add 20% extra servers", the same at 3 am as at the busiest hour.
+
+**The alternative: a "cost-aware" model.** Train the model to aim for "enough servers 99% of the time" instead of the exact number (technically, a **quantile forecast**). It then **adjusts its own margin**:
+
+- **Calm, predictable demand** (e.g. the middle of the night): small cushion, so fewer idle servers.
+- **Jumpy demand** (e.g. around the evening peak): big cushion, so fewer overloads.
+
+A fixed 20% is too big when things are calm and maybe too small when they're jumpy. A margin that moves with the situation could waste less at the same reliability.
+
+**What we'd compare,** all at the same reliability (e.g. overloaded in at most 1% of intervals):
+
+1. An accurate model + a fixed margin (the usual approach).
+2. A cost-aware model with a moving margin.
+3. A bigger, more complex accurate model + a fixed margin.
+
+**The interesting possible result:** option 2 beats option 3. A simple model trained for the right goal could waste less than a bigger model trained to be accurate, and option 2 uses **no extra computing**. The cheapest way to cut waste would then be changing the AI's goal, not making it bigger.
+
+**Why it matters for our project.** Our project assumes "more accurate = less waste". This idea tests that assumption directly.
+
+**What could go wrong.** If demand is fairly regular, a well-chosen fixed margin may already be almost as good, so the difference could be small. That's still an answer ("the simple approach is enough"), just a less exciting one.
+
+**Few assumptions.** We change only three things (training goal, model size, reliability target) and borrow only two published numbers (requests one server can handle, power an idle server uses).
+
 ## The question
 Forecasting models are normally trained to be accurate, so guessing too high and too low count the same. In the cloud they don't cost the same: too high leaves servers idle, too low overloads them. Does a model trained for that real trade-off waste less energy than a more accurate one, and does it beat simply making the model bigger?
 
