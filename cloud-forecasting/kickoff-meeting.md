@@ -127,6 +127,7 @@ The full list with options is in [definitions.md](definitions.md). For the meeti
 
 ## 5. Proposal changes before submission
 
-- [ ] Fix the trace size: "27.3 million requests, 12–18 May" is the conversation trace only. Both traces together hold **44.1 M** requests; coding runs 10–16 May.
+- [x] Fix the trace size: done in v0.6.1 (44.1 M requests; coding 10–16 May). v0.6.1 also changes requests to tokens and marks the bread estimate as rough.
+- [ ] Review items marked P1 in [data-review-checklist.md](data-review-checklist.md), especially Chronos-Bolt's quantiles.
 - [ ] Reflect the item 2 and 3 framing if it changes the scope sentence.
 - [ ] Check that it still fits two pages, then the team approves the exact version.

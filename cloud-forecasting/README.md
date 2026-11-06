@@ -4,9 +4,10 @@
 
 | File | Open it to… |
 | --- | --- |
-| [proposal.md](proposal.md) | Read the plan (draft v0.6: Steven's v0.5 changes, two pages, schedule moved earlier; needs the team's OK) |
+| [proposal.md](proposal.md) | Read the plan (draft v0.6.1: two pages, demand in tokens, trace size corrected; needs the team's OK) |
 | [review-notes-steven.md](review-notes-steven.md) | **Read before approving the proposal:** what changed in v0.5 (bigger model vs smarter goal, no-AI control) and five open points |
 | [kickoff-meeting.md](kickoff-meeting.md) | **Start here for the team meeting:** workflow diagram, who the provider is, one company or general, and what to decide |
+| [data-review-checklist.md](data-review-checklist.md) | **Teammates:** pick an item, check a number, dataset or claim, and record the outcome |
 | [definitions.md](definitions.md) | Check what each term in the research question means and where its limits are (in progress, one term at a time) |
 | [industry-practice.md](industry-practice.md) | See how Microsoft, Google, AWS and Alibaba forecast capacity, and which of their choices we might borrow |
 | [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
