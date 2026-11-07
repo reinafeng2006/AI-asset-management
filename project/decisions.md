@@ -106,3 +106,10 @@ D30 — 2026-11-06. Reina: add the generalisation assessment to the kickoff brie
 - **Proposal changes:** headroom sentence (subsampling) and the conclusions sentence; still two pages in the assumed format.
 
 Steven and David have not yet confirmed this; it is kickoff item 3.
+
+D31 — 2026-11-06. Reina: write David's issue into the proposal, and leave out the 23 Oct sentence because the professor already knows about the change of focus from several discussions. Proposal v0.9:
+- §2.3 now says results are reported as spare server-hours. These count as saved electricity only if spare servers are switched off, which we assume; if spare servers are lent to other work, the result is freed capacity instead.
+- Headroom is stated under the switch-off assumption.
+- The change-of-focus paragraph is removed. Checklist item 2 is closed as not needed.
+
+Still two pages in the assumed format. David's fuller reporting proposal (B1/B2, a capacity-freed outcome, counterfactual) goes into definitions.md for the protocol. The team has not yet approved v0.9.

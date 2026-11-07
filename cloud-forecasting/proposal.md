@@ -1,12 +1,10 @@
-> **Draft v0.8 · 2026-11-06 · scope: one provider's demand, two services, varied settings and scale · Chronos-Bolt goal fixed, BurstGPT dropped, lead time sourced, train/tune/test split · demand in tokens, trace size corrected · Steven's v0.5 (two AI options defined, no-AI control; see [review-notes-steven.md](review-notes-steven.md)) cut to two pages, schedule moved earlier with buffer, related work checked · not yet approved by the team.** Based on [combination B](../project/brainstorm/combination-b.md) (D25).
+> **Draft v0.9 · 2026-11-06 · spare server-hours vs saved electricity (David); change-of-focus paragraph removed · scope: one provider's demand, two services, varied settings and scale · Chronos-Bolt goal fixed, BurstGPT dropped, lead time sourced, train/tune/test split · demand in tokens, trace size corrected · Steven's v0.5 (two AI options defined, no-AI control; see [review-notes-steven.md](review-notes-steven.md)) cut to two pages, schedule moved earlier with buffer, related work checked · not yet approved by the team.** Based on [combination B](../project/brainstorm/combination-b.md) (D25).
 
 # Bigger AI or Smarter Use of AI? Cutting Idle-Server Energy in Cloud AI Serving
 
 **Team THE CHILI:** Reina Feng (reinafeng2006@uchicago.edu) · Steven Zhang (stevenz66@uchicago.edu) · David Lee (djlee2@uchicago.edu)
 
 CMSC 29520 Sustainability and Computing · Project proposal · 6 November 2026
-
-*Change of focus since 23 October.* We first proposed AI at Albert Heijn, but our rough estimate showed a bread forecaster's energy is tiny next to the wasted bread, so no trade-off. In cloud AI, both are electricity.
 
 ## 1. Project idea
 
@@ -30,9 +28,9 @@ AI services such as chatbots run on GPU servers that take time to start, so prov
 
 ### 2.3 What analysis we will do
 
-1. **Simulate the provider.** Every 5 minutes, servers on = forecast tokens ÷ tokens per server + margin, decided 10 minutes ahead, as servers take about that long to start (Microsoft's SageServe; we also try 5 and 15). Idle electricity = spare servers × idle power. Each option's margin is tuned on earlier days so servers run short in at most 1% of 5-minute periods on the test days, so all options are compared **at the same reliability**.
+1. **Simulate the provider.** Every 5 minutes, servers on = forecast tokens ÷ tokens per server + margin, decided 10 minutes ahead, as servers take about that long to start (Microsoft's SageServe; we also try 5 and 15). We report spare server-hours; they are saved electricity only if spare servers are switched off, which we assume (if lent to other work, they are freed capacity instead). Idle electricity = spare server-hours × idle power. Each option's margin is tuned on earlier days so servers run short in at most 1% of 5-minute periods on the test days, so all options are compared **at the same reliability**.
 2. **The options.** *Bigger models:* copy last week (our starting point, separate servers per service), exponential smoothing, gradient boosting, a small neural network and Chronos-Bolt, each predicting the exact number with a fixed margin. *Smarter goal:* the same gradient boosting and neural network retrained for "enough 99% of the time", and Chronos-Bolt's 90% output (its highest) plus a small tuned margin. *No-AI control:* "same as last week" with an hour-of-day margin, to tell whether a gain comes from a moving margin or from the model. *Sharing:* both services in one pool. 3 demand series (chat, coding, both) × 9 versions = 27 runs.
-3. **Is the bigger model worth it?** **Headroom = electricity it saves ÷ electricity it uses.** Above 1 it pays for itself. We show it for fleets of 1 to 1,000 servers, simulating smaller providers by randomly sampling Azure requests, and for AI 2× or 10× more efficient.
+3. **Is the bigger model worth it?** **Headroom = electricity it saves ÷ electricity it uses**, under the switch-off assumption. Above 1 it pays for itself. We show it for fleets of 1 to 1,000 servers, simulating smaller providers by randomly sampling Azure requests, and for AI 2× or 10× more efficient.
 
 **What a critic would say.** *"It all depends on tokens per server."* It sets the totals; we try half and double. *"A good fixed margin may be just as good."* Then that is our finding. *"Your computer isn't Microsoft's."* We report how much a model's electricity would have to change to flip a conclusion.
 
