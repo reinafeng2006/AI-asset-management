@@ -1,6 +1,6 @@
-> **What this file is for:** the exact file formats and function signatures that let David, Steven and Reina work independently and still plug together: demand data, folds, parameters, forecasts, energy logs, simulator calls and run results. **New:** draft v0.1 (7 Nov 2026, Reina's role M3). It expands the "Interfaces" section of schedule.md, is frozen at H1 (10 Nov), and from then on changes only if all three agree.
+> **What this file is for:** the exact file formats and function signatures that let David, Steven and Reina work independently and still plug together: demand data, folds, parameters, forecasts, energy logs, simulator calls and run results. **New:** draft v0.2 (7 Nov 2026, Reina's role M3); v0.2 corrects `horizon_steps` to lead/5 + 1. It expands the "Interfaces" section of schedule.md, is frozen at H1 (10 Nov), and from then on changes only if all three agree.
 
-# Interfaces (draft v0.1)
+# Interfaces (draft v0.2)
 
 All paths are relative to `cloud-forecasting/`. CSV files are UTF-8, comma-separated, with a header row. Owners are listed in `schedule.md`, "Code and file owners".
 
@@ -89,7 +89,7 @@ def forecast(series: str, fold: int, lead_min: int, goal: str = "exact") -> pand
 | --- | --- | --- |
 | `decision_time_utc` | time | When the forecast is made = `target_start_utc − lead_min` |
 | `target_start_utc` | time | Start of the 5-minute interval being forecast |
-| `horizon_steps` | int | `lead_min / 5` (2 in the main analysis) |
+| `horizon_steps` | int | `lead_min / 5 + 1`: steps from the last complete interval `[t−5, t)` to the target (3 in the main analysis) |
 | `point_tokens` | float | Forecast of `demand_tokens` for that interval |
 | `q99_tokens` | float | 99% level; filled only for `*_q99` versions, empty otherwise |
 

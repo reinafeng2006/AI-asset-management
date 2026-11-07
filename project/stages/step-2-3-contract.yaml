@@ -1,0 +1,132 @@
+# What this file is for: the Step 2-3 contract for the cloud study -- what the team is authorised to run from
+# H1 (10 Nov) through Block 2, with budgets, acceptance checks and stop conditions. Draft v0.1 by Reina (M3),
+# 7 Nov 2026; replaces nothing live (the bread-era draft is archived). Becomes binding only when the team
+# approves it at H1 and the freeze_record / human_authorization fields are filled.
+status: draft
+id: STEP-2-3-CLOUD
+version: 0.1
+objective: >
+  Freeze the protocol (cloud-forecasting/protocol.md) and run the core experiments on the Azure chat
+  series (Stages 1-2): all 10 versions over 4 rolling folds, energy for every model on one Colab GPU type,
+  and headroom, ready for the 19 Nov check-in. Block 3 (full grid, variations, extensions) needs a
+  separate approval at H3/H4.
+entry_route: C
+scope_and_exclusions:
+  - "In scope: chat series, folds 1-4, lead 10 min, capacity scale 1.0, demand_measure as decided (A1)."
+  - "In scope: versions naive_yday, ets, arima, lgbm, nn, chronos2, lgbm_q99, nn_q99, chronos2_q99, control_hod."
+  - "In scope: energy logging (3 repeats, median) on Colab GPU; headroom per interfaces.md section 8."
+  - "Excluded until separately approved: coding and pool series, variations, Alibaba/BurstGPT extensions."
+  - "Excluded: hyperparameter search, refitting between tune and test day, paid compute, any change of method after seeing test results (protocol section 5)."
+input_artifact_versions:
+  - proposal: cloud-forecasting/proposal.md v1.3 (commit b2b48e5)
+  - protocol: cloud-forecasting/protocol.md v0.1 (to be frozen at H1)
+  - interfaces: cloud-forecasting/interfaces.md v0.1 (to be frozen at H1)
+  - data: Azure LLM Inference Trace 2024, sha256 a0cc9b96...3941 (conv), 71de5c55...448f (code)
+  - params: cloud-forecasting/params.yaml (Steven; version at H1)
+  - model: amazon/chronos-2 revision 29ec3766d36d6f73f0696f85560a422f50e8498c
+  - environment: requirements.txt (David; version at H1)
+assumptions:
+  - Spare servers can be switched off (D31); otherwise results are freed capacity, not saved electricity.
+  - One capacity value applies to every server; ranges tested in Block 3.
+  - Energy measured on a single Colab GPU type; GPU energy measured (NVML), CPU/RAM estimated (CodeCarbon).
+upstream_dependencies:
+  - Block 1 deliverables of David (data, folds, simulator, requirements), Steven (params.yaml, energy-accounting rules) and Reina (interfaces, protocol, Chronos-2 trial).
+deliverables:
+  - results/runs.csv rows for 10 versions x 4 folds on chat
+  - results/forecasts/ and results/energy/ files per interfaces.md
+  - results/headroom.csv and results/stage2-summary.md
+  - check-in slides (19 Nov)
+acceptance_criteria_and_check_methods:
+  - id: C1
+    requirement: Every run row exists for 10 versions x 4 folds on chat, with params_status = verified.
+    mandatory: true
+    applicability: applicable
+    applicability_condition: null
+    applicability_basis_and_approval: null
+    verification_verdict: pending
+    check_ids: []
+    check_method: Count rows in runs.csv by version and fold; check params_status.
+    threshold: 40 rows, 0 placeholders
+    required_evidence: runs.csv at commit tagged stage2
+  - id: C2
+    requirement: No look-ahead (protocol section 4, T1-T9).
+    mandatory: true
+    applicability: applicable
+    applicability_condition: null
+    applicability_basis_and_approval: null
+    verification_verdict: pending
+    check_ids: []
+    check_method: Reviewer (not the module owner) reruns one fold per module from a clean checkout and checks that every forecast's context ends before its decision time.
+    threshold: All modules pass
+    required_evidence: Review note per module
+  - id: C3
+    requirement: Comparable reliability.
+    mandatory: true
+    applicability: applicable
+    applicability_condition: null
+    applicability_basis_and_approval: null
+    verification_verdict: pending
+    check_ids: []
+    check_method: Inspect short_minute_pct on test days.
+    threshold: Within the band approved at H1 (proposed 0.5%-2%) for most runs; outliers reported, not dropped
+    required_evidence: runs.csv
+  - id: C4
+    requirement: Energy logged for every version with method and hardware labelled.
+    mandatory: true
+    applicability: applicable
+    applicability_condition: null
+    applicability_basis_and_approval: null
+    verification_verdict: pending
+    check_ids: []
+    check_method: Check results/energy/ files against interfaces.md section 5.
+    threshold: 3 repeats per version and fold on one GPU type
+    required_evidence: energy logs
+resource_budget:
+  complexity_rationale: >
+    Ten versions on one series; compute is small. A Block 1 CPU check ran Chronos-2 on one full fold
+    (576 forecasts) in 23-49 s on 4 CPU cores, so model compute is minutes, not hours; the main cost is
+    people's time and AI-assistant tokens.
+  investigation_scope: [chat series, folds 1-4, lead 10, 10 versions]
+  exclusions: [variations, other series, extensions]
+  expected_resolution: [Stage 1 by 13 Nov, Stage 2 by 18 Nov]
+  anticipated_uncertainties: [capacity value source, Colab GPU type changes between sessions, neural network training time]
+  expected_runtime_minutes: 600      # estimate: total Colab compute incl. 3 energy repeats, all versions (labelled estimate)
+  hard_runtime_minutes: 1500         # estimate: stop and report if exceeded
+  expected_tokens: null              # AI-assistant tokens not metered; each person reports an estimate at H2 and H3
+  hard_tokens: null
+  review_reserve: 20% of team time in Block 2 for cross-review
+  telemetry_or_estimation_method: Colab wall time from logs; NVML for GPU energy; tokens self-reported estimates
+  max_revision_cycles: 2
+  consecutive_cycles_without_progress: 1
+  budget_review_fraction: 0.8
+assigned_roles:
+  coordinator: Reina
+  producer: [David (ML models, simulator), Steven (statistical models), Reina (Chronos-2, headroom)]
+  verifier: Cross-review per schedule.md (no one checks own work)
+  challenger: Team at H3 meeting
+  methods_specialist: null
+freeze_record:
+  agreed_by: null
+  date: null
+  contract_revision: null
+missing_prerequisites:
+  - params.yaml with sourced capacity (Steven)
+  - Team decisions on outstanding choices in protocol.md
+  - Kickoff approval of the two Block 1 checks
+usage_record:
+  measured_runtime_minutes: null
+  measured_tokens: null
+  estimated_usage_when_unmeasured: null
+  unavailable_telemetry: [AI-assistant tokens]
+human_authorization:
+  decision_record: null
+  approved_scope: []
+  approved_budget: null
+  expected_outcomes: []
+  next_stage_explicitly_included: false
+shared_control_records:
+  authorization_ids: []
+  check_registry_reference: null
+  role_assignments_reference: cloud-forecasting/schedule.md
+  task_launch_records: []
+  recipient_requirements_reference: course guidelines (archive/bread-albert-heijn/sources.json)
