@@ -24,11 +24,11 @@ We compare all three at the same reliability, on real Azure traffic, and ask whi
 
 | Lever | Settings | Applies to |
 | --- | --- | --- |
-| Model | naive, exponential smoothing, gradient boosting, small neural net (v2's ladder) + one large pre-trained model (Chronos-Bolt) | all |
-| Goal | accurate + fixed margin, or cost-aware (quantile) | gradient boosting, neural net, Chronos-Bolt (it outputs quantiles already); naive and smoothing stay accurate + fixed margin |
+| Model | naive, exponential smoothing, ARIMA (industry reference, SageServe), gradient boosting, small neural net + one large pre-trained model (Chronos-2; was Chronos-Bolt until D34) | all |
+| Goal | accurate + fixed margin, or cost-aware (quantile) | gradient boosting, neural net, Chronos-2 (it outputs quantiles up to 0.99); naive, smoothing and ARIMA stay accurate + fixed margin. Plus a no-AI control: naive with an hour-of-day margin (Steven, v0.5) |
 | Servers | separate clusters, or one shared pool | all |
 
-**Runs.** The full grid is small, so we run all of it rather than only one lever at a time: 3 demand series (conversation, code, both combined) × (5 accurate models + 3 cost-aware versions) = **24 forecast runs**, each followed by a simulation over the Azure week. One lever at a time gives the **ranking**; the grid shows whether levers **add up or replace each other**, e.g. whether a bigger model still helps once servers are shared.
+**Runs.** The full grid is small, so we run all of it rather than only one lever at a time: 3 demand series (conversation, code, both combined) × (6 accurate models + 3 cost-aware versions + 1 no-AI control) = **30 forecast runs** (24 before ARIMA and the control were added; D34), each followed by a simulation over the Azure week. One lever at a time gives the **ranking**; the grid shows whether levers **add up or replace each other**, e.g. whether a bigger model still helps once servers are shared.
 
 **Headroom.** For each forecaster: idle energy saved compared with the baseline, divided by the forecaster's measured energy (training + forecasting). Two further views need **no extra runs**:
 - *Cluster size:* the saving grows with the size of the cluster while the forecaster's energy does not, so headroom scales with size. Shown for 1 to 1,000 nodes.
@@ -42,7 +42,7 @@ We compare all three at the same reliability, on real Azure traffic, and ask whi
 | Goal (accurate vs cost-aware) | We vary it | Our own runs |
 | Servers (separate vs shared) | We vary it | Data we have: Azure 2024 conversation and code traces, overlap 12–16 May |
 | Cluster size; efficiency gain | Reporting axes, no extra runs | Scenarios |
-| Request load | Fixed | Data we have: Azure LLM Inference Trace 2024; BurstGPT for training |
+| Request load | Fixed | Data we have: Azure LLM Inference Trace 2024 (earlier days train; BurstGPT dropped for training, D29) |
 | Reliability target (≤ 1% of intervals overloaded) | Fixed, with one check at another level | Our choice |
 | Interval and forecast lead time (5 minutes, one interval ahead) | Fixed | Our choice; idea 3 explains why the lead time matters |
 | Requests per node | Fixed, with a 2× check | External source: DynamoLLM, ML.ENERGY benchmarks |
@@ -82,9 +82,9 @@ B is built in stages, so a smaller result is guaranteed even if later stages run
 | Stage | What it adds | Answer it gives | When |
 | --- | --- | --- | --- |
 | **1. Must deliver** (Steven's idea 4) | Baseline; v2's model ladder; accurate vs cost-aware goal; one service (conversation) | Is the most accurate forecaster the least wasteful one? | Baseline and ladder running by 10 Nov; complete by 13 Nov |
-| **2. Planned** | Chronos-Bolt as the large model; headroom, by cluster size and with 2× and 10× efficiency | Does a much bigger forecaster pay off, and for how long as AI gets more efficient? | By 18 Nov; stages 1–2 shown at the **19 Nov check-in** |
-| **3. If time allows** | Shared servers (code + conversation); the full 24-run grid | Which lever comes first, and do they add up? | By 23 Nov, only if stage 2 is done by 18 Nov |
+| **2. Planned** | Chronos-2 as the large model; headroom, by cluster size and with 2× and 10× efficiency | Does a much bigger forecaster pay off, and for how long as AI gets more efficient? | By 18 Nov; stages 1–2 shown at the **19 Nov check-in** |
+| **3. If time allows** | Shared servers (code + conversation); the full 30-run grid | Which lever comes first, and do they add up? | By 23 Nov, only if stage 2 is done by 18 Nov |
 
-**Cut-off rule.** If stage 2 is not done by 18 Nov, we drop stage 3 and finish stage 2. 24–30 Nov is kept free for fixes and reruns; results are frozen on 30 Nov, and the full report draft is due 7 Dec (schedule moved earlier on 6 Nov, D26). If Chronos-Bolt cannot be run or metered, stage 2 uses the neural net as the largest model and says so. The presentation (3 Dec) and writeup (10 Dec) report the highest stage completed.
+**Cut-off rule.** If stage 2 is not done by 18 Nov, we drop stage 3 and finish stage 2. 24–30 Nov is kept free for fixes and reruns; results are frozen on 30 Nov, and the full report draft is due 7 Dec (schedule moved earlier on 6 Nov, D26). If Chronos-2 cannot be run or metered, stage 2 uses the neural net as the largest model and says so. The presentation (3 Dec) and writeup (10 Dec) report the highest stage completed.
 
 **What the proposal promises:** stage 1 for certain; stages 2 and 3 as planned extensions with this cut-off.
