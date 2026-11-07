@@ -1,4 +1,4 @@
-> **What this file is for:** the end-to-end workflow of the formal model, the starting point for the Step 2 protocol, so everyone can see what runs in what order and which settings are still open. **New:** after the v0.13 fixes the baseline is "copy yesterday", because one week of data has no "last week". Reliability is checked minute by minute while servers are decided every 5 minutes. Each 7-day series is tested on rotating days, so 1% means about 43 short minutes instead of about 6.
+> **What this file is for:** the end-to-end workflow of the formal model, the starting point for the Step 2 protocol, so everyone can see what runs in what order and which settings are still open. **New:** after the v0.13 fixes the baseline is "copy yesterday", because one week of data has no "last week". Reliability is checked minute by minute while servers are decided every 5 minutes. Each 7-day series is tested on 4 rotating days, so 1% means about 58 short minutes instead of about 6. The main result uses all folds; the check drops the fold with only 2 training days (D36).
 
 # Formal model workflow (draft for the Step 2 protocol)
 
@@ -11,7 +11,7 @@ flowchart TD
       P1["Outside parameters (3)<br/>capacity tokens/s · idle power 1.86 kW · lead time 10 min<br/>same hardware for capacity and idle power"]
     end
     D1 --> PREP["② Prepare<br/>5-min series → for forecasting<br/>1-min series → for checking 'short'"]
-    PREP --> SPLIT["③ Rolling split (per fold)<br/>train: days 1…k → tune: day k+1 → test: day k+2<br/>3 folds per 7-day series"]
+    PREP --> SPLIT["③ Rolling split (per fold)<br/>train: days 1…k → tune: day k+1 → test: day k+2<br/>4 folds per 7-day series (2 for the pool)<br/>main: all folds · check: drop fold 1"]
     SPLIT --> V["④ For each of 10 versions<br/>exact number: copy yesterday · ETS · ARIMA · LightGBM · NN · Chronos-2<br/>99% goal: LightGBM · NN · Chronos-2<br/>no-AI control: copy yesterday + hour-of-day margin"]
     V --> FC["⑤ Forecast every 5-min interval, 10 min ahead"]
     FC --> SV["⑥ Servers on = ⌈forecast ÷ capacity + margin⌉"]
@@ -33,15 +33,20 @@ flowchart TD
    - **Stage 3 series:** Alibaba ServeGen, BurstGPT, and sampled-down Azure.
    - **Outside parameters (three):** capacity (tokens/s per server), idle power (1.86 kW) and lead time (10 min). Capacity and idle power must come from the same hardware.
 2. **Prepare.** 5-minute series feed forecasting and decisions. 1-minute series are used only to check whether servers fall short: the server count is fixed for 5 minutes, and a minute is "short" if its demand exceeds what those servers can handle in that minute.
-3. **Rolling split.** For a 7-day series there are three folds:
+3. **Rolling split.** For a 7-day series there are four folds (decided 6 Nov, D36):
 
    | Fold | Train | Tune | Test |
    | --- | --- | --- | --- |
-   | 1 | days 1–3 | day 4 | day 5 |
-   | 2 | days 1–4 | day 5 | day 6 |
-   | 3 | days 1–5 | day 6 | day 7 |
+   | 1 | days 1–2 | day 3 | day 4 |
+   | 2 | days 1–3 | day 4 | day 5 |
+   | 3 | days 1–4 | day 5 | day 6 |
+   | 4 | days 1–5 | day 6 | day 7 |
 
-   That gives 3 test days = 4,320 test minutes, so 1% ≈ 43 short minutes. The shared pool has only 5 days, so 2 folds; report this.
+   - **Main result:** all four folds, 4 test days = 5,760 test minutes, so 1% ≈ 58 short minutes.
+   - **Pre-declared check:** drop fold 1, which has only 2 training days: 3 test days, 1% ≈ 43 minutes. If the ranking of options changes, report it as a finding: with very little data, the answer differs (models that need training are disadvantaged; Chronos-2 and copy-yesterday are not).
+   - **Shared pool** (5 days): 2 folds (test days 4 and 5); the check keeps only the second.
+   - Both summaries come from the same runs; there is no extra cost beyond fold 1. Report results per fold as well.
+   - **Alibaba** (14 days) can use a longer minimum training period, fixed in the protocol.
 4. **Ten versions**, the same for every demand series:
    - **Exact number + fixed margin:** copy yesterday (baseline), exponential smoothing, ARIMA (industry reference), LightGBM, a small neural network, Chronos-2.
    - **99% goal:** LightGBM, the neural network, Chronos-2.
@@ -71,7 +76,7 @@ flowchart TD
 
 12. **Results:** Figs. 1–5, Table 1, and which option wins for each demand structure.
 
-**Workload:** 3 series × 10 versions × 2–3 folds ≈ 85 model fits and forecast runs in the core. The neural network and Chronos-2 dominate the compute.
+**Workload:** (2 series × 4 folds + pool × 2 folds) × 10 versions = **100** model fits and forecast runs in the core. The neural network and Chronos-2 dominate the compute.
 
 ## Still open (settled in the protocol, not here)
 

@@ -161,3 +161,9 @@ D35 — 2026-11-06. Reina: "做". She applied all eight review fixes to the prop
 8. A critic line on the missing reactive layer.
 
 The team has not yet approved this.
+
+D36 — 2026-11-06. Reina: run both rolling designs, with option A as the main result. The rolling split uses a minimum of 2 training days, giving four folds per 7-day series (test days 4–7) and two folds for the 5-day shared pool.
+- **Main result:** all folds.
+- **Pre-declared check:** drop fold 1, which has only 2 training days. If the ranking changes, report that very little data changes the answer.
+
+Both summaries come from the same runs. The core is now 100 fits. This also corrects workflow.md, which said the pool had 2 folds under a 3-day minimum; that design gives only 1.
