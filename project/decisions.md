@@ -145,3 +145,19 @@ D34 — 2026-11-06. Reina: "用 Chronos-2，ARIMA 也加进去". Proposal v0.12:
 - **Backup:** if Chronos-2 cannot be run or measured, use Chronos-Bolt (0.9 output + tuned margin) or the neural network.
 
 Not yet checked: Chronos-2's size, speed and energy on our hardware (forecasting-tools.md). combination-b.md still says 24 runs and is now out of date.
+
+D35 — 2026-11-06. Reina: "做". She applied all eight review fixes to the proposal (v0.13) and saved the formal workflow as cloud-forecasting/workflow.md.
+
+**Fixes 1–2 (the experiment could not run without them):**
+1. The baseline and the no-AI control become "copy yesterday", because one week of data has no "last week".
+2. Reliability is checked at 1-minute resolution, while decisions stay every 5 minutes, and test days rotate. For a 7-day series this gives 3 test days, so 1% ≈ 43 short minutes.
+
+**Fixes 3–8:**
+3. The proposal now counts 30 core runs; other demand structures are extra and may use the buffer week.
+4. Three outside settings (idle power, tokens per server, lead time) instead of "two".
+5. Capacity must come from the same hardware as idle power.
+6. SageServe is added to related work.
+7. Forecaster electricity is measured where hardware allows, otherwise labelled as estimated.
+8. A critic line on the missing reactive layer.
+
+The team has not yet approved this.
