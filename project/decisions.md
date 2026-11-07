@@ -137,3 +137,11 @@ D33 — 2026-11-06. Team, in discussion (via Reina): variation across companies 
 - Success criterion (4), stage 3 and Fig. 5 are added, and the conclusions sentence is widened.
 
 Not independently verified (checklist item 16). The team has not approved v0.11.
+
+D34 — 2026-11-06. Reina: "用 Chronos-2，ARIMA 也加进去". Proposal v0.12:
+- **Chronos-2** replaces Chronos-Bolt as the large model. Its config lists a 0.99 quantile, so the smarter-goal version uses its 99% output directly.
+- **ARIMA** is added to the ladder as a reference for industry practice; SageServe uses hourly ARIMA for Office 365. ARIMA predicts the exact number with a fixed margin and has no smarter-goal version.
+- **Runs:** 3 series × 10 versions = **30** (6 exact-number models + 3 smarter-goal + 1 no-AI control).
+- **Backup:** if Chronos-2 cannot be run or measured, use Chronos-Bolt (0.9 output + tuned margin) or the neural network.
+
+Not yet checked: Chronos-2's size, speed and energy on our hardware (forecasting-tools.md). combination-b.md still says 24 runs and is now out of date.
