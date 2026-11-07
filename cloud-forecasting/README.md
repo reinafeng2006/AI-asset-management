@@ -7,7 +7,8 @@
 | [proposal.md](proposal.md) | Read the plan (draft v0.6.1: two pages, demand in tokens, trace size corrected; needs the team's OK) |
 | [review-notes-steven.md](review-notes-steven.md) | **Read before approving the proposal:** what changed in v0.5 (bigger model vs smarter goal, no-AI control) and five open points |
 | [kickoff-meeting.md](kickoff-meeting.md) | **Start here for the team meeting:** workflow diagram, who the provider is, one company or general, and what to decide |
-| [data-review-checklist.md](data-review-checklist.md) | **Teammates:** pick an item, check a number, dataset or claim, and record the outcome |
+| [data/](data/) | **Get the data:** ready-made per-minute and per-5-minute demand series for Azure chat and coding (in git), download links and a script for the raw files |
+| [data-review-checklist.md](data-review-checklist.md) | **Teammates:** pick an item, check a number, dataset or claim, and record the outcome. Steven checked items 1, 3, 6, 7 and 15 on 6 Nov: **item 1 fails** (Chronos-Bolt has no 99% output) |
 | [definitions.md](definitions.md) | Check what each term in the research question means and where its limits are (in progress, one term at a time) |
 | [industry-practice.md](industry-practice.md) | See how Microsoft, Google, AWS and Alibaba forecast capacity, and which of their choices we might borrow |
 | [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
