@@ -27,6 +27,14 @@ Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) se
 - [ ] **B4 What the model's own electricity includes** (term 11). Training and forecasting are included. Are tuning and Chronos pre-training included? Over what period is training energy spread?
 - [ ] **B5 Headroom time window** (term 12). Saved and used electricity must cover the same span.
 
+- [ ] **B6 Spare capacity vs saved electricity** (David, 6 Nov). Fewer reserved servers does not prove fewer powered servers: spare capacity may be reassigned, kept warm or switched off, and these lead to different sustainability conclusions. David's proposal:
+  - report spare server-hours as the main modelled outcome (counted per B1);
+  - report electricity savings only for the switch-off case, as eligible server-hours × idle power, stating off-state power and excluded switching costs (B2);
+  - for reassignment, report capacity freed for other work, not electricity avoided, because a system-wide energy claim would need a counterfactual for that work;
+  - use the same baseline, time window and switch-off assumption for headroom (B5), and label it conditional.
+
+  Proposal v0.9 adopts the main point: server-hours, with electricity under the switch-off assumption. Also linked to A2: whether a server is switched off, kept warm or lent elsewhere changes how long it takes to come back.
+
 **C. How results are interpreted**
 
 - [ ] **C1 Definition of "add up / overlap"** (term 10), e.g. the saving from two options together compared with the sum of their savings alone.
