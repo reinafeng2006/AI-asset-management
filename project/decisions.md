@@ -176,3 +176,10 @@ D37 — 2026-11-06. Reina: "按照这个 finalize 我们的proposal". Proposal *
 Layout uses the assumed format (Letter, 1-inch margins, 11 pt Liberation Serif, single spacing): the body fills two pages, and the references are on page 3. The real format is unconfirmed, as is whether references count toward the two pages.
 
 Submission files: cloud-forecasting/submission/THE-CHILI-proposal.pdf and .docx. **Not yet approved by Steven and David; not submitted.** Submitting needs the team's explicit OK on this exact version.
+
+D38 — 2026-11-06. Reina asked to read the comments in a Google Doc and revise. The doc (docs.google.com/document/d/1rJT1OVD…) needs a sign-in, and this session has no Google Drive connector, so **the comments are not yet read or addressed**. Done meanwhile, as Reina asked: the references were condensed so the whole proposal, references included, fits two pages in the assumed format.
+- **Citations:** numbered inline [1]–[9] instead of author–year.
+- **References:** one compact paragraph.
+- **Tightening:** table labels and a few sentence ends shortened. "Not Microsoft's actual waste" was cut from the conclusions line; the scope limit "traffic like that tested" and the switch-off caveat in §2.3 remain.
+
+The submission PDF and DOCX are updated. Still not approved by Steven and David, and not submitted.
