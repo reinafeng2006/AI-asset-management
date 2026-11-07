@@ -90,3 +90,12 @@ D28 — 2026-11-06. Merge. Steven's v0.5 (main, 02d873a: the two AI options defi
 - the critic line "Services can't always share servers", which remains a stated assumption of the sharing option.
 
 With the assumed format (D26), the draft fits two pages with no slack. Steven's five open points in review-notes-steven.md are **not resolved** by this merge. Epoch's 40% figure is now checked in full (D27). The team has not yet approved v0.6.
+
+D29 — 2026-11-06, 7:52 pm. Reina: "改". Proposal v0.7 applies the results of Steven's data checks (data-review-checklist.md, items 1, 3, 6, 7 and 15). Changes:
+- **Chronos-Bolt** cannot output a 99% quantile; it outputs 0.1–0.9 only (item 1). The smarter-goal version is now its 90% output plus a small tuned margin (Steven's option a).
+- **BurstGPT dropped** as training data: about 170× smaller than Azure chat, burstier, and mostly API traffic (item 6). Models now train on the earlier Azure days; margins are tuned on earlier days and tested on later ones (A5 and A6 defaults).
+- **Lead time:** decisions are made 10 min ahead, citing SageServe; 5 and 15 min are checks (A2 default, item 15).
+- The **backup plan** no longer relies on BurstGPT.
+- To keep two pages: shorter wording and table labels, and the inventory-management clause in related work is cut.
+
+The A2, A5 and A6 choices and Chronos option (a) are Claude's recommended defaults, written in at Reina's request. Steven and David have not confirmed them. Still open before submission: item 2 (the 23 Oct focus sentence) and item 4 (an independent re-check of the related-work numbers). David's freed-capacity issue (spare server-hours vs saved electricity) is not yet reflected in the proposal.
