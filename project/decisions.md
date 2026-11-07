@@ -237,3 +237,9 @@ D44 — 2026-11-06. Reina: assume everyone works with AI and can finish several 
 Still a draft for team approval; the machine choice is still open.
 
 D45 — 2026-11-06. Reina: hold a meeting on each hard-deadline date to align the level of detail. schedule.md v2.1 adds alignment meetings on H1 10 Nov, H2 14 Nov (new), H3 18 Nov, H4 23 Nov and H5 30 Nov. Each meeting uses the same standard check: units and definitions, interface formats, one fold end to end per module, and go / no-go with the cut order. There are 8 meetings in total. Still a draft for team approval.
+
+D46 — 2026-11-06. Reina approved schedule v2.1 ("ok, perfect") and asked for a very brief start-up instruction document per Block 1 role, for each person's AI to read. Written in cloud-forecasting/block1/:
+- **README.md:** shared rules. Own files only; one branch per role; proposed decisions go in notes files and M3 collects them; units; no fabrication; only two small model runs, each after kickoff approval.
+- **M1-data-simulator.md**, **M2-parameters-measurement.md**, **M3-protocol-contract.md:** each gives ownership, what the role does not decide, tasks in order, deliverables and "done when".
+
+Fold test days (from D36): chat 15–18 May, coding 13–16 May, pool 15–16 May. Module-to-person assignment is still open (kickoff, 7 Nov).
