@@ -10,6 +10,7 @@
 | [data/](data/) | **Get the data:** ready-made per-minute and per-5-minute demand series for Azure chat and coding (in git), download links and a script for the raw files |
 | [data-review-checklist.md](data-review-checklist.md) | **Teammates:** pick an item, check a number, dataset or claim, and record the outcome. Steven checked items 1, 3, 6, 7 and 15 on 6 Nov: **item 1 fails** (Chronos-Bolt has no 99% output) |
 | [definitions.md](definitions.md) | Check what each term in the research question means and where its limits are (in progress, one term at a time) |
+| [forecasting-tools.md](forecasting-tools.md) | See which open-source libraries and pre-trained models give each rung of the model ladder |
 | [other-traces.md](other-traces.md) | See which non-Microsoft demand traces exist (Alibaba ServeGen usable; Mooncake too short) |
 | [industry-practice.md](industry-practice.md) | See how Microsoft, Google, AWS and Alibaba forecast capacity, and which of their choices we might borrow |
 | [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
