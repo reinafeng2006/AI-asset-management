@@ -218,7 +218,7 @@ Draft for 5 November, to be pruned at agenda #27 to whatever the session leaves 
 
 ## 10. Session preparation (step 9)
 
-The meeting works through everything together, and assumes no preparation is done. See [the agenda](../../archive/session-agenda.md). Before it starts:
+The meeting works through everything together, and assumes no preparation is done. See [the agenda](../../process-files/session-agenda.md). Before it starts:
 
 - [ ] One person brings the laptop with Claude open and the agenda.
 - [ ] Everyone pulls the latest `main`.
@@ -232,7 +232,7 @@ A message you can send as is or edit:
 | Step | Status |
 | --- | --- |
 | 4 · S1 claims table | **Done** — section 4 |
-| 5 · Scope options | **Done** — options in [session-agenda.md](../../archive/session-agenda.md) #7; evidence in the [data availability register](../inputs/data-availability.md). Not chosen |
+| 5 · Scope options | **Done** — options in [session-agenda.md](../../process-files/session-agenda.md) #7; evidence in the [data availability register](../inputs/data-availability.md). Not chosen |
 | 6 · Baseline statement | **Drafted** — section 6; markdown policy left open for #11 |
 | 7 · Red team and creativity answer | **Drafted** — sections 7 and 8, for #21 and #22 |
 | 8 · Questions for the instructor | **Drafted** — section 9, pruned at #27 |

@@ -4,18 +4,16 @@ Sustainability and Computing team project, team THE CHILI.
 
 **Current focus (since 5 Nov, D25):** in cloud AI serving, which cuts idle-server energy most — a bigger forecaster, a cost-aware training goal, or sharing servers — and when is a bigger forecaster worth its own electricity? Start at [cloud-forecasting/](cloud-forecasting/README.md).
 
-**Next deadline: proposal, 6 November 2026.** Draft: [cloud-forecasting/proposal.md](cloud-forecasting/proposal.md).
+**Proposal final (v1.3).** Next hard deadline: H1, 10 November 2026 (inputs and protocol frozen). See [cloud-forecasting/schedule.md](cloud-forecasting/schedule.md).
 
 ## Repository map
 
 | Location | Purpose |
 | --- | --- |
 | [cloud-forecasting/](cloud-forecasting/README.md) | **Current project: start here** |
-| [project/README.md](project/README.md) | Earlier work (Albert Heijn, bread), brainstorm and decision log |
-| [project/artifacts/](project/artifacts/) | The proposal, shared inputs, and earlier work by stage |
-| [project/schedule.md](project/schedule.md) | Deadlines and the plan by research stage |
+| [project/README.md](project/README.md) | Decision log and the brainstorm that led to the current question |
 | [project/decisions.md](project/decisions.md) | Decision history and next action |
-| [project/stages/](project/stages/) | Project-specific contracts and approvals |
+| [archive/](archive/README.md) | Outdated work: the Albert Heijn bread project and proposal-week notes |
 | [docs/](docs/) | Reusable workflow policies, one document per stage |
 | [templates/](templates/) | Blank forms for creating project records |
 | [AGENTS.md](AGENTS.md) | Agent operating instructions |
@@ -23,9 +21,9 @@ Sustainability and Computing team project, team THE CHILI.
 
 ## Working together
 
-Use English and keep live records in `project/`. Edit the relevant record instead of copying its contents into multiple documents. Templates are blank starting points, not project decisions.
+Use English. Live records are in `cloud-forecasting/` and `project/decisions.md`. Edit the relevant record instead of copying its contents into multiple documents. Templates are blank starting points, not project decisions.
 
-The research question is decided (D25). Detailed method choices come in Step 2, under a contract that is still a draft. See the [decision log](project/decisions.md).
+The research question is decided (D25). Detailed method choices are settled in Block 1 (Step 2); the Step 2–3 contract is being redrafted for the cloud study. See the [decision log](project/decisions.md).
 
 For agent initialization, read `AGENTS.md`, `research-workflow.yaml`, [shared controls](docs/shared-controls.md), and the current stage policy, then read existing project records and follow the current interaction preference in `AGENTS.md`.
 

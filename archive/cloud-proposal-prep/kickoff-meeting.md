@@ -9,7 +9,7 @@ Prepared 6 Nov 2026 from Reina's draft agenda, reordered so that each item feeds
 | 1 | Walk through the workflow (diagram below) | Everyone can explain where each option acts | 15 min |
 | 2 | Who exactly is the "provider"? | One-sentence definition with boundaries | 15 min |
 | 3 | One company's data or general? | Choose a scope framing | 15 min |
-| 4 | Open decisions A1–A6 | Decide or assign each, see [definitions.md](definitions.md) | 30 min |
+| 4 | Open decisions A1–A6 | Decide or assign each, see [definitions.md](../../cloud-forecasting/definitions.md) | 30 min |
 | 5 | Proposal: what must change before submission | Approved exact version | 10 min |
 
 The workflow comes first, before Reina's item 1, because "who is the provider" is easiest to answer once everyone can see which steps the provider must control.
@@ -50,7 +50,7 @@ flowchart TD
 - **No-AI control** changes only the margin, to tell how much of the gain comes from the model and how much from a moving margin.
 - **Not modelled:** industry systems also have a **reactive layer** that adds servers when a forecast is wrong (AWS, SageServe). We leave it out; the open decision is A3.
 
-**Evidence for each step** (from [industry-practice.md](industry-practice.md); ⚠ = seen through a summary or blog only, so orientation, not citable yet).
+**Evidence for each step** (from [industry-practice.md](../../cloud-forecasting/industry-practice.md); ⚠ = seen through a summary or blog only, so orientation, not citable yet).
 
 | Step | Microsoft SageServe (full text) | Others | Our current choice |
 | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ Most public traces come from **Microsoft** services, so "general across companie
 
 Reina's idea of "simply varying data in the model" is (b). Note its limit: varying parameters does not make the demand pattern general. Only another trace does that.
 
-**What our data records support** (assessed 6 Nov 2026 from [data/README.md](data/README.md) and the [checklist](data-review-checklist.md)):
+**What our data records support** (assessed 6 Nov 2026 from [data/README.md](../../cloud-forecasting/data/README.md) and the [checklist](../../cloud-forecasting/data-review-checklist.md)):
 
 | Direction | Supported? | Basis |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ Reina's idea of "simply varying data in the model" is (b). Note its limit: varyi
 
 ## 4. Open decisions to settle
 
-The full list with options is in [definitions.md](definitions.md). For the meeting:
+The full list with options is in [definitions.md](../../cloud-forecasting/definitions.md). For the meeting:
 
 - **A1 Which tokens.** Evidence is in: conversation looks the same whichever tokens we use; coding is almost all input (median output 8 tokens), and its input and output peaks disagree. The recommendation is input tokens in the main analysis, output tokens as a check.
 - **A2 Lead time**, **A3 reactive baseline**, **A4 extra no-AI control**: depend on items 2–3 above.
@@ -143,6 +143,6 @@ The full list with options is in [definitions.md](definitions.md). For the meeti
 ## 5. Proposal changes before submission
 
 - [x] Fix the trace size: done in v0.6.1 (44.1 M requests; coding 10–16 May). v0.6.1 also changes requests to tokens and marks the bread estimate as rough.
-- [ ] Review items marked P1 in [data-review-checklist.md](data-review-checklist.md), especially Chronos-Bolt's quantiles.
+- [ ] Review items marked P1 in [data-review-checklist.md](../../cloud-forecasting/data-review-checklist.md), especially Chronos-Bolt's quantiles.
 - [ ] Reflect the item 2 and 3 framing if it changes the scope sentence.
 - [ ] Check that it still fits two pages, then the team approves the exact version.

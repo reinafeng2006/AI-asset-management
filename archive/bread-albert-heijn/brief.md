@@ -31,4 +31,4 @@ Company claims are not established effects. Sources seen only as summaries are o
 
 ## Status
 
-Step 1 (the question) is decided by the team; the proposal is its deliverable. Stages, dates and approvals: [schedule.md](schedule.md). Decisions: [decisions.md](decisions.md). Earlier versions of this brief are in Git history.
+Step 1 (the question) is decided by the team; the proposal is its deliverable. Stages, dates and approvals: [schedule.md](schedule.md). Decisions: [decisions.md](../../project/decisions.md). Earlier versions of this brief are in Git history.

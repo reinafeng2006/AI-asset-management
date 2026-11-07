@@ -126,7 +126,7 @@ This is work, not just discussion. One teammate has already read the Knox paper 
 | 25 | **What do we still look up before 5 November?** ([list](#25--what-to-still-look-up)) | Does the lookups. We only pick which ones are worth it | |
 | 26 | **Our dates toward 19 November, 3 December and 10 December** | — | |
 | 27 | **What do we ask the teacher on 5 November?** | Shows six draft questions ([framework §9](../artifacts/step-1/framework-v0.1.md)) | |
-| 28 | **Write it all down** | Writes the answers into [decisions.md](../decisions.md) as D21 onward | |
+| 28 | **Write it all down** | Writes the answers into [decisions.md](../../../project/decisions.md) as D21 onward | |
 
 ---
 

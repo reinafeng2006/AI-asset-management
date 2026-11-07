@@ -243,3 +243,11 @@ D46 — 2026-11-06. Reina approved schedule v2.1 ("ok, perfect") and asked for a
 - **M1-data-simulator.md**, **M2-parameters-measurement.md**, **M3-protocol-contract.md:** each gives ownership, what the role does not decide, tasks in order, deliverables and "done when".
 
 Fold test days (from D36): chat 15–18 May, coding 13–16 May, pool 15–16 May. Module-to-person assignment is still open (kickoff, 7 Nov).
+
+D47 — 2026-11-06. Reina: move useless or outdated files into an archive folder. New top-level `archive/` (index: archive/README.md):
+- **bread-albert-heijn/:** the former project/artifacts, reviews, brief, proposal-requirements, schedule, sources.json, stages (proposal-prep, Step 1 and the bread Step 2–3 draft) and project/archive (renamed process-files).
+- **cloud-proposal-prep/:** kickoff-meeting.md and review-notes-steven.md.
+
+Files were moved with `git mv`, so history is preserved, and 33 relative links were rewritten; a link check finds 0 broken links. The root, project and cloud-forecasting READMEs are updated. The M3 block-1 doc now says to write a new Step 2–3 contract rather than redraft the archived one.
+
+Kept live: project/decisions.md, project/brainstorm/, docs/, templates/, and everything else in cloud-forecasting/.

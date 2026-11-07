@@ -25,7 +25,7 @@
    - the time rules (only data ≤ decision time; test day never used for any choice; scaling fitted on training days only; fixed subsampling seed);
    - the stop rule and cut order from `schedule.md`;
    - a rule that nobody looks at test-day results before all choices are fixed.
-4. **Contract.** Redraft `step-2-3-contract.yaml` from `templates/stage-contract.yaml` for the cloud study. It must give scope (Block 2 runs), time and compute budgets (use M2's run-time estimate), measurable acceptance checks and stop conditions.
+4. **Contract.** Write a new `project/stages/step-2-3-contract.yaml` from `templates/stage-contract.yaml` for the cloud study (the bread-era draft is in `archive/bread-albert-heijn/stages/`; do not reuse it). It must give scope (Block 2 runs), time and compute budgets (use M2's run-time estimate), measurable acceptance checks and stop conditions.
 5. **Review.** Send `protocol.md` to M1 and M2 to read; fix what they find.
 
 ## Deliverables
