@@ -1,10 +1,10 @@
 # Cloud forecasting project — start here
 
-**Where we are (5 Nov 2026).** The team adopted [combination B](../project/brainstorm/combination-b.md) (D25): in cloud AI serving, which cuts idle-server energy most — a bigger forecaster, a cost-aware training goal, or sharing servers — and when is a bigger forecaster worth its own electricity? Bread and Albert Heijn are dropped. Proposal due 6 November.
+**Where we are (6 Nov 2026).** Proposal v1.0 is ready for team approval and submission (D37). *Earlier note (5 Nov):* The team adopted [combination B](../project/brainstorm/combination-b.md) (D25): in cloud AI serving, which cuts idle-server energy most — a bigger forecaster, a cost-aware training goal, or sharing servers — and when is a bigger forecaster worth its own electricity? Bread and Albert Heijn are dropped. Proposal due 6 November.
 
 | File | Open it to… |
 | --- | --- |
-| [proposal.md](proposal.md) | Read the plan (draft v0.13; needs the team's OK) |
+| [proposal.md](proposal.md) | Read the plan (**v1.0 final candidate**, 6 Nov; needs Steven's and David's OK). Submission files: [submission/](submission/) (PDF and DOCX) |
 | [review-notes-steven.md](review-notes-steven.md) | **Read before approving the proposal:** what changed in v0.5 (bigger model vs smarter goal, no-AI control) and five open points |
 | [workflow.md](workflow.md) | See the formal model end to end (diagram + steps), the starting point for the Step 2 protocol |
 | [kickoff-meeting.md](kickoff-meeting.md) | **Start here for the team meeting:** workflow diagram, who the provider is, one company or general, and what to decide |

@@ -167,3 +167,12 @@ D36 — 2026-11-06. Reina: run both rolling designs, with option A as the main r
 - **Pre-declared check:** drop fold 1, which has only 2 training days. If the ranking changes, report that very little data changes the answer.
 
 Both summaries come from the same runs. The core is now 100 fits. This also corrects workflow.md, which said the pool had 2 folds under a 3-day minimum; that design gives only 1.
+
+D37 — 2026-11-06. Reina: "按照这个 finalize 我们的proposal". Proposal **v1.0 (final candidate)**, from v0.13 + D36:
+- **Removed:** the draft banner. Its version history lives in this log (D26–D36) and in git.
+- **Added:** a references list of 9 entries. Authors and IDs were checked by search: Chronos-2 arXiv 2510.15821; ML.ENERGY arXiv 2505.06371; ServeGen arXiv 2505.09999, Xiang et al.; the others as re-checked in D32. Inline citations were added for the datasets and tools.
+- **Tightened:** wording throughout, with no change in content. The milestone table became one line. "Periods short" became "short minutes".
+
+Layout uses the assumed format (Letter, 1-inch margins, 11 pt Liberation Serif, single spacing): the body fills two pages, and the references are on page 3. The real format is unconfirmed, as is whether references count toward the two pages.
+
+Submission files: cloud-forecasting/submission/THE-CHILI-proposal.pdf and .docx. **Not yet approved by Steven and David; not submitted.** Submitting needs the team's explicit OK on this exact version.
