@@ -25,7 +25,7 @@ The work is split by strength. **David** (CS) builds the shared code and the ML 
 
 | Block | David | Steven | Reina |
 | --- | --- | --- | --- |
-| **1 Set up** (7–10 Nov) → H1 | **Data, simulator, environment:** archived data; token series (chat, coding, pool; 1 and 5 min; UTC); `folds.csv`; `requirements.txt`; `src/simulator.py` with tests; copy-yesterday run on chat fold 1 | **Parameters and accounting rules:** `params.yaml` (capacity, w, idle power, each with source and range); machine comparison; `notes/energy-accounting.md`; evidence for B3 and C3 | **Interfaces, protocol, contract:** `interfaces.md` (day 1); open decisions settled; `protocol.md`; new Step 2–3 contract; **Chronos-2 trial** (run time, memory, energy) |
+| **1 Set up** (7–10 Nov) → H1 | **Data, simulator, environment:** archived data; token series (chat, coding, pool; 1 and 5 min; UTC); `folds.csv`; `requirements.txt`; `src/simulator.py` with tests; copy-yesterday run on chat fold 1 | **Parameters and accounting rules:** `params.yaml` (capacity, w, idle power, each with source and range); Colab measurement check; `notes/energy-accounting.md`; evidence for B3 and C3 | **Interfaces, protocol, contract:** `interfaces.md` (day 1); open decisions settled; `protocol.md`; new Step 2–3 contract; **Chronos-2 trial** (run time, memory, energy) |
 | **2 Core experiments on chat** (11–18 Nov) → H2, H3 | **ML models:** LightGBM and neural network, exact and 99% goals; **runner** (`src/runner.py`) that runs any model × series × fold, needed for Block 3 | **Statistical models:** copy yesterday, exponential smoothing, ARIMA, no-AI control (hour-of-day margin) | **Chronos-2:** exact and 99%; **`src/headroom.py`**; Stage 1–2 summary and check-in slides |
 | **3 Full grid and extensions** (19–30 Nov) → H4, H5 | **Full grid and sharing:** all 10 versions on coding and the pool; sharing on 15–16 May; 30-configuration table; Fig. 4 | **Variations:** capacity ½/2×, weighted tokens, lead time 5/15 min, fleet size (subsampling, fixed seed), AI 2×/10× more efficient; Fig. 3 | **Extensions** (only if H4 is met): Alibaba token conversion and runs, BurstGPT, demand-structure metrics, Fig. 5; **management method** (a supervisor model or manager guidance). If H4 is missed: fixes and the fold-1 check |
 | **4 Deliver** (1–10 Dec) | Slides and report sections on the problem, data, simulation and sharing | Slides and report sections on the model ladder, accuracy vs waste, sensitivity and results for RQ1–RQ2 | Slides and report sections on headroom, demand structure and the management method, plus discussion and conclusion; assembles the deck |
@@ -73,7 +73,7 @@ A meeting is held on **every hard-deadline date** to check that everyone's work 
 
 | When | Meeting | Specific focus |
 | --- | --- | --- |
-| 7 Nov | Kickoff | Approve this plan, assign modules, choose the machine, agree the interface draft |
+| 7 Nov | Kickoff | Approve this plan and the two small runs, agree the interface draft (machine already decided: Colab) |
 | **10 Nov** | **H1 alignment** | Protocol and contract approved; everyone runs the simulator once on the same fold and gets the same result |
 | **14 Nov** | **H2 alignment** | Statistical and ML results on chat compared side by side; all long jobs confirmed running; energy logs labelled measured or estimated in the same way |
 | **18 Nov** | **H3 alignment** | Headroom computed the same way for every model; check-in slides reviewed together |
@@ -86,4 +86,4 @@ Between meetings, post short written updates in the team chat. Call an extra mee
 
 ## Still open
 
-- Which machine runs the models (kickoff, 7 Nov). This decides whether H2's "start long jobs by 14 Nov" is early enough; re-check after the Chronos-2 trial in Block 1.
+- Machine decided: Google Colab with a GPU for every energy-measured run (D49). Whether H2's "start long jobs by 14 Nov" is early enough is re-checked after the Chronos-2 trial in Block 1.

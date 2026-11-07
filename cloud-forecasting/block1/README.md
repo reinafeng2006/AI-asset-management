@@ -10,6 +10,8 @@ Each person gives their AI **this file plus their role file**.
 | M2 | **Steven** | [M2-parameters-measurement.md](M2-parameters-measurement.md) | External parameters and energy-accounting rules |
 | M3 | **Reina** | [M3-protocol-contract.md](M3-protocol-contract.md) | Interfaces, protocol, contract, Chronos-2 trial |
 
+**Machine (decided 7 Nov, D49):** all model runs whose energy we report run on **Google Colab with a GPU**, the same machine for every model so energy numbers are comparable. Write and debug code wherever you like, but do the energy-measured runs on Colab and record the GPU type Colab assigns (e.g. T4) in every energy log.
+
 **Read first:**
 - `AGENTS.md` (repo rules);
 - `cloud-forecasting/schedule.md` (H1 = 10 Nov);
@@ -26,7 +28,6 @@ If something you need is late, use the fallback and keep going. Never wait silen
 | `data/processed/chat_5min.csv`, `folds.csv` | David → Reina (Chronos-2 trial) | 8 Nov | Use Steven's existing `data/summaries/conv_5min.csv` and the test days listed in M1's file |
 | `requirements.txt` (pinned versions) | David → everyone | 8 Nov | Install what you need, write down the versions, and send them to David to add |
 | `notes/energy-accounting.md` (what counts, measured vs estimated) | Steven → Reina (Chronos-2 trial), David | 8 Nov | Log raw seconds and kWh, mark them "estimated", and relabel later |
-| Machine choice | Team (kickoff) → Steven, Reina | 7 Nov | Steven compares options; Reina tests on a laptop |
 | `params.yaml` (capacity, w, idle power, with sources) | Steven → David (simulator), Reina (protocol, contract) | 9 Nov | Placeholder values marked `# PLACEHOLDER` |
 | Evidence for B3 (PUE) and C3 (efficiency scaling) | Steven → Reina | 9 Nov | Reina writes the recommended default and marks it "pending evidence" |
 | Chronos-2 run-time estimate | Reina → contract budget, H2 check | 9 Nov | Contract uses a stated guess, marked as such |
