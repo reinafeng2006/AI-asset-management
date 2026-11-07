@@ -228,3 +228,10 @@ D43 — 2026-11-06. Reina asked for a first schedule: hard deadlines with delive
 - **Meetings:** 14 meetings, 7 of them gates.
 
 Team reaction (via Reina): prefers large blocks of time and per-person modules rather than everything together. This would replace the "everything together" preference in AGENTS.md for execution work **once the team approves the schedule**. Not yet approved. The machine choice is still open.
+
+D44 — 2026-11-06. Reina: assume everyone works with AI and can finish several tasks in one sitting. Keep only truly hard deadlines, those fixed by data fetching or by model run order and compute time; at most 4 before 19 Nov; drop perfectionist detail; blocks are fine. schedule.md v2:
+- **Hard deadlines before 19 Nov (3):** H1 10 Nov inputs and protocol frozen; H2 14 Nov long jobs started and statistical/ML done on chat; H3 18 Nov Stages 1–2 complete.
+- **After 19 Nov:** H4 23 Nov Stage 3 (stop rule) and H5 30 Nov results frozen, plus the course dates (19 Nov, 3 Dec, 10 Dec).
+- **Simplified:** four blocks with one module per person; short interfaces; 7 meetings. Dropped: per-task ordering, daily status file, soft internal deadlines (13 Nov, 1 Dec, 7 Dec), detailed review matrix.
+
+Still a draft for team approval; the machine choice is still open.
