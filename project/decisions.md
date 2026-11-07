@@ -183,3 +183,13 @@ D38 — 2026-11-06. Reina asked to read the comments in a Google Doc and revise.
 - **Tightening:** table labels and a few sentence ends shortened. "Not Microsoft's actual waste" was cut from the conclusions line; the scope limit "traffic like that tested" and the switch-off caveat in §2.3 remain.
 
 The submission PDF and DOCX are updated. Still not approved by Steven and David, and not submitted.
+
+D39 — 2026-11-06. Reina: read David's comments (on the D37 version, uploaded as a .docx) and revise as needed. All six were addressed in proposal.md (v1.1):
+- **#0, units and rounding.** Servers on = ⌈(forecast tokens + margin) ÷ (benchmark tokens/s × 300 s)⌉. The margin is added to demand, in tokens. *Spare* means whole idle servers: servers on − ⌈actual ÷ capacity⌉. This settles **B1** provisionally as whole servers.
+- **#1, reliability.** A margin tuned on one day cannot guarantee ≤1% on unseen days. The text now says margins are tuned *toward* 1% short minutes on the tuning day; the achieved rate on test days is reported; and electricity is compared at *comparable* reliability, also in the research question and §2.5. Minute evaluation: servers are fixed for each 5-min interval, and a minute is short if its demand exceeds 60 s × capacity of the servers on.
+- **#2, pooling window.** Sharing and separate servers are compared on the same test days (15–16 May), using prior data only.
+- **#3, headroom.** Headroom is now *incremental*: extra idle electricity saved ÷ extra forecasting electricity, both relative to the named baseline (copy yesterday + fixed margin) and per test day (one daily retraining plus that day's forecasts), under the switch-off assumption. This settles **B4/B5** provisionally.
+- **#4, run count.** "30 core runs" becomes "30 core configurations", and the text notes that test days, lead times and fleet sampling multiply the runs. Demand structures are marked as an **extension**. Stage 1 is the minimum deliverable. Stop rule: stage 3 only if stage 2 is done by 18 Nov; extensions only if stage 3 is done by 23 Nov; anything unfinished on 30 Nov is dropped and reported.
+- **#5, page policy.** References now fit inside two pages (D38), so the proposal complies either way. Confirming the policy with the instructor is still advisable.
+
+To stay at two pages, other wording was tightened; the critic lines and the Chronos-2 backup were shortened, and no content was removed. Not yet re-reviewed by David; not approved by the team; not submitted.
