@@ -113,3 +113,12 @@ D31 — 2026-11-06. Reina: write David's issue into the proposal, and leave out 
 - The change-of-focus paragraph is removed. Checklist item 2 is closed as not needed.
 
 Still two pages in the assumed format. David's fuller reporting proposal (B1/B2, a capacity-freed outcome, counterfactual) goes into definitions.md for the protocol. The team has not yet approved v0.9.
+
+D32 — 2026-11-06. Independent re-check of the related-work claims (checklist items 4–5) by a fresh subagent session that did not see earlier findings: all six claims are supported by the full texts. Reina approved applying the suggested wording fixes. Proposal v0.10:
+- **Latif:** an idle 8×H100 *node* in a *training* study.
+- **Google:** "about 10%" per median text prompt, cited as Elsworth et al. 2025; the 33× drop dated May 2024 to May 2025.
+- **DynamoLLM:** "instances / resources", not GPUs.
+- **Epoch AI (2024):** "ML hardware" and "energy efficiency".
+- **SageServe:** 10 min is the time to *redeploy a model* (a simulation setting), not server start-up; cited as Jaiswal et al. 2025.
+
+Still open: whether Epoch's 40% is still current (a later 3-year-doubling figure was seen but not opened), and the reference list format at finalisation.
