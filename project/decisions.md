@@ -99,3 +99,10 @@ D29 — 2026-11-06, 7:52 pm. Reina: "改". Proposal v0.7 applies the results of 
 - To keep two pages: shorter wording and table labels, and the inventory-management clause in related work is cut.
 
 The A2, A5 and A6 choices and Chronos option (a) are Claude's recommended defaults, written in at Reina's request. Steven and David have not confirmed them. Still open before submission: item 2 (the 23 Oct focus sentence) and item 4 (an independent re-check of the related-work numbers). David's freed-capacity issue (spare server-hours vs saved electricity) is not yet reflected in the proposal.
+
+D30 — 2026-11-06. Reina: add the generalisation assessment to the kickoff brief, then change the proposal. Proposal v0.8 scope: one provider's real demand (Azure chat and coding), varying service type, lead time, capacity and fleet size. Smaller providers are simulated by randomly subsampling Azure requests.
+- **Not claimed:** generalisation to other companies' demand. All checked data is Microsoft-related.
+- **Optional later:** BurstGPT as a small-provider check; Mooncake as a second company, only after inspection and team approval.
+- **Proposal changes:** headroom sentence (subsampling) and the conclusions sentence; still two pages in the assumed format.
+
+Steven and David have not yet confirmed this; it is kickoff item 3.

@@ -114,6 +114,21 @@ Most public traces come from **Microsoft** services, so "general across companie
 
 Reina's idea of "simply varying data in the model" is (b). Note its limit: varying parameters does not make the demand pattern general. Only another trace does that.
 
+**What our data records support** (assessed 6 Nov 2026 from [data/README.md](data/README.md) and the [checklist](data-review-checklist.md)):
+
+| Direction | Supported? | Basis |
+| --- | --- | --- |
+| Across **service types** | ✅ Yes | Two real services with very different shapes. Peak ÷ mean is 3.4 for coding and 1.7 for chat; input ÷ output tokens is 111 for coding and 15 for chat |
+| Across **scale** (large vs small provider) | 🟡 Partly | Randomly subsample Azure requests to mimic smaller providers. This keeps the real demand pattern while adding the relative noise and rounding waste of small fleets, so it is more realistic than scaling results proportionally (C2). BurstGPT (about 81 requests per 5 min, 15% of intervals empty) can serve as a real small, bursty check; not for training |
+| Across **workflow settings** (lead time, capacity, idle power) | ✅ Yes | Sourced ranges: lead time 5/10/15 min (SageServe, Runpod), capacity half/double, idle power (Latif) |
+| Across **companies** (non-Microsoft demand) | ❌ No | All checked data is Microsoft-related (both Azure traces; BurstGPT is also Azure OpenAI). Mooncake and SageServe's Office 365 traces are unchecked (checklist item 14) |
+| A specific company's **actual savings** | ❌ No | We do not have Azure's autoscaler, capacity or power data |
+
+**Recommendation (adopted for proposal v0.8, still for team confirmation):**
+- **Main analysis:** one provider's real demand (Azure chat and coding), varying service type, lead time, capacity and fleet size (by subsampling).
+- **Optional after stage 3:** BurstGPT as a small-provider check; Mooncake as a second company, only after a data inspection and team approval.
+- **Do not claim** that Azure data plus varied parameters generalises to all companies: parameters vary the *practice*, not the *demand shape*.
+
 ---
 
 ## 4. Open decisions to settle
