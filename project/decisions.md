@@ -217,3 +217,5 @@ To stay within two pages, some details now appear only in the protocol documents
 - the half/double sensitivity mention under "why it is possible", which remains in the data table.
 
 No new claims. PDF (tectonic) and DOCX (LibreOffice) are both 2 pages, references included. Not yet approved by Steven and David; not submitted.
+
+D42 — 2026-11-06. Reina: "this would be the final version". Proposal **v1.3** (commit b2b48e5; cloud-forecasting/submission/THE-CHILI-proposal.pdf, .docx and .tex) is the team's final proposal. Whether and when it was submitted to the course is not recorded here. Next: plan the schedule from proposal to final report.
