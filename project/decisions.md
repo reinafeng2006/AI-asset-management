@@ -193,3 +193,15 @@ D39 — 2026-11-06. Reina: read David's comments (on the D37 version, uploaded a
 - **#5, page policy.** References now fit inside two pages (D38), so the proposal complies either way. Confirming the policy with the instructor is still advisable.
 
 To stay at two pages, other wording was tightened; the critic lines and the Chronos-2 backup were shortened, and no content was removed. Not yet re-reviewed by David; not approved by the team; not submitted.
+
+D40 — 2026-11-06. Reina: remove "What a critic would say"; use the space for the required sections, especially project value; add to the creativity section the idea of a forecast-management method (a supervisor model, or step-by-step instructions for managers, depending on the conclusion); make the format more reader-friendly; and produce DOC, PDF and LaTeX versions. Proposal **v1.2**:
+- **Removed:** the critic paragraph.
+- **§1:** the three options as bullets; research questions numbered RQ1–RQ3, with RQ3 marked as an extension.
+- **§2.3:** step 1 split into Decision / Shortage / Waste / Fair comparison.
+- **§2.4:** three bullets, including the new **forecast-management method**: a supervisor model that picks forecaster and margin, or step-by-step guidance for managers, depending on findings.
+- **§2.5:** split into Success and Value; value is stated for providers, for sustainability accounting and for managers.
+- **§2.6:** bullets, and the management method is added to the extensions.
+- **References:** shortened further (titles dropped for arXiv entries).
+- **Formats:** LaTeX source (submission/THE-CHILI-proposal.tex) compiled with tectonic to the submission PDF: 2 pages, references included, 0.9-inch margins (changed from the assumed 1 inch to fit), 11 pt Times. The DOCX is built from proposal.md and is also 2 pages in LibreOffice.
+
+No new analysis or claims beyond the management-method idea, which is stated as conditional on the findings. Not yet approved by Steven and David; not submitted.
