@@ -235,3 +235,5 @@ D44 — 2026-11-06. Reina: assume everyone works with AI and can finish several 
 - **Simplified:** four blocks with one module per person; short interfaces; 7 meetings. Dropped: per-task ordering, daily status file, soft internal deadlines (13 Nov, 1 Dec, 7 Dec), detailed review matrix.
 
 Still a draft for team approval; the machine choice is still open.
+
+D45 — 2026-11-06. Reina: hold a meeting on each hard-deadline date to align the level of detail. schedule.md v2.1 adds alignment meetings on H1 10 Nov, H2 14 Nov (new), H3 18 Nov, H4 23 Nov and H5 30 Nov. Each meeting uses the same standard check: units and definitions, interface formats, one fold end to end per module, and go / no-go with the cut order. There are 8 meetings in total. Still a draft for team approval.

@@ -1,4 +1,4 @@
-> **What this file is for:** the working schedule from the final proposal (v1.3) to the final report: the few truly hard deadlines, what each block delivers, and how three people split each block without overlap. **New (v2, 6 Nov 2026):** the plan is cut down to hard deadlines fixed only by run order and compute time (three before the 19 Nov check-in), four blocks, and one module per person per block. It assumes everyone works with AI and can finish several tasks in one sitting. Draft; not yet approved by the team.
+> **What this file is for:** the working schedule from the final proposal (v1.3) to the final report: the few truly hard deadlines, what each block delivers, and how three people split each block without overlap. **New (v2.1, 6 Nov 2026):** a meeting on each hard-deadline date aligns everyone's level of detail. the plan is cut down to hard deadlines fixed only by run order and compute time (three before the 19 Nov check-in), four blocks, one module per person per block, and the hard-deadline meetings. It assumes everyone works with AI and can finish several tasks in one sitting. Draft; not yet approved by the team.
 
 # Schedule: proposal → final report
 
@@ -66,17 +66,26 @@ Done together: rehearsal, the abstract, and the final read-through.
 
 ## Meetings
 
-| When | Purpose |
-| --- | --- |
-| 7 Nov | Kickoff: approve this plan, assign modules, choose the machine |
-| **10 Nov** | H1 gate: approve protocol and contract; everyone runs the simulator once |
-| **18 Nov** | H3 gate: check Stage 1–2 results for consistent units and headroom; rehearse the check-in |
-| **23 Nov** | H4 gate: decide whether to do extensions |
-| **30 Nov** | H5 freeze: agree the story for slides and report |
-| 2 Dec | Presentation rehearsal |
-| 9 Dec | Sign off the exact report version |
+A meeting is held on **every hard-deadline date** to check that everyone's work matches in level of detail before the next block builds on it. Each one runs through the same short check and then decides go / no-go.
 
-Between meetings, post short written updates in the team chat. Call a meeting only when an interface or a hard deadline is at risk.
+**Standard check (every hard-deadline meeting):**
+1. **Same units and definitions:** tokens, 5-min decisions, 1-min shortage, UTC days, kWh; "spare" and "short" computed the same way.
+2. **Same format:** each module's files match the interfaces below; open one sample file per module together.
+3. **Same depth:** each module shows one fold end to end, from data through forecast and simulator to results row, so no part is much rougher or more polished than the others.
+4. **Go / no-go:** is the hard deadline met? If not, apply the cut order and record the decision in `project/decisions.md`.
+
+| When | Meeting | Specific focus |
+| --- | --- | --- |
+| 7 Nov | Kickoff | Approve this plan, assign modules, choose the machine, agree the interface draft |
+| **10 Nov** | **H1 alignment** | Protocol and contract approved; everyone runs the simulator once on the same fold and gets the same result |
+| **14 Nov** | **H2 alignment** | Statistical and ML results on chat compared side by side; all long jobs confirmed running; energy logs labelled measured or estimated in the same way |
+| **18 Nov** | **H3 alignment** | Headroom computed the same way for every model; check-in slides reviewed together |
+| **23 Nov** | **H4 alignment** | `runs.csv` complete for 30 configurations; sharing compared on the same test days; go / no-go on extensions |
+| **30 Nov** | **H5 alignment** | Every figure traces to `runs.csv`; freeze results; agree the story for slides and report |
+| 2 Dec | Presentation rehearsal | — |
+| 9 Dec | Report sign-off | Exact version approved |
+
+Between meetings, post short written updates in the team chat. Call an extra meeting only when an interface or a hard deadline is at risk.
 
 ## Still open
 
