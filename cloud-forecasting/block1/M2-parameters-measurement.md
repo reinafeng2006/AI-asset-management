@@ -14,7 +14,6 @@
 
 | What | From | When |
 | --- | --- | --- |
-| Machine choice | team | 7 Nov kickoff |
 | `interfaces.md` (format of energy logs) | Reina | 7 Nov |
 
 ## Others need from you
@@ -27,15 +26,17 @@
 
 ## Tasks, in order
 
-1. **Machine comparison** for the kickoff. For each option (our laptops, a university GPU, Colab), record what can be *measured* and what only *estimated*:
-   - CodeCarbon estimates CPU energy from the chip's rated power when there is no power sensor;
-   - NVML reads real GPU power on NVIDIA cards.
+1. **Colab measurement check** (machine decided: Colab GPU, D49). On a Colab GPU runtime, confirm what is *measured* and what only *estimated*:
+   - NVML (`nvidia-smi`) should give real GPU power;
+   - CodeCarbon's CPU and RAM figures are estimates.
+
+   Also record which GPU types Colab assigns. If the type changes between sessions, energy runs must note it, and comparisons use runs on the same type.
 2. **`notes/energy-accounting.md`** (by 8 Nov). Say which energy counts:
    - training per fold and forecasting per test day: yes;
    - hyperparameter search: no, because hyperparameters are fixed;
    - Chronos-2 pre-training: no, stated as a boundary.
 
-   Also say how to label each energy log as measured or estimated, and how to repeat runs (e.g. 3 repeats, report the median).
+   Also say how to label each energy log as measured or estimated, how to repeat runs (e.g. 3 repeats, report the median), and the Colab steps (runtime type, how to log the GPU type, how to save logs before a session times out).
 3. **Capacity (item 8).** Find tokens per second per server, separately for input and output, for a named model on an 8×H100 server (the same hardware as idle power), at a stated latency target. Sources to try:
    - the ML.ENERGY paper or its data;
    - DynamoLLM figures;

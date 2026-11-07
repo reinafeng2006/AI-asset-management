@@ -17,7 +17,6 @@
 | `requirements.txt` | David | 8 Nov |
 | `notes/energy-accounting.md` | Steven | 8 Nov |
 | `params.yaml` + B3/C3 evidence | Steven | 9 Nov |
-| Machine choice | team | 7 Nov |
 
 ## Others need from you
 
@@ -44,7 +43,7 @@
    - hyperparameters: recommended fixed defaults;
    - Alibaba token conversion.
 3. **Chronos-2 trial** (after kickoff approval).
-   - Install Chronos-2 with the pinned revision.
+   - On a Colab GPU runtime (D49), install Chronos-2 with the pinned revision.
    - Forecast one chat fold at 5-min steps, 10 min ahead, both point and 0.99 quantile.
    - Log time, memory and energy by Steven's rules.
    - Estimate the full Block 2 run time. Flag it if starting on 14 Nov would not finish by 18 Nov.

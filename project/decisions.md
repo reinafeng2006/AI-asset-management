@@ -268,3 +268,9 @@ The Chronos-2 trial moves from M2 to Reina, `requirements.txt` from M2 to David,
 - AGENTS.md: the interaction preference now points to cloud-forecasting/README.md, and execution work is split by person with cross-review. This replaces "everything together".
 
 The machine choice is still open (kickoff).
+
+D49 — 2026-11-07. Reina: "我们直接用colab吧". Every model run whose energy we report runs on **Google Colab with a GPU**, so that all energy numbers come from the same machine. Code may be written and debugged anywhere.
+- **Measured vs estimated:** NVML gives measured GPU power; CodeCarbon's CPU and RAM figures are estimates.
+- **GPU type:** each energy log records the GPU type Colab assigns. Comparisons use runs on the same type.
+- **Updated files:** the block1 docs (README machine note; M2 task 1 changed from a machine comparison to a Colab measurement check; M3's Chronos-2 trial on Colab) and schedule.md.
+- **Risk:** sessions time out, so long runs must save outputs as they go. Re-check after Reina's Chronos-2 trial whether free Colab is fast enough for H2.
