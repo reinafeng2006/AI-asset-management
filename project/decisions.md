@@ -251,3 +251,20 @@ D47 — 2026-11-06. Reina: move useless or outdated files into an archive folder
 Files were moved with `git mv`, so history is preserved, and 33 relative links were rewritten; a link check finds 0 broken links. The root, project and cloud-forecasting READMEs are updated. The M3 block-1 doc now says to write a new Step 2–3 contract rather than redraft the archived one.
 
 Kept live: project/decisions.md, project/brainstorm/, docs/, templates/, and everything else in cloud-forecasting/.
+
+D48 — 2026-11-07. Reina: assign the CS student to David and the economics student to Steven, subdivide so that Reina also takes CS/ML work, and state every dependency between people's files so nobody does wasted work or gets stuck.
+
+**Assignment:**
+- **David:** data, simulator, environment and runner; ML models; full grid and sharing.
+- **Steven:** parameters and energy-accounting rules; statistical models; variations.
+- **Reina:** interfaces, protocol and contract; Chronos-2 from the Block 1 trial on; headroom; extensions and the management method.
+
+The Chronos-2 trial moves from M2 to Reina, `requirements.txt` from M2 to David, and Steven gains the energy-accounting rules plus evidence for B3 and C3.
+
+**Updated files:**
+- block1/README.md now has a hand-off table: what, from → to, needed by, fallback.
+- The three role docs each list "You need" and "Others need from you".
+- schedule.md v3 has who-does-what per block, a code and file owner table, and a hand-off table for Blocks 2–3.
+- AGENTS.md: the interaction preference now points to cloud-forecasting/README.md, and execution work is split by person with cross-review. This replaces "everything together".
+
+The machine choice is still open (kickoff).

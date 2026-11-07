@@ -1,4 +1,4 @@
-> **What this file is for:** the working schedule from the final proposal (v1.3) to the final report: the few truly hard deadlines, what each block delivers, and how three people split each block without overlap. **New (v2.1, 6 Nov 2026):** a meeting on each hard-deadline date aligns everyone's level of detail. The plan is cut down to hard deadlines fixed only by run order and compute time (three before the 19 Nov check-in), four blocks, one module per person per block, and the hard-deadline meetings. It assumes everyone works with AI and can finish several tasks in one sitting. Draft; not yet approved by the team.
+> **What this file is for:** the working schedule from the final proposal (v1.3) to the final report: the few truly hard deadlines, what each block delivers, and how three people split each block without overlap. **New (v3, 7 Nov 2026):** people are assigned (David: shared code and ML models; Steven: parameters, statistical models and sensitivity; Reina: method documents, Chronos-2 and extensions), and every hand-off between people is listed with a fallback. A meeting on each hard-deadline date aligns everyone's level of detail. The plan is cut down to hard deadlines fixed only by run order and compute time (three before the 19 Nov check-in), four blocks, one module per person per block, and the hard-deadline meetings. It assumes everyone works with AI and can finish several tasks in one sitting. Draft; not yet approved by the team.
 
 # Schedule: proposal → final report
 
@@ -19,43 +19,40 @@
 
 **If time runs short, cut in this order** (fixed now, not after seeing results): extensions → variations → neural network → fold 1 (the main result then uses the remaining folds, as pre-declared in D36).
 
-## Blocks and modules
+## Who does what
 
-One person per module per block; people may switch modules between blocks. A module writes only its own files. It uses other modules' outputs only through the interfaces below and reports bugs to the owner instead of editing their code. Each deliverable is checked by a different person, since nobody approves their own work.
+The work is split by strength. **David** (CS) builds the shared code and the ML models. **Steven** (economics) owns external numbers, statistical models and sensitivity analysis. **Reina** owns the method documents, Chronos-2 and the extensions. Each person writes only their own files (see "Code and file owners" below), uses others' outputs only through the interfaces, and reports bugs to the file's owner instead of editing it. Every deliverable is checked by someone other than its author.
 
-### Block 1 — Set up (7–10 Nov) → H1
+| Block | David | Steven | Reina |
+| --- | --- | --- | --- |
+| **1 Set up** (7–10 Nov) → H1 | **Data, simulator, environment:** archived data; token series (chat, coding, pool; 1 and 5 min; UTC); `folds.csv`; `requirements.txt`; `src/simulator.py` with tests; copy-yesterday run on chat fold 1 | **Parameters and accounting rules:** `params.yaml` (capacity, w, idle power, each with source and range); machine comparison; `notes/energy-accounting.md`; evidence for B3 and C3 | **Interfaces, protocol, contract:** `interfaces.md` (day 1); open decisions settled; `protocol.md`; new Step 2–3 contract; **Chronos-2 trial** (run time, memory, energy) |
+| **2 Core experiments on chat** (11–18 Nov) → H2, H3 | **ML models:** LightGBM and neural network, exact and 99% goals; **runner** (`src/runner.py`) that runs any model × series × fold, needed for Block 3 | **Statistical models:** copy yesterday, exponential smoothing, ARIMA, no-AI control (hour-of-day margin) | **Chronos-2:** exact and 99%; **`src/headroom.py`**; Stage 1–2 summary and check-in slides |
+| **3 Full grid and extensions** (19–30 Nov) → H4, H5 | **Full grid and sharing:** all 10 versions on coding and the pool; sharing on 15–16 May; 30-configuration table; Fig. 4 | **Variations:** capacity ½/2×, weighted tokens, lead time 5/15 min, fleet size (subsampling, fixed seed), AI 2×/10× more efficient; Fig. 3 | **Extensions** (only if H4 is met): Alibaba token conversion and runs, BurstGPT, demand-structure metrics, Fig. 5; **management method** (a supervisor model or manager guidance). If H4 is missed: fixes and the fold-1 check |
+| **4 Deliver** (1–10 Dec) | Slides and report sections on the problem, data, simulation and sharing | Slides and report sections on the model ladder, accuracy vs waste, sensitivity and results for RQ1–RQ2 | Slides and report sections on headroom, demand structure and the management method, plus discussion and conclusion; assembles the deck |
 
-| Module | Topic | Delivers |
-| --- | --- | --- |
-| M1 | **Data and simulator** | Archived raw data; token series at 1 min and 5 min (chat, coding, pool, UTC); fold calendar; `src/simulator.py` (servers on, shortage minutes, spare servers, margin tuning); copy-yesterday run on chat fold 1 |
-| M2 | **Parameters and measurement** | `params.yaml` (each value with unit, source and range: capacity, w, idle power); a machine chosen and a tested way to measure energy (`notes/energy-measurement.md`); Chronos-2 trial run giving its run time; pinned `requirements.txt` |
-| M3 | **Protocol and contract** | `interfaces.md` (on day 1); remaining decisions settled in `definitions.md`; `protocol.md` (from `workflow.md`, with time rules, stop rules and cut order); redrafted Step 2–3 contract |
+Done together: rehearsal, the abstract and the final read-through. Block 1 start-up docs for each person are in [block1/](block1/README.md).
 
-### Block 2 — Core experiments on chat (11–18 Nov) → H2, H3
+## Code and file owners
 
-| Module | Topic | Delivers |
-| --- | --- | --- |
-| M1 | **Statistical models** | Copy yesterday, exponential smoothing, ARIMA, no-AI control: forecasts, energy logs and results rows |
-| M2 | **ML models** | LightGBM and neural network, exact and 99% goals: forecasts, energy logs and results rows |
-| M3 | **Chronos-2 and headroom** | Chronos-2 exact and 99%: forecasts and energy logs; `src/headroom.py`; Stage 1–2 summary and check-in slides |
+| Owner | Files |
+| --- | --- |
+| David | `data/` (processing, `processed/`, `folds.csv`), `requirements.txt`, `src/simulator.py`, `src/runner.py`, `src/tests/`, `src/models/ml.py` |
+| Steven | `params.yaml`, `notes/energy-accounting.md`, `src/models/stat.py`, `src/variations.py` |
+| Reina | `interfaces.md`, `protocol.md`, `definitions.md`, `project/stages/step-2-3-contract.yaml`, `project/decisions.md`, `src/models/chronos.py`, `src/headroom.py`, `src/extensions/` |
+| Shared, append-only | `results/runs.csv`, `results/energy/`, `results/forecasts/` (each person writes only rows or files for their own models) |
 
-### Block 3 — Full grid and extensions (19–30 Nov) → H4, H5
+## Hand-offs between blocks
 
-| Module | Topic | Delivers |
-| --- | --- | --- |
-| M1 | **Full grid and sharing** | All 10 versions on coding and the pool; sharing comparison on 15–16 May; the 30-configuration table; Fig. 4 |
-| M2 | **Variations** | Capacity ½/2× and weighted tokens; lead time 5/15 min; fleet size by subsampling (fixed seed); AI 2×/10× more efficient; Fig. 3 |
-| M3 | **Extensions** (only if H4 is met) | Alibaba and BurstGPT runs; demand-structure metrics; Fig. 5; a draft forecast-management method. If H4 is missed: fixes, the fold-1 check and the management-method draft |
+Block 1 hand-offs (with fallbacks) are in [block1/README.md](block1/README.md). Later ones:
 
-### Block 4 — Deliver (1–10 Dec)
-
-| Module | Presentation (3 Dec) | Report (10 Dec, ACM) |
-| --- | --- | --- |
-| M1 | Problem, data, simulation, sharing | Introduction, related work, data, method |
-| M2 | Model ladder, accuracy vs waste, sensitivity | Results for RQ1–RQ2 |
-| M3 | Headroom, demand structure, management method; assembles the deck | RQ3, management method, discussion, conclusion |
-
-Done together: rehearsal, the abstract, and the final read-through.
+| What | From → To | Needed by | If late |
+| --- | --- | --- | --- |
+| Simulator + `params.yaml` + interfaces | David, Steven, Reina → all | H1, 10 Nov | Block 2 cannot start; this is why H1 is hard |
+| Copy-yesterday results on chat (the baseline) | Steven → Reina (headroom) | 13 Nov | Reina builds headroom on David's fold-1 baseline row and reruns it when Steven's rows arrive |
+| Energy logs for every model | everyone → Reina (headroom) | 16 Nov | Headroom is shown for the models that have logs; the rest are marked "pending" |
+| `forecast()` packaged for every model | Steven (stat), David (ML), Reina (Chronos) → David (runner) | 18 Nov | Runner cannot run that model in Block 3; its owner runs it by hand on coding and the pool |
+| Runner | David → Steven (variations), Reina (extensions) | 20 Nov | Steven re-simulates with saved forecasts (no runner needed for capacity and efficiency); Reina waits for the H4 decision anyway |
+| 30-configuration table | David → Steven, Reina | 23 Nov (H4) | Extensions do not start (stop rule) |
 
 ## Interfaces (frozen at H1)
 
@@ -89,5 +86,4 @@ Between meetings, post short written updates in the team chat. Call an extra mee
 
 ## Still open
 
-- Which machine runs the models. This decides whether H2's "start long jobs by 14 Nov" is early enough; re-check after the Chronos-2 trial in Block 1.
-- Team approval of this plan and of the module split. Once approved, it replaces the "everything together" preference in AGENTS.md for execution work.
+- Which machine runs the models (kickoff, 7 Nov). This decides whether H2's "start long jobs by 14 Nov" is early enough; re-check after the Chronos-2 trial in Block 1.

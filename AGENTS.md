@@ -10,7 +10,7 @@ Use English throughout this repository. Read the root configuration, docs, and t
 
 ## Current project interaction preference
 
-For this project, start from `project/README.md`; the team works on everything together rather than by role. Ask follow-up questions only for remaining gaps. This does not authorize substantive research before contract approval.
+For this project, start from `cloud-forecasting/README.md`. For execution work, the team splits each block by person, as in `cloud-forecasting/schedule.md`: each person owns distinct files, hand-offs are listed with fallbacks, and every deliverable is checked by someone other than its author. Ask follow-up questions only for remaining gaps. This does not authorize substantive research before contract approval.
 
 Every new reference file starts with a one-sentence summary in a blockquote ("What this file is for: …"). It says the file's function and what is newly found or decided for the study, and why. Keep it current when the file changes (Reina, 6 Nov 2026).
 

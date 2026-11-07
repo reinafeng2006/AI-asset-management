@@ -1,24 +1,44 @@
-> **What this file is for:** the shared rules that all three Block 1 roles (M1, M2, M3) follow, so that each person's AI can work independently and the pieces fit together at the H1 meeting on 10 Nov. **New:** Block 1 instruction docs created 6 Nov 2026; each role gets one brief file in this folder.
+> **What this file is for:** the shared rules all three Block 1 roles follow, so that each person's AI can work independently and the pieces fit together at the H1 meeting on 10 Nov. **New (7 Nov update):** roles are assigned (M1 David, M2 Steven, M3 Reina), and every hand-off between people is listed with a date and a fallback, so nobody does wasted work or gets stuck without knowing why.
 
 # Block 1 (7–10 Nov) — shared rules
 
-Each person gives their AI **this file plus their role file**:
+Each person gives their AI **this file plus their role file**.
 
-| Role | File | Topic |
-| --- | --- | --- |
-| M1 | [M1-data-simulator.md](M1-data-simulator.md) | Data and simulator |
-| M2 | [M2-parameters-measurement.md](M2-parameters-measurement.md) | External parameters and energy measurement |
-| M3 | [M3-protocol-contract.md](M3-protocol-contract.md) | Interfaces, protocol and contract |
+| Role | Person | File | Topic |
+| --- | --- | --- | --- |
+| M1 | **David** | [M1-data-simulator.md](M1-data-simulator.md) | Data, simulator, Python environment |
+| M2 | **Steven** | [M2-parameters-measurement.md](M2-parameters-measurement.md) | External parameters and energy-accounting rules |
+| M3 | **Reina** | [M3-protocol-contract.md](M3-protocol-contract.md) | Interfaces, protocol, contract, Chronos-2 trial |
 
-**Read first:** `AGENTS.md` (repo rules); `cloud-forecasting/schedule.md` (H1 = 10 Nov); `cloud-forecasting/proposal.md` (what we promised); `cloud-forecasting/workflow.md` (the model, step by step).
+**Read first:**
+- `AGENTS.md` (repo rules);
+- `cloud-forecasting/schedule.md` (H1 = 10 Nov);
+- `cloud-forecasting/proposal.md` (what we promised);
+- `cloud-forecasting/workflow.md` (the model, step by step).
 
-**Rules for everyone**
+## Hand-offs between people
 
-1. **Write only your own files** (listed in your role file). If you need a change in someone else's file, ask its owner.
-2. **Work on your own branch** (`block1-m1`, `block1-m2`, `block1-m3`) and push often. Branches are merged at the H1 meeting.
-3. **Do not edit `project/decisions.md` directly.** Write proposed decisions in your notes file under a heading "Proposed decisions". M3 collects them into `decisions.md` after the team approves them.
-4. **Units everywhere:** tokens; 5-minute decisions; 1-minute shortage checks; days and times in UTC; energy in kWh.
-5. **English** in all repo files. Every new reference file starts with a one-sentence "What this file is for" summary line.
-6. **No fabrication.** Every external number needs a source you read in full; anything else is marked "estimate" or "unverified". Mark energy as "measured" or "estimated".
-7. **Model runs:** only the two small checks listed below (M1's copy-yesterday run on fold 1, M2's Chronos-2 trial), and only after the team approves them at the 7 Nov kickoff. The full experiments start after H1.
-8. **Done means** your role file's "Done when" is met and someone else has checked it at the H1 meeting.
+If something you need is late, use the fallback and keep going. Never wait silently. Post in the team chat what you are waiting for.
+
+| What | From → To | Needed by | Fallback until it arrives |
+| --- | --- | --- | --- |
+| `interfaces.md` (column names, file names, `forecast()` signature) | Reina → David, Steven | **7 Nov evening** | Use the "Interfaces" section of `schedule.md` |
+| `data/processed/chat_5min.csv`, `folds.csv` | David → Reina (Chronos-2 trial) | 8 Nov | Use Steven's existing `data/summaries/conv_5min.csv` and the test days listed in M1's file |
+| `requirements.txt` (pinned versions) | David → everyone | 8 Nov | Install what you need, write down the versions, and send them to David to add |
+| `notes/energy-accounting.md` (what counts, measured vs estimated) | Steven → Reina (Chronos-2 trial), David | 8 Nov | Log raw seconds and kWh, mark them "estimated", and relabel later |
+| Machine choice | Team (kickoff) → Steven, Reina | 7 Nov | Steven compares options; Reina tests on a laptop |
+| `params.yaml` (capacity, w, idle power, with sources) | Steven → David (simulator), Reina (protocol, contract) | 9 Nov | Placeholder values marked `# PLACEHOLDER` |
+| Evidence for B3 (PUE) and C3 (efficiency scaling) | Steven → Reina | 9 Nov | Reina writes the recommended default and marks it "pending evidence" |
+| Chronos-2 run-time estimate | Reina → contract budget, H2 check | 9 Nov | Contract uses a stated guess, marked as such |
+| Decision on A1 (which tokens) | Team via Reina → David | 9 Nov | David builds `demand_tokens` to be selectable, defaulting to input |
+| `protocol.md` draft | Reina → David, Steven (review) | 9 Nov | — (review on 10 Nov morning at the latest) |
+
+## Rules for everyone
+
+1. **Write only your own files.** Ownership is in the "Code and file owners" section of `schedule.md`. To change someone else's file, ask its owner.
+2. **Use your own branch** (`block1-david`, `block1-steven`, `block1-reina`) and push often. Branches are merged at the H1 meeting.
+3. **Don't edit `project/decisions.md` directly.** Write proposed decisions under "Proposed decisions" in your notes file; Reina collects the ones the team approves.
+4. **Units:** tokens; 5-minute decisions; 1-minute shortage checks; UTC; kWh.
+5. **English in all repo files.** Every new reference file starts with a one-line "What this file is for" summary.
+6. **No fabrication.** Every external number needs a source you read in full; anything else is marked "estimate" or "unverified".
+7. **Model runs:** only two small checks are allowed, each after the team approves it at the 7 Nov kickoff: David's copy-yesterday run on fold 1 and Reina's Chronos-2 trial. The full experiments start after H1.
