@@ -122,3 +122,18 @@ D32 — 2026-11-06. Independent re-check of the related-work claims (checklist i
 - **SageServe:** 10 min is the time to *redeploy a model* (a simulation setting), not server start-up; cited as Jaiswal et al. 2025.
 
 Still open: whether Epoch's 40% is still current (a later 3-year-doubling figure was seen but not opened), and the reference list format at finalisation.
+
+D33 — 2026-11-06. Team, in discussion (via Reina): variation across companies "really makes sense": each company's demand structure differs, so the conclusions may change. Reina approved option A: change the proposal, and search for and check non-Microsoft traces (descriptive only).
+
+**Trace results** (cloud-forecasting/other-traces.md):
+- **Alibaba ServeGen:** 14 days of 10-min request rates per client; the only usable candidate. Its demand is less regular from day to day and more volatile than Azure's.
+- **Mooncake:** about one hour only, so unusable for training forecasters.
+- **FineServe and Chutes:** unchecked.
+
+**Proposal v0.11:**
+- The research question adds "does the answer change with the demand structure?"
+- §2.1 adds Alibaba ServeGen and BurstGPT as other demand structures.
+- §2.3 adds step 4: the same pipeline on five demand series, with methods fixed and data-forced adjustments fixed in advance.
+- Success criterion (4), stage 3 and Fig. 5 are added, and the conclusions sentence is widened.
+
+Not independently verified (checklist item 16). The team has not approved v0.11.
