@@ -1,4 +1,4 @@
-> **What this file is for:** how the three submission formats of the proposal are produced and which one is authoritative. **Current (v1.2, 6 Nov 2026):** the LaTeX source compiles to the submission PDF (two pages including references, 0.9-inch margins, 11 pt Times); the DOCX is built from `../proposal.md` and also fits two pages.
+> **What this file is for:** how the three submission formats of the proposal are produced and which one is authoritative. **Current (v1.3, 6 Nov 2026):** the LaTeX source compiles to the submission PDF (two pages including references, 0.9-inch margins, 11 pt Times); the DOCX is built from `../proposal.md` and also fits two pages.
 
 # Submission files
 

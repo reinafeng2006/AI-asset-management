@@ -205,3 +205,15 @@ D40 — 2026-11-06. Reina: remove "What a critic would say"; use the space for t
 - **Formats:** LaTeX source (submission/THE-CHILI-proposal.tex) compiled with tectonic to the submission PDF: 2 pages, references included, 0.9-inch margins (changed from the assumed 1 inch to fit), 11 pt Times. The DOCX is built from proposal.md and is also 2 pages in LibreOffice.
 
 No new analysis or claims beyond the management-method idea, which is stated as conditional on the findings. Not yet approved by Steven and David; not submitted.
+
+D41 — 2026-11-06. Reina: make the phrasing less abstract, with more full sentences. Proposal **v1.3**: the whole text is rewritten in plain full sentences, in LaTeX first. proposal.md is regenerated from the LaTeX with pandoc, and the DOCX is built from it.
+- §2.3 now has five numbered steps: simulate, compare fairly, test the options, decide whether a bigger model is worth it, extension.
+- §2.4–§2.7 are prose paragraphs.
+
+To stay within two pages, some details now appear only in the protocol documents (workflow.md, definitions.md):
+- the exact rounding formula, now described in words;
+- the check that drops fold 1;
+- the "7 Dec full draft" milestone;
+- the half/double sensitivity mention under "why it is possible", which remains in the data table.
+
+No new claims. PDF (tectonic) and DOCX (LibreOffice) are both 2 pages, references included. Not yet approved by Steven and David; not submitted.
