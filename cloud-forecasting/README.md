@@ -6,6 +6,7 @@
 | --- | --- |
 | [proposal.md](proposal.md) | Read the plan (**v1.0 final candidate**, 6 Nov; needs Steven's and David's OK). Submission files: [submission/](submission/) (PDF and DOCX) |
 | [review-notes-steven.md](review-notes-steven.md) | **Read before approving the proposal:** what changed in v0.5 (bigger model vs smarter goal, no-AI control) and five open points |
+| [schedule.md](schedule.md) | **Plan from here to the final report:** hard deadlines, deliverables per milestone, module split for three people, meetings |
 | [workflow.md](workflow.md) | See the formal model end to end (diagram + steps), the starting point for the Step 2 protocol |
 | [kickoff-meeting.md](kickoff-meeting.md) | **Start here for the team meeting:** workflow diagram, who the provider is, one company or general, and what to decide |
 | [data/](data/) | **Get the data:** ready-made per-minute and per-5-minute demand series for Azure chat and coding (in git), download links and a script for the raw files |

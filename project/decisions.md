@@ -219,3 +219,12 @@ To stay within two pages, some details now appear only in the protocol documents
 No new claims. PDF (tectonic) and DOCX (LibreOffice) are both 2 pages, references included. Not yet approved by Steven and David; not submitted.
 
 D42 — 2026-11-06. Reina: "this would be the final version". Proposal **v1.3** (commit b2b48e5; cloud-forecasting/submission/THE-CHILI-proposal.pdf, .docx and .tex) is the team's final proposal. Whether and when it was submitted to the course is not recorded here. Next: plan the schedule from proposal to final report.
+
+D43 — 2026-11-06. Reina asked for a first schedule: hard deadlines with deliverables and task order per milestone; a work split with clear boundaries and no names, where each person handles a different topic with concrete deliverables and formats (not forced where splitting is inefficient); and suggested meeting times. Draft written: cloud-forecasting/schedule.md.
+- **Blocks:** five large blocks (protocol and setup 7–10 Nov; core experiments 11–18 Nov; full grid, variations and extensions 19–30 Nov; presentation 1–3 Dec; report 4–10 Dec).
+- **Modules:** three per block, linked only through interfaces frozen on 10 Nov.
+- **Review:** cross-review between modules.
+- **Deadlines and cut order:** latest-start dates and a pre-declared cut order.
+- **Meetings:** 14 meetings, 7 of them gates.
+
+Team reaction (via Reina): prefers large blocks of time and per-person modules rather than everything together. This would replace the "everything together" preference in AGENTS.md for execution work **once the team approves the schedule**. Not yet approved. The machine choice is still open.
