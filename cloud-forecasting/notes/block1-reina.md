@@ -40,3 +40,25 @@ See the table "Outstanding choices" in `protocol.md`. Once the team approves the
 
 - **Steven:** my Chronos-2 trial needs `notes/energy-accounting.md` (labelling rules).
 - **David:** please add `chronos-forecasting==2.3.2` and the pinned model revision to `requirements.txt`; the simulator should use `horizon_steps = lead//5 + 1`.
+
+## Session handoff (10 Nov 2026, H1 day)
+
+For the next Claude session working on this repo.
+
+**Where things are:**
+- **Proposal:** final, v1.3 (D42).
+- **Schedule:** v3, with roles David M1, Steven M2, Reina M3 (D48). Machine: Colab GPU (D49).
+- **Reina's Block 1 work** is on branch `block1-reina`, not yet merged: interfaces v0.2, protocol v0.1, contract v0.1, the Chronos-2 module and trial script.
+- **Other branches** seen on origin: `david/capacity-energy-issue` and `david/simple-workflow-diagram`. Check what they contain. No `block1-david` or `block1-steven` branch was visible on 10 Nov.
+
+**Open at H1:**
+- Team decisions on the protocol's "Outstanding choices"; the most important are A1, C1, C3 and the reliability band.
+- Approval of the protocol and contract (fill `freeze_record` and `human_authorization`).
+- Kickoff approval of the two small runs.
+- Steven's `params.yaml` and `notes/energy-accounting.md`.
+- David's data, simulator and `requirements.txt`. The simulator must use `horizon_steps = lead//5 + 1`.
+- Whether `src/common.py` stays with Reina or merges into David's code.
+
+**Not done here:** the Chronos-2 trial on a Colab GPU (needs Reina on Colab), and an independent protocol walkthrough (suggested: a fresh subagent before or at H1).
+
+**Next actions:** (1) hold the H1 meeting; (2) record the approved decisions in `definitions.md` and `project/decisions.md`; (3) merge the three branches into `main`; (4) start Block 2 on 11 Nov.
