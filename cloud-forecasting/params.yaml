@@ -1,0 +1,95 @@
+# What this file is for: the external numbers the simulator needs, in the format of interfaces.md §3 (draft v0.3),
+# each with value, unit, source, range and status. New (10 Nov, Steven/M2): no placeholders remain. Capacity and w
+# come from NVIDIA TensorRT-LLM benchmarks (Llama 3.1 70B FP8, 8×H100), the same hardware as idle power (Latif et al.,
+# 8×H100 HGX). Status: verified = copied from a source read in full; estimate = derived or assumed, method stated.
+# All sources were read by Steven's Claude session (web reader or data files), not yet opened by a person.
+# Hardware for every serving-side number: one 8×NVIDIA H100 80GB node.
+
+# ------------------------------------------------------------------ fields read by the simulator (interfaces §3)
+
+capacity_tps_input:
+  value: 16800
+  unit: tokens/s
+  meaning: "input tokens/s one 8xH100 node can serve, with the Azure CHAT output mix carried along, under the latency target"
+  source: "capacity_tps_weighted / (w + out/in); out/in = 106/1632 from data/summaries/conv_5min.csv. Coding mix gives 18,800 (out/in = 23/2511); one value is used for both series (about 11% low for coding)."
+  range: [8400, 33600]       # the planned 1/2x and 2x variation
+  status: estimate
+
+capacity_tps_output:
+  value: 1090
+  unit: tokens/s
+  meaning: "output tokens/s per node with the chat input mix carried along (only for demand_measure: output, a check)"
+  source: "capacity_tps_weighted / (w * in/out + 1); in/out = 1632/106. Coding mix gives 172: output-only demand hides almost all of the coding workload."
+  range: [545, 2180]
+  status: estimate
+
+capacity_tps_weighted:
+  value: 9000
+  unit: output-equivalent tokens/s
+  meaning: "capacity for demand_measure: weighted, where demand = w x input + output. Proposed addition to interfaces §3 (see notes/block1-steven.md, P-M2-7): weighted demand is in output-equivalent units, so it needs this capacity, not capacity_tps_input."
+  source: "1 / decode_s_per_output_token x latency_factor = 13,800 x 0.65 (both below)"
+  range: [4500, 18000]
+  status: estimate
+  cross_check: "ML.ENERGY data: 4,461 output tok/s per 4xH100 at p99 inter-token latency 162 ms, i.e. about 8,900 per 8 GPUs (Llama 3.1 70B BF16, vLLM)."
+
+w:
+  value: 0.47
+  unit: dimensionless
+  meaning: "cost of one input token relative to one output token = decode throughput / prefill throughput"
+  source: "ratio of the fitted per-token costs below (a / b)"
+  range: [0.44, 0.83]
+  status: estimate
+
+idle_kw:
+  value: 1.86
+  unit: kW
+  meaning: "idle power of one 8xH100 server, whole node"
+  source: "Latif et al. 2024, 'Empirical Measurements of AI Training Power Demand on a GPU-Accelerated Node', arXiv 2412.08602, Table 1 'Idle Node', median 1.86 kW, measured at the rack PDU (Section 4.3), so whole-node. Node: 8x H100 80GB HGX, AMD EPYC 9354, 1.5 TB RAM."
+  range: [1.86, 2.7]
+  range_source: "2.7 kW = idle power assumed for an 8xH100 inference node by Oviedo et al. (Microsoft), arXiv 2509.20241, Supplemental Notes S4-S5 (a modelling assumption, not a measurement)."
+  status: verified
+  note: "Measured on an idle training node; no measurement of an idle inference server with a model loaded was found."
+
+demand_measure: input      # interface default until A1 is decided; Steven proposes 'weighted' (P-M2-3)
+lead_min_main: 10          # SageServe ~10 min redeploy; Runpod blog 1.5-5.4 min single-server cold start; range 5-15
+shortage_target: 0.01
+
+# ------------------------------------------------------------------ how capacity and w were derived (not read by the simulator)
+
+prefill_s_per_input_token:
+  value: 3.39e-5
+  unit: node-seconds per input token at max throughput
+  source: "NVIDIA TensorRT-LLM v0.19 performance overview, Llama 3.1 70B FP8, H100 80GB HBM3, TP 8, 'Total Output Throughput (tokens/sec)', offline max throughput (https://nvidia.github.io/TensorRT-LLM/0.19.0/performance/perf-overview.html)"
+  method: "least-squares fit of seconds per request = a*ISL + b*OSL over the 10 ISL/OSL rows with ISL <= 5000 (the 20000/2000 row excluded: long-context attention). Single rows deviate from the fit by up to about 35%."
+  range: [3.2e-5, 5.5e-5]   # 5.5e-5 when the 20000-token row is included
+  status: estimate
+
+decode_s_per_output_token:
+  value: 7.24e-5
+  unit: node-seconds per output token at max throughput
+  source: "same table and fit"
+  range: [6.7e-5, 7.3e-5]
+  status: estimate
+
+latency_factor:
+  value: 0.65
+  unit: share of max throughput usable under the latency target
+  source: "ML.ENERGY Leaderboard data, github.com/ml-energy/leaderboard (commit 2bdd007, 23 Sep 2026), public/data/models/meta-llama__Llama-3.1-70B-Instruct__lm-arena-chat.json, 4xH100 TP4: 4,461 tok/s at batch 192 (p99 inter-token latency 162 ms) / 6,827 tok/s at batch 1024 (p99 593 ms)."
+  latency_target: "MLPerf Inference Llama 2 70B server scenario: TPOT <= 200 ms, TTFT <= 2 s (mlcommons.org, 27 Mar 2024)"
+  range: [0.37, 1.0]
+  status: estimate
+
+# ------------------------------------------------------------------ boundaries (B3, C3)
+
+pue:
+  value: 1.0
+  meaning: "main analysis reports IT energy on both sides; PUE would multiply both terms of headroom"
+  check_range: [1.05, 1.40]
+  source: "Oviedo et al. 2026 (Microsoft), arXiv 2509.20241, Methods: PUE log-normal, P5-P95 1.05-1.40, 'consistent with hyperscaler public reports'"
+  status: verified
+
+ai_efficiency_scale:
+  values: [2, 10]
+  applies_to: "forecaster energy only (train and forecast kWh); idle_kw is not changed"
+  source: "Oviedo et al. 2026 model efficiency gains as multipliers on throughput or energy per query, not on idle node power (Methods, Section 2). Serving-side efficiency is covered by the capacity 1/2x and 2x variation."
+  status: estimate
