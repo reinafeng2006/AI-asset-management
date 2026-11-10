@@ -45,7 +45,7 @@
 - **Not ready:**
   - no copy-yesterday baseline run yet (awaiting approval);
   - the Chronos-2 Colab trial;
-  - a person has not yet opened Steven's two key sources (capacity and idle power), which were read by his AI.
+  - the latency factor source (ML.ENERGY data) has not been opened by a person. Reina checked the other two key sources on 10 Nov: the NVIDIA table reproduces Steven's capacity fit, and the paper's Table 1 shows 1.86 kW idle.
 - **Next three steps:**
   1. H1 meeting: decide 41 items ([checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy)).
   2. If go: a test batch on chat fold 1 by 12 Nov.

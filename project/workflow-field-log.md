@@ -144,3 +144,15 @@
   - Backfilled with 14 decisions (AI-01 to AI-14), none yet confirmed by a human.
 - **Generalisation:** the workflow lacks a human-readable decision ledger separate from the formal decision log. The formal log records what humans approved. The new ledger records what AIs decided or proposed, written for the people who must later explain it. "Could be asked at the presentation" is a usable importance test.
 - **Tier:** tried here (from 10 Nov). Review at H2: did people read it, and did it reduce surprises?
+
+### FL-08 · 2026-11-10 · Block 1 · AI wrote guessed timestamps into a shared record (twice)
+
+- **Practice:** records must not fabricate facts (AGENTS.md).
+- **Task:** the coordinating AI writing notes into the checklist page's shared record.
+- **Actors:** coordinating AI; Reina (source check by a person, from screenshots).
+- **Outcome:**
+  - Twice the AI typed a time it assumed (05:20, then 06:00) into the `at` field instead of the real time (05:02, then 15:52 UTC).
+  - Both times it caught the error by reading the record back and corrected it to the server time.
+  - The same session repeated the mistake after already logging the first one in conversation, so a note was not enough.
+- **Generalisation:** an AI should never type a timestamp itself. Leave the field empty, let the store set it, or read the server time first. The workflow could state this as a rule for every record an AI writes.
+- **Tier:** candidate.
