@@ -28,6 +28,8 @@ Each row uses plain language and follows the same format: what was decided, why,
 
 **When something is wrong.** If an AI finds that an earlier row was wrong, it corrects the row and says so in its reply.
 
+**Page view.** After updating `board.md`, an AI session that can publish artifacts republishes the board page at https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH, passing that URL so the link stays the same. A session that cannot publish says that the page is now out of date.
+
 ## Initialize
 
 1. Read any existing project brief, contracts, decisions, and reviews before asking questions.

@@ -2,6 +2,8 @@
 
 # Task board
 
+**Page view:** https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH, a read-only snapshot of this file. This file is the source of truth. The page is republished when the file changes.
+
 **Draft.** Proposed in `cloud-forecasting/notes/multi-agent-workflow.md` and not yet approved by the team. Until it is, it is Reina's tracking sheet.
 
 ## Rules
