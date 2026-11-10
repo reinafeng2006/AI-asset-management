@@ -8,7 +8,7 @@ Done 9 Nov, late against the 8–9 Nov hand-off dates. Everything is on branch `
 
 | Deliverable | Status | File |
 | --- | --- | --- |
-| `params.yaml` (capacity, w, idle power, lead time, PUE, efficiency scaling) | ✅ No placeholders; each value has source, range, status | [../params.yaml](../params.yaml) |
+| `params.yaml` (capacity, w, idle power, lead time, PUE, efficiency scaling) | ✅ No placeholders; matches the key names and statuses in Reina's interfaces.md §3 (draft v0.3) | [../params.yaml](../params.yaml) |
 | `notes/energy-accounting.md` | ✅ Draft for H1 | [energy-accounting.md](energy-accounting.md) |
 | Colab measurement check (item 11) | ⚠️ **Script ready, not yet run.** Steven runs it on Colab before H1 | [colab_energy_check.py](colab_energy_check.py) |
 | B3 (PUE) and C3 (efficiency scaling) evidence for Reina | ✅ Below and in `params.yaml` | — |
@@ -57,6 +57,8 @@ My suggestion: (a) or (b) as the main analysis, with the small-fleet result kept
 - **P-M2-4:** C3: efficiency scaling applies to forecaster energy only; idle power is fixed.
 - **P-M2-5:** B3: no PUE in the main analysis; 1.05–1.40 stated as a boundary.
 - **P-M2-6:** decide how to handle the small fleet (finding 2) at H1.
+- **P-M2-7:** interfaces §3 says `weighted` demand uses `capacity_tps_input`, but `w × input + output` is in output-equivalent units, so it needs an output-equivalent capacity. `params.yaml` adds `capacity_tps_weighted` (9,000); the simulator should read it when `demand_measure: weighted`.
+- **P-M2-8:** energy logs: keep Reina's §5 columns (`repeat`, `tool`, `timestamp_utc` are already there) and add `component`, per P-M2-1. Her §5 counts tune-day forecasts in `forecast`; my rules log them but keep them out of the main headroom. Settle at H1 (B4).
 
 ## Still to do
 
