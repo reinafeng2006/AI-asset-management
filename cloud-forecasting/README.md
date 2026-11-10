@@ -16,5 +16,7 @@
 | [industry-practice.md](industry-practice.md) | See how Microsoft, Google, AWS and Alibaba forecast capacity, and which of their choices we might borrow |
 | [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
 | [../project/decisions.md](../project/decisions.md) | See what was decided and when (D25 onward is this project) |
+| [../project/board.md](../project/board.md) | See every open task: owner, human or AI, who decides, what blocks it, who checks it (draft, 10 Nov) |
+| [../project/workflow-field-log.md](../project/workflow-field-log.md) | See how workflow practices performed here, as evidence for the research-workflow project (draft, 10 Nov) |
 
 Outdated material is in [../archive/](../archive/README.md): the Albert Heijn bread project and the proposal-week meeting notes. Nothing there is used unless a live file says so.

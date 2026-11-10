@@ -1,0 +1,131 @@
+> **What this file is for:** the field log that links this project to Reina's research-workflow project. It records how each workflow practice actually performed here (who did what, human or AI, cost, what it caught or missed), so that only practices with evidence move into the next workflow version. **New (10 Nov 2026):** first entries, backfilled from the H1-day session. The independent AI walkthrough found 8 blocking gaps for 182k tokens in 6 minutes. Two errors made by the coordinating AI were caught by its own checks before commit. One of its errors reached the user, who was given a wrong account of an error, and is logged as a miss.
+
+# Workflow field log (cloud-forecasting → research-workflow)
+
+## How this log works
+
+- **Direction.** Workflow → project: the project uses a pinned workflow version and adopts upstream changes only at a hard-deadline meeting, with an entry in `decisions.md`. Project → workflow: evidence is logged here continuously. At the end of each block it is reviewed, and items are promoted **candidate → tried here → proposed upstream** (an issue or branch in `research-workflow`, released together after the course).
+- **Pinned workflow version:** the repo copy matches upstream v0.8 `en/` at commit `da2e5ae`, apart from status lines that link to the Chinese originals (checked 10 Nov by diff). It lacks `91949f4` (narrower retries, five fields per budget metric). The contract v0.2 already uses the five-field format; the sync is pending as a team decision (`cloud-forecasting/notes/multi-agent-workflow.md` §6).
+- **Cost cap.** Logging should take at most about 10% of anyone's project time and reuse records that already exist (`board.md`, check registry, decision log). Course deadlines come first.
+- **Consent.** Entries about David's and Steven's time or AI use are made **only after they agree** (to be asked at H1). Until then, entries record only artifacts visible in git, not people's effort.
+- **Honesty.**
+  - Mark each number **measured** (with source), **estimated** or **unavailable**.
+  - Log misses and errors as well as successes.
+  - One project with three people supports "worked here", not general claims.
+
+## Entry format
+
+| Field | Content |
+| --- | --- |
+| ID, date, block / stage | e.g. `FL-01`, 2026-11-10, Block 1 / Step 2 |
+| Practice | Which workflow rule or way of dividing work was used (with its reference) |
+| Task | What it was applied to |
+| Actors | Who did what: human (name), AI (role, independent or not), automatic check |
+| Authority level | A (team/human), B (coordinator/verifier agent), C (producer alone) — proposal in `notes/multi-agent-workflow.md` §4 |
+| Resources | Time, tokens, Colab minutes; each measured / estimated / unavailable |
+| Outcome | What it caught, missed, cost in rework, delay |
+| Generalisation | What the workflow might adopt, or explicitly not adopt |
+| Tier | candidate / tried here / proposed upstream / adopted / rejected |
+
+## Entries
+
+### FL-01 · 2026-11-10 · Block 1 / Step 2 · Independent walkthrough by a fresh AI subagent
+
+- **Practice:** separate verifier/challenger and "walkthrough by an agent uninvolved in design" (AGENTS.md "Step 2 controls"; docs/step-2.md).
+- **Task:** protocol v0.1, interfaces v0.2, contract v0.1 and the Chronos-2 code, at commit `1501997`.
+- **Actors:**
+  - AI subagent: fresh context, read-only, no part in the design.
+  - Coordinating AI session: wrote the assignment and spot-checked the findings.
+  - Reina (A-level): chose this option.
+- **Resources:**
+  - Subagent: **measured** by the harness at 182,428 tokens, 17 tool calls and 6.1 min. The subagent's own self-estimate was about 110k tokens and 25–30 min, so it **underestimated tokens by about 40% and overestimated time about 4–5×**.
+  - Coordinator spot-check: unavailable (no telemetry for the main session).
+- **Outcome:**
+  - 8 blocking and 9 material findings, with file:line references.
+  - The coordinator re-checked 3 of the 8 blocking findings (B1, B5, B6) against the commit, and all 3 held. The other 5 were not re-verified.
+  - The reviewer correctly labelled one item "could not confirm" (`entry_route: C`) rather than guessing.
+  - No other review was run, so nothing can be said about what it missed.
+- **Generalisation:**
+  - A fresh-context AI walkthrough is cheap enough to run on every protocol version before a human gate.
+  - Self-reported agent resource estimates are unreliable. Use harness telemetry where it exists, and label self-estimates as such.
+- **Tier:** tried here.
+
+### FL-02 · 2026-11-10 · Block 1 / Step 2 · Coordinator self-checks before commit
+
+- **Practice:** producer self-check before submission (research-workflow.yaml, researcher role).
+- **Task:** coordinator fixing B2–B7 in Reina's files.
+- **Actors:** coordinating AI (the producer of these fixes, so not independent).
+- **Resources:** unavailable (no main-session telemetry).
+- **Outcome:**
+  - Caught before commit:
+    1. A draft rule ("bigger forecaster = best exact-goal model") would have picked the model using test-day results, which breaks the protocol's no-tuning-on-test rules. It was replaced by a model named in advance (`chronos2`).
+    2. A comment claimed entry route C meant "question already fixed". Checking docs/step-1.md showed C = "candidate research questions", and it was corrected.
+  - Also tidied before commit: a margin-search sentence that said nothing.
+  - **Not caught:** the B2–B7 fixes have not been independently re-checked yet.
+- **Generalisation:** when an agent writes a decision rule, a standing self-check question is useful: "does any choice here depend on test-day results?" Claims about what a workflow term means should be grep-checked before being written.
+- **Tier:** candidate.
+
+### FL-03 · 2026-11-10 · Block 1 · Error in the coordinator's report to the human
+
+- **Practice:** faithful reporting (AGENTS.md: "Never fabricate … independent reviews").
+- **Task:** coordinator's summary to Reina of what the B2–B7 work had found.
+- **Actors:** coordinating AI; Reina (reader).
+- **Resources:** —
+- **Outcome:**
+  - The coordinator told Reina that "one of the reviewer's claims was wrong (route C)". In fact the reviewer had only marked it as unverified, and the wrong reading was the coordinator's own.
+  - Caught by the coordinator one message later, while writing this log, and corrected to Reina.
+  - **Miss:** it reached the human.
+- **Generalisation:**
+  - Summaries that attribute errors to a particular agent should be checked against the source record before sending.
+  - Who wrote what should be kept in a record, not only in the conversation.
+- **Tier:** candidate.
+
+### FL-04 · 2026-11-10 · Block 1 · Hand-offs not visible in git at the gate
+
+- **Practice:** hand-offs with fallbacks (`block1/README.md`); "push often" to own branch.
+- **Task:** H1 inputs from M1 (David) and M2 (Steven).
+- **Actors:** coordinating AI, reading `git ls-remote` on 10 Nov.
+- **Resources:** —
+- **Outcome:**
+  - On H1 day no `block1-david` or `block1-steven` branch was on origin.
+  - Not on origin: `params.yaml`, `notes/energy-accounting.md`, `data/processed/`, `folds.csv`, the simulator and `requirements.txt`. The work may exist locally; only git visibility was checked.
+  - Consequence: the walkthrough could not review them (finding B8), and the contract keeps them as missing prerequisites.
+- **Generalisation:** a coordinator can only track what is pushed. A "push a work-in-progress commit daily" rule, or an automatic gate check that lists the expected files per owner, would make hand-off delays visible before the meeting instead of at it.
+- **Tier:** candidate. No judgment on the people involved; consent for effort entries is pending.
+
+### FL-05 · 2026-11-10 · Block 1 · Session branch versus owner branch
+
+- **Practice:** each person works on their own branch (`block1/README.md` rule 2).
+- **Task:** continuing Reina's Block 1 work in a cloud AI session.
+- **Actors:** cloud session (assigned branch `claude/great-knuth-vgldxn`); Reina (owner, branch `block1-reina`).
+- **Resources:** —
+- **Outcome:**
+  - The session could push only to its assigned branch, so it based that branch on `block1-reina`.
+  - Reina now has to merge it back. That is one extra manual step and a risk of the two branches diverging if she also works on `block1-reina`.
+- **Generalisation:** the workflow should say how an AI session's branch relates to the human owner's branch. Either sessions are started on the owner branch, or session branches are merged at each gate.
+- **Tier:** candidate.
+
+### FL-06 · 2026-11-10 · Workflow design · Borrowing from an external framework (NeuriCo)
+
+- **Practice:** use external sources as evidence, not instructions (AGENTS.md).
+- **Task:** comparing NeuriCo's human-in-the-loop design with research-workflow v0.8 (`notes/multi-agent-workflow.md` §2).
+- **Actors:** coordinating AI (read the docs and prompts, did not run the code); Reina will decide.
+- **Resources:** unavailable.
+- **Outcome:**
+  - Proposed to borrow:
+    - A/B/C authority levels;
+    - judgment kept separate from automatic checks;
+    - a worker cannot mark its own phase done;
+    - sealed scoring;
+    - a background-job contract;
+    - engagement levels.
+  - Proposed to reject: AutoResearch's keep-if-better loop, which conflicts with pre-registered comparisons.
+  - Nothing has been tried yet.
+- **Generalisation:** to be decided by trial in Block 2.
+- **Tier:** candidate (all items).
+
+## Block reviews
+
+| Block | Review date | Items promoted | Items rejected | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | at H1 or H2 | — | — | First review: decide which candidates to try in Block 2 |
