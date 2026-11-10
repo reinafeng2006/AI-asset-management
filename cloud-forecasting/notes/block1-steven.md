@@ -1,4 +1,4 @@
-> **What this file is for:** Steven's (M2) Block 1 status, findings and proposed decisions for the H1 meeting on 10 Nov. **New (9 Nov):** `params.yaml` has no placeholders (capacity and w from NVIDIA TensorRT-LLM benchmarks on 8×H100, the same hardware as idle power). One finding affects the design: at that capacity the Azure traces need only about **4–13 servers**, so whole-server rounding will dominate the results.
+> **What this file is for:** Steven's (M2) Block 1 status, findings and proposed decisions for the H1 meeting on 10 Nov. **New (10 Nov):** Colab check done: GPU energy is measured, CPU/RAM only estimated, and a warm GPU idles 3× higher than a cold one. **Earlier (9 Nov):** `params.yaml` has no placeholders (capacity and w from NVIDIA TensorRT-LLM benchmarks on 8×H100, the same hardware as idle power). One finding affects the design: at that capacity the Azure traces need only about **4–13 servers**, so whole-server rounding will dominate the results.
 
 # Block 1 — Steven (M2) notes
 
@@ -10,9 +10,9 @@ Done 9 Nov, late against the 8–9 Nov hand-off dates. Everything is on branch `
 | --- | --- | --- |
 | `params.yaml` (capacity, w, idle power, lead time, PUE, efficiency scaling) | ✅ No placeholders; matches the key names and statuses in Reina's interfaces.md §3 (draft v0.3) | [../params.yaml](../params.yaml) |
 | `notes/energy-accounting.md` | ✅ Draft for H1 | [energy-accounting.md](energy-accounting.md) |
-| Colab measurement check (item 11) | ⚠️ **Script ready, not yet run.** Steven runs it on Colab before H1 | [colab_energy_check.py](colab_energy_check.py) |
+| Colab measurement check (item 11) | ✅ Run 10 Nov 05:22 UTC on a Tesla T4: GPU measured (idle 11 W, load 66 W); CPU and RAM estimated (no RAPL) | [colab_energy_check.py](colab_energy_check.py), [log](../results/energy/colab_check_20261110T052205Z.csv) |
 | B3 (PUE) and C3 (efficiency scaling) evidence for Reina | ✅ Below and in `params.yaml` | — |
-| Checklist items 8–12 | ✅ Outcomes filled (11 pending the Colab run) | [../data-review-checklist.md](../data-review-checklist.md) |
+| Checklist items 8–12 | ✅ All outcomes filled | [../data-review-checklist.md](../data-review-checklist.md) |
 
 **Not independent:** every source here was read by Steven's Claude session through a web reader (or, for ML.ENERGY, by reading its data files). A teammate should open the two key sources, the TensorRT-LLM table and Latif Table 1, before H1.
 
@@ -62,5 +62,4 @@ My suggestion: (a) or (b) as the main analysis, with the small-fleet result kept
 
 ## Still to do
 
-- Run `colab_energy_check.py` on Colab and fill checklist item 11 (Steven, before H1).
 - A teammate opens the TensorRT-LLM table and Latif Table 1 to confirm them.

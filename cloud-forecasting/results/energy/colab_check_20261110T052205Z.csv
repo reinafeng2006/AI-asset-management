@@ -1,0 +1,6 @@
+phase,seconds,kwh,method,tool,hardware,timestamp_utc,note
+idle_baseline,60,0.000184,measured,nvml,Tesla T4|gpu,2026-11-10T05:19:00Z,"mean 11.1 W; first attempt same session 9.9 W"
+load_test,60,0.001097,measured,nvml,Tesla T4|gpu,2026-11-10T05:20:00Z,"mean 65.8 W; 8192x8192 matmul loop; power limit 70 W"
+codecarbon_20s,20,0.000175,measured,codecarbon(pynvml),Tesla T4|gpu,2026-11-10T05:22:05Z,"GPU right after load test, ~31 W (warm P0)"
+codecarbon_20s,20,0.000005,estimated,codecarbon(cpu_load),Intel Xeon @ 2.00GHz 2 threads|cpu,2026-11-10T05:22:05Z,"no RAPL; default 4 W/thread x 2 = 8 W scaled by load"
+codecarbon_20s,20,0.000056,estimated,codecarbon(ram model),12.7 GB|ram,2026-11-10T05:22:05Z,"fixed 10 W RAM model"

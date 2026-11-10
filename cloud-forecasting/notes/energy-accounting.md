@@ -1,4 +1,4 @@
-> **What this file is for:** the rules for counting and labelling the forecasters' own electricity, so every energy log in `results/energy/` is comparable across models and people. **New (9 Nov, Steven/M2):** what counts (training per fold + forecasting per test day; not hyperparameter search or Chronos-2 pre-training), how each number is labelled measured or estimated, gross vs net of idle, 3 repeats with the median, and the Colab steps. The Colab measurement check (item 11) is scripted but **not yet run**, so the measured/estimated split below follows the tools' documentation until it is.
+> **What this file is for:** the rules for counting and labelling the forecasters' own electricity, so every energy log in `results/energy/` is comparable across models and people. **New (9 Nov, Steven/M2):** what counts (training per fold + forecasting per test day; not hyperparameter search or Chronos-2 pre-training), how each number is labelled measured or estimated, gross vs net of idle, 3 repeats with the median, and the Colab steps. **Confirmed on Colab (10 Nov):** on a Tesla T4 the GPU is measured (NVML), CPU and RAM are estimated (no RAPL; CodeCarbon uses 8 W CPU and 10 W RAM models). A warm GPU idles at ~31 W against ~11 W cold, so the idle baseline is measured the same way every time.
 
 # Energy accounting rules (draft for H1, 10 Nov)
 
@@ -19,13 +19,13 @@ Owner: Steven (M2). Applies to every run whose energy we report. Units: kWh, sec
 
 ## 2. Measured vs estimated
 
-What the tools give, by their documentation, **to be confirmed by the Colab check (§5)**:
+What the tools give, **confirmed by the Colab check on 10 Nov** (Tesla T4, CodeCarbon 3.3.2; log in `results/energy/colab_check_20261110T052205Z.csv`):
 
 | Component | Tool | Label | Why |
 | --- | --- | --- | --- |
 | GPU | NVML via `nvidia-smi --query-gpu=power.draw` or `pynvml` (also what CodeCarbon uses for NVIDIA GPUs) | **measured** | The GPU's own power sensor. |
-| CPU | CodeCarbon | **estimated** unless CodeCarbon reports it read Intel RAPL | Colab VMs normally don't expose RAPL, so CodeCarbon falls back to a TDP-based estimate. |
-| RAM | CodeCarbon | **estimated** | Always a formula based on memory size, never a sensor. |
+| CPU | CodeCarbon | **estimated** | Confirmed: no RAPL on Colab. CodeCarbon logs "No CPU tracking mode found" and uses `cpu_load` mode with a default 4 W per thread × 2 threads = 8 W. |
+| RAM | CodeCarbon | **estimated** | Confirmed: a fixed 10 W model for 12.7 GB, never a sensor. |
 
 **Logging rule.** Write **one row per component**: GPU rows with `method = measured`, CPU and RAM rows with `method = estimated`. Never add a measured and an estimated number into one row. This needs one extra column, `component` (gpu / cpu / ram); see proposed decision P-M2-1 in [block1-steven.md](block1-steven.md). Until Reina accepts it, put the component in the `hardware` field, e.g. `T4|gpu`.
 
@@ -34,7 +34,9 @@ What the tools give, by their documentation, **to be confirmed by the Colab chec
 ## 3. Gross vs net of idle
 
 - **Gross** (main): GPU energy integrated over the run, including the GPU's idle floor. This is conservative against AI, matching the case where a GPU is kept on just to forecast.
-- **Net** (check): gross minus the idle floor, measured for 60 s right before each session (`phase = idle_baseline`). This is the incremental energy when the GPU would be on anyway.
+- **Net** (check): gross minus the idle floor, measured for 60 s right before each run (`phase = idle_baseline`). This is the incremental energy when the GPU would be on anyway.
+- **Warm vs cold idle:** on the T4 the GPU idled at ~11 W cold but ~31 W just after heavy work (it stays in its high-power P0 state). So always measure the idle baseline at the same point: **right before each run, after a 30 s pause**, and record which it was.
+- **Ignore CodeCarbon's first GPU reading:** in the check it reported 817 W for the first instant (a start-up artefact). Use our own NVML sampling for GPU energy, or drop CodeCarbon's first interval.
 
 ## 4. Repeats
 

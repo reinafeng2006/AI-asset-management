@@ -3,7 +3,7 @@ measured and which are only estimated on the GPU runtime Colab assigns.
 
 How to run (Colab, GPU runtime):
     !pip install -q codecarbon pynvml
-    !python colab_energy_check.py
+    !python -u colab_energy_check.py
 Paste the printed summary into data-review-checklist.md item 11 and keep the CSV it writes.
 """
 import csv, datetime, subprocess, threading, time
@@ -14,7 +14,7 @@ pynvml.nvmlInit()
 h = pynvml.nvmlDeviceGetHandleByIndex(0)
 name = pynvml.nvmlDeviceGetName(h)
 name = name.decode() if isinstance(name, bytes) else name
-limit_w = pynvml.nvmlDeviceGetEnforcedPowerManagementLimit(h) / 1000
+limit_w = pynvml.nvmlDeviceGetEnforcedPowerLimit(h) / 1000
 driver = pynvml.nvmlSystemGetDriverVersion()
 print(f"GPU: {name} | power limit {limit_w:.0f} W | driver {driver}")
 
@@ -36,13 +36,14 @@ sample(60, idle)
 print(f"Idle 60 s: mean {sum(p for _, p in idle) / len(idle):.1f} W, {kwh(idle):.6f} kWh")
 
 import torch  # load test: matrix multiplies on the GPU
-load, stop = [], False
+load = []
 th = threading.Thread(target=sample, args=(60, load))
 th.start()
 x = torch.randn(8192, 8192, device="cuda")
 t0 = time.time()
 while time.time() - t0 < 58:
     y = x @ x
+    torch.cuda.synchronize()  # wait for each multiply, so the queue cannot run on past 60 s
 torch.cuda.synchronize()
 th.join()
 print(f"Load 60 s: mean {sum(p for _, p in load) / len(load):.1f} W, {kwh(load):.6f} kWh")
