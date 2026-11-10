@@ -5,6 +5,7 @@
 | File | Open it to… |
 | --- | --- |
 | [proposal.md](proposal.md) | Read the final proposal (v1.3). Submission files (PDF, DOCX, LaTeX): [submission/](submission/) |
+| [checkin-2026-11-19.md](checkin-2026-11-19.md) | **19 Nov check-in:** what the course asks for, 10-minute outline with speakers, preparation dates and questions for the class |
 | [block1/](block1/) | **Block 1 (7–10 Nov) start-up docs:** one brief instruction file per role for your AI, plus shared rules |
 | [schedule.md](schedule.md) | **Plan from here to the final report:** hard deadlines, deliverables per milestone, module split for three people, meetings |
 | [workflow.md](workflow.md) | See the formal model end to end (diagram + steps), the starting point for the Step 2 protocol |
