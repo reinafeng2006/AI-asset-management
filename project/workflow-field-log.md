@@ -129,3 +129,17 @@
 | Block | Review date | Items promoted | Items rejected | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | at H1 or H2 | — | — | First review: decide which candidates to try in Block 2 |
+
+### FL-07 · 2026-11-10 · Block 1 · AI-to-human handoff gap
+
+- **Practice:** end-of-session summaries (AGENTS.md "Escalation and continuity") and notes per person.
+- **Task:** keeping all three people informed of decisions made by AI sessions.
+- **Actors:** Reina (A-level, raised the problem); coordinating AI.
+- **Resources:** —
+- **Outcome:**
+  - Reina reported that important AI decisions and the project's progress were not reaching people in language they could follow, and not at the same level of detail for everyone.
+  - Decisions were scattered across protocol tables, commit messages, notes and chat replies.
+  - Fix tried: the "Where we are" summary and the "AI decisions you need to know" list in `board.md`, with a fixed format, a status that stays `proposed` until a human confirms, and a standing AGENTS.md rule that every AI session updates both.
+  - Backfilled with 14 decisions (AI-01 to AI-14), none yet confirmed by a human.
+- **Generalisation:** the workflow lacks a human-readable decision ledger separate from the formal decision log. The formal log records what humans approved. The new ledger records what AIs decided or proposed, written for the people who must later explain it. "Could be asked at the presentation" is a usable importance test.
+- **Tier:** tried here (from 10 Nov). Review at H2: did people read it, and did it reduce surprises?

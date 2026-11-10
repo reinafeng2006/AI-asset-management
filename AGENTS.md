@@ -14,6 +14,20 @@ For this project, start from `cloud-forecasting/README.md`. For execution work, 
 
 Every new reference file starts with a one-sentence summary in a blockquote ("What this file is for: …"). It says the file's function and what is newly found or decided for the study, and why. Keep it current when the file changes (Reina, 6 Nov 2026).
 
+**AI-to-human handoff (Reina, 10 Nov 2026).** Every AI session, whoever runs it, does two things in `project/board.md` before it ends:
+1. **Update "Where we are"** in plain language: the stage, what is ready, what is missing, the next three steps, and the biggest risk.
+2. **Add one row to "AI decisions you need to know"** for every decision the AI made or proposed that does either of these:
+   - affects the project's progress or direction;
+   - concerns research method, or anything that could be asked about in the final presentation.
+
+Each row uses plain language and follows the same format: what was decided, why, what it changes, a likely question with its short answer, a status, and where it is recorded.
+
+**Status of a row.** A new row is `proposed` until a named human confirms it, changes it or reverses it, with a decision ID.
+
+**What stays out.** Routine coding, wording and formatting are not listed.
+
+**When something is wrong.** If an AI finds that an earlier row was wrong, it corrects the row and says so in its reply.
+
 ## Initialize
 
 1. Read any existing project brief, contracts, decisions, and reviews before asking questions.
