@@ -1,0 +1,67 @@
+"""What this file is for: hand-checkable data and fold checks, without model runs."""
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+DATA = Path(__file__).resolve().parents[2] / "data"
+spec = importlib.util.spec_from_file_location("prepare_demand", DATA / "prepare_demand.py")
+prep = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(prep)
+
+
+class PreparationTests(unittest.TestCase):
+    def test_unpinned_source_cannot_claim_archived_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "conv_1min.csv"
+            path.write_text("altered data", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "pinned repository snapshot"):
+                prep.check_source(path)
+
+    def test_token_selection_and_conservation(self):
+        values = [[1, 3, 2], [1, 1, 0], [0, 0, 0], [1, 2, 1], [1, 4, 3]]
+        self.assertEqual([r[-1] for r in prep.add_demand(values)], [3, 1, 0, 2, 4])
+        self.assertEqual([r[-1] for r in prep.add_demand(values, "output")], [2, 0, 0, 1, 3])
+        weighted = prep.add_demand(values, "weighted", "0.5")
+        self.assertEqual([r[-1] for r in weighted], [4, 0, 0, 2, 5])
+        self.assertEqual(prep.aggregate(weighted), [[4, 10, 6, 11]])
+        for w in (None, "NaN", "-1"):
+            with self.assertRaises(ValueError):
+                prep.add_demand(values, "weighted", w)
+
+    def test_fold_calendar(self):
+        rows = prep.folds()
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(rows[0], ["chat", 1, "2024-05-12", "2024-05-13", "2024-05-14", "2024-05-15"])
+        self.assertEqual(rows[4], ["coding", 1, "2024-05-10", "2024-05-11", "2024-05-12", "2024-05-13"])
+        self.assertEqual(rows[-1], ["pool", 2, "2024-05-12", "2024-05-14", "2024-05-15", "2024-05-16"])
+
+    def test_missing_interval_is_not_filled_as_observed_zero(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "summary.csv"
+            prep.write_csv(path, ["interval_start_utc", *prep.BASE_COLUMNS],
+                           [["2024-05-12T00:00:00Z", 0, 0, 0]])
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                prep.read_summary(path, "2024-05-12", 1)
+
+    def test_utc_and_complete_windows(self):
+        self.assertEqual(prep.iso(prep.stamp("2024-05-12 00:00:00")), "2024-05-12T00:00:00Z")
+        with self.assertRaises(ValueError):
+            prep.stamp("2024-05-12T00:00:00+01:00")
+        with self.assertRaises(ValueError):
+            prep.aggregate([[1, 2, 3]])
+
+    def test_archived_outputs_reproduce_byte_for_byte(self):
+        # Data integrity/reproduction only: does not forecast, tune or evaluate a model.
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            result = prep.prepare(output=out)
+            for entry in result["artifacts"]:
+                self.assertEqual((out / entry["path"]).read_bytes(),
+                                 (DATA / "processed" / entry["path"]).read_bytes())
+            self.assertEqual((out / "manifest.json").read_bytes(),
+                             (DATA / "processed" / "manifest.json").read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,3 +1,5 @@
+> **What this file is for:** Azure demand inputs and the Block 1 frozen-source inventory; David's reproducible processing adds input/output/weighted selection, the shared pool and fixed folds, while preserving Steven's source summaries.
+
 # Data — what we have and how to get it
 
 Updated 6 Nov 2026 by Steven. **Ready to use: the per-minute and per-5-minute demand series below**, so nobody needs to download the 1.8 GB raw files to start.
@@ -44,3 +46,79 @@ python cloud-forecasting/data/make_summaries.py  # rebuilds summaries/ (needs pa
 ```
 
 If the sha256 check passes, you have exactly the files we analysed. `raw/` is ignored by git.
+
+## David's Block 1 reproducible handoff (9 Nov 2026, America/Chicago)
+
+The historical summary above is Steven's record. The current machine-readable
+source inventory is [sources.lock.json](sources.lock.json), with one path, source
+URL, byte count and SHA256 per raw file. [SHA256SUMS](SHA256SUMS) is the equivalent
+checksum list. Download/check receipts and upstream release/tree metadata are
+under [provenance/](provenance/). Large raw files are intentionally not committed;
+the exact bytes can be fetched again without a moving branch reference.
+
+| Source | Frozen selection | Storage and provenance |
+| --- | --- | --- |
+| Azure LLM 2024 | Both weekly conversation/coding CSVs | `raw/AzureLLMInferenceTrace_*.csv`; existing SHA256 values above and release metadata |
+| BurstGPT v2.0 | All six release CSVs, including the three `without_fails` alternatives | Paths/asset IDs and release SHA256 digests in the lock; tag commit `7eb2c4f8350f8a6985272386f5c14af1f678b299` |
+| Alibaba ServeGen | All 162 `data/language/m-large/*-trace.csv` files | Commit `d70c8b2d5bc45f4b60a146fbc43dc5523f871c8b`; pinned Git blob checks plus local SHA256 |
+
+BurstGPT alternatives are archived separately, **not concatenated**: filtered and
+unfiltered files overlap. The v2.0 release page is authoritative for the selection;
+its README retains an older v1.2 link. BurstGPT timestamps are relative seconds,
+not UTC calendar dates. No BurstGPT demand conversion or model run was done.
+ServeGen contains ten-minute fitted request rates, not observed one-minute token
+totals. Token conversion is Reina's later extension and remains pending. The
+repository's earlier warning about unresolved ServeGen data-license scope remains.
+
+From the repository root:
+
+```bash
+python cloud-forecasting/data/freeze_data.py --fetch --report
+python cloud-forecasting/data/freeze_data.py
+python cloud-forecasting/data/prepare_demand.py
+python -m unittest discover -s cloud-forecasting/src/tests -v
+```
+
+The freeze command verifies existing files rather than downloading them again,
+stops on the first error and never substitutes changed source bytes. The
+`--record-initial-hashes` flag is for initial maintainer bootstrap against pinned
+Git blobs, not routine fetching. See the receipt for the actual checked files.
+The original Azure-only `fetch_data.sh` is preserved.
+
+### Prepared demand and calendar
+
+`processed/` contains exactly the five interface columns
+`interval_start_utc,requests,input_tokens,output_tokens,demand_tokens` in each demand
+CSV. The default `demand_tokens` equals input tokens; UTC timestamps end in `Z`.
+`chat` and `coding` each contain 10,080 one-minute / 2,016 five-minute rows. `pool`
+contains 7,200 / 1,440 rows over 12–16 May only. Every count and token column is
+summed when pooling, and every five-minute row equals its five one-minute rows.
+`folds.csv` has chat test days 15–18 May, coding 13–16 May and pool 15–16 May;
+training starts at the series start, expands by one day, and excludes tune/test.
+
+`processed/manifest.json` records the selected token measure, normalized-LF source
+hashes, output SHA256 values, row counts and totals. Sources are the four unchanged
+summaries at repository commit `edeefe6923011b60ba1af3ac9b9e8fb33fac9427`.
+The processor checks all input timestamps, nonnegative integer counts, full UTC
+coverage and agreement with Steven's five-minute files before writing outputs.
+Missing rows fail validation; an explicitly observed zero row stays zero.
+Raw downloads have been checked separately; this processor reuses the archived
+summaries, rather than claiming to have re-aggregated all raw requests.
+
+To prepare alternatives in separate directories (avoid invalidating existing forecasts):
+
+```bash
+python cloud-forecasting/data/prepare_demand.py --demand-measure output --output cloud-forecasting/data/processed-output
+python cloud-forecasting/data/prepare_demand.py --demand-measure weighted --weight 0.5 --output cloud-forecasting/data/processed-weighted
+python cloud-forecasting/data/prepare_demand.py --params cloud-forecasting/params.yaml
+```
+
+`0.5` is an illustrative argument, **not a sourced parameter or approved choice**.
+Weighted rounding is explicit: decimal half-even per service-minute, then sum
+minutes/services. This preserves conservation but can differ from rounding the
+pooled or five-minute token sum once; Reina must confirm this convention before
+weighted research runs. A1 remains pending, so committed files use input only.
+
+Dependency pins are in `../requirements.txt`. `requirements-resolution.json`
+records a successful Windows Python 3.12 dependency resolution, including package
+artifact hashes; it is not a complete installed Colab/GPU environment lock.
