@@ -1,0 +1,4 @@
+# Preserve checksum bytes and reproducible CSVs on Windows and Linux.
+*.csv text eol=lf
+*.json text eol=lf
+SHA256SUMS text eol=lf

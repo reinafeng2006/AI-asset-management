@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "demand_measure": "input",
+  "w": null,
+  "rounding": "half-even per service-minute; sum minutes and services",
+  "source_repository_commit": "edeefe6923011b60ba1af3ac9b9e8fb33fac9427",
+  "sources": [
+    {
+      "path": "conv_1min.csv",
+      "sha256_lf": "a4d3a01d457b6710d54d4a7aa8e2285d9110a98ecacf6f34de6b4947d4ba1a48"
+    },
+    {
+      "path": "conv_5min.csv",
+      "sha256_lf": "f2b4d7f544f7c5728b1a3a17c72bc7e349a003784b8db255eebe15183e88d502"
+    },
+    {
+      "path": "code_1min.csv",
+      "sha256_lf": "d5cc87760ef8f769c3be24f74922a0555d9fdfb4ecb27b02eee2b0249453038a"
+    },
+    {
+      "path": "code_5min.csv",
+      "sha256_lf": "91f3dd9f49499b0fe1374245453ffe42f801252c62378db93afc49c4b8214cd8"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "chat_1min.csv",
+      "rows": 10080,
+      "sha256": "101dfd2d5d4b7bc68033f18c2692588701b37307a69d1018390a01ac21654b9a",
+      "totals": {
+        "requests": 27303999,
+        "input_tokens": 44548646118,
+        "output_tokens": 2880822750,
+        "demand_tokens": 44548646118
+      }
+    },
+    {
+      "path": "chat_5min.csv",
+      "rows": 2016,
+      "sha256": "9e09dce63ab35af15c6acb928d3ea133e111d5e3dee5186d1882f04996b2c710",
+      "totals": {
+        "requests": 27303999,
+        "input_tokens": 44548646118,
+        "output_tokens": 2880822750,
+        "demand_tokens": 44548646118
+      }
+    },
+    {
+      "path": "coding_1min.csv",
+      "rows": 10080,
+      "sha256": "be8930d16923f3dd9903b8c28a4648ae0e147f42a26a30bf6393f1b41ae2f0fc",
+      "totals": {
+        "requests": 16803695,
+        "input_tokens": 42198710773,
+        "output_tokens": 381271302,
+        "demand_tokens": 42198710773
+      }
+    },
+    {
+      "path": "coding_5min.csv",
+      "rows": 2016,
+      "sha256": "fbd8de85143472b3ba6a1b1728d19c883caf60fdf0a192803bc51ec382e6e6b2",
+      "totals": {
+        "requests": 16803695,
+        "input_tokens": 42198710773,
+        "output_tokens": 381271302,
+        "demand_tokens": 42198710773
+      }
+    },
+    {
+      "path": "pool_1min.csv",
+      "rows": 7200,
+      "sha256": "781ee67e661668f6a11f6bf25b96de7cdb187fadfea5508a41788c90e77644bf",
+      "totals": {
+        "requests": 34067132,
+        "input_tokens": 67480386725,
+        "output_tokens": 2476879396,
+        "demand_tokens": 67480386725
+      }
+    },
+    {
+      "path": "pool_5min.csv",
+      "rows": 1440,
+      "sha256": "a937f3d8c7d5bd3e4e7a5f5d11e55445cf890029ac2ce9ff977b11a0e488dd36",
+      "totals": {
+        "requests": 34067132,
+        "input_tokens": 67480386725,
+        "output_tokens": 2476879396,
+        "demand_tokens": 67480386725
+      }
+    },
+    {
+      "path": "folds.csv",
+      "rows": 10,
+      "sha256": "ecc868a74d9f03d85d75acf0b57d8309b59c9cdbdb9e67af0ea0762df22cff0c"
+    }
+  ]
+}
