@@ -1,4 +1,4 @@
-> **What this file is for:** Reina's Block 1 (M3) working notes: status of each deliverable, how to run the Chronos-2 trial on Colab, findings so far, and decisions proposed for the H1 meeting. **New (7 Nov):** Chronos-2 code works; one full fold takes 23–49 s on a 4-core CPU, so compute is not a bottleneck. The forecast horizon is corrected to 3 steps for a 10-minute lead.
+> **What this file is for:** Reina's Block 1 (M3) working notes: status of each deliverable, how to run the Chronos-2 trial on Colab, findings so far, and decisions proposed for the H1 meeting. **New (7 Nov):** Chronos-2 code works; one full fold takes 23–49 s on a 4-core CPU, so compute is not a bottleneck. The forecast horizon is corrected to 3 steps for a 10-minute lead. **New (10 Nov):** an independent AI walkthrough found 8 blocking gaps. B2–B7 are fixed in protocol v0.2, interfaces v0.3 and contract v0.2; B1 (Steven) and B8 (David, Steven) are still open.
 
 # Block 1 — Reina (M3) notes
 
@@ -6,9 +6,9 @@
 
 | Deliverable | Status |
 | --- | --- |
-| `interfaces.md` | Draft v0.2: send to David and Steven today. v0.2 corrects `horizon_steps` |
-| `protocol.md` | Draft v0.1: David and Steven review by 9 Nov |
-| `project/stages/step-2-3-contract.yaml` | Draft v0.1: approve at H1; budget fields are estimates |
+| `interfaces.md` | Draft v0.3 (10 Nov): margin search, "fit once, filter forward", `params_status` values. v0.2 corrected `horizon_steps` |
+| `protocol.md` | Draft v0.2 (10 Nov): decision rule (§5), T2/T4 rewritten, new rows in Outstanding choices |
+| `project/stages/step-2-3-contract.yaml` | Draft v0.2 (10 Nov): Phase A validation batch (chat fold 1) then a separate Phase B decision; numeric checks in `step-2-3-checks.yaml`; per-person budgets, retry and recovery rules |
 | Open decisions | Proposed answers are in protocol.md, "Outstanding choices"; the team decides at H1 |
 | Chronos-2 trial | Code ready and tested on CPU (`src/models/chronos.py`, `src/trials/chronos2_trial.py`). **Colab GPU run pending**: needs kickoff approval, plus Steven's energy-accounting rules for labelling |
 
@@ -62,3 +62,11 @@ For the next Claude session working on this repo.
 **Not done here:** the Chronos-2 trial on a Colab GPU (needs Reina on Colab), and an independent protocol walkthrough (suggested: a fresh subagent before or at H1).
 
 **Next actions:** (1) hold the H1 meeting; (2) record the approved decisions in `definitions.md` and `project/decisions.md`; (3) merge the three branches into `main`; (4) start Block 2 on 11 Nov.
+
+### Update (10 Nov, later session)
+
+- **Independent walkthrough:** `notes/h1-protocol-walkthrough.md`, by an AI subagent that took no part in the design. It found 8 blocking gaps (B1–B8) and 9 material ones (M1–M9).
+- **Fixed in Reina's files:** B2–B7, now in protocol v0.2, interfaces v0.3, contract v0.2 and the new `project/stages/step-2-3-checks.yaml`. The new rules are proposals for H1: the decision rule, "fit once, filter forward", the margin search and the Phase A/B split. They are added to "Outstanding choices".
+- **Still open:** B1 (`notes/energy-accounting.md`, Steven); B8 (H1 inputs, David and Steven); M1–M10; a re-check of only the changed sections by someone who did not write them.
+- **Proposal:** `notes/multi-agent-workflow.md`, the multi-agent workflow. Not approved.
+- **Branch:** this session's work is on `claude/great-knuth-vgldxn`, which is based on `block1-reina`. Merge it into `block1-reina` if accepted.

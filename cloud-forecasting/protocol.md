@@ -1,8 +1,8 @@
-> **What this file is for:** the executable research protocol (Step 2) for the cloud study. It fixes, before any test-day result is seen, what we run, in what order, under which time rules, and how results may be read. **New:** draft v0.1 (7 Nov 2026, Reina, M3), built from workflow.md, D26–D49 and interfaces.md v0.1. It corrects the forecast horizon to 3 steps for a 10-minute lead time, and proposes answers to the open decisions for team approval at H1.
+> **What this file is for:** the executable research protocol (Step 2) for the cloud study. It fixes, before any test-day result is seen, what we run, in what order, under which time rules, and how results may be read. **New:** draft v0.2 (10 Nov 2026, Reina, M3). It fixes four blocking gaps found by the independent H1 walkthrough (`notes/h1-protocol-walkthrough.md`): a pre-set rule for deciding which option wins (§5), "fit once, then filter forward" for every model (T2, T4), a fully specified margin search (§3.5 → interfaces §6), and the split of the contract into a validation batch followed by formal runs. v0.1 (7 Nov) corrected the forecast horizon to 3 steps for a 10-minute lead. The new rules are proposals for team approval at H1.
 
 # Research protocol — cloud forecasting (Step 2)
 
-**Status:** draft, ready for team review (David, Steven) · **Version:** 0.1 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Contract:** `project/stages/step-2-3-contract.yaml` v0.1 (draft)
+**Status:** draft, ready for team review (David, Steven) · **Version:** 0.2 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.3 · **Contract:** `project/stages/step-2-3-contract.yaml` v0.2 (draft)
 
 ## Decision summary
 
@@ -21,7 +21,7 @@
 - Redeploying a model takes 10 minutes [SageServe], and every model uses the same lead time.
 - Energy is measured on one Colab GPU type (D49).
 
-**Needs human approval at H1:** the proposed decisions in "Outstanding choices" below, the contract, and the result-viewing rule (§5).
+**Needs human approval at H1:** the proposed decisions in "Outstanding choices" below, the decision rule and the result-viewing rule (§5), the margin search (interfaces §6), and the contract.
 
 ## Full executable protocol
 
@@ -58,7 +58,7 @@
    - 99% goal: `lgbm_q99`, `nn_q99`, `chronos2_q99`;
    - no-AI control: `control_hod`.
 4. **Forecast:** for every 5-minute interval of the tune day and the test day, the decision time is `t = target_start − lead`. The last known interval is `[t−5, t)`, so the target is **lead/5 + 1 steps** ahead: 3 steps at 10 min, 2 at 5 min and 4 at 15 min. *(Correction: workflow.md and earlier notes said 2 steps for 10 min.)*
-5. **Margin:** tuned on the tune day to the smallest value with ≤1% short minutes (interfaces.md §6). The modes are: constant for exact versions, hour-of-day for `control_hod`, and an additive correction for `*_q99`.
+5. **Margin:** tuned on the tune day to the smallest value with at most 14 of 1,440 short minutes (1%), by bisection on one scalar. It may be negative. The full algorithm is in interfaces.md §6, "Margin search". The modes are: constant for exact versions; hour-of-day for `control_hod`, where the shape comes from the training days' copy-yesterday errors and only the level is tuned; and an additive correction for `*_q99`.
 6. **Test:** apply the tuned margin on the test day and write one `runs.csv` row per run.
 7. **Energy:** log train and forecast energy on the Colab GPU with 3 repeats and use the median. GPU energy is measured with NVML; CPU and RAM are estimated by CodeCarbon. What counts follows `notes/energy-accounting.md`.
 8. **Headroom:** run `src/headroom.py` (interfaces.md §8).
@@ -76,9 +76,9 @@
 | # | Rule |
 | --- | --- |
 | T1 | A forecast for a target interval uses only intervals with `interval_start < decision_time`, where `decision_time = target_start − lead` |
-| T2 | Models are fitted on training days only. They are not refitted between the tune day and the test day |
+| T2 | **Fit once, then filter forward.** Model parameters are estimated on training days only and never re-estimated. At each decision time any model may take in observations before that time as inputs (ETS/ARIMA state, lag features, Chronos-2 context) without changing parameters (interfaces §4) |
 | T3 | Hyperparameters are fixed in the code before any run; they are never chosen using the tune day or the test day |
-| T4 | Any scaling or normalisation is fitted on training days only |
+| T4 | Scaling constants that are part of a fitted model are fitted on training days only. Normalisation computed only from the input window before the decision time (Chronos-2) is allowed |
 | T5 | Margins are tuned on the tune day only. The test day never influences any choice |
 | T6 | The shortage target and its checks on the test day use only that day's minutes |
 | T7 | Shared and separate servers are compared on the same test days (15–16 May), each using only earlier data |
@@ -87,8 +87,17 @@
 
 ### 5. Evaluation and reading results
 
-- **Primary outcome:** spare server-hours (and idle kWh under the switch-off assumption) on the test day, at the shortage rate actually reached. Comparisons are valid only between runs whose reached shortage rate is within the same band; the band is set in "Outstanding choices".
+- **Primary outcome:** spare server-hours (and idle kWh under the switch-off assumption) on the test day, at the shortage rate actually reached.
 - **Secondary outcomes:** forecast WAPE, model energy, and headroom.
+
+**Decision rule (fixed before any post-H1 viewing; proposed for H1 approval).** With 4 test days per series (2 for the pool) we make no significance claims. All statements are descriptive, and each is read from a rule set in advance:
+
+1. **Main statistic** per version and series: the *total* spare server-hours over all of that series' test days (folds), together with the *pooled* short-minute share over all test-day minutes. Per-fold values are always reported alongside.
+2. **Comparable reliability.** A version enters a ranking claim only if its pooled short-minute share lies in the approved band (proposed 0.5%–2%). Versions outside the band are reported in every table with a flag and are excluded from "wins" claims.
+3. **A beats B** (*positive*) if, with both in the band, A has lower total spare server-hours **and** lower spare server-hours in at least 3 of 4 folds (2 of 2 for the pool). **B beats A** (*negative*) by the same rule reversed. Anything else is *inconclusive* and is reported as such, with the size of the difference.
+4. **The three options** are each measured as a saving against `naive_yday` on separate servers. Bigger forecaster = `chronos2` (the largest model, declared now so the choice does not depend on test results) versus `naive_yday`; every other exact-goal model is also reported against `naive_yday`. Smarter goal = `*_q99` versus its exact twin. Sharing = pooled versus separate servers on 15–16 May only, both with the same version. The "most savings" option is the one that beats the other two under rule 3 on the series where all three are measured. If no option beats both, the answer is "no single winner" (inconclusive).
+5. **Headroom > 1** (*positive*) if the median headroom across folds is above 1 and headroom is above 1 in at least 3 of 4 folds. Below 1 by the same rule is *negative*; anything else is *inconclusive*. A claim needs measured energy for both versions; with estimated energy it is labelled "estimated".
+6. **Robustness:** the pre-declared drop-fold-1 check (§3.2) applies rules 1–5 to folds 2–4 (requiring 2 of 3 folds). If a conclusion changes, both are reported, and the main result stays the all-fold one.
 - **Result-viewing rule:** before the protocol and contract are approved at H1, nobody looks at test-day results except the two approved Block 1 checks. After H1, results may be read as they arrive, but methods, margins, criteria and stop rules do not change because of them. Any change is a versioned amendment (§10), and all affected runs are redone.
 
 ### 6. Pilot evidence
@@ -139,6 +148,10 @@ Each change gets a new protocol version, an entry in `project/decisions.md`, and
 | C3 "AI more efficient" | Material | Report both: forecaster energy only ÷2/÷10, and idle power ÷2/÷10 as well | Steven → Team |
 | C4 CO₂ line | Minor | One line with a stated grid factor, report only | Team |
 | Comparable-reliability band | Material | Treat runs as comparable when the reached shortage rate is between 0.5% and 2%; report all runs either way | Team |
+| Decision rule for "which option wins" (§5) | Material | Totals over folds, in-band only, win = lower total and lower in ≥3 of 4 folds, otherwise inconclusive | Team |
+| Using new observations (T2, T4) | Material | "Fit once, then filter forward" for every model; same 3-step horizon for all | Team; Steven and David confirm feasibility for ETS/ARIMA and LightGBM/NN |
+| Margin search and `control_hod` shape (interfaces §6) | Material | Bisection on one scalar, negative allowed, 1/100 server resolution; `control_hod` = training-day 99th-percentile hourly error shape + tuned level | Team; David implements |
+| Validation batch before formal runs (contract v0.2) | Material | Chat fold 1, all 10 versions end to end, by 12 Nov; formal-execution decision recorded 12 Nov | Team |
 | Point forecast for Chronos-2 | Minor | Median (0.5 quantile) | Reina |
 | Alibaba token conversion | Minor (extension) | Rate × mean input tokens per request from `chunk-i-dataset.json`, per window | Reina |
 | Capacity value | Material | Pending Steven's source (`params.yaml`) | Steven |

@@ -24,7 +24,7 @@ If something you need is late, use the fallback and keep going. Never wait silen
 
 | What | From → To | Needed by | Fallback until it arrives |
 | --- | --- | --- | --- |
-| `interfaces.md` (column names, file names, `forecast()` signature) | Reina → David, Steven | **7 Nov evening** | Use the "Interfaces" section of `schedule.md` |
+| `interfaces.md` (column names, file names, `forecast()` signature) | Reina → David, Steven | **7 Nov evening** | Done (v0.2, 7 Nov). [interfaces.md](../interfaces.md) supersedes the old "Interfaces" list in `schedule.md` |
 | `data/processed/chat_5min.csv`, `folds.csv` | David → Reina (Chronos-2 trial) | 8 Nov | Use Steven's existing `data/summaries/conv_5min.csv` and the test days listed in M1's file |
 | `requirements.txt` (pinned versions) | David → everyone | 8 Nov | Install what you need, write down the versions, and send them to David to add |
 | `notes/energy-accounting.md` (what counts, measured vs estimated) | Steven → Reina (Chronos-2 trial), David | 8 Nov | Log raw seconds and kWh, mark them "estimated", and relabel later |

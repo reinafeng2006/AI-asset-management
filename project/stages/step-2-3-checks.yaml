@@ -1,0 +1,78 @@
+# What this file is for: the check registry for the Step 2-3 contract (step-2-3-contract.yaml v0.2) -- one entry per
+# acceptance check, with method, verifier and status, so verdicts are recorded once and reused rather than repeated.
+# New (10 Nov 2026, Reina, M3): created to fix walkthrough finding B7 (contract checks had empty check_ids). Every
+# verdict is pending; nothing here has been run. Format: templates/check-registry.yaml.
+checks:
+  - id: CHK-01
+    artifact_version_and_portion: results/runs.csv (chat rows)
+    criterion_id: C1
+    method: Count rows by version and fold against N from the recorded cuts; params_status in {verified, estimate}; code_commit present
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [David (runs.csv writer)]
+    verifier: Steven
+    validity: undetermined
+  - id: CHK-02
+    artifact_version_and_portion: src/models/stat.py, ml.py, chronos.py (forecast functions)
+    criterion_id: C2
+    method: Automatic poison-future test (NaN and 1e12 after each decision time); forecasts finite and identical to the clean run
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [Steven, David, Reina]
+    verifier: test owner David with Reina; result read by a non-author of each module
+    validity: undetermined
+  - id: CHK-03
+    artifact_version_and_portion: each model module and the margin tuning code
+    criterion_id: C2
+    method: Reviewer checklist T2-T9 against code and git history
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [Steven, David, Reina]
+    verifier: the assigned non-author pair (contract assigned_roles)
+    validity: undetermined
+  - id: CHK-04
+    artifact_version_and_portion: results/runs.csv
+    criterion_id: C3
+    method: Pooled short-minute share per version vs the approved band; at least 80% of kept versions in band
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [David]
+    verifier: Reina
+    validity: undetermined
+  - id: CHK-05
+    artifact_version_and_portion: results/energy/
+    criterion_id: C4
+    method: Columns per interfaces section 5; repeats per phase; one GPU type; labels per notes/energy-accounting.md
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [Steven, David, Reina]
+    verifier: Steven for David's and Reina's logs; Reina for Steven's
+    validity: undetermined
+  - id: CHK-06
+    artifact_version_and_portion: src/simulator.py
+    criterion_id: C5
+    method: Hand-worked 3-interval example written by a non-author, run through simulate() and tune_margin()
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [David]
+    verifier: Steven
+    validity: undetermined
+  - id: CHK-07
+    artifact_version_and_portion: data/processed, results/forecasts, results/energy, runs.csv, headroom.csv
+    criterion_id: C6
+    method: Schema check against interfaces.md
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [David, Steven, Reina]
+    verifier: David (automatic test); output read by a non-author
+    validity: undetermined
+  - id: CHK-08
+    artifact_version_and_portion: one fold per module; results/headroom.csv
+    criterion_id: C7
+    method: Clean-checkout rerun and headroom recomputation; tolerances as in contract C7
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [David, Steven, Reina]
+    verifier: the assigned non-author pair per module
+    validity: undetermined
+reuse_assessments: []

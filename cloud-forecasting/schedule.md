@@ -1,4 +1,4 @@
-> **What this file is for:** the working schedule from the final proposal (v1.3) to the final report: the few truly hard deadlines, what each block delivers, and how three people split each block without overlap. **New (v3, 7 Nov 2026):** people are assigned (David: shared code and ML models; Steven: parameters, statistical models and sensitivity; Reina: method documents, Chronos-2 and extensions), and every hand-off between people is listed with a fallback. A meeting on each hard-deadline date aligns everyone's level of detail. The plan is cut down to hard deadlines fixed only by run order and compute time (three before the 19 Nov check-in), four blocks, one module per person per block, and the hard-deadline meetings. It assumes everyone works with AI and can finish several tasks in one sitting. Draft; not yet approved by the team.
+> **What this file is for:** the working schedule from the final proposal (v1.3) to the final report: the few truly hard deadlines, what each block delivers, and how three people split each block without overlap. **New (v3, 7 Nov 2026):** people are assigned (David: shared code and ML models; Steven: parameters, statistical models and sensitivity; Reina: method documents, Chronos-2 and extensions), and every hand-off between people is listed with a fallback. A meeting on each hard-deadline date aligns everyone's level of detail. The plan is cut down to hard deadlines fixed only by run order and compute time (three before the 19 Nov check-in), four blocks, one module per person per block, and the hard-deadline meetings. It assumes everyone works with AI and can finish several tasks in one sitting. **10 Nov:** the Interfaces section now points to interfaces.md, which supersedes it. Draft; not yet approved by the team.
 
 # Schedule: proposal → final report
 
@@ -56,10 +56,7 @@ Block 1 hand-offs (with fallbacks) are in [block1/README.md](block1/README.md). 
 
 ## Interfaces (frozen at H1)
 
-- **Demand:** `data/processed/<series>_<1min|5min>.csv` with columns `interval_start_utc, requests, input_tokens, output_tokens, demand_tokens`.
-- **Forecasts:** every model module provides `forecast(series, fold, lead_min)`, which returns `decision_time_utc, target_start_utc, point_tokens, q99_tokens`.
-- **Energy:** `results/energy/*.csv` with columns `version, series, fold, phase, seconds, kwh, method (measured/estimated), hardware`.
-- **Results:** one row per run in `results/runs.csv`, with columns `series, version, goal, fold, lead_min, capacity_scale, fleet_scale, margin, short_minute_pct, spare_server_hours, idle_kwh, forecast_wape, train_kwh, forecast_kwh, energy_method, code_commit`.
+**[interfaces.md](interfaces.md) is the only interface specification and supersedes the short list that used to be here** (demand, folds, parameters, `forecast()`, energy logs, simulator, `runs.csv`, headroom). Where an older note or chat message disagrees with interfaces.md, interfaces.md wins. Changes after H1 follow its §9.
 
 ## Meetings
 
