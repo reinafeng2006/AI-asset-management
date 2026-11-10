@@ -38,7 +38,7 @@
 | T06 | `notes/energy-accounting.md` (walkthrough B1) | Steven | – | C to produce; A to adopt | not visible in git (10 Nov) | — | 8 Nov | Reina | — | – |
 | T07 | Data, `folds.csv`, simulator, `requirements.txt` (B8) | David | – | C | not visible in git (10 Nov) | T05 | 10 Nov | Steven (simulator, CHK-06) | — | – |
 | T08 | Chronos-2 trial on Colab GPU | Reina | H (Colab) | A to approve the run | todo; blocked by kickoff approval and T06 | T06 | 10 Nov | Steven (energy labels) | CPU check done: 23–49 s per fold | – |
-| T09 | Decide Outstanding choices (A1, C1, C3, band, decision rule, T2 rule, margin search, Phase A/B) | Team | H | A | todo (H1 meeting) | T02 | 10 Nov | — | — | – |
+| T09 | Decide Outstanding choices (A1, C1, C3, band, decision rule, T2 rule, margin search, Phase A/B) | Team | H | A | todo (H1 meeting; checklist `cloud-forecasting/meetings/h1-2026-11-10.md`) | T02 | 10 Nov | — | — | – |
 | T10 | Record whether test-day output was seen before H1 (M4) | Reina | H | A | todo | — | 10 Nov | — | — | – |
 | T11 | Merge `claude/great-knuth-vgldxn` → `block1-reina` → `main` | Reina | H | A | todo | T09 | 10 Nov | — | — | – |
 | T12 | Decide on the multi-agent proposal and workflow sync (proposal §6) | Team | H | A | todo | — | H1 or H2 | — | `notes/multi-agent-workflow.md` | – |
