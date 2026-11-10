@@ -70,3 +70,21 @@ For the next Claude session working on this repo.
 - **Still open:** B1 (`notes/energy-accounting.md`, Steven); B8 (H1 inputs, David and Steven); M1–M10; a re-check of only the changed sections by someone who did not write them.
 - **Proposal:** `notes/multi-agent-workflow.md`, the multi-agent workflow. Not approved.
 - **Branch:** this session's work is on `claude/great-knuth-vgldxn`, which is based on `block1-reina`. Merge it into `block1-reina` if accepted.
+
+### Update (10 Nov, after David's and Steven's work arrived)
+
+- **Interfaces v0.4 draft:** Steven's three changes (component column, tune phase, weighted capacity), each marked "pending D-IN5"; §8 headroom now matches the code.
+- **Chronos-2 code ready for Block 2:**
+  - forecast days are selectable;
+  - the output shape is checked;
+  - the step length is a parameter;
+  - target days are built from named days (walkthrough m1, m2, m4, m7).
+- **Trial script rewritten:**
+  - forecasts only chat fold 1's tune day (14 May) and refuses test days;
+  - logs one energy row per component, with a 60 s idle baseline before each repeat;
+  - writes to `results/trials/` (m3).
+- **`src/headroom.py` and its tests:** made-up data only.
+- **Tests:** 37 of 37 pass (David's 25 + 12 new).
+- **Still needed:**
+  - the team's OK in chat for the Colab trial, recorded in decisions.md;
+  - Steven checks `chronos.py` and the trial; David checks `headroom.py` (proposed pairs D-P2).

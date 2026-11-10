@@ -1,6 +1,6 @@
-> **What this file is for:** the exact file formats and function signatures that let David, Steven and Reina work independently and still plug together: demand data, folds, parameters, forecasts, energy logs, simulator calls and run results. **New:** draft v0.3 (10 Nov 2026, Reina's role M3). v0.3 fixes three gaps found by the independent H1 walkthrough: the margin search and the hour-of-day control are now fully specified (§6), the rule on using new observations without refitting is explicit (§4), and `params_status` has the same three values everywhere (§3, §7). v0.2 corrected `horizon_steps` to lead/5 + 1. This file supersedes the old "Interfaces" list in schedule.md. It is frozen at H1 (10 Nov) and from then on changes only if all three agree.
+> **What this file is for:** the exact file formats and function signatures that let David, Steven and Reina work independently and still plug together: demand data, folds, parameters, forecasts, energy logs, simulator calls and run results. **New:** draft v0.4 (10 Nov 2026, Reina's role M3). v0.4 adds Steven's three requested changes as **proposals pending H1 decision D-IN5**, each marked "v0.4, pending D-IN5": energy logs get a `component` column and a separate `tune` phase (§5), weighted demand gets its own capacity (§3), and headroom is specified to match `src/headroom.py` (§8). If D-IN5 is rejected, those marked parts revert to v0.3. v0.3 specified the margin search, the "fit once, then filter forward" rule and the `params_status` values; v0.2 corrected `horizon_steps`. This file supersedes the old "Interfaces" list in schedule.md. It is frozen at H1 (10 Nov) and from then on changes only if all three agree.
 
-# Interfaces (draft v0.3)
+# Interfaces (draft v0.4)
 
 All paths are relative to `cloud-forecasting/`. CSV files are UTF-8, comma-separated, with a header row. Owners are listed in `schedule.md`, "Code and file owners".
 
@@ -61,6 +61,7 @@ capacity_tps_input:      # input tokens/s one server can process
   range: [null, null]    # [low, high] used in sensitivity
   status: placeholder    # verified | estimate | placeholder
 capacity_tps_output: {...}
+capacity_tps_weighted: {...}   # v0.4, pending D-IN5: output-equivalent tokens/s, for demand_measure: weighted
 w: {...}                 # input-token cost relative to output token
 idle_kw: {...}           # idle power of one 8xH100 server, kW
 demand_measure: input    # input | output | weighted (A1)
@@ -68,7 +69,7 @@ lead_min_main: 10
 shortage_target: 0.01    # max share of short minutes, tuned on tune day
 ```
 
-- The simulator reads the capacity that matches `demand_measure`: `capacity_tps_input` for `input` and `weighted`, `capacity_tps_output` for `output`.
+- The simulator reads the capacity that matches `demand_measure`: `capacity_tps_input` for `input`, `capacity_tps_output` for `output`, and **`capacity_tps_weighted` for `weighted`** (v0.4, pending D-IN5; v0.3 wrongly used `capacity_tps_input`, whose unit does not match weighted demand, walkthrough M2).
 - **Row status:** each `runs.csv` row gets the *weakest* status of the parameters it uses, in the order `verified` > `estimate` > `placeholder`. `verified` and `estimate` rows are results; an `estimate` row is reported with its source and range. A `placeholder` row is not a result and is re-simulated once the value is sourced.
 
 ## 4. Forecast function — owners: Steven (`stat.py`), David (`ml.py`), Reina (`chronos.py`)
@@ -103,21 +104,25 @@ The forecast is saved by the caller to `results/forecasts/<version>_<series>_fol
 
 ## 5. Energy logs — every model owner; rules by Steven
 
-**File:** `results/energy/<version>_<series>_fold<k>.csv`
+**File:** `results/energy/<version>_<series>_fold<k>.csv`. Trial and check output goes to `results/trials/` instead.
+
+**One row per component** (v0.4, pending D-IN5). A measured number and an estimated number are never added together in one row.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
-| `version`, `series`, `fold` | — | As above |
-| `phase` | string | `train` (fitting on the training days) or `forecast` (all forecasts for the tune day and the test day) |
-| `repeat` | int | 1, 2, 3 … (repeat runs; the median is used) |
+| `version`, `series`, `fold` | — | As above. Versions computed by the same call (e.g. `chronos2` and `chronos2_q99`) each get their own rows with the same values |
+| `phase` | string | `train`: fitting on the training days, once per fold. `forecast`: all forecasts for the **test day**. `tune`: all forecasts for the tune day (v0.4, pending D-IN5: logged, but not in the main headroom). `idle_baseline`: GPU idle draw measured for 60 s right before a repeat, after a 30 s pause |
+| `repeat` | int | 1, 2, 3 … (the median over repeats is used) |
 | `seconds` | float | Wall-clock time |
-| `kwh` | float | Energy |
+| `kwh` | float | Energy of this component, **gross** (including idle draw) |
 | `method` | string | `measured` or `estimated` |
-| `tool` | string | e.g. `codecarbon`, `nvml` |
-| `hardware` | string | e.g. `MacBook M2 CPU`, `A100 40GB` |
-| `timestamp_utc` | time | When the run happened |
+| `tool` | string | e.g. `nvml`, `codecarbon` |
+| `hardware` | string | Exact device name, e.g. `Tesla T4` |
+| `component` | string | `gpu`, `cpu` or `ram` (v0.4, pending D-IN5) |
+| `timestamp_utc` | time | When the row was written, from the machine clock |
+| `note` | string | Optional free text, e.g. the idle draw in W |
 
-What counts (training yes, tuning no, Chronos-2 pre-training no) is set in `notes/energy-accounting.md`.
+What counts and how each component is labelled is set in `notes/energy-accounting.md`: training and test-day forecasting count; hyperparameter search and Chronos-2 pre-training do not; GPU is measured with NVML, CPU and RAM are estimated with CodeCarbon. Zero-shot or trivial models (`naive_yday`, `control_hod`, `chronos2`, `chronos2_q99`) have no `train` rows. `control_hod` uses `naive_yday`'s energy.
 
 ## 6. Simulator — owner: David
 
@@ -180,15 +185,20 @@ Energy columns are not in `runs.csv`; headroom joins `runs.csv` with the energy 
 
 ## 8. Headroom — owner: Reina
 
-**File:** `results/headroom.csv`, built by `src/headroom.py` from `runs.csv` and `results/energy/`.
+**File:** `results/headroom.csv`, built by `src/headroom.py` from `runs.csv` and the energy logs (v0.4: this section now matches the code).
+
+**Per model and fold:** for each phase, sum the components of each repeat, take the median over repeats, then add `train` + `forecast`. `tune` is left out of the main figure.
 
 | Column | Meaning |
 | --- | --- |
-| `series`, `version`, `fold`, `lead_min` | Keys |
-| `saved_kwh` | `idle_kwh(naive_yday) − idle_kwh(version)`, same fold and settings |
-| `extra_model_kwh` | Median (train + forecast) kWh of the version − the same for `naive_yday`, per test day |
+| `series`, `version`, `fold`, `lead_min`, `capacity_scale`, `demand_measure` | Keys. A run is compared only with the `naive_yday` run with the same keys |
+| `energy_basis` | `gross` (main) or `net` (check: GPU energy minus the idle floor measured just before each repeat) |
+| `ai_efficiency_scale` | 1 (main), 2 or 10. Forecaster energy only is divided by this (C3, Steven's P-M2-4); idle power is unchanged |
+| `saved_kwh` | `idle_kwh(naive_yday) − idle_kwh(version)` on the test day |
+| `extra_model_kwh` | (model energy of the version − model energy of `naive_yday`) ÷ `ai_efficiency_scale` |
 | `headroom` | `saved_kwh ÷ extra_model_kwh`; empty if the denominator ≤ 0 |
-| `energy_method` | `measured` if both energies were measured, else `estimated` |
+| `energy_method` | `measured` (every row used was measured), `estimated` (none was), `mixed` (both), `pending` (an energy log is missing) |
+| `params_status` | The weaker of the two runs' statuses |
 
 ## 9. Changing this file
 
