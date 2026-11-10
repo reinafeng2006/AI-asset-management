@@ -30,26 +30,27 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 10 Nov 2026, by Reina's AI session. H1 day.*
+*Last updated: 10 Nov 2026, by Reina's AI session, after David and Steven pushed their Block 1 work.*
 
-- **Stage.** The research question is final (proposal v1.3). We are at the end of **Step 2: writing the experiment rulebook**. No experiment has started; the only runs so far are two small feasibility checks.
-- **Today's goal (H1).** Freeze the rulebook (protocol), the file formats (interfaces) and the work contract, then decide whether Block 2 can start tomorrow.
-- **Ready:**
-  - the rulebook draft (protocol v0.2);
-  - the file formats (interfaces v0.3);
-  - the contract (v0.2, test batch first);
-  - the Chronos-2 code (tested on CPU only);
-  - an independent review of all of these, which found 8 serious gaps. 6 are fixed; the fixes are proposals for the team to approve.
+- **Stage.** The research question is final (proposal v1.3). We are at the end of **Step 2: writing the experiment rulebook**. No experiment has started.
+- **Today's goal (H1).** Freeze the rulebook, the file formats and the contract, then decide whether Block 2 starts tomorrow.
+- **Ready: all Block 1 inputs now exist.**
+  - **David:** demand data, the fold calendar, the simulator and package list. Merged into `main`; his 25 tests pass when re-run.
+  - **Steven:** parameter values with sources (no placeholders left) and the energy-measurement rules, tested on a Colab T4. On branch `block1-steven`, not yet merged.
+  - **Reina:** protocol v0.2, interfaces v0.3, contract v0.2, the Chronos-2 code (CPU-tested), and an independent review with 6 of 8 serious gaps fixed.
+- **New from their work:**
+  1. **The simulated fleet is tiny.** Chat needs only 4–8 servers, and rounding to whole servers adds about 12%. This may hide differences between forecasters; it is new decision D-M10.
+  2. **Steven proposes weighted tokens** as the demand measure. The AI now recommends this too (AI-16).
+  3. **Steven needs three small changes to the file formats** (D-IN5).
 - **Not ready:**
-  - Steven's parameter values and energy-measurement rules;
-  - David's processed data, simulator and package list.
-
-  None of these is visible on GitHub yet. Without them no experiment can start.
+  - no copy-yesterday baseline run yet (awaiting approval);
+  - the Chronos-2 Colab trial;
+  - a person has not yet opened Steven's two key sources (capacity and idle power), which were read by his AI.
 - **Next three steps:**
-  1. H1 meeting: decide 40 items ([checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy)).
+  1. H1 meeting: decide 41 items ([checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy)).
   2. If go: a test batch on chat fold 1 by 12 Nov.
-  3. If the test batch passes: a team decision to run folds 2–4.
-- **Biggest risk.** If the missing inputs slip past 11 Nov, Block 2 starts late and the cut order may apply (extensions → variations → neural network → fold 1).
+  3. If it passes: a team decision to run folds 2–4.
+- **Biggest risk.** The small fleet makes many comparisons come out as ties. Deciding how to count waste (D-M10) before any result is seen is the protection.
 
 ## AI decisions you need to know
 
@@ -77,7 +78,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | --- | --- | --- | --- | --- | --- |
 | AI-01 | 7 Nov | **Forecast 3 steps ahead, not 2.** At decision time the newest complete 5-min interval ends at that moment, so a target 10 min later is the 3rd interval ahead. Every model and the simulator must use this | "How far ahead do you forecast?" → 10 min of lead time = 3 five-minute steps after the last observed interval | proposed | interfaces §4, protocol §3.4 |
 | AI-02 | 7 Nov | **Chronos-2 setup:** model revision pinned; its "exact" forecast is the median, and its 99% forecast is the 0.99 quantile from the same call, so both share one energy log | "Why the median, when the other models predict the mean?" → Chronos-2 outputs quantiles; margins are tuned afterwards anyway, so the difference is small and stated | proposed | protocol Outstanding choices, notes/block1-reina.md |
-| AI-03 | 7 Nov | **Proposed answers to the open method choices.** Demand measured in input tokens (output as a check); "options add up" defined as saving(A+B) − saving(A) − saving(B); "AI more efficient" reported two ways; runs comparable if the shortage rate is 0.5–2%. *Partly superseded by AI-15 (band, C1, C3).* | "Why input tokens?" → in the coding service output is tiny (median 8 tokens), and Microsoft's own capacity forecasting (SageServe) uses input tokens | proposed (decided at H1) | protocol "Outstanding choices" |
+| AI-03 | 7 Nov | **Proposed answers to the open method choices.** Demand measured in input tokens (output as a check); "options add up" defined as saving(A+B) − saving(A) − saving(B); "AI more efficient" reported two ways; runs comparable if the shortage rate is 0.5–2%. *Partly superseded by AI-15 (band, C1, C3) and AI-16 (tokens).* | "Why input tokens?" → in the coding service output is tiny (median 8 tokens), and Microsoft's own capacity forecasting (SageServe) uses input tokens | proposed (decided at H1) | protocol "Outstanding choices" |
 | AI-04 | 10 Nov | **Commissioned an independent AI review** of the rulebook. It found 8 blocking and 9 material gaps; the coordinator re-checked 3 of the 8 and they held | "How did you check your design?" → an independent reviewer with no part in the design walked through it before freezing, and the fixes were re-checked by a non-author | proposed (as a practice) | notes/h1-protocol-walkthrough.md |
 | AI-05 | 10 Nov | **Rule for "which option wins", fixed before any results are seen.** Add up spare server-hours over the 4 test days, compare only versions at similar reliability, and call it a win only if A is lower in total *and* on at least 3 of 4 days; otherwise "inconclusive". The same rule applies to "is a bigger forecaster worth its electricity" | "With only 4 test days, how do you know a difference is real?" → we make no significance claims; a win needs consistency across days, and mixed results are reported as inconclusive | proposed | protocol §5 |
 | AI-06 | 10 Nov | **Chronos-2 is named in advance as "the bigger forecaster"** in the headline comparison. Picking the best model after seeing test results would bias the answer | "Why Chronos-2 and not your best model?" → choosing after seeing results would bias the comparison; every model is still reported | proposed | protocol §5 rule 4 |
@@ -90,6 +91,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-13 | 10 Nov | **Proposed way of working with AI:** humans decide scope, methods, budgets and merges (A); AI coordinators and verifiers handle routine checks and routing (B); AI producers handle routine coding alone but log it (C). Includes automatic checks and a verifier AI on every merge | "How did you use AI in the project?" → AI wrote and checked code under rules; every method decision was taken by the team and logged | proposed | cloud-forecasting/notes/multi-agent-workflow.md |
 | AI-14 | 10 Nov | **The task board, the field log and this decision list were created.** The field log records team members' effort only with their consent | — (process) | proposed | project/board.md, project/workflow-field-log.md |
 | AI-15 | 10 Nov | **Recommendations for the H1 choices, three of which change earlier AI proposals.** (1) Reliability band: set it from a check on pre-test days only (tune on 13 May, measure on 14 May), falling back to 0.75–1.5%, instead of 0.5–2%, which lets a less reliable model win. (2) "AI more efficient": scale only the forecaster's energy and note that scaling idle power too cancels out, instead of reporting both. (3) "Options add up": the interaction number plus the 2×2 table behind it. Other recommendations follow the protocol v0.2 proposals | "Why not scale idle power too?" → if both fall by the same factor, saved ÷ used electricity does not change, so that variant shows nothing | proposed (decided at H1) | [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) |
+| AI-16 | 10 Nov | **After David's and Steven's work arrived, three things were added to the H1 decisions.** (1) The AI now recommends Steven's **weighted tokens** (0.47 × input + output) as the main demand measure instead of input tokens. The shared-server comparison mixes chat and coding, and only the weighted measure has one consistent capacity for both. Results stay close, because input is about 88% of chat's weighted demand. (2) New decision D-M10: **how to count waste** when chat needs only 4–8 servers. Recommended: whole servers as the headline, fractional unused capacity as a check. (3) New decision D-IN5: **Steven's three file-format changes.** | "Why weighted tokens?" → a server spends time both reading input and writing output; weighting by Steven's measured cost ratio gives one capacity that works for chat, coding and the shared pool | proposed (decided at H1) | [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) D-M1, D-M10, D-IN5 |
 
 ## Block 1 (7–10 Nov) → H1
 
@@ -99,9 +101,9 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | T02 | `protocol.md` | Reina | H+AI | A to approve | submitted (v0.2, `c1dc30d`) | T05, T06, T07 | 10 Nov | re-check of changed parts: not assigned | walkthrough `notes/h1-protocol-walkthrough.md` | – |
 | T03 | Step 2–3 contract and check registry | Reina | H+AI | A to approve (Phase A only) | submitted (v0.2, `c1dc30d`) | T05, T06 | 10 Nov | re-check: not assigned | — | – |
 | T04 | Independent walkthrough of T01–T03 (v0.1/v0.2) | Reina (commissioned) | AI (fresh subagent) | B | done (report, cycle 1; 3 of 8 blocking findings spot-checked) | — | 10 Nov | coordinator spot-check | `notes/h1-protocol-walkthrough.md` | m: 182k tokens, 6.1 min (harness) |
-| T05 | `params.yaml` (capacity, w, idle power, sources) | Steven | – | C to produce; A for values that change results | not visible in git (10 Nov) | — | 9 Nov | Reina | — | – |
-| T06 | `notes/energy-accounting.md` (walkthrough B1) | Steven | – | C to produce; A to adopt | not visible in git (10 Nov) | — | 8 Nov | Reina | — | – |
-| T07 | Data, `folds.csv`, simulator, `requirements.txt` (B8) | David | – | C | not visible in git (10 Nov) | T05 | 10 Nov | Steven (simulator, CHK-06) | — | – |
+| T05 | `params.yaml` (capacity, w, idle power, sources) | Steven | – | C to produce; A for values that change results | submitted (`1412e4e` on `block1-steven`; no placeholders) | — | 9 Nov | Reina | — | – |
+| T06 | `notes/energy-accounting.md` (walkthrough B1) | Steven | – | C to produce; A to adopt | submitted (`1412e4e` on `block1-steven`; confirmed on Colab T4) | — | 8 Nov | Reina | — | – |
+| T07 | Data, `folds.csv`, simulator, `requirements.txt` (B8) | David | – | C | submitted (`0723488`, merged to `main`; 25 tests pass on re-run) | T05 | 10 Nov | Steven (simulator, CHK-06) | — | – |
 | T08 | Chronos-2 trial on Colab GPU | Reina | H (Colab) | A to approve the run | todo; blocked by kickoff approval and T06 | T06 | 10 Nov | Steven (energy labels) | CPU check done: 23–49 s per fold | – |
 | T09 | Decide Outstanding choices (A1, C1, C3, band, decision rule, T2 rule, margin search, Phase A/B) | Team | H | A | todo (H1 meeting; checklist `cloud-forecasting/meetings/h1-2026-11-10.md`) | T02 | 10 Nov | — | — | – |
 | T10 | Record whether test-day output was seen before H1 (M4) | Reina | H | A | todo | — | 10 Nov | — | — | – |

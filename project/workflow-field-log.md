@@ -92,6 +92,7 @@
   - Consequence: the walkthrough could not review them (finding B8), and the contract keeps them as missing prerequisites.
 - **Generalisation:** a coordinator can only track what is pushed. A "push a work-in-progress commit daily" rule, or an automatic gate check that lists the expected files per owner, would make hand-off delays visible before the meeting instead of at it.
 - **Tier:** candidate. No judgment on the people involved; consent for effort entries is pending.
+- **Follow-up (later on 10 Nov):** both deliverables were pushed before the meeting. David merged his into `main` himself; Steven's stayed on his branch. The coordinating AI re-ran David's tests (25 pass) and checked both against the interfaces within minutes. This surfaced three new meeting items: the small fleet, weighted tokens, and the file-format changes. So the cost of a late push was mainly less review time before the gate, not lost work.
 
 ### FL-05 · 2026-11-10 · Block 1 · Session branch versus owner branch
 
