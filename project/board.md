@@ -1,4 +1,4 @@
-> **What this file is for:** the one place where everyone sees, at the same level of detail, where the project stands, every important decision an AI made or proposed (in plain language, with the question it may raise at the presentation), and every task with its owner, executor, authority level and checker. **New (10 Nov 2026):** added the "Where we are" summary and the "AI decisions you need to know" list (AI-01 to AI-14, all still proposed), because AI-to-human handoffs were not reaching people clearly. The H1 inputs from David and Steven are not yet visible in git.
+> **What this file is for:** the one place where everyone sees, at the same level of detail, where the project stands, every important decision an AI made or proposed (in plain language, with the question it may raise at the presentation), and every task with its owner, executor, authority level and checker. **New (10 Nov 2026):** added the "Where we are" summary and the "AI decisions you need to know" list (AI-01 to AI-14, all still proposed), because AI-to-human handoffs were not reaching people clearly. The H1 inputs from David and Steven are not yet visible in git. **10 Nov (later):** the course announced the 19 Nov check-in format; added AI-18 and check-in tasks T24–T27.
 
 # Task board
 
@@ -46,6 +46,7 @@
   - no copy-yesterday baseline run yet (awaiting approval);
   - the Chronos-2 Colab trial;
   - the latency factor source (ML.ENERGY data) has not been opened by a person. Reina checked the other two key sources on 10 Nov: the NVIDIA table reproduces Steven's capacity fit, and the paper's Table 1 shows 1.86 kW idle.
+- **19 Nov check-in (new).** The course wants a 10-minute talk with all three of us on stage: team, idea, plan, status and each person's contribution, then feedback. Results are not required, so the talk no longer waits on Stage 2. Plan: `cloud-forecasting/checkin-2026-11-19.md`; own slides due 16 Nov, rehearsal at the 18 Nov meeting.
 - **Next three steps:**
   1. H1 meeting: decide 41 items ([checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy)).
   2. If go: a test batch on chat fold 1 by 12 Nov.
@@ -92,6 +93,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-14 | 10 Nov | **The task board, the field log and this decision list were created.** The field log records team members' effort only with their consent | — (process) | proposed | project/board.md, project/workflow-field-log.md |
 | AI-15 | 10 Nov | **Recommendations for the H1 choices, three of which change earlier AI proposals.** (1) Reliability band: set it from a check on pre-test days only (tune on 13 May, measure on 14 May), falling back to 0.75–1.5%, instead of 0.5–2%, which lets a less reliable model win. (2) "AI more efficient": scale only the forecaster's energy and note that scaling idle power too cancels out, instead of reporting both. (3) "Options add up": the interaction number plus the 2×2 table behind it. Other recommendations follow the protocol v0.2 proposals | "Why not scale idle power too?" → if both fall by the same factor, saved ÷ used electricity does not change, so that variant shows nothing | proposed (decided at H1) | [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) |
 | AI-16 | 10 Nov | **After David's and Steven's work arrived, three things were added to the H1 decisions.** (1) The AI now recommends Steven's **weighted tokens** (0.47 × input + output) as the main demand measure instead of input tokens. The shared-server comparison mixes chat and coding, and only the weighted measure has one consistent capacity for both. Results stay close, because input is about 88% of chat's weighted demand. (2) New decision D-M10: **how to count waste** when chat needs only 4–8 servers. Recommended: whole servers as the headline, fractional unused capacity as a check. (3) New decision D-IN5: **Steven's three file-format changes.** | "Why weighted tokens?" → a server spends time both reading input and writing output; weighting by Steven's measured cost ratio gives one capacity that works for chat, coding and the shared pool | proposed (decided at H1) | [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) D-M1, D-M10, D-IN5 |
+| AI-18 | 10 Nov | **Check-in talk built not to depend on results.** The course announcement asks for team, idea, plan, status and contributions, not finished results, so the 19 Nov talk is vision → method → plan and status → contributions → questions for the class, with each person presenting what they built. Only approved, non-author-checked numbers appear, labelled preliminary; feedback that would change the method goes through a recorded team decision, not on-the-spot edits. Changes D26's "check-in shows Stages 1–2" from a requirement to a bonus | "Why no results yet?" → we froze the rules before running anything; the first approved runs are on chat fold 1, and the full Stage 1–2 comparison is due 18 Nov | proposed | cloud-forecasting/checkin-2026-11-19.md, schedule.md |
 | AI-17 | 10 Nov | **How headroom is computed, written into code before any result exists** (`src/headroom.py`, interfaces v0.4 §8). The forecaster's electricity per test day = one training run + the test day's forecasts, with every component (GPU, CPU, RAM) added and the median of 3 repeats. Tune-day energy is left out. Gross GPU energy is the main figure, net of idle draw a check. "AI more efficient" divides only forecaster energy by 2 or 10. Results whose energy mixes measured GPU with estimated CPU/RAM are labelled "mixed". **The Chronos-2 trial now forecasts only 14 May** (chat fold 1's tune day), because every later tune day is an earlier fold's test day | "Is the forecaster's training energy charged fairly?" → yes: training counts in full against every test day, which is conservative against bigger models; spreading it over several days is a stated alternative | proposed | src/headroom.py, interfaces §8, src/trials/chronos2_trial.py |
 
 ## Block 1 (7–10 Nov) → H1
@@ -120,6 +122,15 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | T21 | Leakage and schema tests (CHK-02, CHK-07) | David (with Reina) | H+AI, CI | C | todo | T07 | 12 Nov | non-author reads output | — | – |
 | T22 | Phase A report and formal-execution proposal | Reina (coordinator) | AI drafts, H approves | B drafts, A decides | todo | T20, T21 | 12 Nov | — | — | – |
 | T23 | Phase B decision recorded in `decisions.md` | Team | H | A | todo | T22 | 12 Nov | — | — | – |
+
+## 19 Nov check-in
+
+| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T24 | Agree check-in outline, speakers, deck format and location | Team | H | A | todo | — | 12 Nov | — | `cloud-forecasting/checkin-2026-11-19.md` | – |
+| T25 | Own slides and contribution line (David slide 3, Steven slide 4, Reina slides 1, 2, 5) | each | H+AI | C | todo | T24 | 16 Nov | cross-check at T26 | — | – |
+| T26 | Assemble deck, fill status slide from this board, timed rehearsal (target 9:30) | Reina; all rehearse | H+AI | A for final deck | todo | T25 | 18 Nov | David checks Steven's slides, Steven checks Reina's, Reina checks David's | — | – |
+| T27 | Record class feedback as a meeting note; decide which suggestions to take up | Reina | H | A | todo | check-in | 20 Nov | — | — | – |
 
 ## Open walkthrough findings not yet assigned to tasks
 
