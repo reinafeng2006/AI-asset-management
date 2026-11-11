@@ -274,3 +274,11 @@ D49 — 2026-11-07. Reina: "我们直接用colab吧". Every model run whose ener
 - **GPU type:** each energy log records the GPU type Colab assigns. Comparisons use runs on the same type.
 - **Updated files:** the block1 docs (README machine note; M2 task 1 changed from a machine comparison to a Colab measurement check; M3's Chronos-2 trial on Colab) and schedule.md.
 - **Risk:** sessions time out, so long runs must save outputs as they go. Re-check after Reina's Chronos-2 trial whether free Colab is fast enough for H2.
+
+D50 — 2026-11-11 (recorded 23:26 UTC). **Chronos-2 feasibility trial on Colab approved by the team.** Reina reported that David and Steven agreed in the team chat; the chat itself is not in the repo.
+- **Scope:** `src/trials/chronos2_trial.py` at commit `7e47507`; chat fold 1 tune day (14 May) only; the script refuses test days; 3 repeats; Colab T4 GPU (the same type as Steven's energy check).
+- **Budget:** about 10 Colab minutes. One retry of the unchanged command is allowed after a disconnect.
+- **Output:** feasibility only (run time, memory, energy method), not a result (protocol §6). Written to `results/trials/`.
+- **Runner:** Reina.
+- **Not covered:** this does not approve the earlier Block 1 CPU runs (H1 item D-AP2), Phase A, or any test-day output.
+- H1 meeting outcomes will be recorded as D51–D53.

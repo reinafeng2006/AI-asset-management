@@ -105,7 +105,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | T05 | `params.yaml` (capacity, w, idle power, sources) | Steven | – | C to produce; A for values that change results | submitted (`1412e4e` on `block1-steven`; no placeholders) | — | 9 Nov | Reina | — | – |
 | T06 | `notes/energy-accounting.md` (walkthrough B1) | Steven | – | C to produce; A to adopt | submitted (`1412e4e` on `block1-steven`; confirmed on Colab T4) | — | 8 Nov | Reina | — | – |
 | T07 | Data, `folds.csv`, simulator, `requirements.txt` (B8) | David | – | C | submitted (`0723488`, merged to `main`; 25 tests pass on re-run) | T05 | 10 Nov | Steven (simulator, CHK-06) | — | – |
-| T08 | Chronos-2 trial on Colab GPU | Reina | H (Colab) | A to approve the run | todo; blocked by kickoff approval and T06 | T06 | 10 Nov | Steven (energy labels) | CPU check done: 23–49 s per fold | – |
+| T08 | Chronos-2 trial on Colab GPU | Reina | H (Colab) | A to approve the run | approved (D50, 11 Nov); ready to run on Colab T4 | T06 | 10 Nov | Steven (energy labels) | CPU check done: 23–49 s per fold | – |
 | T09 | Decide Outstanding choices (A1, C1, C3, band, decision rule, T2 rule, margin search, Phase A/B) | Team | H | A | todo (H1 meeting; checklist `cloud-forecasting/meetings/h1-2026-11-10.md`) | T02 | 10 Nov | — | — | – |
 | T10 | Record whether test-day output was seen before H1 (M4) | Reina | H | A | todo | — | 10 Nov | — | — | – |
 | T11 | Merge `claude/great-knuth-vgldxn` → `block1-reina` → `main` | Reina | H | A | todo | T09 | 10 Nov | — | — | – |
