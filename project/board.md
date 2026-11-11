@@ -39,7 +39,7 @@
   - **Steven:** parameter values with sources (no placeholders left) and the energy-measurement rules, tested on a Colab T4. On branch `block1-steven`, not yet merged.
   - **Reina:** protocol v0.2, interfaces v0.3, contract v0.2, the Chronos-2 code (CPU-tested), and an independent review with 6 of 8 serious gaps fixed.
 - **New from their work:**
-  1. **The simulated fleet is tiny.** Chat needs only 4–8 servers, and rounding to whole servers adds about 12%. This may hide differences between forecasters; it is new decision D-M10.
+  1. **The simulated fleet is small.** Chat needs only 4–8 servers, and rounding to whole servers adds about 12%, even for a perfect forecast. That floor is the same for every model, so it makes differences between forecasters noisier rather than hiding them. The fleet size follows from the assumed model (Llama 3.1 70B per 8×H100 node), not from Azure's real fleet. This is new decision D-M10. *(Corrected 11 Nov: the earlier text said rounding "may hide differences", which overstated it.)*
   2. **Steven proposes weighted tokens** as the demand measure. The AI now recommends this too (AI-16).
   3. **Steven needs three small changes to the file formats** (D-IN5).
 - **Not ready:**
@@ -50,7 +50,7 @@
   1. H1 meeting: decide 41 items ([checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy)).
   2. If go: a test batch on chat fold 1 by 12 Nov.
   3. If it passes: a team decision to run folds 2–4.
-- **Biggest risk.** The small fleet makes many comparisons come out as ties. Deciding how to count waste (D-M10) before any result is seen is the protection.
+- **Biggest risk.** With so few servers, differences between forecasters are noisy, and more comparisons may be inconclusive. The protection is deciding how to count waste (D-M10) before any result is seen, and testing the capacity assumption with the ×½ variation (about 9–15 servers).
 
 ## AI decisions you need to know
 
