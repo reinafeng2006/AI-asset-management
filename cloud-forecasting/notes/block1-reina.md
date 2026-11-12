@@ -68,7 +68,7 @@ For the next Claude session working on this repo.
 - **Independent walkthrough:** `notes/h1-protocol-walkthrough.md`, by an AI subagent that took no part in the design. It found 8 blocking gaps (B1–B8) and 9 material ones (M1–M9).
 - **Fixed in Reina's files:** B2–B7, now in protocol v0.2, interfaces v0.3, contract v0.2 and the new `project/stages/step-2-3-checks.yaml`. The new rules are proposals for H1: the decision rule, "fit once, filter forward", the margin search and the Phase A/B split. They are added to "Outstanding choices".
 - **Still open:** B1 (`notes/energy-accounting.md`, Steven); B8 (H1 inputs, David and Steven); M1–M10; a re-check of only the changed sections by someone who did not write them.
-- **Proposal:** `notes/multi-agent-workflow.md`, the multi-agent workflow. Not approved.
+- **Proposal:** `notes/multi-agent-workflow.md`, the multi-agent workflow. Not approved; superseded by the relay and archived to `archive/cloud-block1/` (D58).
 - **Branch:** this session's work is on `claude/great-knuth-vgldxn`, which is based on `block1-reina`. Merge it into `block1-reina` if accepted.
 
 ### Update (10 Nov, after David's and Steven's work arrived)

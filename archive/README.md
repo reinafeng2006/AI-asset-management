@@ -24,3 +24,5 @@ Nothing here is used for current work unless a live file says so.
 | [relay-handoffs-legs-1-4.md](relay-handoffs-legs-1-4.md) | `project/automation/state.md` | Hand-off notes of relay legs 1–4; the leg log with measured tokens stays live (D57) |
 | [board-tasks-T01-T46.md](board-tasks-T01-T46.md) | `project/board.md` | Task tables for Block 1, Block 2 and the interface fixes, with stale 12 Nov statuses; open work moved to the register and decisions-waiting (D57) |
 | *(removed)* | `project/README.md` | Folded into the root README (D57); in git history |
+| [workflow-calibration/](workflow-calibration/calibration-decisions.md) | `docs/calibration-decisions.md`, `docs/control-walkthrough.md` | Design history of the six-stage workflow: the 27 Oct calibration record and the v0.8 tabletop walkthrough. No live file cites them as authority; the operating rules are in `docs/step-N.md`. Archived with the agreement of the analyst, verifier and fixer (D58) |
+| [cloud-block1/multi-agent-workflow.md](cloud-block1/multi-agent-workflow.md) | `cloud-forecasting/notes/` | The 10 Nov multi-agent proposal; superseded by the relay (D51, D53, D55) when the team closed T12 (D58) |

@@ -32,7 +32,6 @@ For where the project stands, see the [board](../project/board.md). The question
 | [meetings/pre-block2-review.md](meetings/pre-block2-review.md) | See the live issue register the relay works from |
 | [meetings/h1-2026-11-10.md](meetings/h1-2026-11-10.md) | Look up H1 decision IDs (D-M, D-IN, D-m, D-AP, D-P) cited by the protocol and the code |
 | [notes/h1-protocol-walkthrough.md](notes/h1-protocol-walkthrough.md) | See the independent Step 2 walkthrough the contract cites (B- and M-findings) |
-| [notes/multi-agent-workflow.md](notes/multi-agent-workflow.md) | The original multi-agent proposal; superseded in practice by the relay, to be archived once the team closes T12 (decisions-waiting #12) |
 | [notes/block1-reina.md](notes/block1-reina.md), [notes/block1-steven.md](notes/block1-steven.md) | Block 1 notes still cited by the code and `params.yaml` (Chronos-2 trial steps; capacity source) |
 
 ## Plans and deliverables
@@ -53,4 +52,4 @@ For where the project stands, see the [board](../project/board.md). The question
 | [background/industry-practice.md](background/industry-practice.md) | See how large providers forecast capacity |
 | [background/forecasting-tools.md](background/forecasting-tools.md) | See which libraries and pre-trained models supply each forecaster |
 
-Older material (Block 1 start-up docs, the brainstorm that chose the question, the bread project) is in [../archive/](../archive/README.md).
+Older material (Block 1 start-up docs, the original multi-agent proposal, the brainstorm that chose the question, the bread project) is in [../archive/](../archive/README.md).

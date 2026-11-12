@@ -89,6 +89,6 @@ flowchart TD
     RUN --> RECORD["Save check records and results<br/>Settle usage and release remaining reservations"]
 ```
 
-These documents/templates are policies, not a runtime controller. The [small-case walkthrough](control-walkthrough.md) uses fictitious inputs to inspect decision paths; it does not validate real research or real-time resource enforcement.
+These documents/templates are policies, not a runtime controller. The [small-case walkthrough](../archive/workflow-calibration/control-walkthrough.md) uses fictitious inputs to inspect decision paths; it does not validate real research or real-time resource enforcement.
 
 Reused records do not override a pause. Read-only lookup may continue, but new work or progression must satisfy the active stop and recovery rules. Existing CSV rows may retain blank verification_check_ids until mapped; never infer a passing check from a blank reference.

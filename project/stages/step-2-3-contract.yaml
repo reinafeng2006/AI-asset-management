@@ -217,7 +217,8 @@ assigned_roles:
   verifier: >
     Proposed pairs (no one checks their own work): stat.py by David; ml.py by Reina; simulator.py by Steven;
     chronos.py by Steven; headroom.py by David. An independent AI verifier pass before each human check is proposed in
-    notes/multi-agent-workflow.md (not yet approved).
+    notes/multi-agent-workflow.md (not yet approved; superseded by the relay's independent verifier, D51/D53/D55,
+    and archived to archive/cloud-block1/multi-agent-workflow.md on 12 Nov, D58).
   challenger: An AI agent uninvolved in the design at H3, plus the team discussion
   methods_specialist: null
 freeze_record:

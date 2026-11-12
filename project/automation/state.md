@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (AGENTS.md trim, docs archive, T12; not a fixing leg) | 2026-11-12T19:48:24Z | 2026-11-12T19:48:24Z | `h1-review` |
+| nobody | — | 2026-11-12T19:52:18Z (released after D58: AGENTS.md trim, docs archive, T12) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -30,13 +30,15 @@
 | 4 | Steven's AI | 1 | see this commit | R48, R49 (definitions.md, interfaces.md); re-check of R38, R39, R42 | R38, R42, R48, R49 | R39 (second time, so now a people's decision: headroom median vs total) | R39 (decisions-waiting #9), R52 (#10); new auto R51 | all checks pass (unit tests, formats, v0.7 refs, 52 issues) | fixer 99,814 + verifier 125,792 = 225,606 | ~30,000 (estimated) |
 | — | Reina's AI (process work, not a leg) | models.md | see this commit | models.md written; 10 prose corrections (fixer: opus) | models.md prose (verifier: opus; 6 gaps logged as R54–R57 and one check fix) | — | R54 (option C counting, Reina) | 69 run, OK (9 skipped here) | verifier 76,645 + fixer 48,782 = 125,427 | not measured |
 | — | Reina's AI (repo restructure, not a leg) | consultation | see this commit | no issues fixed; restructure D57 (archive moves, register split, link check); new issues R58, R59 | — | — | — | all checks pass; 69 run (9 skipped here) | analyst 84,534 + verifier 88,243 + fixer 30,698 = 203,475 | not measured |
+| — | Reina's AI (D58, not a leg) | consultation | see this commit | AGENTS.md trimmed; 3 files archived; T12 closed | AGENTS.md trim checked rule by rule (verifier: nothing lost, 4 phrasings restored) | — | — | all checks pass | verifier 38,032 + analyst 13,361 + fixer 22,694 = 74,087 | not measured |
 
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
+**D58 follow-up (Reina's AI, ended 2026-11-12T19:52:18Z):** 74,087 sub-agent tokens (measured). AGENTS.md shortened (no rule lost, verified); `docs/calibration-decisions.md`, `docs/control-walkthrough.md` and `notes/multi-agent-workflow.md` archived; T12 closed. The board page was republished. The next leg starts as in the note below.
+
 **Repo restructure (Reina's AI, ended 2026-11-12T19:40:26Z, not a fixing leg):** 203,475 sub-agent tokens (measured; three read-only consultations). D57.
 1. **Done:** archive moves, register split (32 live rows, 27 archived with closing commits), decision log index, trimmed decisions-waiting and board, new READMEs, link check in `check_all.py`. The board page was republished by Reina's AI.
 2. **Start the next leg with:** R39 + R51 + R58 (protocol and register wording), then a fresh verifier. Then the code batch from the leg-4 note: R45, R46, R47, R31; R40, R41, R33, R34; R37; R16, R17; R53. R59 is for the workflow analyst (at H2 or earlier).
 3. **Level 2, after the veto window:** R50 (Alibaba conversion), unless Reina vetoes by 2026-11-14T08:09Z or the H2 meeting.
-

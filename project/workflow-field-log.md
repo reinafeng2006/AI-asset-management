@@ -6,6 +6,7 @@
 
 - **Direction.** Workflow → project: the project uses a pinned workflow version and adopts upstream changes only at a hard-deadline meeting, with an entry in `decisions.md`. Project → workflow: evidence is logged here continuously. At the end of each block it is reviewed, and items are promoted **candidate → tried here → proposed upstream** (an issue or branch in `research-workflow`, released together after the course).
 - **Pinned workflow version:** the repo copy matches upstream v0.8 `en/` at commit `da2e5ae`, apart from status lines that link to the Chinese originals (checked 10 Nov by diff). It lacks `91949f4` (narrower retries, five fields per budget metric). The contract v0.2 already uses the five-field format; the sync is pending as a team decision (`cloud-forecasting/notes/multi-agent-workflow.md` §6).
+- **Local changes to the pinned copy (12 Nov, D58):** `AGENTS.md`'s per-stage sections were shortened to a list of responsibilities that hold in every stage plus a pointer table to `docs/step-N.md` (checked line by line by a verifier: no rule lost). `docs/calibration-decisions.md` and `docs/control-walkthrough.md` moved to `archive/workflow-calibration/`, and the references in `docs/shared-controls.md` and `research-workflow.yaml` were updated. Upstream syncs must skip or re-apply these. The shortened stage section is a candidate for upstream v0.9 (a shorter start-up file for agents).
 - **Cost cap.** Logging should take at most about 10% of anyone's project time and reuse records that already exist (`board.md`, check registry, decision log). Course deadlines come first.
 - **Consent.** Entries about David's and Steven's time or AI use are made **only after they agree** (to be asked at H1). Until then, entries record only artifacts visible in git, not people's effort.
 - **Honesty.**
@@ -21,7 +22,7 @@
 | Practice | Which workflow rule or way of dividing work was used (with its reference) |
 | Task | What it was applied to |
 | Actors | Who did what: human (name), AI (role, independent or not), automatic check |
-| Authority level | A (team/human), B (coordinator/verifier agent), C (producer alone) — proposal in `notes/multi-agent-workflow.md` §4 |
+| Authority level | A (team/human), B (coordinator/verifier agent), C (producer alone) — proposal in `notes/multi-agent-workflow.md` §4 (archived to `archive/cloud-block1/` on 12 Nov, D58) |
 | Resources | Time, tokens, Colab minutes; each measured / estimated / unavailable |
 | Outcome | What it caught, missed, cost in rework, delay |
 | Generalisation | What the workflow might adopt, or explicitly not adopt |
@@ -109,7 +110,7 @@
 ### FL-06 · 2026-11-10 · Workflow design · Borrowing from an external framework (NeuriCo)
 
 - **Practice:** use external sources as evidence, not instructions (AGENTS.md).
-- **Task:** comparing NeuriCo's human-in-the-loop design with research-workflow v0.8 (`notes/multi-agent-workflow.md` §2).
+- **Task:** comparing NeuriCo's human-in-the-loop design with research-workflow v0.8 (`notes/multi-agent-workflow.md` §2, now in `archive/cloud-block1/`).
 - **Actors:** coordinating AI (read the docs and prompts, did not run the code); Reina will decide.
 - **Resources:** unavailable.
 - **Outcome:**

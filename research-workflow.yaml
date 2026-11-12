@@ -351,4 +351,4 @@ shared_controls:
   checks_template: templates/check-registry.yaml
   launch_template: templates/task-launch.yaml
   roles_template: templates/role-assignments.yaml
-  walkthrough: docs/control-walkthrough.md
+  walkthrough: archive/workflow-calibration/control-walkthrough.md  # moved 12 Nov 2026 (D58)

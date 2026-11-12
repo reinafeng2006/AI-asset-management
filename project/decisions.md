@@ -357,3 +357,17 @@ D57 — 2026-11-12 (recorded 2026-11-12T19:39:50Z). **Repo restructure for peopl
 - **Left for people:**
   - Reina: whether to shorten AGENTS.md's per-stage sections, and whether to archive `docs/calibration-decisions.md` and `docs/control-walkthrough.md`. Both are her calibrated text.
   - The team: T12 (decisions-waiting #12).
+
+D58 — 2026-11-12 (recorded 2026-11-12T19:51:55Z). **Reina's answers on the restructure** (Reina; T12 for the team).
+- **D57 confirmed** as carried out (board AI-36).
+- **AGENTS.md shortened**, on condition that the agents' responsibilities are preserved. The six per-stage sections became:
+  - a list of responsibilities that hold in every stage;
+  - a pointer table to `docs/step-N.md`, with each stage's most-used rules.
+
+  A fresh verifier compared the old and new text rule by rule against `docs/step-1..6.md` and `docs/shared-controls.md` and found nothing lost. Four rules it found looser (expected-outcome budgets with rationale, result-viewing metrics, changed exact-version and action authority, minimal technical checks at protocol review) were restored, and three rules that are specific to one stage were moved back to their stage. Words: 2,227 → about 1,600. The full earlier text is in git at `b56d7ce`.
+- **`docs/calibration-decisions.md` and `docs/control-walkthrough.md` archived** to `archive/workflow-calibration/`. Reina asked what the consequences are, and to archive only if all three agents think it is fine; they did. The consequences:
+  - two references were updated (`docs/shared-controls.md`, `research-workflow.yaml`);
+  - the field log's pin note says the repo copy now differs from upstream v0.8 in these files and in `AGENTS.md`, so later syncs must skip or re-apply them;
+  - the calibration history is one folder further away.
+- **T12 closed** (decisions-waiting #12): the multi-agent proposal is superseded by the relay (D51, D53, D55) and archived to `archive/cloud-block1/`. The contract's verifier line and the field log point to the new path.
+- **Consultation cost:** verifier 38,032 + analyst 13,361 + fixer 22,694 = 74,087 sub-agent tokens (measured).

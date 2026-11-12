@@ -1,6 +1,6 @@
 # Calibration record — 2026-10-27
 
-These decisions were explicitly calibrated with the human. The detailed Step 1 specification is [step-1.md](step-1.md); the configuration indexes it. This record is design history, not approval for a particular research run.
+These decisions were explicitly calibrated with the human. The detailed Step 1 specification is [step-1.md](../../docs/step-1.md); the configuration indexes it. This record is design history, not approval for a particular research run.
 
 | ID | Agreed decision |
 | --- | --- |
@@ -36,7 +36,7 @@ Project-specific budgets, numerical revision/checkpoint values, recipient comple
 
 ## Step 2 — approved calibration
 
-The human approved the complete [Step 2 workflow](step-2.md) and its publication. This approves reusable policy, not a project run.
+The human approved the complete [Step 2 workflow](../../docs/step-2.md) and its publication. This approves reusable policy, not a project run.
 
 | ID | Agreed decision |
 | --- | --- |
@@ -65,7 +65,7 @@ The human approved the complete [Step 2 workflow](step-2.md) and its publication
 
 ## Step 3 — approved calibration and Step 2 boundary amendment
 
-The human approved publication of [Step 3](step-3.md), both diagrams, and the boundary clarification in [Step 2](step-2.md). This supersedes generic earlier wording implying full implementation validation in Step 2. The policy is not authorization for a particular run.
+The human approved publication of [Step 3](../../docs/step-3.md), both diagrams, and the boundary clarification in [Step 2](../../docs/step-2.md). This supersedes generic earlier wording implying full implementation validation in Step 2. The policy is not authorization for a particular run.
 
 | ID | Agreed decision |
 | --- | --- |
@@ -92,7 +92,7 @@ Historical checkpoint after Step 3: Steps 1–3 accepted; superseded by the Step
 
 ## Step 4 — approved calibration
 
-User approved [Step 4](step-4.md), its diagram and gates for publication. This is reusable policy, not authorization for a specific formal run.
+User approved [Step 4](../../docs/step-4.md), its diagram and gates for publication. This is reusable policy, not authorization for a specific formal run.
 
 | ID | Agreed decision |
 | --- | --- |
@@ -111,7 +111,7 @@ User approved [Step 4](step-4.md), its diagram and gates for publication. This i
 
 ## Step 5 — approved calibration
 
-The human approved the [Step 5](step-5.md) workflow, gates and bilingual publication as reusable policy, not a project run or external research-publication authorization.
+The human approved the [Step 5](../../docs/step-5.md) workflow, gates and bilingual publication as reusable policy, not a project run or external research-publication authorization.
 
 | ID | Agreed decision |
 | --- | --- |
@@ -128,7 +128,7 @@ The human approved the [Step 5](step-5.md) workflow, gates and bilingual publica
 
 ## Step 6 — approved calibration
 
-See [Step 6](step-6.md). The later delivery-first clarification governs; early optional work combinations are not prerequisites for required delivery.
+See [Step 6](../../docs/step-6.md). The later delivery-first clarification governs; early optional work combinations are not prerequisites for required delivery.
 
 | ID | Agreed decision |
 | --- | --- |
