@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody (released by Steven's AI, leg 2) | — | 2026-11-12T01:27:22Z | `h1-review` |
+| Reina's AI (cloud session, leg 3) | 2026-11-12T02:43:38Z | 2026-11-12T02:43:38Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
