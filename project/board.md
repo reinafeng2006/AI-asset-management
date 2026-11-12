@@ -4,7 +4,6 @@
 
 **Page view:** https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH, a read-only snapshot of this file. This file is the source of truth. The page is republished when the file changes.
 
-**Draft.** Proposed in `cloud-forecasting/notes/multi-agent-workflow.md` and not yet approved by the team. Until it is, it is Reina's tracking sheet.
 
 ## Rules
 
@@ -30,27 +29,27 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 12 Nov 2026, 03:10 UTC, by Steven's AI session (relay leg 4). Before that: 12 Nov 2026, 02:13 UTC, by Reina's AI session (after relay leg 2). The history of earlier updates is in the AI-decision list below and in `project/automation/state.md`.*
+*Last updated: 12 Nov 2026, 19:40 UTC, by Reina's AI session (repo restructure, D57). Before that: 12 Nov, 03:10 UTC, by Steven's AI session (relay leg 4). Earlier updates are in git and in `project/automation/state.md`.*
 
-- **Stage.** The research question is final (proposal v1.3). We are at the **end of Step 2, the experiment rulebook**, and have not started Block 2. No experiment has run. The H1 meeting adopted the automated relay (D51); four relay legs have run.
+- **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Four relay legs have run.
 - **Ready:**
-  - data, fold calendar and simulator (David);
-  - parameters with sources and the energy rules (Steven);
-  - the ML forecasters `ml.py` and the runner (David), independently checked;
+  - data, folds and simulator (David);
+  - parameters and the energy rules (Steven);
+  - ML forecasters and the runner (David), independently checked;
   - the Chronos-2 code (Reina);
-  - interfaces v0.7 and contract v0.3 now carry D52 and passed an independent check (relay leg 4); protocol v0.3 waits on one people's decision (below). All on `h1-review`.
-  - In the issue list, 18 of 34 issues are verified. 69 tests pass where LightGBM and torch are installed.
-- **Decided at the H1 meeting (12 Nov, D52):** 20 choices, every one the AI-recommended option. They cover the demand measure (weighted), the ETS/ARIMA season method, David's ML design, the file formats, the device per model, the reliability band (set by a pre-test check), the winner rule, the capacity grid and more. David and Steven are asked to confirm or object.
-- **Before Block 2 can start** (Phase A, staged: copy-yesterday, ML and Chronos-2 first):
-  1. **Relay work (no people needed):** D52 is written into the interfaces, protocol and contract, and leg 4 verified the interfaces and contract. **One new people's decision blocks the protocol:** one sentence reads "headroom > 1" with the median across folds, while D52 says the winner rule uses the total (decisions-waiting #9; AI recommends the total). Still to do in code: rebuild the data for weighted tokens (R37), the 99% point forecast from the twin's file (R40), the device rule (R41), the simulator's capacity scale and fractional waste column (R45, R46), plus small fixes (R16, R17, R31, R33, R34, R47, R51).
-  2. **Steven:** `stat.py`, starting with copy-yesterday (R43). Then the pre-test reliability check (R44).
-  3. **A person on Colab:** the T4 package check (R22) and the approved Chronos-2 trial (D50).
-  4. **The people:** approve the protocol, interfaces and contract on an exact commit, then go/no-go and the merge into `main`.
-- **19 Nov check-in.** A 10-minute talk (team, idea, plan, status, contributions). Results are not required. Own slides due 16 Nov (AI-18).
-- **Workflow v0.2 adopted (12 Nov, D53):** people now see only decisions they can answer for, each routed to one owner. Three items the relay had sent to people are settled by the AI under the new rules: headroom read as a total (consistency with D52), the minor-item count, and the Alibaba conversion. The last is open for Reina's veto for 48 hours. A workflow-analyst agent reviews the decision ledger at each gate (AI-31).
-- **`main` updated (12 Nov):** fast-forwarded to `h1-review` at `01bbbf3`. It now has D52–D55, interfaces v0.7, contract v0.3, `ml.py`, the runner and the three agents. **David and Steven: update your branches from `main`** (for example `git pull --rebase origin main`) before writing more code, so `stat.py` follows interfaces v0.7. This is not approval: the protocol still has R39 and R51 open, and Phase A needs a go/no-go. The relay stays on `h1-review` until then.
-- **Model specification (12 Nov):** `cloud-forecasting/models.md` now describes every model and is checked against the code. Results are read as net saving, then headroom, then spare server-hours (D56). Reina has one new decision: how option C is counted (#11).
-- **Biggest risk.** Time: Phase A has slipped past 12 Nov, and H2 (14 Nov) needs the statistical and ML models run on all chat folds. The decisions are now the bottleneck, not the code.
+  - interfaces v0.7 and contract v0.3, verified;
+  - `models.md`, checked against the code.
+  - 69 tests pass where LightGBM and torch are installed.
+- **Repo tidied (D57, today).** Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
+- **Before Block 2 can start** (Phase A: copy-yesterday, ML and Chronos-2 first):
+  1. **Relay, no people needed:**
+     - the protocol's last two fixes (R39 headroom as a total, R51 wording, R58 pointers);
+     - then the code batch: weighted data rebuild (R37), the twin's point forecast (R40), the device rule (R41), simulator fixes (R45–R47), small fixes (R16, R17, R31, R33, R34), net saving in `headroom.py` (R53).
+  2. **Steven:** `stat.py`, starting with copy-yesterday (R43).
+  3. **A person on Colab:** the T4 package check (R22) and the Chronos-2 trial (D50).
+  4. **The people:** go/no-go for Phase A. Reina decides how option C is counted (#11), and the team closes T12 (#12). See `project/automation/decisions-waiting.md`.
+- **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below).
+- **Biggest risk.** Time: Phase A has slipped past 12 Nov, and H2 (14 Nov) needs the statistical and ML models run on all chat folds.
 
 ## AI decisions you need to know
 
@@ -111,73 +110,11 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-33 | 12 Nov | **The workflow analyst may change workflow rules directly, and the fixer's model is chosen per batch** (D54). Reina: the analyst exists to keep improving the workflow, so it may abolish rules that no longer help. Every old version is archived for 7 days and can be rolled back; git keeps all versions after that. Five rules stay with people: the level-3 list, independence, research integrity, the change procedure, and the analyst's own authority. The fixer uses the cheaper model for mechanical fixes and the strongest for code, repairs and text about what the code does. The model is logged per batch, so the analyst can tune the rule | "Could the AI loosen its own safeguards?" → no: the rules that protect independence, data integrity and people's decisions can only be changed by people, and every other change is archived, checked by a separate agent and reversible | confirmed: Reina, 12 Nov (D54); David and Steven asked to confirm | project/automation/README.md; agents/workflow-analyst.md; archive/ |
 | AI-34 | 12 Nov | **The three relay roles are now active Claude Code agents** (D55, in `.claude/agents/`). Every team member's Claude Code loads the same fixer, verifier and workflow analyst, with the same rules and tool limits: the verifier cannot edit files, the fixer edits only what it is given, and the analyst stays within D54. The relay prompt starts them by name. The drafts folder now only explains them, so there is one copy | "Did every machine use the same AI roles?" → yes, the roles are files in the repo that every session loads, so the rules and limits were the same for all three of us | confirmed: Reina, 12 Nov (D55); David and Steven asked to confirm | .claude/agents/; project/automation/agents/README.md |
 | AI-35 | 12 Nov | **One model specification, checked against the code** (`cloud-forecasting/models.md`). It describes all 10 versions by option (A bigger forecaster, B 99% goal, C sharing), with inputs, architecture, training and outputs. Its key settings are compared with the code on every free check, so a change in one without the other fails. Results are read as net saving first, then headroom (D56, Reina's decision). An independent check corrected 10 statements in the first draft, including the winner rule, which seeds are fixed, and how Chronos-2's 99% version works. **Open for Reina:** how option C is counted. AI recommendation: sum the two separate fleets, and charge them two forecasters' energy against the pool's one (R54) | "How do we know the document describes the code that ran?" → its settings are compared with the code automatically, and the code version is recorded in every result row | proposed (R54 is Reina's decision) | cloud-forecasting/models.md; register R54–R57 |
+| AI-36 | 12 Nov | **The repo was reorganised so people and agents read less** (D57, Reina's request; the AI chose what moves). Three agents were consulted separately: the analyst on what people need, the verifier on what must stay traceable, the fixer on what the code and checks depend on. Finished material went to `archive/` with an index: the brainstorm, Block 1 start-up docs, decisions D01–D24 (verbatim, with a summary left in the log), the 27 closed register rows (with the commit that closed each), old relay notes and the stale task tables. Files that live documents or code still cite stayed live even when old. A new free check fails on any broken link | "How did you keep the record traceable after cleaning up?" → nothing was deleted: files were moved with their history, IDs never change, every archived item is indexed, and an automatic check confirms every link still works | proposed | `archive/README.md`; D57 |
 
-## Block 1 (7–10 Nov) → H1
+## Tasks
 
-| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | `interfaces.md` | Reina | H+AI | A to freeze | submitted (v0.3, `c1dc30d`) | — | 10 Nov | re-check of changed parts: not assigned | — | – |
-| T02 | `protocol.md` | Reina | H+AI | A to approve | submitted (v0.2, `c1dc30d`) | T05, T06, T07 | 10 Nov | re-check of changed parts: not assigned | walkthrough `notes/h1-protocol-walkthrough.md` | – |
-| T03 | Step 2–3 contract and check registry | Reina | H+AI | A to approve (Phase A only) | submitted (v0.2, `c1dc30d`) | T05, T06 | 10 Nov | re-check: not assigned | — | – |
-| T04 | Independent walkthrough of T01–T03 (v0.1/v0.2) | Reina (commissioned) | AI (fresh subagent) | B | done (report, cycle 1; 3 of 8 blocking findings spot-checked) | — | 10 Nov | coordinator spot-check | `notes/h1-protocol-walkthrough.md` | m: 182k tokens, 6.1 min (harness) |
-| T05 | `params.yaml` (capacity, w, idle power, sources) | Steven | – | C to produce; A for values that change results | submitted (`1412e4e` on `block1-steven`; no placeholders) | — | 9 Nov | Reina | — | – |
-| T06 | `notes/energy-accounting.md` (walkthrough B1) | Steven | – | C to produce; A to adopt | submitted (`1412e4e` on `block1-steven`; confirmed on Colab T4) | — | 8 Nov | Reina | — | – |
-| T07 | Data, `folds.csv`, simulator, `requirements.txt` (B8) | David | – | C | submitted (`0723488`, merged to `main`; 25 tests pass on re-run) | T05 | 10 Nov | Steven (simulator, CHK-06) | — | – |
-| T08 | Chronos-2 trial on Colab GPU | Reina | H (Colab) | A to approve the run | approved (D50, 11 Nov); ready to run on Colab T4 | T06 | 10 Nov | Steven (energy labels) | CPU check done: 23–49 s per fold | – |
-| T09 | Decide Outstanding choices (A1, C1, C3, band, decision rule, T2 rule, margin search, Phase A/B) | Team | H | A | todo (H1 meeting; checklist `cloud-forecasting/meetings/h1-2026-11-10.md`) | T02 | 10 Nov | — | — | – |
-| T10 | Record whether test-day output was seen before H1 (M4) | Reina | H | A | todo | — | 10 Nov | — | — | – |
-| T11 | Merge `claude/great-knuth-vgldxn` → `block1-reina` → `main` | Reina | H | A | todo | T09 | 10 Nov | — | — | – |
-| T12 | Decide on the multi-agent proposal and workflow sync (proposal §6) | Team | H | A | todo | — | H1 or H2 | — | `notes/multi-agent-workflow.md` | – |
-| T13 | Ask David and Steven for consent to field-log effort entries | Reina | H | A | todo | — | H1 | — | — | – |
-
-## Block 2 (11–18 Nov), first tasks once H1 approves
-
-| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T20 | Phase A: chat fold 1, all 10 versions end to end | all | H+AI | C within approved Phase A | todo | T01–T03, T05–T07, T09 | 12 Nov | per contract pairs | — | – |
-| T21 | Leakage and schema tests (CHK-02, CHK-07) | David (with Reina) | H+AI, CI | C | todo | T07 | 12 Nov | non-author reads output | — | – |
-| T22 | Phase A report and formal-execution proposal | Reina (coordinator) | AI drafts, H approves | B drafts, A decides | todo | T20, T21 | 12 Nov | — | — | – |
-| T23 | Phase B decision recorded in `decisions.md` | Team | H | A | todo | T22 | 12 Nov | — | — | – |
-
-## Interface fixes before Block 2 (review of interfaces v0.4, updated 12 Nov after David's v0.5 branch)
-
-David's branch `david/interfaces-v0.5-fixes` (`57b4863`, not merged) already proposes fixes for:
-- the test-day bounds;
-- 0 vs empty;
-- `short_minute_pct` being a fraction;
-- the point forecast for q99 versions;
-- lead time in energy file names;
-- one demand measure per results folder;
-- separately timed tune and test passes;
-- a margin search that can never fail (AI-20).
-
-Reina's AI session re-ran all 39 tests on that branch (pass) and checked the new search on 3,000 random cases with bursts and negative forecasts (no failure; result is always the smallest feasible grid value). It is still a proposal pending agreement of all three, and Steven remains the assigned simulator reviewer.
-
-**Must be done before Phase A** (chat fold 1, lead 10, capacity ×1):
-
-| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T30 | Agree interfaces v0.5 and D-IN5, then merge David's branch | Team, then Reina merges | H | A | todo | H1 | before T20 | non-author for each changed file | `david/interfaces-v0.5-fixes` | – |
-| T31 | Decide A1; if weighted, switch the simulator to `capacity_tps_weighted`, rebuild `data/processed` with w = 0.47 and record the commit. No forecast may run before this | Team (A1); David (code, data) | H+AI | A, then C | todo | H1 D-M1 | before T20 | Steven | — | – |
-| T32 | Add a `days` argument to the §4 `forecast()` signature (v0.5 has the rule but not the signature) and implement it in every module | Reina (wording); each module owner | H+AI | C | signature drafted in interfaces v0.6 (Reina); modules still to implement | T30 | before T20 | non-author per module | `chronos.py` already has it | – |
-| T33 | Name the statsforecast method that updates ETS/ARIMA state without refitting; §4 still cites statsmodels, which is not installed | Steven | H+AI | C | drafted in v0.6: statsforecast `AutoETS.forward()` / `AutoARIMA.forward()`, checked in the 2.0.3 source; Steven confirms in `stat.py` | — | before T20 | Reina | `requirements.txt` pins statsforecast only | – |
-| T34 | Fix the device of every version (CPU or GPU) in §5. State that CPU energy is a time-based CodeCarbon estimate (fixed wattage × run time) | Steven proposes; team decides | H | A | proposal in v0.6 §5 (statistical models and LightGBM on CPU; NN and Chronos-2 on GPU); team decides | — | before T20 | — | `notes/energy-accounting.md` §2 | – |
-| T35 | `simulate()` refuses to write a row, or flags it, when the working tree has uncommitted changes (today it records only the commit hash) | David | H+AI | C | rule written in v0.6 §7; simulator change pending (David) | T30 | before T20 | Steven | `src/simulator.py` `code_commit` | – |
-| T36 | Fixed random seeds for LightGBM and the neural network, stated in §4 (needed for contract check C7) | David; Reina adds wording | H+AI | C | rule written in v0.6 §4; seeds in `ml.py` pending (David) | — | before T20 | Reina | — | – |
-| T37 | `headroom.csv` carries the shortage rate or an in-band flag, so out-of-band headroom is not read as valid; define what negative headroom means | Reina | H+AI | C | submitted: v0.6 §8 + `headroom.py` carry both shortage rates; negative headroom defined; test added (40/40 pass) | T30 | before T20 | David | `src/headroom.py` | – |
-| T38 | Update stale references: protocol and contract cite interfaces v0.3; the header still says "frozen 10 Nov" | Reina | AI | C | submitted: protocol and contract now cite interfaces v0.6 draft | T30 | before T20 | — | contract line 43, protocol header | – |
-
-**Before Block 3 or H3** (variations and sharing):
-
-| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T40 | Margins under capacity variations (v0.5 §6 step 8): re-tune per capacity scale (add `capacity_scale` to `tune_margin`) or report the drift. AI recommends re-tuning (AI-22) | Team; David implements | H+AI | A, then C | todo | — | before capacity runs | Steven | — | – |
-| T41 | Pool versus coding training-window confound in the sharing comparison (walkthrough M1) | David | H+AI | C, A if the design changes | todo | — | H3 | Reina | `folds.csv` | – |
-| T42 | Define "short" for the separate-server arm of the sharing comparison (walkthrough M8) | David | H+AI | A | todo | — | H3 | Steven | — | – |
-| T43 | `run_id` keys for variations: w and capacity setup scenarios, output check, capacity grid (walkthrough M6) | Reina, David | H+AI | C | todo | D-M11 if adopted | before Block 3 | Steven | — | – |
-| T44 | Write into §3 that w and capacity always change together; list Steven's extra `params.yaml` keys; say that input capacity assumes chat's output mix | Reina, Steven | AI | C | todo | — | before Block 3 | Steven | — | – |
-| T45 | Make the step length a parameter in §0 and §4 (Alibaba data uses 10-minute steps) | Reina | AI | C | todo | — | before extensions | — | `src/common.py` already has it | – |
-| T46 | Wording: one interval can be both short (per minute) and spare (5-minute average); forecaster energy is measured on a T4, idle power is an H100 node's | Reina | AI | C | todo | — | anytime | — | — | – |
+Tasks T01–T46 (Block 1, Block 2, interface fixes) are archived with their 12 Nov statuses in [archive/board-tasks-T01-T46.md](../archive/board-tasks-T01-T46.md) (D57). Open work is tracked in the [issue register](../cloud-forecasting/meetings/pre-block2-review.md) and in [decisions-waiting.md](automation/decisions-waiting.md). Only the check-in tasks stay here.
 
 ## 19 Nov check-in
 
@@ -187,7 +124,3 @@ Reina's AI session re-ran all 39 tests on that branch (pass) and checked the new
 | T25 | Own slides and contribution line (David slide 3, Steven slide 4, Reina slides 1, 2, 5) | each | H+AI | C | todo | T24 | 16 Nov | cross-check at T26 | — | – |
 | T26 | Assemble deck, fill status slide from this board, timed rehearsal (target 9:30) | Reina; all rehearse | H+AI | A for final deck | todo | T25 | 18 Nov | David checks Steven's slides, Steven checks Reina's, Reina checks David's | — | – |
 | T27 | Record class feedback as a meeting note; decide which suggestions to take up | Reina | H | A | todo | check-in | 20 Nov | — | — | – |
-
-## Open walkthrough findings not yet assigned to tasks
-
-M1–M10 and the minor items in `notes/h1-protocol-walkthrough.md` §6 each have a suggested owner there. Turn them into board tasks at H1.

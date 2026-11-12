@@ -21,7 +21,7 @@ No company has published a study of forecasting to cut idle-server *energy* that
 
 ## Open choices raised (not decided)
 
-These go to the relevant definition in [definitions.md](definitions.md) when we reach it.
+These go to the relevant definition in [definitions.md](../definitions.md) when we reach it.
 
 1. **Lead time** (term 3): we assume 5 min; SageServe reports about 10 min to redeploy and about 15 min re-provisioning. A longer lead time makes forecasting matter more and could change which option wins.
 2. **Reactive baseline** (term 9): the real industry baseline is reactive scaling on utilization thresholds, not "same as last week". Adding it is more realistic but adds runs.

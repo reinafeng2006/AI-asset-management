@@ -1,78 +1,47 @@
+> **What this file is for:** every project decision in time order, with who decided and why, so anyone can see what is settled and cite it by ID. **New (12 Nov 2026, D57):** D01–D24 (the bread era) moved verbatim to [archive/decision-log-D01-D24.md](../archive/decision-log-D01-D24.md) and a one-line index added; entries from D25 on are unchanged.
+
 # Decision log
 
-| ID | Source | Decision | Status and effect |
-| --- | --- | --- | --- |
-| D01 | User: “we are gonna simulate an actual European company” | Move to a real European company and AI's financial/environmental effects | accepted; old synthetic U.S. company settings do not apply |
-| D02 | User: “we need to first explore the effect seperately” | Assess effects separately; do not assume an equilibrium exists | accepted |
-| D03 | User: “different levels of AI use i'd say” | Compare multiple AI-use levels, not only a binary comparison | accepted; specific meaning remains open |
-| D04 | User's repository initialization request | Ask one unanswered question at a time; no substantive research before contract approval | accepted; INIT-20261029 |
-| D05 | Earlier assistant shortlist | KLM / Ingka / Albert Heijn / Holcim | proposed; neither selected nor verified under the new contract |
-| D06 | User: “use english”; request to make the repo English or use en/ | English-first team navigation, English project records, reuse existing en/ workflow | accepted; language/layout only; no research approval |
+**Rule:** an entry is never edited after it is recorded; a change is a new decision that names the one it supersedes. IDs are never reused.
 
-Layout revision D07 (2026-10-29): the user requested reorganization without repetition. Promote the existing English workflow into root paths, remove duplicate en/ files and the now-unneeded translation manifest, retain originals in Git history at 9bf701b. This supersedes D06's directory choice, not its English-language preference. Brief and contract v0.3 change references only; no research scope or budget is approved.
+## Index (D25 onward: the cloud study)
 
-Current stage: Step 1 closing. The question is decided (D25); the proposal draft is at ../cloud-forecasting/proposal.md.
-Next action: team review of the proposal draft, submit 6 November with the team's OK of the exact version. Then redraft the Step 2–3 contract for the cloud study.
-Language revision: brief and contract v0.2 translate v0.1 without approving scope or filling unresolved budget fields.
-Repository changes in this language update are intended for GitHub sharing. Publication of the repository documents does not authorize substantive research or external course submission.
+| ID | Date | One line |
+| --- | --- | --- |
+| D25 | 5 Nov | Cloud study adopted (combination B); bread project dropped; work in `cloud-forecasting/` |
+| D26 | 6 Nov | Proposal cut to two pages; schedule moved earlier |
+| D27 | 6 Nov | Related-work check of proposal v0.5 (one producer's check) |
+| D28 | 6 Nov | Merge of Steven's v0.5 → proposal v0.6 |
+| D29 | 6 Nov | Proposal v0.7 applies Steven's data checks (data-review-checklist items 1, 3, 6, 7, 15) |
+| D30 | 6 Nov | Generalisation assessment; proposal v0.8 scope: one provider's real demand |
+| D31 | 6 Nov | David's issue written into the proposal |
+| D32 | 6 Nov | Independent re-check of related-work claims |
+| D33 | 6 Nov | Variation across companies kept as an extension (Alibaba ServeGen; `background/other-traces.md`) |
+| D34 | 6 Nov | Chronos-2 and ARIMA added to the ladder (v0.12) |
+| D35 | 6 Nov | Eight review fixes (v0.13); formal workflow saved as `workflow.md` |
+| D36 | 6 Nov | Rolling folds: minimum 2 training days, four folds per 7-day series; option A main |
+| D37 | 6 Nov | Proposal v1.0 (final candidate); references checked |
+| D38–D42 | 6 Nov | Comment rounds → proposal v1.1, v1.2, **v1.3 final** (D42) |
+| D43–D46 | 6 Nov | Schedule v2.1: hard deadlines H1–H5, alignment meetings, Block 1 start-up docs |
+| D47 | 6 Nov | First archive folder |
+| D48 | 7 Nov | Work split: David M1 (data, simulator, ML), Steven M2 (parameters, energy, statistics), Reina M3 (interfaces, protocol, Chronos-2) |
+| D49 | 7 Nov | All energy-measured runs on Google Colab |
+| D50 | 11 Nov | Chronos-2 feasibility trial on Colab approved |
+| D51 | 12 Nov | H1: automated relay adopted |
+| D52 | 12 Nov | **H1: method and input decisions** (weighted demand, Phase A, seasons, ML design, device, Block 3 setup) |
+| D53 | 12 Nov | Relay v0.2: decision levels 1–3, routing to whoever can answer |
+| D54 | 12 Nov | Workflow analyst may change rules (7-day archive); fixer model per batch |
+| D55 | 12 Nov | The three relay agents are active |
+| D56 | 12 Nov | **Results order:** net saving, then headroom and break-even, then spare server-hours |
+| D57 | 12 Nov | Repo restructure: archived Block 1 start-up, brainstorm, D01–D24, closed register rows, old hand-offs |
 
+## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
-D08 — Team discussion, tentative preference: combine B (autonomy) and C (model complexity/computing intensity), depending on how the company can use AI more efficiently. Source: user’s latest response. Exact levels, application and meaning of efficiency remain open; no investigation authorization granted.
+The team first planned a study of AI use at a European company, chose Albert Heijn's bakery (D13) and prepared a bread-waste forecasting proposal (D14–D22). D23–D24 (instructor feedback) led to the cloud AI case. Two entries still matter: **D07** (29 Oct) the repo uses one English version, with the bilingual originals in Git at `9bf701b`; **D15** the course requirements from `Project-Guidelines-26.pdf` (proposal 6 Nov, check-in 19 Nov, presentation 3 Dec, final write-up 10 Dec). Full text: [archive/decision-log-D01-D24.md](../archive/decision-log-D01-D24.md).
 
-D09 — Team clarification: AI use and efficiency should be company-dependent; model multiple plausible possibilities. Neither fixed output nor fixed resources is selected. B+C remain tentative dimensions. Activity breadth remains undecided. This is a scope preference, not authorization for substantive investigation.
+## Entries
 
-D10 — User requests all remaining decisions in one document for team discussion, superseding the one-question-at-a-time interaction preference for this project. Use project/team-discussion.md; no substantive research or new budget is authorized.
-
-D11 — User prioritizes selecting the company first, then modeling only one service/workflow for tractability. Prefer European SaaS companies, strong potential AI use, and extensive public data disclosure. SaaS is a priority, not an explicit absolute exclusion of other companies. No company chosen; candidate investigation contract remains unapproved.
-
-
-D12 — User authorizes the bounded company screen with “do research (preferably the company has actual digital reports that we can go through)”. STEP1-FEASIBILITY v1 and AUTH-SCREEN-01 cover five candidates, two deeper inspections and independent verification.
-
-Screening result (not a team selection): report v1.1 provisionally favors SAP/internal support, with TeamViewer/session documentation as an alternative. Independent review of v1.0 supports decision-readiness, not quantitative feasibility; v1.1 applies the two precision edits and simplifies one reserve-company page locator. Final company choice and model design remain open. See artifacts/company-screening/report.md and reviews/company-screening.md.
-
-
-D13 — User: “we've chosen albert heijn”. Albert Heijn is the selected company. This supersedes the earlier SaaS preference and assistant company recommendations; the one-workflow boundary and separate financial/environmental outcomes remain. No workflow, geography, baseline, AI scenarios or method is selected by this decision. Prior SAP/TeamViewer verification does not establish Albert Heijn data feasibility. This update records the decision; no new substantive research or implementation is performed.
-
-
-D14 — User says “ok, proceed” following the bakery workflow assessment and proposed four-input feasibility check. Proceed with bakery forecasting/baking plus markdown as the workflow direction for feasibility; audit sales/surplus, discount response, forecast errors and product costs. Exact numerical scenarios, representative-store scale and proxy acceptance remain open. Current inventory: artifacts/bakery-feasibility/input-inventory.md. No full-model execution or separately approved numeric resource budget is asserted.
-
-
-D15 — Course requirements established from `Project-Guidelines-26.pdf` (Sustainability and Computing, Chien, Autumn 2026; 450 points). Proposal of two pages due 6 November 2026 (100 points); check-in presentation 19 November (50); project presentation 3 December, 15 minutes with all members participating (150); final writeup in the ACM conference template, approximately 10 to 15 pages, due 10 December (150). The team submission of 23 October (50) precedes this record. This supersedes the brief's earlier statement that required formats and dates were unknown and closes worksheet items T01 and T23. Required proposal content, the red-team methodology question and the creativity question are recorded in proposal-requirements.md; dates are in schedule.md. Outstanding administrative check: confirm the 23 October submission was made and whether its stated focus matches the Albert Heijn direction selected under D13. Establishing deliverables does not authorize substantive research.
-
-D16 — Proposal-stage work division and sequence adopted: three functional roles (A framework and integration, B data and method, C outcomes and accounting), assigned by fit rather than seniority; one shared parameter table whose rows are added by A and whose cells are filled by B and C; six named overlaps each with a single decider; and the order recorded in schedule.md. Two verdicts are individually owned and may be reached before the group session: the dataset go/no-go and whether markdown response is identifiable. Four items remain group decisions and must not be pre-decided alone: proxy tolerance (T07), scope, baseline and markdown treatment. The WUR bread loss rate must serve as either a calibration anchor or a validation target, not both. The preparation work itself is scoped in stages/proposal-prep-contract.yaml, which is **draft and unapproved**; neither AUTH-SCREEN-01 nor D14 extends to it.
-
-
-Layout revision D17 (2026-10-29): the user asked for a cleaner organization in which the schedule and each person's job are immediately clear, and for no time estimates in the preparation instructions. `proposal-plan.md` and `pre-meeting-workflow.md` are dissolved into purpose-named records: `README.md` as the index, `schedule.md` for dates and the stage sequence, `roles.md` for the split and the deciders, `prep/role-a.md`, `prep/role-b.md` and `prep/role-c.md` for per-person instructions, `session-agenda.md` as the fill-in meeting record, and `proposal-requirements.md` for required content, the focus statement and the word budget. Per-step and per-role time estimates are removed from the preparation instructions; the meeting agenda keeps no clock either, and dates remain only in the schedule and the contract's budget fields. This is an organization and presentation change. It alters no decision, scope, deliverable or authorization, and the originals remain in Git history at c0f9886.
-
-
-D18 — User: “approve the prep contract”. PROPOSAL-PREP revision 1 is approved under **AUTH-PREP-01**, superseding the draft status recorded in D16. Authorized: the bounded evidence work in prep/ and drafting the two-page proposal. Approved scope is exactly the contract's `scope_and_exclusions` — one dataset inspected against real sample rows with one naive chronological baseline permitted as a feasibility demonstration; retrieval of the Knox et al. field experiment through the university library; one bread emission factor with its lifecycle boundary, surplus destination categories, several real bread SKU prices and weights, and a documented or bounded bread gross margin; S1 read in full with company claims separated from established effects. Approved budget is approximately 180 minutes of combined human working time with 240 hard, approximately 20,000 estimated assistant tokens, one cross-review ring and one fix round; human hours are self-reported and token telemetry is estimated, not metered. Five acceptance criteria apply, including that no proposal section is drafted before session-agenda.md items 8 to 10 are answered. Explicitly **not** authorized: model building or training, paid data, dataset downloads beyond a sample, national extrapolation, scope beyond the bakery forecasting/baking/markdown workflow, any parameter value fixed by one person alone, and all work after the proposal. The four group decisions remain open and are not settled by this approval.
-
-
-D19 — User: “大范围查数据的可得性” (broadly check data availability), after role A asked whether the data needed for scope options B and C was genuinely unavailable or had simply never been looked for. This extends AUTH-PREP-01 to a desk scan of public sources for store counts, market share, national bread volume, Albert Heijn food-waste totals and bread supply. No paid data; one 143 KB public PDF parsed locally; no other downloads. Result: artifacts/proposal/data-availability-scan.md. It corrects an earlier assistant statement that the audit had established B and C data as unobtainable — the audit had never checked it. Findings include Albert Heijn's own-operation food-waste totals (a denominator for the 815,000 kg claim), an unreconciled 2023→2024 discontinuity in those totals, measured bread-specific 2023 results, a documented conventional markdown policy (Brood van Gisteren) usable for C0, and evidence that in-store baking is likely bake-off of industrially supplied product. The national Albert Heijn bread volume remains unpublished; the order-of-magnitude band in the scan is derived, not found. No scope option is chosen by this record.
-
-
-D20 — User asks for the data scan to be rebuilt around the project rather than the single scope decision, so later decisions including method formulation can cite it directly, and permits further fetching. Under the D19 extension: further desk research of public sources, and one further public PDF (the 1.7 MB Ahold Delhaize performance-review extract) parsed locally. Result: artifacts/data-availability.md v2.0, organized by workflow stage and parameter row, with a source ledger (S7–S27), datasets, method precedents, constraints for method formulation, open gaps and proposed rows P33–P34. It supersedes and replaces artifacts/proposal/data-availability-scan.md; decision content from that file now lives in session-agenda.md SC1–SC6. Access levels are recorded per source: most new evidence was seen through summaries or abstracts and is orientation-only under the project rules until read in full. No decision is made by this record.
-
-D21 — 2026-11-02. Steven (role C), for the team: "We will stick with … just looking at the relationship between the forecasting accuracy to bread waste." The study narrows to the forecasting arm: a ladder of forecasting methods on real sales data, with waste and stockouts computed from a bake rule, and the computing energy of each method metered. Markdown (C2/C3) leaves the modeled scope after the role C verdict "No" on price response (accounting-inputs.md §8), and is discussed qualitatively. The proposal draft is at artifacts/proposal/proposal.md. Teammates should confirm or amend this entry; team name, member names and emails in the proposal header are still placeholders.
-
-
-D22 — 2026-11-02. Reina: "we just switched our focus" and "update everything with reference to the latest proposal, including our stages, and restructure the artifacts. keep the proposal file untouched", then "make the structure simple and easy to read … yet data all included, just don't repeat too much". Effects:
-- **D21 confirmed** by Reina as the team's focus. David's confirmation is not recorded.
-- **2 November agenda answers.** Kept: #0 (team name THE CHILI, members, emails; the focus changed since 23 October). Superseded where they conflict with the proposal: #1 (question), #5 (example store), #12 (shopper price response), #19 and #23 (break-even AI cost). Reina's in-meeting idea of national scale is not in the proposal; it is listed as an optional illustration in proposal-requirements.md.
-- **Work together.** The A/B/C role split is retired; roles.md and prep/ are archived.
-- **Layout.** artifacts/ is grouped by stage: proposal/ (proposal.md, unchanged), inputs/ (accounting-inputs.md, data-availability.md), step-1/ (company screen, bakery audit, framework v0.1). Superseded process files moved to archive/ (session-agenda.md, roles.md, prep/, team-discussion.md, screening-control.md). artifacts/proposal/README.md removed. Links updated; nothing deleted from history.
-- **Records rewritten** to match the proposal: README, brief v0.8, schedule v2.0 (with the plan by stage), proposal-requirements v2.0 (with the fix list).
-- **Stages.** Step 2–3 contract drafted at stages/step-2-3-contract.yaml with a proposed budget. **Not approved.** Model training, energy metering and full dataset downloads remain unauthorized.
-- **Open check on PROPOSAL-PREP.** Criterion C4 required agenda items 8–10 to be answered before drafting; the proposal was drafted after D21 made those items moot. This is for the team to accept as an exception; it is not a pass. C3 (WUR 5.2% used once) matches the draft — it is used only as a plausibility check — but this has not been independently checked.
-
-
-D23 — 2026-11-02. Steven: proposed adding a second case rather than switching topics: keep bread and add cloud AI serving (forecast accuracy → idle-server energy, kWh against kWh) as a contrast case, with the same forecasting ladder and without the supplier/factory order extension. **Proposed, not adopted.** Edits are listed for team review in artifacts/proposal/proposal-v2-changes.md, with a full preview at proposal-v2.md. proposal.md stays v1.0.
-
-
-D24 — 2026-11-03. Instructor feedback, as summarised by Reina: we need to make the study interesting, so adding the cloud AI case is necessary at this point; whether it meets his expectation of "interesting" is unclear. The project is expected to be complicated, so assuming parameters from reasonable external sources is acceptable, but more importantly the question should be framed so that such guesses are minimised. Effect: each assumption must name its source and be labelled. Reina proposed to David and Steven that each person brainstorms separately, starting from the cloud case, and pushes each idea with its key variables; folder and template at brainstorm/. D23 is still proposed, not adopted; David's confirmation is not recorded.
-
-
-D25 — 2026-11-05. Reina, for the team: "we will formally use combination-b, we'll work on the project in a new folder directly below main". Adopted: [combination B](brainstorm/combination-b.md), cloud only and staged — at equal reliability on the Azure LLM Inference Trace 2024, compare three levers for cutting idle-server energy (forecaster size up to Chronos-Bolt; accurate vs cost-aware quantile goal; separate vs shared servers) and report each forecaster's headroom (energy saved ÷ its own energy) across cluster sizes and efficiency gains. Stage 1 (Steven's idea 4) is the guaranteed deliverable. Bread, Albert Heijn and the supplier question are dropped; this supersedes D21's and D23's bread case and the D01 preference for a European company as the case. Work moves to the new top-level folder `cloud-forecasting/`; `project/` is kept as history. Proposal draft at cloud-forecasting/proposal.md (v0.1), not yet approved by the team. The draft Step 2–3 contract (stages/step-2-3-contract.yaml) no longer matches and must be redrafted before any downloads beyond the checked traces, model runs or metering.
+D25 — 2026-11-05. Reina, for the team: "we will formally use combination-b, we'll work on the project in a new folder directly below main". Adopted: [combination B](../archive/cloud-question-brainstorm/combination-b.md), cloud only and staged — at equal reliability on the Azure LLM Inference Trace 2024, compare three levers for cutting idle-server energy (forecaster size up to Chronos-Bolt; accurate vs cost-aware quantile goal; separate vs shared servers) and report each forecaster's headroom (energy saved ÷ its own energy) across cluster sizes and efficiency gains. Stage 1 (Steven's idea 4) is the guaranteed deliverable. Bread, Albert Heijn and the supplier question are dropped; this supersedes D21's and D23's bread case and the D01 preference for a European company as the case. Work moves to the new top-level folder `cloud-forecasting/`; `project/` is kept as history. Proposal draft at cloud-forecasting/proposal.md (v0.1), not yet approved by the team. The draft Step 2–3 contract (stages/step-2-3-contract.yaml) no longer matches and must be redrafted before any downloads beyond the checked traces, model runs or metering.
 
 
 D26 — 2026-11-06. Reina: cut the proposal to two pages and move the schedule earlier, because AI-assisted modelling should be fast and the team wants slack in case something goes wrong mid-way. Effect: cloud-forecasting/proposal.md v0.5. Wording is shortened and one redundant sentence is removed; no numbers, options, runs, or success criteria change. New milestones: data and model ladder running 10 Nov; stage 1 complete 13 Nov; stage 2 complete 18 Nov, so the 19 Nov check-in shows stages 1–2; stage 3 by 23 Nov only if stage 2 is done by 18 Nov; 24–30 Nov kept as buffer, with results frozen 30 Nov; full report draft by 7 Dec. Course dates are unchanged. Page fit was checked with an assumed format (Letter, 1-inch margins, 11 pt Liberation Serif, single spacing); it fills two pages with no slack, and the real submission format is not confirmed. David and Steven have not yet confirmed v0.5 or the new dates. Related-work claims still need checking against full texts.
@@ -366,3 +335,25 @@ D56 — 2026-11-12. **Results are read as net energy saving first, then headroom
   - interfaces §8;
   - protocol §5 (the order above).
 - **Model specification:** `cloud-forecasting/models.md` is created as the single model specification, checked against the code by `check_all.py` (Reina's request, same day).
+
+D57 — 2026-11-12 (recorded 2026-11-12T19:39:50Z). **Repo restructure for people's reading and the agents' start-up cost** (Reina's request: "reorganize all the files in the repo, archive everything that should be archived; decision processes settled long ago need not be kept", for people's ease of understanding and the three agents' efficiency, consulting the three agents). The specific choices are the AI's, proposed until Reina confirms them (board AI-36).
+- **How:** the workflow analyst (comprehension and process), the verifier (traceability) and the fixer (mechanical dependencies) were consulted separately and read-only (203,475 sub-agent tokens, measured). Where they disagreed, files that live documents or code cite as evidence stayed live.
+- **Archived** (`git mv`, indexed in `archive/README.md`):
+  - `project/brainstorm/`, the Block 1 start-up docs and David's Block 1 notes;
+  - D01–D24, verbatim; this log keeps a summary and an index;
+  - the 27 register rows closed by 12 Nov, each with the commit that closed it, plus the round-robin rules and the round log;
+  - the relay hand-off notes of legs 1–4;
+  - the board's task tables T01–T46.
+- **Moved within the live tree:** three background surveys to `cloud-forecasting/background/`. `project/README.md` was folded into the root README; the cloud-forecasting README is now a file map.
+- **Kept live, though old, because live files cite them:**
+  - `meetings/h1-2026-11-10.md` (the D-M/D-IN/D-m IDs);
+  - `notes/h1-protocol-walkthrough.md` (cited by the contract);
+  - `notes/block1-reina.md` and `notes/block1-steven.md` (cited by code and `params.yaml`);
+  - `workflow.md` and `data-review-checklist.md` (cited by the protocol);
+  - `proposal.md` (cited by the contract).
+  `notes/multi-agent-workflow.md` stays until the team closes T12 (decisions-waiting #12).
+- **New check:** `check_all.py` fails on any broken relative markdown link.
+- **Rules:** IDs are never changed or reused; no status was changed by the move; decision text is unchanged, except link paths that pointed into moved folders.
+- **Left for people:**
+  - Reina: whether to shorten AGENTS.md's per-stage sections, and whether to archive `docs/calibration-decisions.md` and `docs/control-walkthrough.md`. Both are her calibrated text.
+  - The team: T12 (decisions-waiting #12).

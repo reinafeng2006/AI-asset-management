@@ -8,7 +8,7 @@ Research question (proposal v0.6): *At the same reliability, which option saves 
 
 ## Open decisions
 
-Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) search. 🆕 marks items raised or reopened by that search. They are taken in order A1 → A2 → A5 → A3/A4 → A6, then B, then C. Tick each one when it is decided and move its result into the matching term below.
+Reorganised on 6 Nov 2026 after the [industry-practice](background/industry-practice.md) search. 🆕 marks items raised or reopened by that search. They are taken in order A1 → A2 → A5 → A3/A4 → A6, then B, then C. Tick each one when it is decided and move its result into the matching term below.
 
 **A. What we run** (shapes the simulation; decide first)
 

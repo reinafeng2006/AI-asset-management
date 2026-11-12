@@ -30,7 +30,7 @@ The work is split by strength. **David** (CS) builds the shared code and the ML 
 | **3 Full grid and extensions** (19–30 Nov) → H4, H5 | **Full grid and sharing:** all 10 versions on coding and the pool; sharing on 15–16 May; 30-configuration table; Fig. 4 | **Variations:** capacity ½/2×, weighted tokens, lead time 5/15 min, fleet size (subsampling, fixed seed), AI 2×/10× more efficient; Fig. 3 | **Extensions** (only if H4 is met): Alibaba token conversion and runs, BurstGPT, demand-structure metrics, Fig. 5; **management method** (a supervisor model or manager guidance). If H4 is missed: fixes and the fold-1 check |
 | **4 Deliver** (1–10 Dec) | Slides and report sections on the problem, data, simulation and sharing | Slides and report sections on the model ladder, accuracy vs waste, sensitivity and results for RQ1–RQ2 | Slides and report sections on headroom, demand structure and the management method, plus discussion and conclusion; assembles the deck |
 
-Done together: rehearsal, the abstract and the final read-through. Block 1 start-up docs for each person are in [block1/](block1/README.md).
+Done together: rehearsal, the abstract and the final read-through. Block 1 start-up docs for each person are in [block1/](../archive/cloud-block1/start-up/README.md).
 
 ## Code and file owners
 
@@ -43,7 +43,7 @@ Done together: rehearsal, the abstract and the final read-through. Block 1 start
 
 ## Hand-offs between blocks
 
-Block 1 hand-offs (with fallbacks) are in [block1/README.md](block1/README.md). Later ones:
+Block 1 hand-offs (with fallbacks) are in [block1/README.md](../archive/cloud-block1/start-up/README.md). Later ones:
 
 | What | From → To | Needed by | If late |
 | --- | --- | --- | --- |

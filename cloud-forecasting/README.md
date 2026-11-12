@@ -1,23 +1,56 @@
-# Cloud forecasting project — start here
+> **What this file is for:** the file map of the cloud forecasting study: which file to open for each kind of question, grouped by what it is used for. **New (12 Nov 2026, D57):** rewritten as a file map after the repo restructure; the Block 1 start-up docs and the brainstorm moved to `archive/`, and background surveys to `background/`.
 
-**Where we are (6 Nov 2026).** The proposal is final (v1.3, D42). Next is Block 1 (7–10 Nov): set up data, parameters, protocol and contract. Start with [schedule.md](schedule.md) and [block1/](block1/). The question (D25): in cloud AI serving, which cuts idle-server energy most — a bigger forecaster, a smarter (99%) goal, or sharing servers — and when is a bigger forecaster worth its own electricity?
+# Cloud forecasting study — file map
+
+For where the project stands, see the [board](../project/board.md). The question and the three options are summarised in [models.md](models.md).
+
+## The method (frozen once the first approved run starts)
 
 | File | Open it to… |
 | --- | --- |
-| [proposal.md](proposal.md) | Read the final proposal (v1.3). Submission files (PDF, DOCX, LaTeX): [submission/](submission/) |
-| [checkin-2026-11-19.md](checkin-2026-11-19.md) | **19 Nov check-in:** what the course asks for, 10-minute outline with speakers, preparation dates and questions for the class |
-| [block1/](block1/) | **Block 1 (7–10 Nov) start-up docs:** one brief instruction file per role for your AI, plus shared rules |
-| [schedule.md](schedule.md) | **Plan from here to the final report:** hard deadlines, deliverables per milestone, module split for three people, meetings |
-| [workflow.md](workflow.md) | See the formal model end to end (diagram + steps), the starting point for the Step 2 protocol |
-| [data/](data/) | **Get the data:** ready-made per-minute and per-5-minute demand series for Azure chat and coding (in git), download links and a script for the raw files |
-| [data-review-checklist.md](data-review-checklist.md) | **Teammates:** pick an item, check a number, dataset or claim, and record the outcome. Steven checked items 1, 3, 6, 7 and 15 on 6 Nov: **item 1 fails** (Chronos-Bolt has no 99% output) |
-| [definitions.md](definitions.md) | Check what each term in the research question means and where its limits are and the decisions still open for Block 1 |
-| [forecasting-tools.md](forecasting-tools.md) | See which open-source libraries and pre-trained models give each rung of the model ladder |
-| [other-traces.md](other-traces.md) | See which non-Microsoft demand traces exist (Alibaba ServeGen usable; Mooncake too short) |
-| [industry-practice.md](industry-practice.md) | See how Microsoft, Google, AWS and Alibaba forecast capacity, and which of their choices we might borrow |
-| [../project/brainstorm/](../project/brainstorm/) | See how we chose this question: all ideas, scores and combination B |
-| [../project/decisions.md](../project/decisions.md) | See what was decided and when (D25 onward is this project) |
-| [../project/board.md](../project/board.md) | See every open task: owner, human or AI, who decides, what blocks it, who checks it (draft, 10 Nov) |
-| [../project/workflow-field-log.md](../project/workflow-field-log.md) | See how workflow practices performed here, as evidence for the research-workflow project (draft, 10 Nov) |
+| [protocol.md](protocol.md) | See the research protocol: design, folds, winner rule, what is reported and in what order |
+| [models.md](models.md) | See every forecasting model: inputs, structure, training, outputs, which option it stands for (checked against the code) |
+| [interfaces.md](interfaces.md) | See exact file formats and function signatures shared by the code |
+| [definitions.md](definitions.md) | Check what each term means and where its limits are |
+| [params.yaml](params.yaml) | See the external numbers (capacity, idle power, `w`) with sources |
+| [notes/energy-accounting.md](notes/energy-accounting.md) | See how the forecasters' own electricity is counted and labelled |
 
-Outdated material is in [../archive/](../archive/README.md): the Albert Heijn bread project and the proposal-week meeting notes. Nothing there is used unless a live file says so.
+## Code and data
+
+| Location | What is there |
+| --- | --- |
+| [src/](src/) | `simulator.py`, `runner.py`, `headroom.py`, `common.py`, `models/` (ML and Chronos-2; `stat.py` to come), `trials/`, `tests/` |
+| [data/](data/README.md) | Demand series and folds (in git), provenance, checksums, scripts to fetch and rebuild |
+| [checks/](checks/) | Small descriptive checks behind decisions (e.g. the token check cited in definitions.md) |
+| [requirements.txt](requirements.txt) | Pinned dependencies |
+| `results/` | Run outputs (written by the runner) |
+
+## Open work and reviews
+
+| File | Open it to… |
+| --- | --- |
+| [meetings/pre-block2-review.md](meetings/pre-block2-review.md) | See the live issue register the relay works from |
+| [meetings/h1-2026-11-10.md](meetings/h1-2026-11-10.md) | Look up H1 decision IDs (D-M, D-IN, D-m, D-AP, D-P) cited by the protocol and the code |
+| [notes/h1-protocol-walkthrough.md](notes/h1-protocol-walkthrough.md) | See the independent Step 2 walkthrough the contract cites (B- and M-findings) |
+| [notes/multi-agent-workflow.md](notes/multi-agent-workflow.md) | The original multi-agent proposal; superseded in practice by the relay, to be archived once the team closes T12 (decisions-waiting #12) |
+| [notes/block1-reina.md](notes/block1-reina.md), [notes/block1-steven.md](notes/block1-steven.md) | Block 1 notes still cited by the code and `params.yaml` (Chronos-2 trial steps; capacity source) |
+
+## Plans and deliverables
+
+| File | Open it to… |
+| --- | --- |
+| [schedule.md](schedule.md) | See hard deadlines H1–H5 and what each block delivers |
+| [checkin-2026-11-19.md](checkin-2026-11-19.md) | Prepare the 19 Nov check-in |
+| [proposal.md](proposal.md), [submission/](submission/README.md) | Read the final proposal (v1.3) and its submitted formats |
+
+## Background and evidence from the proposal week
+
+| File | Open it to… |
+| --- | --- |
+| [workflow.md](workflow.md) | See the original end-to-end model sketch (now specified by protocol.md and models.md; kept because the protocol cites it) |
+| [data-review-checklist.md](data-review-checklist.md) | See the checks of numbers and sources the protocol cites (items 1, 3, 6, 7, 15) |
+| [background/other-traces.md](background/other-traces.md) | See non-Microsoft demand traces (Alibaba ServeGen for the Block 3 extension) |
+| [background/industry-practice.md](background/industry-practice.md) | See how large providers forecast capacity |
+| [background/forecasting-tools.md](background/forecasting-tools.md) | See which libraries and pre-trained models supply each forecaster |
+
+Older material (Block 1 start-up docs, the brainstorm that chose the question, the bread project) is in [../archive/](../archive/README.md).

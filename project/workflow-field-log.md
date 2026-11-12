@@ -199,3 +199,22 @@
   - Write records through a quoted heredoc or a file editor, never a heredoc the shell can expand.
   - The human-gate rule "who can answer for it" is a candidate for research-workflow v0.9, with the ledger as its evidence.
 - **Tier:** tried here (v0.2 from 12 Nov). First analyst review at H2.
+
+### FL-11 · 2026-11-12 · Between H1 and H2 · Restructuring the repo by consulting the three agents
+
+- **Practice:** archive hygiene and context cost. Reina asked for a reorganisation so people understand the material faster and agents start up cheaper. The coordinator generated an inventory: path, size, last change, how many files mention it, and the one-line purpose. It then consulted the analyst, the verifier and the fixer separately and read-only, each from its own angle.
+- **Evidence:**
+  - The consultations cost 203,475 sub-agent tokens (measured): analyst 84,534, verifier 88,243, fixer 30,698.
+  - Earlier legs showed start-up context dominates cost: a two-line doc fix cost a fresh fixer about 100k tokens (leg 4).
+  - The live issue register went from 57 rows to 32. Decisions D01–D24 (74 lines) became one paragraph plus an index. The board lost its stale T01–T46 tables (about 80 lines).
+- **What the separate angles caught:**
+  - The analyst, reasoning from comprehension, proposed archiving several files that the verifier showed are still cited as evidence: the H1 checklist IDs, the walkthrough cited by the contract, the Block 1 notes cited by code. Those stayed live.
+  - The verifier also caught that "this commit" in closed register rows would silently point to the move commit, so each archived row got its real closing commit, found with `git log -G`.
+  - The fixer measured the link graph and proposed the link check now in `check_all.py`.
+  - So the three angles disagreed in useful ways; one generalist pass would likely have archived evidence.
+- **Generalisation:**
+  - Before archiving, resolve relative references ("this commit", "line N") to absolute ones.
+  - Archive by citation, not by age: a file stays live while a live file cites it as evidence.
+  - Give agents an inventory instead of the repo.
+  - Candidate for research-workflow v0.9: a Step 6-style "archive by citation" check usable mid-project.
+- **Tier:** tried here once. Whether agent start-up cost actually fell will be measured on the next legs. The coordinator's tokens were not measured.

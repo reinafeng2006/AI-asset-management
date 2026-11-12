@@ -52,7 +52,7 @@ flowchart TD
    - **99% goal:** LightGBM, the neural network, Chronos-2.
    - **No-AI control:** copy yesterday + an hour-of-day margin.
 
-   Tools are listed in [forecasting-tools.md](forecasting-tools.md).
+   Tools are listed in [forecasting-tools.md](background/forecasting-tools.md).
 5. **Forecast** each 5-minute interval, with the decision made 10 minutes before it starts. The last known interval is the one ending at decision time, so the target is 3 steps ahead (lead/5 + 1; corrected 7 Nov, protocol.md §3.4).
 6. **Servers on** = ⌈forecast ÷ capacity + margin⌉.
 7. **Tune** on the tune day: the smallest margin with at most 1% of minutes short. This is a constant for fixed-margin versions, one value per hour for the control, and a small correction for 99%-goal versions so that every version reaches exactly the same reliability.

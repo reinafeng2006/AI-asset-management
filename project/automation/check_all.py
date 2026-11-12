@@ -236,6 +236,23 @@ def model_spec() -> None:
     check("model spec (models.md) matches code", not diffs, "; ".join(diffs))
 
 
+def md_links() -> None:
+    """Every relative markdown link resolves (D57). http(s), mailto and anchor-only links are skipped."""
+    bad = []
+    for f in sorted(ROOT.rglob("*.md")):
+        rel = f.relative_to(ROOT)
+        if rel.parts[0] == ".git":
+            continue
+        for m in re.finditer(r"\]\(([^)\s]+)\)", f.read_text(encoding="utf-8", errors="ignore")):
+            link = m.group(1)
+            if re.match(r"(https?:|mailto:|#)", link):
+                continue
+            target = link.split("#")[0]
+            if target and not (f.parent / target).resolve().exists():
+                bad.append(f"{rel} -> {link}")
+    check(f"relative markdown links resolve ({len(bad)} broken)", not bad, "; ".join(bad[:10]))
+
+
 def main() -> int:
     run_tests()
     file_formats()
@@ -245,6 +262,7 @@ def main() -> int:
     agent_files()
     archive_age()
     model_spec()
+    md_links()
     failed = [r for r in results if not r[1]]
     out = ["> **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator "
            "and the people can see which zero-token checks pass without re-running them. Overwritten on every run.",

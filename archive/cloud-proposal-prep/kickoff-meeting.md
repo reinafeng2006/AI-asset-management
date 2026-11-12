@@ -50,7 +50,7 @@ flowchart TD
 - **No-AI control** changes only the margin, to tell how much of the gain comes from the model and how much from a moving margin.
 - **Not modelled:** industry systems also have a **reactive layer** that adds servers when a forecast is wrong (AWS, SageServe). We leave it out; the open decision is A3.
 
-**Evidence for each step** (from [industry-practice.md](../../cloud-forecasting/industry-practice.md); ⚠ = seen through a summary or blog only, so orientation, not citable yet).
+**Evidence for each step** (from [industry-practice.md](../../cloud-forecasting/background/industry-practice.md); ⚠ = seen through a summary or blog only, so orientation, not citable yet).
 
 | Step | Microsoft SageServe (full text) | Others | Our current choice |
 | --- | --- | --- | --- |
