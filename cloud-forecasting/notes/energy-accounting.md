@@ -1,4 +1,4 @@
-> **What this file is for:** the rules for counting and labelling the forecasters' own electricity, so every energy log in `results/energy/` is comparable across models and people. **New (9 Nov, Steven/M2):** what counts (training per fold + forecasting per test day; not hyperparameter search or Chronos-2 pre-training), how each number is labelled measured or estimated, gross vs net of idle, 3 repeats with the median, and the Colab steps. **Confirmed on Colab (10 Nov):** on a Tesla T4 the GPU is measured (NVML), CPU and RAM are estimated (no RAPL; CodeCarbon uses 8 W CPU and 10 W RAM models). A warm GPU idles at ~31 W against ~11 W cold, so the idle baseline is measured the same way every time.
+> **What this file is for:** the rules for counting and labelling the forecasters' own electricity, so every energy log in `results/energy/` is comparable across models and people. **New (9 Nov, Steven/M2):** what counts (training per fold + forecasting per test day; not hyperparameter search or Chronos-2 pre-training), how each number is labelled measured or estimated, gross vs net of idle, 3 repeats with the median, and the Colab steps. **Confirmed on Colab (10 Nov):** on a Tesla T4 the GPU is measured (NVML), CPU and RAM are estimated (no RAPL; CodeCarbon uses 8 W CPU and 10 W RAM models). A warm GPU idles at ~31 W against ~11 W cold, so the idle baseline is measured the same way every time. **New (12 Nov, review round 1):** the CPU estimate scales with load (it is not a constant), the idle baseline waits for the GPU to cool, every version uses the same Colab runtime type, and CodeCarbon is re-checked at the pinned version (pre-block2-review R13–R15).
 
 # Energy accounting rules (draft for H1, 10 Nov)
 
@@ -29,13 +29,19 @@ What the tools give, **confirmed by the Colab check on 10 Nov** (Tesla T4, CodeC
 
 **Logging rule.** Write **one row per component**: GPU rows with `method = measured`, CPU and RAM rows with `method = estimated`. Never add a measured and an estimated number into one row. This needs one extra column, `component` (gpu / cpu / ram); see proposed decision P-M2-1 in [block1-steven.md](block1-steven.md). Until Reina accepts it, put the component in the `hardware` field, e.g. `T4|gpu`.
 
+**What the CPU and RAM estimates are** (Colab check, CodeCarbon 3.3.2): CPU energy = run time × 8 W × CPU load fraction (CodeCarbon's `cpu_load` mode: a default 4 W per thread × 2 threads, scaled by load); RAM energy = run time × 10 W. So a CPU-only run's energy is run time × (10 W + up to 8 W), **not** run time × a fixed constant, and both parts are modelled, not measured. Report them that way.
+
+**Pinned version:** `requirements.txt` pins CodeCarbon 3.0.7, but the check ran 3.3.2. Before Phase A, repeat the 20 s CodeCarbon part of `notes/colab_energy_check.py` with 3.0.7 installed and record the CPU tracking mode it reports. If 3.0.7 uses a different CPU model, every CPU row uses whatever 3.0.7 reports, labelled the same way.
+
+**Same runtime for every version:** run every version, CPU-only ones included, on the **same Colab runtime type (T4 GPU runtime)**. The estimate is 4 W × the number of CPU threads, and a CPU-only runtime can have a different CPU and thread count. Record the CPU model and thread count (printed by CodeCarbon) in `note`.
+
 **CPU-only models** (copy-yesterday, ETS, ARIMA, and LightGBM if run on CPU): log CPU + RAM (estimated) only. The idle draw of the attached Colab GPU is **not** charged to them; it's reported separately as `phase = idle_baseline` so readers can see its size.
 
 ## 3. Gross vs net of idle
 
 - **Gross** (main): GPU energy integrated over the run, including the GPU's idle floor. This is conservative against AI, matching the case where a GPU is kept on just to forecast.
 - **Net** (check): gross minus the idle floor, measured for 60 s right before each run (`phase = idle_baseline`). This is the incremental energy when the GPU would be on anyway.
-- **Warm vs cold idle:** on the T4 the GPU idled at ~11 W cold but ~31 W just after heavy work (it stays in its high-power P0 state). So always measure the idle baseline at the same point: **right before each run, after a 30 s pause**, and record which it was.
+- **Warm vs cold idle:** on the T4 the GPU idled at ~11 W cold but ~31 W just after heavy work (it stays in its high-power P0 state). A fixed 30 s pause is therefore not enough: after a previous repeat the baseline would be the warm value. Rule: before each `idle_baseline`, **wait until the GPU draws under 15 W for 10 s in a row (check once a second, give up after 180 s)**, then measure 60 s. Write the wait time, and whether the 15 W threshold was reached, in `note`. If it was not reached, the row is still logged, and the net check for that repeat is flagged in the note. (`src/trials/chronos2_trial.py` lines 120–126 currently use a fixed `--pause-s 30`; proposed change for Reina, pre-block2-review R15.)
 - **Ignore CodeCarbon's first GPU reading:** in the check it reported 817 W for the first instant (a start-up artefact). Use our own NVML sampling for GPU energy, or drop CodeCarbon's first interval.
 
 ## 4. Repeats

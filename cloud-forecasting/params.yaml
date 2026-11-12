@@ -11,7 +11,7 @@ capacity_tps_input:
   value: 16800
   unit: tokens/s
   meaning: "input tokens/s one 8xH100 node can serve, with the Azure CHAT output mix carried along, under the latency target"
-  source: "capacity_tps_weighted / (w + out/in); out/in = 106/1632 from data/summaries/conv_5min.csv. Coding mix gives 18,800 (out/in = 23/2511); one value is used for both series (about 11% low for coding)."
+  source: "capacity_tps_weighted / (w + out/in); out/in = 106/1632 from data/summaries/conv_5min.csv. Coding mix gives 18,800 (out/in = 23/2511); one value is used for both series (about 11% low for coding and the shared pool). Only demand_measure: weighted has one capacity that fits every series (pre-block2-review R19)."
   range: [8400, 33600]       # the planned 1/2x and 2x variation
   status: estimate
 
