@@ -186,6 +186,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Shown at most as a labelled bound.
 - **Likely question:** "Why no life-cycle or embodied carbon?" → Our savings come from switching servers off, which avoids electricity, not manufacturing. Fewer purchases would be needed for that, which we show at most as a labelled bound.
 
+### The forecaster's energy is tiny next to idle servers
+*Status: proposed (board AI-41); feasibility output. Source: results/trials/chronos2_trial_chat_fold1_tune.md; board AI-41.*
+
+- **What we decided:** In the Chronos-2 trial on a Colab T4, one day of forecasts (288) took about 1.2 s and about 0.00004 kWh (GPU measured, CPU and RAM estimated). One spare server-hour at the assumed 1.86 kW idle draw is 1.86 kWh, about 50,000 times more.
+- **Why:** Almost any forecaster pays for its own electricity if it saves server time, so the deciding question is whether it saves server-hours at equal reliability.
+- **Rejected or limit:** One tune day on a T4, model load not counted, Chronos-2 needs no training. A provider would run forecasting on different hardware.
+- **Likely question:** "Isn't the forecaster's energy negligible anyway?" → Our trial suggests so. That shifts the useful question to whether bigger forecasters save server-hours at the same reliability, which is what we test.
+
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
 ### Chronos-2 is 'the bigger forecaster', named in advance

@@ -1,5 +1,7 @@
 """What this file is for: tests of src/headroom.py on made-up numbers only (no real data, no results).
-Owner: Reina (new file in David's test folder; his files are unchanged). New (10 Nov): first version."""
+Owner: Reina (new file in David's test folder; his files are unchanged). New (10 Nov): first version.
+New (12 Nov, relay leg 6): tests of net_saved_kwh (D56, R53), measured_kwh_share (R17) and one idle baseline
+per repeat (R16)."""
 import math
 import sys
 import unittest
@@ -90,6 +92,51 @@ class HeadroomTest(unittest.TestCase):
                             self.energy.assign(lead_min=5, kwh=self.energy["kwh"] * 100)], ignore_index=True)
         r = self.row(H.compute(self.runs, energy), "lgbm")
         self.assertAlmostEqual(r.extra_model_kwh, 0.026)
+
+    def idle_rows(self, reps=(1, 2, 3), **extra):
+        return pd.DataFrame([{**e("lgbm", "idle_baseline", rep, 36.0 / 3.6e6 * 60, "measured", "gpu", 60.0),
+                              **extra} for rep in reps])
+
+    def test_net_saving_per_scale_and_basis(self):
+        # D56 (R53): net_saved_kwh = saved - extra, for every efficiency scale and both energy bases.
+        energy = pd.concat([self.energy, self.idle_rows()], ignore_index=True)
+        out = pd.concat([H.compute(self.runs, energy), H.compute(self.runs, energy, net=True, scales=(1,))],
+                        ignore_index=True)
+        lg = out[out.version == "lgbm"]
+        self.assertEqual(len(lg), 4)
+        for _, r in lg.iterrows():
+            self.assertAlmostEqual(r.net_saved_kwh, r.saved_kwh - r.extra_model_kwh)
+        self.assertAlmostEqual(self.row(out, "lgbm", 1).net_saved_kwh, 2.0 - 0.026)
+        self.assertAlmostEqual(self.row(out, "lgbm", 10).net_saved_kwh, 2.0 - 0.0026)
+        self.assertEqual(self.row(out, "control_hod").net_saved_kwh, 1.0)   # extra 0: net = saved
+
+    def test_net_saving_empty_when_energy_pending(self):
+        runs = pd.concat([self.runs, pd.DataFrame([run("ets", 9.5)])], ignore_index=True)
+        r = self.row(H.compute(runs, self.energy), "ets")
+        self.assertTrue(r.net_saved_kwh is None or math.isnan(r.net_saved_kwh))
+
+    def test_measured_kwh_share(self):
+        # R17: lgbm rows over 3 repeats: measured gpu train 0.06 + forecast 0.012; estimated 0.006 + 0.003.
+        out = H.compute(self.runs, self.energy)
+        self.assertAlmostEqual(self.row(out, "lgbm").measured_kwh_share, 0.072 / 0.081)
+        self.assertAlmostEqual(self.row(out, "control_hod").measured_kwh_share, 0.0)
+        self.assertEqual(list(out.columns), H.OUT_COLUMNS)
+
+    def test_net_needs_exactly_one_idle_baseline_per_repeat(self):
+        # R16: a second baseline for the same repeat (e.g. another session) is ambiguous; a missing one fails.
+        two = pd.concat([self.energy, self.idle_rows(), self.idle_rows(reps=(1,))], ignore_index=True)
+        with self.assertRaisesRegex(ValueError, "2 idle_baseline rows match .*repeat=1"):
+            H.compute(self.runs, two, net=True)
+        missing = pd.concat([self.energy, self.idle_rows(reps=(1, 2))], ignore_index=True)
+        with self.assertRaisesRegex(ValueError, "0 idle_baseline rows match .*repeat=3"):
+            H.compute(self.runs, missing, net=True)
+
+    def test_idle_baseline_matched_by_lead_time(self):
+        # R16: with lead_min in the log (runner.py), another lead's baseline for the same repeat is not used.
+        energy = pd.concat([self.energy.assign(lead_min=10), self.idle_rows(lead_min=10),
+                            self.idle_rows(lead_min=5).assign(kwh=1.0)], ignore_index=True)
+        net = self.row(H.compute(self.runs, energy, net=True), "lgbm").extra_model_kwh
+        self.assertAlmostEqual(net, 0.026 - 2 * 36.0 * 100.0 / 3.6e6)
 
 
 if __name__ == "__main__":

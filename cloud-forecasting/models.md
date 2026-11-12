@@ -1,4 +1,4 @@
-> **What this file is for:** the single specification of every forecasting model in the study: what each version takes in, how it is built, how it is trained, what it outputs and which of the three options it stands for. Its machine-readable block (end of file) is checked against the code by `project/automation/check_all.py`; the prose is not checked automatically and is kept current by the rule below. **New (12 Nov 2026):** first version, written from `src/models/ml.py`, `src/models/chronos.py`, `src/simulator.py` and decisions D52–D56; the prose was then corrected after an independent check (12 Nov). In `stat.py`, copy-yesterday (naive_yday) is written (R43 part 1, verified in relay leg 6); ETS and ARIMA are specified but not written yet (R66). **New (12 Nov, relay leg 6):** `ml.py`'s 99% versions now take the point forecast from the twin's saved file (R40), and the runner refuses a twin file not recorded as made by the current code commit (R68).
+> **What this file is for:** the single specification of every forecasting model in the study: what each version takes in, how it is built, how it is trained, what it outputs and which of the three options it stands for. Its machine-readable block (end of file) is checked against the code by `project/automation/check_all.py`; the prose is not checked automatically and is kept current by the rule below. **New (12 Nov 2026):** first version, written from `src/models/ml.py`, `src/models/chronos.py`, `src/simulator.py` and decisions D52–D56; the prose was then corrected after an independent check (12 Nov). In `stat.py`, copy-yesterday (naive_yday) is written (R43 part 1, verified in relay leg 6); ETS and ARIMA are specified but not written yet (R66). **New (12 Nov, relay leg 6):** `src/headroom.py` now writes `net_saved_kwh` and protocol §5 applies the winner rule to it (R53); `ml.py`'s 99% versions now take the point forecast from the twin's saved file (R40), and the runner refuses a twin file not recorded as made by the current code commit (R68).
 
 # Model specification
 
@@ -20,9 +20,9 @@ Not yet specified: which quantities are summed for "chat + coding" (spare server
 2. **headroom** = saved ÷ extra, with the break-even point across the capacity grid, kept so that a result in which the bigger forecaster "always wins" is still informative about by how much;
 3. **spare server-hours**, which do not depend on the switch-off assumption.
 
-`net_saved_kwh` and the break-even point are not yet in `src/headroom.py` (R53, open).
+`src/headroom.py` writes `net_saved_kwh` per efficiency scale and energy basis (R53); the break-even point is read from those rows across the capacity grid (where `net_saved_kwh` crosses 0), not computed by the code (interfaces §8).
 
-**Winner rule** (D52, D-M5; protocol §5 rule 3): with both versions inside the reliability band, A beats B if it is better in total over the test days **and** on at least 3 of 4 days (2 of 2 for the pool); otherwise inconclusive. D56 applies this rule to the net saving (higher is better); protocol §5 still words it for spare server-hours until R53 is applied. The same rule applies to headroom > 1.
+**Winner rule** (D52, D-M5; protocol §5 rule 3): with both versions inside the reliability band, A beats B if it is better in total over the test days **and** on at least 3 of 4 days (2 of 2 for the pool); otherwise inconclusive. D56 applies this rule to the net saving (higher is better), as protocol §5 rule 3 now says (R53). The same rule applies to headroom > 1.
 
 ## What every model shares
 

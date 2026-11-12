@@ -1,4 +1,5 @@
 """What this file is for: hand-checkable synthetic checks of David's simulator.
+New (12 Nov, relay leg 6): a weighted manifest built for another w is refused (R69).
 
 No Azure/BurstGPT/ServeGen data or model runs are used by this test module.
 """
@@ -265,6 +266,22 @@ class FileInterfaceTests(unittest.TestCase):
         self.write_params()
         with self.assertRaisesRegex(ValueError, "manifest"):
             sim.tune_margin("chat", 1, "naive_yday", 10, "constant")
+
+    def test_weighted_manifest_w_must_equal_params_w(self):
+        # R69: same demand measure but data built for another w (stale after a sensitivity change) fails.
+        self.params["demand_measure"] = "weighted"
+        self.params["w"] = {"value": 0.47, "status": "placeholder"}
+        self.params["capacity_tps_weighted"] = {"value": 2, "status": "placeholder"}
+        self.write_params()
+        path = self.root / "data/processed/manifest.json"
+        for w, ok in (("0.47", True), ("0.470", True), ("0.5", False), ("0.4700001", False), (None, False)):
+            path.write_text(json.dumps({"demand_measure": "weighted", "w": w, "rounding":
+                                        "half-even per service-minute; sum minutes and services"}), encoding="utf-8")
+            if ok:
+                self.assertEqual(sim._params()["w"], 0.47)
+            else:
+                with self.assertRaisesRegex(ValueError, r"manifest w .* differs from params.yaml w \(0.47\)"):
+                    sim._params()
 
 
 class CleanTreeTests(unittest.TestCase):
