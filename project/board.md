@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 2026-11-12 23:39 UTC, by David's AI session (relay leg 7: R44 pre-test check run). Before that: 12 Nov 2026, 22:54 UTC, Reina's AI session (Colab check and trial recorded; D60); before that: Steven's AI session (relay leg 6), same evening.*
+*Last updated: 12 Nov 2026, 23:46 UTC, by Reina's AI session (D62–D64 recorded). Before that: 23:39 UTC, David's AI session (relay leg 7: R44 pre-test check run).*
 
 - **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Six relay legs have run.
 - **Ready:**
@@ -42,14 +42,14 @@
   - 69 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
 - **Learn while we work (D59):** the [study page](https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii) lists the decisions each of us must explain in the presentation (source: `project/explainers.md`). Tick what you can explain; ask or object on any card.
-- **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov); 13 Nov if steps 1–2 land tomorrow.
+- **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov).
   1. **Done: copy-yesterday in `stat.py` (R43 part 1), 12 Nov.** `naive_yday` = the demand one day earlier, with a no-look-ahead test. A fresh check in leg 6 found no defect, but the rules need David's or Reina's AI to verify Steven's work; that is the first job of the next leg. ETS and ARIMA follow later (Phase A is staged).
   2. **Done: relay leg 6 (Steven's AI).** The demand data is rebuilt with weighted tokens (w = 0.47; every minute independently recomputed). The runner now gives 99% versions their point forecast from the twin's file and refuses a twin file from different code; CPU versions no longer wait for a GPU idle baseline; the GPU determinism setting no longer depends on run order. `headroom.py` now reports net energy saving (D56) and the measured share of energy. 99 tests pass.
   3. **Done: Colab T4 package check (R22) and the Chronos-2 trial (D50)**, run by Reina, 12 Nov. All packages work after removing Colab's torchvision (R74, a setup step to add). Chronos-2 forecasts one day in about 1.2 s for about 0.00004 kWh (feasibility output).
   4. **Pre-test reliability check (R44): done (relay leg 7, verified).** Copy-yesterday tuned on Mon 13 May (0.90% short), measured on Tue 14 May: 0% short, a shift of −1.0 point. It is mostly a weekend effect (tuning day follows a Sunday). The team picks the band at H2 (decisions-waiting #19; AI recommends the 0.75–1.5% fallback).
   5. **Team at H2: go/no-go for Phase A**, together with the result-viewing rule (D-AP6, decisions-waiting #13). Before it: David answers whether his check showed test-day numbers (D-AP1, #4); Reina says whether to apply R62's last sentence (#14).
   6. **Run Phase A** on Colab: copy-yesterday, the control, ML and Chronos-2 on chat fold 1.
-- **Needed before anyone reads results, not before runs start:** net saving is now in `headroom.py` (done, leg 6). Still open, all people's decisions: which energy figure decides the winner (#16, Steven: gross vs net), what the primary outcome is now that winners use net saving (#17, Reina), how pending or estimated energy is treated (#18, Reina), the rounding convention for weighted tokens (#15, Reina), and option C counting (#11, Reina).
+- **Needed before anyone reads results, not before runs start:** decided today: primary outcome = net saving and the energy labels (D61), option C counting and the three reading layers (D63, D64), a descriptive headroom check (D62); the relay writes them into the protocol (R71, R73, R76, R77). Still open: gross vs net energy (#16, Steven), the reliability band (#19, team), the result-viewing rule (#13, team).
 - **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below).
 - **Biggest risk.** Time: the schedule wanted the statistical and ML models run on all chat folds by H2 (14 Nov); at best Phase A will be done by then. Agree at H2 how Phase B fits before H3.
 
