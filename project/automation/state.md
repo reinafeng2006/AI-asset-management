@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-12T19:41:09Z (released after the repo restructure, D57) | `h1-review` |
+| Reina's AI (AGENTS.md trim, docs archive, T12; not a fixing leg) | 2026-11-12T19:48:24Z | 2026-11-12T19:48:24Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
