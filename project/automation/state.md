@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 4) | 2026-11-12T03:06:56Z | 2026-11-12T03:10:11Z | `h1-review` |
+| nobody | — | 2026-11-12T03:10:54Z (leg 4 released; Steven's AI held it from 2026-11-12T03:06:56Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -42,3 +42,8 @@
 1. **Done:** D52 written into interfaces v0.7, protocol v0.3, definitions.md and contract v0.3 (R38, R39, R42). The first verifier reopened all three with 13 corrections, and the fixer applied them. **Not yet re-verified.**
 2. **Half done:** R48 (the citation repair in definitions.md went to the wrong items) and R49 (the signature comment). New code issues for David: R45 (`tune_margin` capacity_scale), R46 (fractional waste column), R47 (stale comment). New people's decision R50 (Alibaba conversion).
 3. **Start the next leg with:** a fresh verifier re-checking R38, R39 and R42 against D52 and the 13 corrections, with R48 and R49 fixed first in the same batch. Then the code batch R37 (rebuild data for weighted tokens), R40 (99% point forecast from the twin's file), R41 (device rule, closes R28), R45–R47. The board page is current (republished by Reina's AI).
+
+**Leg 4 (Steven's AI, ended 2026-11-12T03:10:54Z):** 225,606 sub-agent tokens used (measured) of 400k; coordinator ~30,000 (estimated). Stopped after 1 batch: the ~174k left would not cover a code fixer + verifier pair (~220k+). Note: even a tiny two-line doc fix cost a fresh fixer ~100k, mostly start-up context.
+1. **Done:** R48, R49 fixed and verified; the leg-3 D52 write-up re-checked by a fresh verifier: R38 (interfaces v0.7) and R42 (contract v0.3) verified. R39 (protocol) reopened a second time: protocol.md:104 reads headroom with the median across folds, D52 says total; now a people's decision (decisions-waiting #9). New: R51 (auto, stale "proposed" wording in protocol and contract), R52 (decision, "all 13 minor items" vs 14, linked to R50).
+2. **Half done:** nothing.
+3. **Start the next leg with:** the code batch for `src/simulator.py`: R45 (capacity_scale), R46 (fractional waste column), R47 (stale comment), R31 (skip-worktree); then runner/ml: R40, R41 (closes R28), R33, R34; then R37 (rebuild data, weighted); R16, R17 (headroom.py); R51 (wording, after #9 is decided if it touches protocol:104). LightGBM and torch must be installed in the sandbox.
