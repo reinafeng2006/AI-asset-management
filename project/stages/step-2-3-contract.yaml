@@ -40,7 +40,7 @@ scope_and_exclusions:
 input_artifact_versions:
   - proposal: cloud-forecasting/proposal.md v1.3 (commit b2b48e5)
   - protocol: cloud-forecasting/protocol.md v0.2 (commit hash recorded at freeze)
-  - interfaces: cloud-forecasting/interfaces.md v0.3 (commit hash recorded at freeze)
+  - interfaces: cloud-forecasting/interfaces.md v0.6 draft (commit hash recorded at freeze)
   - data: Azure LLM Inference Trace 2024, sha256 a0cc9b96...3941 (conv), 71de5c55...448f (code)
   - params: cloud-forecasting/params.yaml (Steven; commit hash recorded at freeze)
   - energy_accounting: cloud-forecasting/notes/energy-accounting.md (Steven; commit hash recorded at freeze)

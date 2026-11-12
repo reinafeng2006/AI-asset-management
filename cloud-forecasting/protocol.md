@@ -2,7 +2,7 @@
 
 # Research protocol — cloud forecasting (Step 2)
 
-**Status:** draft, ready for team review (David, Steven) · **Version:** 0.2 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.3 · **Contract:** `project/stages/step-2-3-contract.yaml` v0.2 (draft)
+**Status:** draft, ready for team review (David, Steven) · **Version:** 0.2 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.6 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.2 (draft)
 
 ## Decision summary
 

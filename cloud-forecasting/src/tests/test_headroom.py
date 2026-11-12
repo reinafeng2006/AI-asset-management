@@ -72,6 +72,13 @@ class HeadroomTest(unittest.TestCase):
         floor = 36.0 * 100.0 / 3.6e6   # 36 W for each 100 s GPU row
         self.assertAlmostEqual(gross - net, 2 * floor)  # one train + one forecast GPU row per repeat
 
+    def test_reliability_is_carried_through(self):
+        runs = self.runs.copy()
+        runs["short_minute_pct"] = [0.010, 0.025, 0.009]
+        r = self.row(H.compute(runs, self.energy), "lgbm")
+        self.assertAlmostEqual(r.short_minute_pct, 0.025)
+        self.assertAlmostEqual(r.baseline_short_minute_pct, 0.010)
+
     def test_baseline_must_match_settings(self):
         runs = self.runs.copy()
         runs.loc[runs.version == "lgbm", "capacity_scale"] = 2.0

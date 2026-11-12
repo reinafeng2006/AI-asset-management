@@ -1,6 +1,6 @@
 """What this file is for: headroom = idle electricity a model saves ÷ the extra electricity it uses to forecast,
 both against copy-yesterday on the same test day (interfaces.md §8, notes/energy-accounting.md). Owner: Reina.
-New (10 Nov): first version, written before any result exists and tested on made-up data only. Main figure:
+New (12 Nov): output also carries the version's and copy-yesterday's test-day shortage rates (interfaces v0.6 §8), so the reliability band can be applied when results are read; David added lead-time matching (v0.5). Written before any result exists and tested on made-up data only. Main figure:
 training once per fold + test-day forecasting, gross GPU energy, all components summed; checks: net of the
 GPU idle floor, and forecaster energy divided by 2 and 10 (C3: only the forecaster becomes more efficient).
 
@@ -19,7 +19,8 @@ NO_TRAIN = {"naive_yday", "control_hod", "chronos2", "chronos2_q99"}   # nothing
 MAIN_PHASES = ("train", "forecast")                 # tune-day energy is logged but not in the main figure
 KEYS = ["series", "fold", "lead_min", "capacity_scale", "demand_measure"]
 OUT_COLUMNS = ["series", "version", "fold", "lead_min", "capacity_scale", "demand_measure", "energy_basis",
-               "ai_efficiency_scale", "saved_kwh", "extra_model_kwh", "headroom", "energy_method", "params_status"]
+               "ai_efficiency_scale", "saved_kwh", "extra_model_kwh", "headroom", "energy_method", "params_status",
+               "short_minute_pct", "baseline_short_minute_pct"]
 
 
 def load_energy(folder: str) -> pd.DataFrame:
@@ -110,7 +111,10 @@ def compute(runs: pd.DataFrame, energy: pd.DataFrame, scales=(1, 2, 10), net: bo
             rows.append({**{c: r[c] for c in KEYS}, "version": r["version"],
                          "energy_basis": "net" if net else "gross", "ai_efficiency_scale": k,
                          "saved_kwh": saved, "extra_model_kwh": extra, "headroom": head,
-                         "energy_method": method, "params_status": status})
+                         "energy_method": method, "params_status": status,
+                         # interfaces v0.6 (proposed): carry reliability so the band can be applied when reading
+                         "short_minute_pct": r.get("short_minute_pct"),
+                         "baseline_short_minute_pct": b.get("short_minute_pct")})
     return pd.DataFrame(rows, columns=OUT_COLUMNS)
 
 
