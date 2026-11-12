@@ -151,7 +151,7 @@ What counts and how each component is labelled is set in `notes/energy-accountin
 ## 6. Simulator — owner: David
 
 ```python
-def tune_margin(series, fold, version, lead_min, mode, capacity_scale=1.0) -> Margin:
+def tune_margin(series, fold, version, lead_min, mode, capacity_scale=1.0) -> Margin:  # target signature; capacity_scale NOT YET IMPLEMENTED in src/simulator.py (to be added by R45)
     """mode: 'constant' | 'hour_of_day' | 'q99_correction'.
     Searches one scalar c (tokens per 5-min interval) on the tune day only,
     at the given capacity_scale (decided D52, not yet implemented), as specified in 'Margin search' below. Constant and q99_correction -> float c;

@@ -15,15 +15,15 @@ Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) se
 - [x] **A1 🆕 Which tokens measure demand** (term 1; B3 was chosen earlier and is now reopened). Options: output only, input only, a weighted sum, or keep B3. Reason for reopening: SageServe forecasts *input* tokens per second, which suggests input is the bottleneck for prompt-heavy traffic.
   - **D52 result:** Decided (D52): weighted, 0.47 × input + output; input-only and output-only are checks; `data/processed` is rebuilt before any forecast.
 - [x] **A2 🆕 Lead time and decision interval** (term 3). Options: 5, 10 or 15 min, or one in the main analysis and another as a check. SageServe reports about 10 min to redeploy and re-provisioning about every 15 min. A longer lead time makes forecasting matter more.
-  - **D52 result:** Decided (D52, with the protocol): lead time 10 min in the main analysis; 5 and 15 min are re-forecast variations (protocol §3).
+  - **D52 result:** Decided (D52, with the protocol; D-m1): lead time 10 min in the main analysis; 5 and 15 min are re-forecast variations (protocol §3).
 - [x] **A3 🆕 Baseline** (term 9). Options: "same time last week + fixed margin" only, or also a reactive baseline driven by utilization thresholds, which is the real industry baseline.
-  - **D52 result:** Decided (D52, minor items pass (D-m1)): leave the reactive baseline out; named as a limitation.
+  - **D52 result:** Decided (D52, minor items pass (D-m2)): leave the reactive baseline out; named as a limitation.
 - [x] **A4 🆕 How many no-AI controls** (term 5). Options: the hour-of-day margin only, or also a margin set as a percentage of recent load, as SageServe does.
   - **D52 result:** Decided (D52, minor items pass): leave the second control out unless time allows; `control_hod` is the no-AI control.
 - [x] **A5 Reliability definition and where margins are tuned** (term 6). What counts as "short"? Is the margin tuned on a separate calibration span or on the test data (the latter is leakage)? Steven's point: at 5-min resolution, 1% is only about 3 short intervals a day; options are 1-min intervals or more test days.
   - **D52 result:** Decided (D52, D-M4): short = demand above capacity in a 1-minute check; the margin is tuned on a separate tune day; the reliability band comes from a pre-test check (tune 13 May, measure 14 May, copy-yesterday) before any test-day result is read, fallback 0.75%–1.5%.
 - [x] **A6 Training data.** Options: BurstGPT, or the first Azure days with BurstGPT as a fallback. Steven's point: BurstGPT comes from a different service.
-  - **D52 result:** Decided (D52, D-IN1–D-IN4): David's data and folds are accepted; training uses the Azure trace days only, and BurstGPT is not training data (D29).
+  - **D52 result:** Decided (D52, D-IN1–D-IN4; D-m5): David's data and folds are accepted; training uses the Azure trace days only, and BurstGPT is not training data (D29).
 
 **B. How electricity is counted**
 
@@ -32,7 +32,7 @@ Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) se
 - [x] **B2 Server default boundaries** (term 2): servers that are off use 0 W; switching on or off costs no energy; 1.86 kW was measured on a training node; sharing assumes both services run the same model.
   - **D52 result:** Decided (D52, minor items pass): the defaults stand (off = 0 W; switching costs excluded; 1.86 kW from a training node; same model on both services).
 - [x] **B3 Data-centre overhead (PUE).** Exclude it, or multiply by a PUE factor.
-  - **D52 result:** Decided (D52, minor items pass (D-m5)): exclude PUE and state it.
+  - **D52 result:** Decided (D52, minor items pass (D-m8)): exclude PUE and state it.
 - [x] **B4 What the model's own electricity includes** (term 11). Training and forecasting are included. Are tuning and Chronos pre-training included? Over what period is training energy spread?
   - **D52 result:** Decided (D52, D-IN1–D-IN4): Steven's energy rules in `notes/energy-accounting.md` are accepted. Training and test-day forecasting count; hyperparameter search and Chronos-2 pre-training do not. Training kWh is counted in full against each test day (energy-accounting.md).
 - [x] **B5 Headroom time window** (term 12). Saved and used electricity must cover the same span.

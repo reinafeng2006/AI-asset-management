@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 4) | 2026-11-12T03:06:56Z | 2026-11-12T03:06:56Z | `h1-review` |
+| Steven's AI (leg 4) | 2026-11-12T03:06:56Z | 2026-11-12T03:10:11Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -24,6 +24,7 @@
 | 1 | Reina's AI | 2 | see this commit | — (verification only) | R02, R07, R08; ML parts of R09 and R20; Linux part of R22 | — | — (6 new auto issues R27–R32) | 64 run: 56 pass, 8 skipped here; the verifier installed LightGBM 4.6.0 and torch 2.8.0 CPU outside the repo: 64/64 pass | verifier 130,534 | not measured |
 | 2 | Steven's AI | 1 | see this commit | R26, R27, R29, R30, R32 (runner.py, ml.py, chronos.py; tests) | R26, R27, R29, R30, R32 | — | — (2 new auto issues R33, R34) | 69 run, 69 pass (LightGBM 4.6.0 and torch 2.8.0 installed in this sandbox, nothing skipped) | fixer 130,979 + verifier 113,880 = 244,859 | ~60,000 (estimated) |
 | 3 | Reina's AI | 1 | see this commit | R38, R39, R42 written (interfaces v0.7, protocol v0.3, definitions, contract v0.3); then 13 corrections applied | — | R38, R39, R42 (first verification) | R50 (Alibaba conversion conflict) | all checks pass; 64 run, 55 pass, 9 skipped here | fixer 131,955 + verifier 130,887 + fixer repair 144,863 = 407,705 (over the 400k budget) | not measured |
+| 4 | Steven's AI | 1 | see this commit | R48, R49 (definitions.md, interfaces.md); re-check of R38, R39, R42 | R38, R42, R48, R49 | R39 (second time, so now a people's decision: headroom median vs total) | R39 (decisions-waiting #9), R52 (#10); new auto R51 | all checks pass (unit tests, formats, v0.7 refs, 52 issues) | fixer 99,814 + verifier 125,792 = 225,606 | ~30,000 (estimated) |
 
 ## Hand-off note
 
