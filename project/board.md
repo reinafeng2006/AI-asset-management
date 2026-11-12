@@ -30,36 +30,24 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 12 Nov 2026, by Steven's AI session (relay leg 2). Before that: 12 Nov 2026, by David's AI session (review round 2). Before that: 12 Nov 2026, by Steven's AI session (review round 1). Before that: 11 Nov 2026, by David's AI session (interfaces v0.5 proposal, below). Before that: 10 Nov 2026, by Reina's AI session, after David and Steven pushed their Block 1 work. Later the same day: Reina asked whether to add a life-cycle assessment (LCA); the AI recommends against a full LCA (AI-19, for the team to decide).*
+*Last updated: 12 Nov 2026, 02:13 UTC, by Reina's AI session (after relay leg 2). The history of earlier updates is in the AI-decision list below and in `project/automation/state.md`.*
 
-- **Stage.** The research question is final (proposal v1.3). We are at the end of **Step 2: writing the experiment rulebook**. No experiment has started.
-- **Today's goal (H1).** Freeze the rulebook, the file formats and the contract, then decide whether Block 2 starts tomorrow.
-- **Ready: all Block 1 inputs now exist.**
-  - **David:** demand data, the fold calendar, the simulator and package list. Merged into `main`; his 25 tests pass when re-run.
-  - **Steven:** parameter values with sources (no placeholders left) and the energy-measurement rules, tested on a Colab T4. On branch `block1-steven`, not yet merged.
-  - **Reina:** protocol v0.2, interfaces v0.3, contract v0.2, the Chronos-2 code (CPU-tested), and an independent review with 6 of 8 serious gaps fixed.
-- **New from their work:**
-  1. **The simulated fleet is small.** Chat needs only 4–8 servers, and rounding to whole servers adds about 12%, even for a perfect forecast. That floor is the same for every model, so it makes differences between forecasters noisier rather than hiding them. The fleet size follows from the assumed model (Llama 3.1 70B per 8×H100 node), not from Azure's real fleet. This is new decision D-M10. *(Corrected 11 Nov: the earlier text said rounding "may hide differences", which overstated it.)*
-  2. **Steven proposes weighted tokens** as the demand measure. The AI now recommends this too (AI-16).
-  3. **Steven needs three small changes to the file formats** (D-IN5).
-- **Not ready:**
-  - no copy-yesterday baseline run yet (awaiting approval);
-  - the Chronos-2 Colab trial;
-  - the latency factor source (ML.ENERGY data) has not been opened by a person. Reina checked the other two key sources on 10 Nov: the NVIDIA table reproduces Steven's capacity fit, and the paper's Table 1 shows 1.86 kW idle.
-- **19 Nov check-in (new).** The course wants a 10-minute talk with all three of us on stage: team, idea, plan, status and each person's contribution, then feedback. Results are not required, so the talk no longer waits on Stage 2. Plan: `cloud-forecasting/checkin-2026-11-19.md`; own slides due 16 Nov, rehearsal at the 18 Nov meeting.
-- **Next three steps:**
-  1. H1 meeting: decide 41 items ([checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy)).
-  2. If go: a test batch on chat fold 1 by 12 Nov.
-  3. If it passes: a team decision to run folds 2–4.
-- **New question (10 Nov): life-cycle assessment.** The AI recommends keeping the energy-only boundary and, at most, one "if the fleet shrinks" bound for manufacturing emissions in the Block 3 variations (AI-19). It does not change anything due at H1.
-- **Review round 1 done (12 Nov, Steven's AI).** v0.6 checked: R04, R10, R11 verified; the ETS/ARIMA "update without refitting" claim is confirmed in the statsforecast 2.0.3 source and a run check (R05). 10 new issues (R13–R22). Two block Phase A and are new: **`stat.py`, `ml.py` and the runner do not exist yet** (R20), and **nobody has decided the season length for ETS/ARIMA** (R21, a decision for the people: with only 2 training days a 288-step daily cycle is not learned). Next: David's AI, round 1.
-- **Review round 2 done (12 Nov, David's AI).** Verified Steven's R05, R14 and R15; **reopened R13**: CodeCarbon's CPU estimate is 8 W × (0.1 + 0.9 × load³), so between 0.8 and 8 W, not "8 W × load" (AI-25 corrected). Fixed in David's files: weighted demand now uses the weighted capacity (R02); results are written only from a committed tree (R07); seeds fixed (R08). **`ml.py` (LightGBM, NN) and the runner now exist** (R20, David's part), tested on made-up data only. The pinned packages install on Linux Python 3.13 (R22). **Still blocking Phase A:** `stat.py` (Steven; R09, R20, R25), the Colab T4 package check (a person runs `data/colab_env_check.py`), and the people's decisions R01, R03, R06, R12, R21 and new **R23** (the LightGBM and NN design, AI-26). Next: Reina's AI, round 3.
-- **Relay leg 1 done (12 Nov, Reina's AI):** 4 wording fixes made and verified (R13, R18, R24, R25). David's ML forecasters and runner passed an independent check (no look-ahead, training-only fitting, results only from committed code). 6 new code issues for David's files were logged, one material: R27, where a missing energy tool only triggers a warning. 325k agent tokens used (measured). Next leg starts with R27. People's decisions still waiting: 6, in `project/automation/decisions-waiting.md`.
-- **Relay leg 2 done (12 Nov, Steven's AI):** the material issue R27 is fixed and verified: if an energy-measuring tool is missing, the runner now stops instead of quietly under-counting energy. Four smaller fixes to David's runner and ML code (R26, R29, R30, R32) were also verified by a separate agent; all 69 tests pass. Two small new code issues logged (R33, R34). 245k agent tokens used (measured). Next leg starts with R16 + R17 (`headroom.py`). Still blocking Phase A: `stat.py` (Steven; the copy-yesterday part can be written now), the Colab T4 package check, and the 6 people's decisions in `project/automation/decisions-waiting.md`.
-- **Adopted (12 Nov, H1 meeting): the automated relay** (AI-27, D51, `project/automation/`). From now on the AIs fix and verify consistency issues on their own, one machine at a time, and hand over when a leg's token budget is used. The people read only `project/automation/decisions-waiting.md`. The most urgent item there is Phase A: `ml.py` and the runner now exist (David, round 2), so only `stat.py` (Steven) is missing for an end-to-end test batch.
-- **Meeting format (12 Nov):** the three AIs review in turns, using the rules and issue list in `cloud-forecasting/meetings/pre-block2-review.md` (AI-24). The list is seeded with 12 issues; 4 of them (R01, R03, R06, R12) are decisions for the people.
-- **Interfaces v0.6 (12 Nov, Reina's AI session) is ready for a third check by Steven's AI**, on `block1-reina`. It builds on David's v0.5 and covers the before-Block-2 fixes T32–T38 (AI-23); T35 and T36 still need small code changes by David. - **Interfaces v0.5 (David's AI session, 11 Nov) merged into Reina's branch for review on 12 Nov, not yet agreed by all three.** It makes the margin search always find an answer and starts its grid at 0 (AI-20). It puts the lead time into energy file names and keeps one demand measure per results folder (AI-21). It also clarifies test-day bounds, 0 vs empty, `short_minute_pct` (a fraction), WAPE for 99% versions, net energy and `control_hod` headroom. Reina's AI re-ran the tests (39 of 39 pass) and checked the new margin search on 3,000 random cases with no failure. Remaining fixes before Phase A are T30–T38, the most urgent being to decide the demand measure before any forecast is run (T31). Fixes before Block 3 or H3 are T40–T46. Still open: if weighted tokens are chosen, `simulator.py` must switch to `capacity_tps_weighted` (David).
-- **Biggest risk.** With so few servers, differences between forecasters are noisy, and more comparisons may be inconclusive. The protection is deciding how to count waste (D-M10) before any result is seen, and testing the capacity assumption with the ×½ variation (about 9–15 servers).
+- **Stage.** The research question is final (proposal v1.3). We are at the **end of Step 2, the experiment rulebook**, and have not started Block 2. No experiment has run. The H1 meeting adopted the automated relay (D51); two relay legs have run.
+- **Ready:**
+  - data, fold calendar and simulator (David);
+  - parameters with sources and the energy rules (Steven);
+  - the ML forecasters `ml.py` and the runner (David), independently checked;
+  - the Chronos-2 code (Reina);
+  - interfaces v0.6, protocol v0.2 and contract v0.2, all drafts on `h1-review`.
+  - In the issue list, 18 of 34 issues are verified. 69 tests pass where LightGBM and torch are installed.
+- **Before Block 2 can start** (Phase A: the test batch on chat fold 1):
+  1. **The people's decisions** (`project/automation/decisions-waiting.md`, 6 items): Phase A date, demand measure, ETS/ARIMA season length, David's ML design, Steven's file formats, device per version. Also the remaining checklist items (R12).
+  2. **Code still missing:** `stat.py` (Steven). Copy-yesterday can be written now; ETS/ARIMA wait for the season-length decision.
+  3. **A person on Colab:** the T4 package check (R22). The approved Chronos-2 trial (D50) has not been reported yet.
+  4. **Approvals:** the protocol and interfaces on an exact commit, and the contract for Phase A only. Then `h1-review` is merged into `main`.
+  5. **Small fixes the relay can do alone:** R16, R17 (Reina), R31, R33, R34 (David); R28 after the device decision.
+- **19 Nov check-in.** A 10-minute talk (team, idea, plan, status, contributions). Results are not required. Own slides due 16 Nov (AI-18).
+- **Biggest risk.** Time: Phase A has slipped past 12 Nov, and H2 (14 Nov) needs the statistical and ML models run on all chat folds. The decisions are now the bottleneck, not the code.
 
 ## AI decisions you need to know
 

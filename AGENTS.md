@@ -28,7 +28,7 @@ Each row uses plain language and follows the same format: what was decided, why,
 
 **When something is wrong.** If an AI finds that an earlier row was wrong, it corrects the row and says so in its reply.
 
-**Page view.** After updating `board.md`, an AI session that can publish artifacts republishes the board page at https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH, passing that URL so the link stays the same. A session that cannot publish says that the page is now out of date.
+**Page view.** After updating `board.md`, an AI session that can publish artifacts republishes the board page at https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH, passing that URL so the link stays the same. A session that cannot publish says that the page is now out of date. During the relay, that session writes "board page out of date" as the first line of its hand-off note in `project/automation/state.md`. Reina's AI session republishes the page after each leg and removes the line (12 Nov).
 
 ## Initialize
 

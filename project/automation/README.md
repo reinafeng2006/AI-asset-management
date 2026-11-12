@@ -58,6 +58,7 @@ Most open issues are about internal consistency: code against spec, file formats
    - Update `decisions-waiting.md` and the board's "Where we are" in plain language.
    - Write a three-line hand-off in `state.md` and release the relay.
    - Commit and push.
+   - **Board page.** The board page (https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH) belongs to Reina's account, so only an AI session in her account can republish it. A holder who cannot publish writes **"board page out of date"** as the first line of its hand-off note. At the end of each leg, or at the latest before the next people's decision, Reina's AI session republishes the page from `board.md` and deletes that line (added 12 Nov, after leg 2).
 
 A leg that is cut off (quota ends, laptop closes) loses at most one batch. Every batch is pushed, and a relay held for more than 2 hours without an update may be taken over.
 
