@@ -1,0 +1,38 @@
+{
+  "code_commit": "43f60347440601b8199441c16b0027462f43f68a",
+  "run_timestamp_utc": "2026-11-12T23:37:14Z",
+  "check": "R44 pre-test reliability check (D52, D-M4)",
+  "version": "naive_yday",
+  "series": "chat",
+  "lead_min": 10,
+  "capacity_scale": 1.0,
+  "demand_measure": "weighted",
+  "params_status": "estimate",
+  "capacity_tps": 9000.0,
+  "idle_kw": 1.86,
+  "margin": 9882000.0,
+  "shortage_target": 0.01,
+  "allowed_short_minutes": 14,
+  "units": "fractions of 1440 minutes (0.01 = 1%)",
+  "tune_13may": {
+    "day": "2024-05-13",
+    "short_minutes": 13,
+    "minutes": 1440,
+    "short_minute_pct": 0.009027777777777777,
+    "spare_server_hours": 32.75,
+    "fractional_spare_server_hours": 45.68687256172839,
+    "forecast_wape": 0.4434700145051788
+  },
+  "measure_14may": {
+    "day": "2024-05-14",
+    "short_minutes": 0,
+    "minutes": 1440,
+    "short_minute_pct": 0.0,
+    "spare_server_hours": 80.58333333333333,
+    "fractional_spare_server_hours": 93.41290533950617,
+    "forecast_wape": 0.07521978091960431
+  },
+  "shift_vs_target": -0.01,
+  "shift_vs_tune_day": -0.009027777777777777,
+  "note": "No band is proposed here; the team sets it from this shift (D52, D-M4)."
+}

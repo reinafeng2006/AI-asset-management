@@ -40,6 +40,7 @@
 | D61 | 12 Nov | Primary outcome = net saving; winner rule uses the headroom rule's labels; headroom rule kept; R62 applied |
 | D62 | 12 Nov | Descriptive check: would ranking by headroom change any option-A winner? (not a winner rule) |
 | D63 | 12 Nov | Results read in three layers: single-switch winners, combination table, dials (Block 3 proposal) |
+| D64 | 12 Nov | Option C counting and one calculation for all three options (five rules) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -400,10 +401,21 @@ D62 — 2026-11-12 (recorded 2026-11-12T23:35:02Z). **A descriptive headroom-ran
 - **Not a winner rule:** winners are still decided only by net saving (rule 3; D56, D61). The check is descriptive and never used to pick, drop or relabel a winner.
 - **Why only option A:** for option B (`chronos2_q99` shares one call with its twin) extra energy is about zero, for option C (one forecaster instead of two) it is negative, and for the no-AI control it is zero, so headroom is undefined or misleading there.
 - **Why:** net saving ranks by total energy saved; headroom by efficiency. With forecaster energy about 50,000 times smaller than a spare server-hour (AI-41), the two usually agree; the check shows whether they do, so the presentation can answer "would a different measure change the winner?".
-- **To do (relay, level 1):** write it into protocol §5 (after rule 5) and the step-2-3 check registry; the register ID is assigned when this record is merged into h1-review after relay leg 7.
+- **To do (relay, level 1):** write it into protocol §5 (after rule 5) and the step-2-3 check registry; register R76.
 
 D63 — 2026-11-12 (recorded 2026-11-12T23:40:02Z). **Results are read in three layers** (Reina: "这三层非常合理", these three layers are very reasonable).
 1. **Main result (rules frozen):** each option is one switch, changed alone against the common baseline (copy-yesterday, exact goal, separate fleets); the winner rule (rule 3, net saving) says which single switch saves most. A winner does not mean "use only that option".
 2. **Combination table:** switches turned on together (2×2×2: forecaster × goal × fleet), with the interaction, saving(both) − saving(each alone), to show whether options add up or cut the same waste. Descriptive; part of the option-C structure (#11).
 3. **Dials (Block 3 proposal):** how far to turn each switch, e.g. the quantile level (90%, 95%), the share of capacity pooled, or a blend of forecasters. Each setting is chosen on the tune day, never the test day. A new analysis, so it needs its own recorded approval before it runs.
 - **Still open in #11:** the five calculation rules for option C (common days 15–16 May; coding re-run on the pool's calendar; separate arm = chat + coding summed; two forecasters vs one; separate-arm reliability as total short minutes ÷ total minutes) and the optional time-of-day breakdown.
+
+D64 — 2026-11-12 (recorded 2026-11-12T23:45:33Z). **How option C (sharing) is counted, and how the three options fit one calculation** (Reina, #11, R54: "关于#11 option c的规则可以", the option C rules are fine).
+- **One building block:** every run is a cell (forecaster, goal, fleet). Common baseline: copy-yesterday, exact goal, separate fleets. N(cell) = [I(baseline) − I(cell)] − [E(cell) − E(baseline)], with I = idle kWh and E = forecaster kWh.
+- **Options:** A = N(Chronos-2, exact, separate); B = N(m, 99%, separate) − N(m, exact, separate); C = N(m, exact, pooled) − N(m, exact, separate). Interactions from the 2×2×2 table (D63).
+- **Five rules for option C:**
+  1. options are compared with each other on chat + coding, 15–16 May, the only days with a pooled run;
+  2. coding is re-run for 15–16 May on the pool's calendar (training from 12 May), because its main folds 3–4 train from 10 May;
+  3. separate arm = chat + coding spare server-hours and idle kWh, added day by day;
+  4. the separate arm pays for two forecasters, the pool for one;
+  5. separate-arm reliability = total short minutes ÷ total minutes of both fleets (each fleet's own share also reported).
+- **To do (relay, level 1):** write this into protocol §5 rule 4 and models.md option C; add the coding-on-pool-calendar runs to the run list (R77).

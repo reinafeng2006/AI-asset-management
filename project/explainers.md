@@ -229,12 +229,12 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "What if a model misses the 1% target on the test day?" → Then it is not compared on energy. We only compare versions inside a reliability band that was set before any test day was seen.
 
 ### Option C: sharing servers
-*Status: open (decisions-waiting #11). Source: models.md; decisions-waiting #11.*
+*Status: decided (D64). Source: models.md; decisions-waiting #11.*
 
-- **What we decided:** The same version runs on one shared fleet for chat and coding, compared with two separate fleets. The shared series covers 12 to 16 May, so there are 2 test days.
+- **What we decided:** The same version runs on one shared fleet for chat and coding, compared with two separate fleets, on 15 and 16 May (the only days with both). Separate arm = chat + coding added day by day; it pays for two forecasters, the pool for one; its reliability is total short minutes over total minutes. Coding is re-run for those two days with the pool's training days.
 - **Why:** Peaks of two services rarely coincide, so a shared fleet may need fewer spare servers.
-- **Rejected or limit:** Still to decide: how the two separate fleets are summed and how forecaster energy counts. The recommendation is to charge the separate arm two forecasters and the pool one.
-- **Likely question:** "Is the sharing comparison fair when the pool needs only one forecaster?" → Yes, and we count that: the two separate fleets pay for two forecasters, the pool for one. That difference is part of the real saving.
+- **Rejected or limit:** Only 2 test days, so the consistency rule is 2 of 2. Results describe Azure's two services, not every pair of services.
+- **Likely question:** "Is the sharing comparison fair when the pool needs only one forecaster?" → Yes: both arms see the same days and the same training days, the two separate fleets pay for two forecasters and the pool for one, and both are tuned to the same reliability.
 
 ### Do the options add up?
 *Status: decided (D52, D-M2). Source: D52.*
@@ -267,3 +267,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** AI speeds up the work; independent checking and human decisions keep it correct and accountable.
 - **Rejected or limit:** The checks are by AI agents; people approve decisions, not every line.
 - **Likely question:** "How did you use AI, and how do you know its work is right?" → AI wrote and checked code under rules: no AI verifies its own fix, every method decision was made by the team and logged, and every fix was checked by a separate agent.
+
+### Three layers: winners, combinations, dials
+*Status: decided (D62, D63, D64). Source: D62; D63; D64; protocol §5.*
+
+- **What we decided:** 1. Each option is one switch changed alone against copy-yesterday on separate fleets; the winner rule (net saving) says which single switch saves most. 2. A 2×2×2 table turns switches on together and shows whether savings add up. 3. How far to turn each switch (for example 95% instead of 99%, or pooling half the capacity) is a Block 3 proposal, chosen on the tune day. A descriptive check also reports whether ranking by headroom would change any option-A winner.
+- **Why:** The three options are different switches, not rivals: knowing which matters most and whether they combine are separate questions.
+- **Rejected or limit:** Layers 2 and 3 are descriptive or proposed; only layer 1 makes winner claims.
+- **Likely question:** "If one option wins, why not use only that one?" → The options are separate switches that can be combined. The winner shows which single switch matters most; the combination table shows whether they add up.

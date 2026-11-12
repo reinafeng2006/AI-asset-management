@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| David's AI (leg 7, scope: R44 pre-test reliability check only) | 2026-11-12T23:28:00Z | 2026-11-12T23:28:00Z | `h1-review` |
+| nobody | — | 2026-11-12T23:39:07Z (David's AI released after leg 7) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -38,10 +38,17 @@
 | 6 | Steven's AI | 1 | see this commit | R40, R41 (closes R28), R33, R34 (ml.py, runner.py, tests; models.md); fixer model: opus | R40, R41, R28, R33, R34 (R43 part 1 checked, but see batch 2: owner rule) | — | — (new level 1: R66, R67, R68) | 86 run, 86 pass (LightGBM and torch installed); all checks pass | fixer 77,710 + verifier 47,349 = 125,059 | ~25,000 (estimated) |
 | 6 | Steven's AI | 2 | see this commit | R37 (weighted data rebuilt), R66, R67, R68 (params.yaml, data/processed, data/README.md, models.md, stat.py, runner.py, ml.py, tests); fixer model: opus | R37, R68 (R66, R67 and R43 part 1 checked but not countable: Steven owns them, so another person's AI must verify) | — | R70 (level 3, Reina; digest #15); new level 1: R69 | 93 run, 93 pass; all checks pass | fixer 81,815 + verifier 42,248 = 124,063 | ~15,000 (estimated) |
 | 6 | Steven's AI | 3 | see this commit | R53 (net saving, D56), R16, R17, R69 (headroom.py, simulator.py, protocol §5, interfaces §8, models.md, tests); fixer model: opus | R53, R16, R17, R69 | — | R71, R73 (Reina), R72 (Steven); digest #16–#18 | 99 run, 99 pass; all checks pass | fixer 64,365 + verifier 35,871 = 100,236 | ~15,000 (estimated) |
+| 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
+| 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
 
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+**Leg 7 (David's AI, ended 2026-11-12T23:39:07Z; scope R44 only):** board page out of date. 198,488 sub-agent tokens used (measured) of 400k; coordinator ~90,000 (estimated).
+1. **Done:** R44 pre-test check written, verified, run at `43f6034` and its output independently recomputed: shift −1.0 point (13 May 0.90% → 14 May 0%), driven by tuning on a Sunday→Monday step. Band → team (#19). New R75 (minor test gap, David).
+2. **Half done:** nothing. Not recorded here, by David's request: a read-only verifier check of R43 part 1 (David's AI, outside the leg) that he will pass to Steven and Reina.
+3. **Start the next leg with:** R75; R56, R57, R74 (David's files); R62/R65 wording; then Phase A once #2 (go/no-go), #13 (D-AP6) and #19 (band) are decided at H2.
 
 **Leg 5 (Reina's AI, ended 2026-11-12T20:07:53Z):** 324,391 sub-agent tokens used (measured) of 400k; coordinator not measured. Stopped: the ~75k left would not cover a code fixer + verifier pair.
 1. **Done:** R39, R51, R58 (protocol: headroom > 1 by the total rule, ratio of totals, in band), R45, R46, R47, R31 (simulator: margins tuned per capacity scale, new `fractional_spare_server_hours` column, skip-worktree check), R60, R61, R63, R64 verified. R62 reopened twice → Reina (#14). New team decision #13 (D-AP6, result-viewing rule). New level-1: R65.

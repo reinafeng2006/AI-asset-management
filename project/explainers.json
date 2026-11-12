@@ -335,12 +335,12 @@
    "id": "r-sharing",
    "owner": "Reina",
    "title": "Option C: sharing servers",
-   "status": "open (decisions-waiting #11)",
-   "what": "The same version runs on one shared fleet for chat and coding, compared with two separate fleets. The shared series covers 12 to 16 May, so there are 2 test days.",
+   "status": "decided (D64)",
+   "what": "The same version runs on one shared fleet for chat and coding, compared with two separate fleets, on 15 and 16 May (the only days with both). Separate arm = chat + coding added day by day; it pays for two forecasters, the pool for one; its reliability is total short minutes over total minutes. Coding is re-run for those two days with the pool's training days.",
    "why": "Peaks of two services rarely coincide, so a shared fleet may need fewer spare servers.",
-   "limits": "Still to decide: how the two separate fleets are summed and how forecaster energy counts. The recommendation is to charge the separate arm two forecasters and the pool one.",
+   "limits": "Only 2 test days, so the consistency rule is 2 of 2. Results describe Azure's two services, not every pair of services.",
    "q": "Is the sharing comparison fair when the pool needs only one forecaster?",
-   "a": "Yes, and we count that: the two separate fleets pay for two forecasters, the pool for one. That difference is part of the real saving.",
+   "a": "Yes: both arms see the same days and the same training days, the two separate fleets pay for two forecasters and the pool for one, and both are tuned to the same reliability.",
    "src": "models.md; decisions-waiting #11"
   },
   {
@@ -390,6 +390,18 @@
    "q": "How did you use AI, and how do you know its work is right?",
    "a": "AI wrote and checked code under rules: no AI verifies its own fix, every method decision was made by the team and logged, and every fix was checked by a separate agent.",
    "src": "D51; D53; D55; board AI-13, AI-27, AI-32"
+  },
+  {
+   "id": "r-layers",
+   "owner": "Reina",
+   "title": "Three layers: winners, combinations, dials",
+   "status": "decided (D62, D63, D64)",
+   "what": "1. Each option is one switch changed alone against copy-yesterday on separate fleets; the winner rule (net saving) says which single switch saves most. 2. A 2×2×2 table turns switches on together and shows whether savings add up. 3. How far to turn each switch (for example 95% instead of 99%, or pooling half the capacity) is a Block 3 proposal, chosen on the tune day. A descriptive check also reports whether ranking by headroom would change any option-A winner.",
+   "why": "The three options are different switches, not rivals: knowing which matters most and whether they combine are separate questions.",
+   "limits": "Layers 2 and 3 are descriptive or proposed; only layer 1 makes winner claims.",
+   "q": "If one option wins, why not use only that one?",
+   "a": "The options are separate switches that can be combined. The winner shows which single switch matters most; the combination table shows whether they add up.",
+   "src": "D62; D63; D64; protocol §5"
   }
  ]
 }
