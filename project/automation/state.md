@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (leg 5) | 2026-11-12T19:54:53Z | 2026-11-12T19:54:53Z | `h1-review` |
+| nobody | — | 2026-11-12T20:07:53Z (released after leg 5) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -33,10 +33,17 @@
 | — | Reina's AI (D58, not a leg) | consultation | see this commit | AGENTS.md trimmed; 3 files archived; T12 closed | AGENTS.md trim checked rule by rule (verifier: nothing lost, 4 phrasings restored) | — | — | all checks pass | verifier 38,032 + analyst 13,361 + fixer 22,694 = 74,087 | not measured |
 | 5 | Reina's AI | 1 | see this commit | R39, R51, R58 (protocol.md, contract; fixer: opus) | R39, R51, R58 | — | — (3 new level-1 issues R60–R62) | all checks pass; 69 run, OK (9 skipped here) | fixer 33,600 + verifier 41,306 = 74,906 | not measured |
 | 5 | Reina's AI | 2 | see this commit | R45, R46, R47, R31 (simulator.py, runner.py, tests, interfaces §6–§7, models.md; fixer: opus) | R45, R46, R47, R31 | — | — (1 new level-1 issue R63) | all checks pass; 74 run, OK (9 skipped here) | fixer 70,339 + verifier 46,652 = 116,991 | not measured |
+| 5 | Reina's AI | 3 | see this commit | R60, R61, R62, R63 (protocol, contract, simulator docstring; fixer: sonnet) | R60, R61 | R62 (D-AP6 and D-AP1 shown as settled) | — (new R64) | all checks pass | fixer 38,227 + verifier 36,598 = 74,825 | not measured |
+| 5 | Reina's AI | 3 repair | see this commit | R62 repair, R64, R63 wording (fixer: opus, fresh) | R63, R64 | R62 (second time: contract :8-9; the #13 row was missing, since added) → decisions-waiting #14 | #13 (D-AP6, team), #14 (R62, Reina) | all checks pass | fixer 22,121 + verifier 35,548 = 57,669 | not measured |
 
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+**Leg 5 (Reina's AI, ended 2026-11-12T20:07:53Z):** 324,391 sub-agent tokens used (measured) of 400k; coordinator not measured. Stopped: the ~75k left would not cover a code fixer + verifier pair.
+1. **Done:** R39, R51, R58 (protocol: headroom > 1 by the total rule, ratio of totals, in band), R45, R46, R47, R31 (simulator: margins tuned per capacity scale, new `fractional_spare_server_hours` column, skip-worktree check), R60, R61, R63, R64 verified. R62 reopened twice → Reina (#14). New team decision #13 (D-AP6, result-viewing rule). New level-1: R65.
+2. **Half done:** R62: one sentence in contract.yaml:8-9, waiting for Reina's 'apply' (#14).
+3. **Start the next leg with:** runner/ml code: R40, R41, R33, R34 (install LightGBM and torch first; fixer: opus); then R37 (rebuild data, weighted); R16, R17, R53 (headroom.py, net saving); R65 and, if Reina says apply, R62's sentence. R59 is for the workflow analyst at H2. R50 after the veto window (2026-11-14T08:09Z).
 
 **D58 follow-up (Reina's AI, ended 2026-11-12T19:52:18Z):** 74,087 sub-agent tokens (measured). AGENTS.md shortened (no rule lost, verified); `docs/calibration-decisions.md`, `docs/control-walkthrough.md` and `notes/multi-agent-workflow.md` archived; T12 closed. The board page was republished. The next leg starts as in the note below.
 

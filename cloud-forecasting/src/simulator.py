@@ -332,7 +332,8 @@ def code_commit(root=None) -> str:
     model file would change results), ignored files (raw data, caches) do not. So the
     hash describes the code, data/processed and params.yaml that produced a row.
     Files flagged assume-unchanged (lowercase tag in git ls-files -v) or skip-worktree
-    (S) are refused too, since git status does not show their edits (review R31)."""
+    (S) are refused too, since git status does not show their edits (review R31).
+    A sparse checkout that leaves out checked files (outside results/) is also refused, because those files are flagged skip-worktree."""
     root = Path(root or ROOT)
     spec = ["--", "."] + [f":(exclude){p}" for p in CLEAN_TREE_EXCLUDE]
     try:

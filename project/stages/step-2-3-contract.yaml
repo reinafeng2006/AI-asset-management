@@ -1,11 +1,12 @@
 # What this file is for: the Step 2-3 contract for the cloud study -- what the team is authorised to run from
 # H1 (10 Nov) through Block 2, with budgets, acceptance checks and stop conditions. Draft v0.3 by Reina (M3),
 # 12 Nov 2026. New in v0.3: D52 written in (staged Phase A start; the pre-test reliability check runs before any
-# test-day result is read); relay leg 5 (12 Nov): Phase A scope and demand_measure worded as in D52 (R51). v0.2 (10 Nov 2026) added (fixes B6/B7 of notes/h1-protocol-walkthrough.md): the work is split into a Step 3
+# test-day result is read); relay leg 5 (12 Nov): Phase A scope and demand_measure worded as in D52 (R51); relay leg 5, batch 3: approval wording follows D53, Phase A deliverable wording (R60, R62). v0.2 (10 Nov 2026) added (fixes B6/B7 of notes/h1-protocol-walkthrough.md): the work is split into a Step 3
 # validation batch (chat fold 1) and a formal-execution phase that needs its own recorded team decision;
 # acceptance checks are numeric, follow the cut order, and are listed in step-2-3-checks.yaml; per-person
-# budgets, checkpoints, retry and recovery rules are added. Binding only when the team approves it at H1 and
-# the freeze_record / human_authorization fields are filled.
+# budgets, checkpoints, retry and recovery rules are added. The decisions in it were approved in D52; the document
+# passes on a fresh verifier plus check_all (D53); the people's remaining steps are the go/no-go for Phase A and the
+# Phase B decision. Binding once the freeze_record / human_authorization fields are filled.
 status: draft
 id: STEP-2-3-CLOUD
 version: 0.3
@@ -13,11 +14,11 @@ version_note: D52 written in
 supersedes: 0.2 (10 Nov 2026, kept in Git history)
 objective: >
   Freeze the protocol (cloud-forecasting/protocol.md v0.3) and, in two phases, run the core experiments on the
-  Azure chat series (Stages 1-2). Phase A (Step 3 validation, authorised by H1 approval): chat fold 1, with a staged start (D52):
+  Azure chat series (Stages 1-2). Phase A (Step 3 validation, starts only on the people's go decision): chat fold 1, with a staged start (D52):
   copy-yesterday, lgbm, nn, chronos2 first (the _q99 versions in the first batch: interpretation of D52, proposed); ets and arima once written in stat.py; control_hod together with copy-yesterday because it needs only naive_yday forecasts (interpretation of D52, proposed) --
   forecast, margin, simulator, runs.csv row, energy log (1 repeat) and headroom. The pre-test reliability check (D-M4)
   runs before any test-day result is read.
-  Phase B (formal execution, NOT authorised by H1 approval): chat folds 2-4 plus 3 energy repeats for all folds,
+  Phase B (formal execution, NOT covered by the Phase A go decision): chat folds 2-4 plus 3 energy repeats for all folds,
   started only after the team records a formal-execution decision on the Phase A results. Block 3 (full grid,
   variations, extensions) needs a separate approval at H3/H4.
 entry_route: C   # Step 1 entry type C = candidate research questions (docs/step-1.md, templates/project-brief.md); Step 1 is complete (question fixed in proposal v1.3, D41-D42)
@@ -59,7 +60,7 @@ upstream_dependencies:
   - Block 1 deliverables of David (data, folds, simulator, requirements), Steven (params.yaml, energy-accounting rules) and Reina (interfaces, protocol, Chronos-2 trial).
   - Phase B depends on the recorded Phase A decision.
 deliverables:
-  - "Phase A: runs.csv rows for 10 versions on chat fold 1; forecasts and energy files; Phase A report"
+  - "Phase A: runs.csv rows for each version run in Phase A (staged start, D52) on chat fold 1; forecasts and energy files; Phase A report"
   - "Phase B: runs.csv rows for the remaining folds; results/forecasts/ and results/energy/ per interfaces.md; results/headroom.csv; results/stage2-summary.md"
   - check-in slides (19 Nov)
 acceptance_criteria_and_check_methods:
@@ -238,7 +239,7 @@ usage_record:
   unavailable_telemetry: [AI-assistant tokens of each person]
 human_authorization:
   decision_record: null
-  approved_scope: []          # H1 approval can cover Phase A only; Phase B needs its own entry
+  approved_scope: []          # the Phase A go decision covers Phase A only; Phase B needs its own entry
   approved_budget: null
   expected_outcomes: []
   next_stage_explicitly_included: false
