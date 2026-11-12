@@ -1,0 +1,144 @@
+"""What this file is for: synthetic checks of David's ML forecasters (src/models/ml.py): output schema,
+no look-ahead (CHK-02 poison-future test), fit once on training days only, fixed seeds and the q99 goal.
+New (review round 2, 12 Nov). Uses a made-up demand series on the chat fold calendar; no Azure data,
+no model run on real data. Skipped where LightGBM or torch is not installed."""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.models import ml  # noqa: E402
+
+HAS_LGBM = importlib.util.find_spec("lightgbm") is not None
+HAS_TORCH = importlib.util.find_spec("torch") is not None
+
+
+def synthetic():
+    """12-19 May, 5-minute steps: daily cycle + slow trend + fixed-seed noise (tokens)."""
+    idx = pd.date_range("2024-05-12", "2024-05-19", freq="5min", tz="UTC", inclusive="left")
+    minute = (idx.hour * 60 + idx.minute).to_numpy()
+    rng = np.random.default_rng(1)
+    y = 1e6 + 4e5 * np.sin(2 * np.pi * minute / 1440) + 2e3 * np.arange(len(idx)) / 288 + rng.normal(0, 2e4, len(idx))
+    return pd.Series(y, index=idx, name="demand_tokens")
+
+
+class FeatureTests(unittest.TestCase):
+    def test_inputs_use_only_data_before_decision_time(self):
+        # CHK-02 at the input level: poison every value at or after each target's decision time.
+        y = synthetic()
+        targets = pd.date_range("2024-05-15", periods=288, freq="5min", tz="UTC")
+        clean, last = ml.features(y, targets, 10)
+        for poison in (np.nan, 1e12):
+            for i in range(0, 288, 37):
+                decision = targets[i] - pd.Timedelta(minutes=10)
+                bad = y.copy()
+                bad[bad.index >= decision] = poison
+                X, l = ml.features(bad, targets[i:i + 1], 10)
+                np.testing.assert_array_equal(X[0], clean[i])
+                self.assertEqual(l[0], last[i])
+
+    def test_last_input_is_the_interval_before_the_decision(self):
+        y = synthetic()
+        target = pd.DatetimeIndex([pd.Timestamp("2024-05-15T12:00:00Z")])
+        _, last = ml.features(y, target, 10)
+        self.assertEqual(last[0], y[pd.Timestamp("2024-05-15T11:45:00Z")])   # [t-5, t) with t = 11:50
+
+    def test_training_rows_ignore_everything_after_training_days(self):
+        y = synthetic()
+        X, t = ml.training_rows("chat", 1, 10, y)
+        bad = y.copy()
+        bad[bad.index >= pd.Timestamp("2024-05-14", tz="UTC")] = 1e12
+        X2, t2 = ml.training_rows("chat", 1, 10, bad)
+        np.testing.assert_array_equal(X, X2)
+        np.testing.assert_array_equal(t, t2)
+        self.assertEqual(len(t), 288)          # fold 1: only the second training day has a day-earlier value
+
+
+@unittest.skipUnless(HAS_LGBM, "lightgbm not installed")
+class LightGBMTests(unittest.TestCase):
+    def setUp(self):
+        ml.clear()
+
+    def test_schema_horizon_and_days(self):
+        out = ml.forecast("chat", 1, 10, "exact", model="lgbm", y=synthetic())
+        self.assertEqual(list(out.columns), ["decision_time_utc", "target_start_utc", "horizon_steps",
+                                             "point_tokens", "q99_tokens"])
+        self.assertEqual(len(out), 576)
+        self.assertEqual(out["target_start_utc"].iloc[0], "2024-05-14T00:00:00Z")
+        self.assertEqual(out["decision_time_utc"].iloc[0], "2024-05-13T23:50:00Z")
+        self.assertTrue((out["horizon_steps"] == 3).all())
+        self.assertTrue(out["q99_tokens"].isna().all())
+        self.assertTrue(np.isfinite(out["point_tokens"]).all())
+
+    def test_forecast_unchanged_when_future_is_poisoned(self):
+        # CHK-02 end to end for one target per poison value: identical forecast.
+        y = synthetic()
+        clean = ml.forecast("chat", 1, 10, "exact", days=("test",), model="lgbm", y=y)
+        for poison in (np.nan, 1e12):
+            i = 150
+            decision = pd.Timestamp(clean["decision_time_utc"].iloc[i])
+            bad = y.copy()
+            bad[bad.index >= decision] = poison
+            ml.clear()
+            fitted = ml.fit("chat", 1, 10, "exact", "lgbm", y=bad)[0]
+            X, last = ml.features(bad, pd.DatetimeIndex([pd.Timestamp(clean["target_start_utc"].iloc[i])]), 10)
+            got = fitted.predict(X)[0] + last[0]
+            self.assertEqual(got, clean["point_tokens"].iloc[i])
+
+    def test_fit_once_tune_then_test_equals_both(self):
+        y = synthetic()
+        both = ml.forecast("chat", 1, 10, "exact", model="lgbm", y=y)
+        ml.clear()
+        tune = ml.forecast("chat", 1, 10, "exact", days=("tune",), model="lgbm", y=y)
+        n = len(ml._FITTED)
+        test = ml.forecast("chat", 1, 10, "exact", days=("test",), model="lgbm", y=y)
+        self.assertEqual(len(ml._FITTED), n)          # the second pass did not fit again
+        pd.testing.assert_frame_equal(both, pd.concat([tune, test], ignore_index=True))
+
+    def test_seeded_refit_is_identical(self):
+        y = synthetic()
+        a = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y)
+        ml.clear()
+        b = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y)
+        pd.testing.assert_frame_equal(a, b)
+
+    def test_q99_fills_point_and_sits_above_it(self):
+        out = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=synthetic())
+        self.assertTrue(np.isfinite(out["point_tokens"]).all() and np.isfinite(out["q99_tokens"]).all())
+        self.assertGreater((out["q99_tokens"] > out["point_tokens"]).mean(), 0.9)
+
+    def test_versions_registry(self):
+        self.assertEqual(set(ml.VERSIONS), {"lgbm", "lgbm_q99", "nn", "nn_q99"})
+        out = ml.VERSIONS["lgbm_q99"]("chat", 1, 10, days=("tune",), y=synthetic())
+        self.assertEqual(len(out), 288)
+
+
+@unittest.skipUnless(HAS_TORCH, "torch not installed")
+class NNTests(unittest.TestCase):
+    def setUp(self):
+        ml.clear()
+
+    def test_seeded_cpu_refit_is_identical_and_q99_above_point(self):
+        y = synthetic()
+        a = ml.forecast("chat", 1, 10, "q99", days=("tune",), model="nn", device="cpu", y=y)
+        ml.clear()
+        b = ml.forecast("chat", 1, 10, "q99", days=("tune",), model="nn", device="cpu", y=y)
+        pd.testing.assert_frame_equal(a, b)
+        self.assertTrue(np.isfinite(a[["point_tokens", "q99_tokens"]].to_numpy()).all())
+        self.assertGreater((a["q99_tokens"] > a["point_tokens"]).mean(), 0.9)
+
+    def test_scaling_constants_come_from_training_rows(self):
+        y = synthetic()
+        ml.fit("chat", 1, 10, "exact", "nn", device="cpu", y=y)
+        net = ml._FITTED[("nn", "exact", "chat", 1, 10)]
+        X, t = ml.training_rows("chat", 1, 10, y)
+        np.testing.assert_allclose(net.mu, X.mean(axis=0))
+        self.assertAlmostEqual(net.t_sd, float(t.std()))
+
+
+if __name__ == "__main__":
+    unittest.main()

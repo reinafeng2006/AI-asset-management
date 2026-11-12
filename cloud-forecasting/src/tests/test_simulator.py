@@ -4,6 +4,7 @@ No Azure/BurstGPT/ServeGen data or model runs are used by this test module.
 """
 import csv
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -94,7 +95,7 @@ class FileInterfaceTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.root_patch = patch.object(sim, "ROOT", self.root)
         self.root_patch.start()
-        self.commit_patch = patch.object(sim.subprocess, "check_output", return_value="a"*40 + "\n")
+        self.commit_patch = patch.object(sim, "code_commit", return_value="a"*40)
         self.commit_patch.start()
         (self.root / "data/processed").mkdir(parents=True)
         (self.root / "results/forecasts").mkdir(parents=True)
@@ -192,6 +193,7 @@ class FileInterfaceTests(unittest.TestCase):
         # Pool demand must remain 0, not round(0.5*(1+1))=1.
         self.params["demand_measure"] = "weighted"
         self.params["w"] = {"value": 0.5, "status": "placeholder"}
+        self.params["capacity_tps_weighted"] = {"value": 2, "status": "placeholder"}
         self.write_params()
         manifest = {"demand_measure": "weighted", "w": "0.5",
                     "rounding": "half-even per service-minute; sum minutes and services"}
@@ -205,12 +207,77 @@ class FileInterfaceTests(unittest.TestCase):
         result = sim._demand("pool", 1, index[0], index[0]+pd.Timedelta(minutes=5), sim._params())
         self.assertEqual(result["demand_tokens"].sum(), 0)
 
+    def test_weighted_reads_weighted_capacity(self):
+        # Review R02: weighted demand is output-equivalent, so the simulator must use
+        # capacity_tps_weighted (here 2 tokens/s = 600 per interval), never the input capacity (1).
+        self.params["demand_measure"] = "weighted"
+        self.params["w"] = {"value": 0.5, "status": "placeholder"}
+        self.params["capacity_tps_weighted"] = {"value": 2, "status": "placeholder"}
+        self.write_params()
+        manifest = {"demand_measure": "weighted", "w": "0.5",
+                    "rounding": "half-even per service-minute; sum minutes and services"}
+        (self.root / "data/processed/manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertEqual(sim._params()["capacity"], 2)
+        del self.params["capacity_tps_weighted"]
+        self.write_params()
+        with self.assertRaisesRegex(ValueError, "capacity_tps_weighted"):
+            sim._params()
+
     def test_weighted_manifest_mismatch_fails(self):
         self.params["demand_measure"] = "weighted"
         self.params["w"] = {"value": 0.5, "status": "placeholder"}
+        self.params["capacity_tps_weighted"] = {"value": 2, "status": "placeholder"}
         self.write_params()
         with self.assertRaisesRegex(ValueError, "manifest"):
             sim.tune_margin("chat", 1, "naive_yday", 10, "constant")
+
+
+class CleanTreeTests(unittest.TestCase):
+    """Review R07: rows only from a committed tree; results/ itself may change."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        self.git = lambda *a: subprocess.run([*git, *a], cwd=self.root, check=True, capture_output=True, text=True)
+        self.git("init", "-q")
+        (self.root / "src").mkdir()
+        (self.root / "src/model.py").write_text("x = 1\n", encoding="utf-8")
+        (self.root / "results").mkdir()
+        (self.root / "results/runs.csv").write_text("a\n", encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "init")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_clean_tree_returns_head(self):
+        head = self.git("rev-parse", "HEAD").stdout.strip()
+        self.assertEqual(sim.code_commit(self.root), head)
+
+    def test_changes_under_results_are_allowed(self):
+        (self.root / "results/runs.csv").write_text("a\nb\n", encoding="utf-8")
+        (self.root / "results/forecasts").mkdir()
+        (self.root / "results/forecasts/new.csv").write_text("x\n", encoding="utf-8")
+        self.assertEqual(len(sim.code_commit(self.root)), 40)
+
+    def test_modified_untracked_or_staged_code_is_refused(self):
+        (self.root / "src/model.py").write_text("x = 2\n", encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Uncommitted"):
+            sim.code_commit(self.root)
+        self.git("checkout", "--", "src/model.py")
+        (self.root / "src/new_model.py").write_text("y = 1\n", encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Uncommitted"):
+            sim.code_commit(self.root)
+        self.git("add", "src/new_model.py")
+        with self.assertRaisesRegex(RuntimeError, "Uncommitted"):
+            sim.code_commit(self.root)
+
+    def test_simulate_refuses_before_reading_inputs(self):
+        (self.root / "src/model.py").write_text("x = 3\n", encoding="utf-8")
+        with patch.object(sim, "ROOT", self.root), self.assertRaisesRegex(RuntimeError, "Uncommitted"):
+            sim.simulate("chat", 1, "naive_yday", 10, 0)
+        self.assertEqual((self.root / "results/runs.csv").read_text(encoding="utf-8"), "a\n")
 
 
 if __name__ == "__main__":

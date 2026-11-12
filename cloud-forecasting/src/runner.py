@@ -1,0 +1,311 @@
+"""What this file is for: the runner (David, schedule.md) that takes versions x series x fold x lead time end to
+end: fit, tune-day and test-day forecasts, energy logs, margin tuning and one runs.csv row per version
+(interfaces.md sections 4-7; notes/energy-accounting.md). New (review round 2, 12 Nov): first version, written
+so Phase A (chat fold 1, lead 10, capacity x1) can run end to end (review R20). Tested on made-up models and
+data only; it has not been run on Azure data.
+
+It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
+refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
+forecast or energy file (append-only results, interfaces section 7). Phase A, from cloud-forecasting/ on the
+Colab T4 runtime:
+
+    python -m src.runner --series chat --fold 1 --lead 10 --repeats 1 --approval D51
+
+Energy, per notes/energy-accounting.md (Steven's rules; round-1 version):
+- one row per component: GPU measured with NVML (only for versions on the GPU), CPU and RAM estimated with
+  CodeCarbon; CPU model and thread count in `note` (R14);
+- phases `train` (only for modules that expose a separate fit), `tune` and `forecast` (test day), each timed
+  separately after one fit (interfaces v0.5/v0.6 section 4);
+- before every repeat, an `idle_baseline`: wait until the GPU draws < 15 W for 10 s in a row (checked once a
+  second, give up after 180 s), then measure 60 s; the wait and whether 15 W was reached go in `note` (R15).
+Versions computed by one call (`chronos2` with `chronos2_q99`) are run once and get identical rows (section 5).
+Which device each version uses follows interfaces v0.6 section 5, which is still a team decision (review R06).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib
+import os
+import platform
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import simulator
+
+ROOT = Path(__file__).resolve().parents[1]
+ALL_VERSIONS = ["naive_yday", "ets", "arima", "lgbm", "nn", "chronos2",
+                "lgbm_q99", "nn_q99", "chronos2_q99", "control_hod"]
+MODULE_OF = {"naive_yday": "stat", "ets": "stat", "arima": "stat", "lgbm": "ml", "lgbm_q99": "ml",
+             "nn": "ml", "nn_q99": "ml", "chronos2": "chronos", "chronos2_q99": "chronos"}
+# interfaces v0.6 section 5 (proposed; team decision R06 / board T34): device per version.
+GPU_VERSIONS = {"nn", "nn_q99", "chronos2", "chronos2_q99"}
+# Versions produced by the same call: the key is computed by running the value, then its q99 column is blanked.
+SAME_CALL = {"chronos2": "chronos2_q99"}
+ENERGY_COLUMNS = ["version", "series", "fold", "lead_min", "phase", "repeat", "seconds", "kwh", "method", "tool",
+                  "hardware", "component", "timestamp_utc", "note"]
+FORECAST_COLUMNS = ["decision_time_utc", "target_start_utc", "horizon_steps", "point_tokens", "q99_tokens"]
+COOL_W, COOL_HOLD_S, COOL_MAX_S, IDLE_S = 15.0, 10, 180, 60      # notes/energy-accounting.md section 3 (R15)
+
+
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def margin_mode(version: str) -> str:
+    """interfaces section 6: which margin mode each version uses."""
+    if version == "control_hod":
+        return "hour_of_day"
+    return "q99_correction" if version.endswith("_q99") else "constant"
+
+
+# ------------------------------------------------------------------ energy measurement (Colab)
+
+class Meter:
+    """Measures one phase: wall time, GPU kWh (NVML, measured) if `gpu`, CPU and RAM kWh (CodeCarbon, estimated).
+
+    Missing tools give no row for that component and a warning in the note, never a made-up number."""
+
+    def __init__(self, gpu: bool):
+        self.gpu, self.result = gpu, {}
+
+    def __enter__(self):
+        self.nv = self.cc = None
+        if self.gpu:
+            from .trials.chronos2_trial import NvmlPower         # Reina's NVML sampler (>= 1 Hz, trapezoid)
+            self.nv = NvmlPower().__enter__()
+        try:
+            import codecarbon
+            from codecarbon import OfflineEmissionsTracker
+            self.cc_version = codecarbon.__version__
+            self.cc = OfflineEmissionsTracker(country_iso_code="USA", log_level="error", save_to_file=False)
+            self.cc.start()
+        except Exception as exc:                                   # noqa: BLE001 - reported, not hidden
+            self.cc, self.cc_error = None, f"CodeCarbon unavailable: {exc}"
+        self.t0 = time.time()
+        return self
+
+    def __exit__(self, *exc):
+        seconds = time.time() - self.t0
+        r = {"seconds": seconds}
+        if self.nv is not None:
+            self.nv.__exit__(None, None, None)
+            r.update(gpu_kwh=self.nv.kwh, gpu_name=self.nv.name, gpu_mean_w=self.nv.mean_w)
+        if self.cc is not None:
+            self.cc.stop()
+            e = self.cc.final_emissions_data
+            conf = getattr(self.cc, "_conf", {})
+            r.update(cpu_kwh=getattr(e, "cpu_energy", None), ram_kwh=getattr(e, "ram_energy", None),
+                     cpu_name=conf.get("cpu_model"), cpu_threads=conf.get("cpu_count"),
+                     ram_gb=conf.get("ram_total_size"), cc_version=self.cc_version)
+        else:
+            r["warning"] = getattr(self, "cc_error", "CodeCarbon not run")
+        self.result = r
+        return False
+
+
+def gpu_power_w():
+    """Instantaneous GPU board power in W, or None without NVML."""
+    try:
+        import pynvml
+        pynvml.nvmlInit()
+        return pynvml.nvmlDeviceGetPowerUsage(pynvml.nvmlDeviceGetHandleByIndex(0)) / 1000.0
+    except Exception:                                              # noqa: BLE001
+        return None
+
+
+def idle_baseline(read_w=gpu_power_w, sleep=time.sleep, measure_s=IDLE_S, sampler=None):
+    """Wait until the GPU is cool (R15), then measure `measure_s` seconds. Returns None without NVML."""
+    if read_w() is None:
+        return None
+    waited, below = 0, 0
+    while below < COOL_HOLD_S and waited < COOL_MAX_S:
+        w = read_w()
+        below = below + 1 if w is not None and w < COOL_W else 0
+        sleep(1)
+        waited += 1
+    reached = below >= COOL_HOLD_S
+    if sampler is None:
+        from .trials.chronos2_trial import NvmlPower as sampler
+    with sampler() as nv:
+        sleep(measure_s)
+    if nv.kwh is None:
+        return None
+    return {"seconds": float(measure_s), "kwh": nv.kwh, "gpu_name": nv.name,
+            "note": f"waited {waited} s for < {COOL_W:.0f} W over {COOL_HOLD_S} s: "
+                    f"{'reached' if reached else 'NOT reached (net check flagged)'}; mean {nv.mean_w:.1f} W"}
+
+
+def energy_rows(m: dict, base: dict, phase: str, repeat: int, gpu: bool) -> list[dict]:
+    """One row per component (interfaces section 5; energy-accounting.md section 2)."""
+    stamp, rows = utc_now(), []
+    common = {**base, "phase": phase, "repeat": repeat, "seconds": m["seconds"], "timestamp_utc": stamp}
+    warn = m.get("warning", "")
+    if gpu:
+        if m.get("gpu_kwh") is not None:
+            rows.append({**common, "kwh": m["gpu_kwh"], "method": "measured", "tool": "nvml",
+                         "hardware": m.get("gpu_name") or "", "component": "gpu",
+                         "note": f"gross; mean {m.get('gpu_mean_w') or float('nan'):.1f} W; {base['note']}"})
+        else:
+            warn += " no NVML reading: GPU energy missing"
+    cpu_note = (f"CodeCarbon {m.get('cc_version', '')}; CPU {m.get('cpu_name')} with {m.get('cpu_threads')} "
+                f"threads; RAM {m.get('ram_gb')} GB; {base['note']}")
+    for comp in ("cpu", "ram"):
+        if m.get(f"{comp}_kwh") is not None:
+            rows.append({**common, "kwh": m[f"{comp}_kwh"], "method": "estimated", "tool": "codecarbon",
+                         "hardware": (m.get("cpu_name") if comp == "cpu" else f"{m.get('ram_gb')} GB") or "",
+                         "component": comp, "note": cpu_note})
+    if warn.strip():
+        print(f"WARNING {base['version']} {phase} repeat {repeat}: {warn.strip()}")
+    return rows
+
+
+# ------------------------------------------------------------------ one version group
+
+def load_module(version: str):
+    name = MODULE_OF[version]
+    try:
+        return importlib.import_module(f"src.models.{name}")
+    except ModuleNotFoundError as exc:
+        raise SystemExit(f"{version} needs src/models/{name}.py, which is missing ({exc}); "
+                         "see review R20, or leave the version out with --versions") from exc
+
+
+def run_group(version: str, series: str, fold: int, lead: int, repeats: int, note: str, *, module=None,
+              meter=Meter, idle=idle_baseline, device: str | None = None):
+    """Fit and forecast one version `repeats` times. Returns ({version: forecast}, energy rows)."""
+    module = module or load_module(version)
+    gpu = version in GPU_VERSIONS
+    kw = {"device": device} if device else {}
+    fits = getattr(module, "FIT", {})
+    rows, first, notes = [], None, []
+    for r in range(1, repeats + 1):
+        if hasattr(module, "clear"):
+            module.clear()                                        # measure training in every repeat
+        base = {"version": version, "series": series, "fold": fold, "lead_min": lead, "note": note}
+        b = idle()
+        if b is not None and b.get("kwh") is not None:
+            rows.append({**base, "phase": "idle_baseline", "repeat": r, "seconds": b["seconds"], "kwh": b["kwh"],
+                         "method": "measured", "tool": "nvml", "hardware": b.get("gpu_name") or "",
+                         "component": "gpu", "timestamp_utc": utc_now(), "note": f"{b['note']}; {note}"})
+        if version in fits:
+            with meter(gpu) as m:
+                fits[version](series, fold, lead, **kw)
+            rows += energy_rows(m.result, base, "train", r, gpu)
+        parts = []
+        for phase, day in (("tune", "tune"), ("forecast", "test")):
+            with meter(gpu) as m:
+                part = module.VERSIONS[version](series, fold, lead, days=(day,), **kw)
+            rows += energy_rows(m.result, base, phase, r, gpu)
+            parts.append(part)
+        fc = pd.concat(parts, ignore_index=True)
+        if list(fc.columns) != FORECAST_COLUMNS:
+            raise ValueError(f"{version} returned columns {list(fc.columns)}, not interfaces section 4")
+        if first is None:
+            first = fc
+        else:
+            a, b2 = first["point_tokens"].to_numpy(float), fc["point_tokens"].to_numpy(float)
+            diff = float(np.max(np.abs(a - b2) / np.maximum(np.abs(a), 1.0)))
+            notes.append(f"repeat {r}: max relative point difference vs repeat 1 = {diff:.3g}")
+    for n in notes:
+        print(f"{version}: {n}")
+    return first, rows
+
+
+# ------------------------------------------------------------------ files
+
+def write_new(path: Path, frame: pd.DataFrame) -> None:
+    """Results are append-only: refuse to overwrite an existing file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", newline="", encoding="utf-8") as f:
+        frame.to_csv(f, index=False)
+
+
+def forecast_path(root: Path, version: str, series: str, fold: int, lead: int) -> Path:
+    return root / f"results/forecasts/{version}_{series}_fold{fold}_lead{lead}.csv"
+
+
+def energy_path(root: Path, version: str, series: str, fold: int, lead: int) -> Path:
+    return root / f"results/energy/{version}_{series}_fold{fold}_lead{lead}.csv"
+
+
+def plan(versions: list[str]) -> list[tuple[str, list[str]]]:
+    """Order of calls: (version to run, versions it produces). control_hod needs no call (naive_yday forecasts).
+    If both versions of a SAME_CALL pair are requested, one call of the q99 version produces both."""
+    out, done = [], set()
+    for v in versions:
+        if v in done or v == "control_hod":
+            continue
+        pair = next(((k, q) for k, q in SAME_CALL.items() if v in (k, q)), None)
+        if pair and pair[0] in versions and pair[1] in versions:
+            out.append((pair[1], list(pair)))
+            done |= set(pair)
+        else:
+            out.append((v, [v]))
+            done.add(v)
+    return out
+
+
+def main(argv=None, root: Path | None = None, modules: dict | None = None, meter=Meter, idle=idle_baseline):
+    ap = argparse.ArgumentParser(description="Run approved versions end to end (interfaces sections 4-7).")
+    ap.add_argument("--series", default="chat")
+    ap.add_argument("--fold", type=int, required=True)
+    ap.add_argument("--lead", type=int, default=10)
+    ap.add_argument("--versions", default=",".join(ALL_VERSIONS))
+    ap.add_argument("--repeats", type=int, default=1)
+    ap.add_argument("--capacity-scale", type=float, default=1.0)
+    ap.add_argument("--approval", required=True, help="decision ID that approves this run, e.g. D51")
+    ap.add_argument("--allow-cpu-for-gpu-versions", action="store_true",
+                    help="debugging only: GPU versions on CPU; their energy rows are then not results")
+    a = ap.parse_args(argv)
+    root = Path(root or ROOT)
+    versions = [v.strip() for v in a.versions.split(",") if v.strip()]
+    unknown = sorted(set(versions) - set(ALL_VERSIONS))
+    if unknown or not versions or a.repeats < 1:
+        raise SystemExit(f"Unknown versions {unknown} or bad --repeats")
+    if "control_hod" in versions and "naive_yday" not in versions and not forecast_path(
+            root, "naive_yday", a.series, a.fold, a.lead).exists():
+        raise SystemExit("control_hod needs naive_yday forecasts: run naive_yday first or with it")
+
+    commit = simulator.code_commit(root)                          # R07: refuse a dirty tree before any work
+    note = f"commit {commit[:12]}; approval {a.approval}; {platform.node()}"
+    device = None
+    if any(v in GPU_VERSIONS for v in versions):
+        import torch
+        if torch.cuda.is_available():
+            device = "cuda"
+        elif not a.allow_cpu_for_gpu_versions:
+            raise SystemExit("GPU versions need a CUDA GPU (interfaces section 5); none found")
+        else:
+            device, note = "cpu", note + "; DEBUG: GPU version run on CPU, not a result"
+
+    modules = modules or {}
+    for call, produced in plan(versions):
+        targets = [forecast_path(root, v, a.series, a.fold, a.lead) for v in produced]
+        targets += [energy_path(root, v, a.series, a.fold, a.lead) for v in produced]
+        if any(p.exists() for p in targets):
+            raise SystemExit(f"Refusing to overwrite results for {produced}: {[str(p) for p in targets if p.exists()]}")
+        mod = modules.get(MODULE_OF[call]) or load_module(call)
+        fc, rows = run_group(call, a.series, a.fold, a.lead, a.repeats, note, module=mod, meter=meter, idle=idle,
+                             device=device if call in GPU_VERSIONS else None)
+        for v in produced:
+            out = fc.copy()
+            if not v.endswith("_q99"):
+                out["q99_tokens"] = np.nan
+            write_new(forecast_path(root, v, a.series, a.fold, a.lead), out)
+            energy = pd.DataFrame([{**row, "version": v} for row in rows], columns=ENERGY_COLUMNS)
+            write_new(energy_path(root, v, a.series, a.fold, a.lead), energy)
+            print(f"{v}: forecasts and {len(energy)} energy rows written")
+
+    for v in versions:                                            # margins from the tune day only (T5)
+        margin = simulator.tune_margin(a.series, a.fold, v, a.lead, margin_mode(v))
+        row = simulator.simulate(a.series, a.fold, v, a.lead, margin, a.capacity_scale)
+        print(f"{v}: runs.csv row {row['run_id']} written")
+    print("Commit results/ now (contract checkpoint: one (module, fold) at a time).")
+
+
+if __name__ == "__main__":
+    main()

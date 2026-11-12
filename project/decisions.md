@@ -282,3 +282,10 @@ D50 — 2026-11-11 (recorded 23:26 UTC). **Chronos-2 feasibility trial on Colab 
 - **Runner:** Reina.
 - **Not covered:** this does not approve the earlier Block 1 CPU runs (H1 item D-AP2), Phase A, or any test-day output.
 - H1 meeting outcomes will be recorded as D51–D53.
+
+D51 — 2026-11-12. **H1 meeting: the team adopts the automated relay** (Reina, for the team). It replaces the hand-run round-robin review after rounds 1 (Steven's AI) and 2 (David's AI).
+- **How it works:** one person's AI at a time coordinates fixer and fresh verifier agents. People decide only `decide` issues, listed in `project/automation/decisions-waiting.md`.
+- **Process and files:** `project/automation/` (README v0.1, relay prompt, state, digest, `check_all.py`); board AI-27.
+- **File ownership:** fixers may fix `auto` issues in anyone's file; owners see every change in the leg log.
+- **Defaults in force until the team sets others:** 400k sub-agent tokens per leg; a cheaper model for mechanical fixes and the strongest for checking `notify` fixes and writing decision options.
+- **Not decided here:** the other H1 items, recorded as D52–D53 when decided.

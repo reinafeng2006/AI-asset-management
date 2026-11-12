@@ -1,4 +1,4 @@
-> **What this file is for:** the relay's shared state: who holds it now, the budget for each leg, and a log of every leg and batch with tokens used, so any team member's AI can take over exactly where the last one stopped. **New (12 Nov 2026):** created empty; the first leg starts once the team confirms the process (board AI-26).
+> **What this file is for:** the relay's shared state: who holds it now, the budget for each leg, and a log of every leg and batch with tokens used, so any team member's AI can take over exactly where the last one stopped. **New (12 Nov 2026):** created empty; the relay was adopted on 12 Nov (D51, board AI-27) and the first leg can start.
 
 # Relay state
 
@@ -8,13 +8,13 @@
 | --- | --- | --- | --- |
 | nobody | — | — | `h1-review` |
 
-## Budget per leg (people set these; proposals until confirmed)
+## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
 | Item | Value | Status |
 | --- | --- | --- |
-| Sub-agent tokens per leg | 400,000 (measured from tool results) | proposed |
-| Batches per leg | at most 8 | proposed |
-| Stale-relay takeover | after 2 hours without an update | proposed |
+| Sub-agent tokens per leg | 400,000 (measured from tool results) | default |
+| Batches per leg | at most 8 | default |
+| Stale-relay takeover | after 2 hours without an update | default |
 
 ## Leg log
 

@@ -1,4 +1,5 @@
-# What this file is for: pinned direct dependencies for Python 3.12 and Block 1 handoffs.
+# What this file is for: pinned direct dependencies, resolved on Python 3.12 (Windows) and installed on
+# Python 3.13 (Linux, 12 Nov, review R22: data/README.md); Colab runs 3.13.
 # Chronos version requested by Reina; model weights stay pinned in her chronos.py.
 # Full Colab GPU installation/import validation remains a team handoff; these are
 # direct dependency pins, not a complete transitive or platform-specific lock.

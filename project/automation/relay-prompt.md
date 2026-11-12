@@ -1,4 +1,4 @@
-> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** first version, pending team confirmation (board AI-26).
+> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** adopted with the relay (D51, board AI-27).
 
 # Relay prompt (copy everything in the box, then replace `<NAME>`)
 

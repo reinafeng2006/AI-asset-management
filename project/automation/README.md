@@ -1,6 +1,6 @@
-> **What this file is for:** how the project's AI work runs automatically: one person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo. People see only the decisions that can change results. **New (12 Nov 2026):** first version, proposed by Reina's AI session at the H1 meeting. It replaces the hand-run round-robin review once the team confirms it (board AI-26).
+> **What this file is for:** how the project's AI work runs automatically: one person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo. People see only the decisions that can change results. **New (12 Nov 2026):** adopted by the team at the H1 meeting (D51, board AI-27); it replaces the hand-run round-robin review from now on. The leg budget and model choice below are proposed defaults in force until the team sets others.
 
-# Automated relay (proposal, v0.1)
+# Automated relay (v0.1, adopted 12 Nov 2026, D51)
 
 ## Why
 

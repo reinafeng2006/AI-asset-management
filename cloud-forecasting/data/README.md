@@ -1,4 +1,4 @@
-> **What this file is for:** Azure demand inputs and the Block 1 frozen-source inventory; David's reproducible processing adds input/output/weighted selection, the shared pool and fixed folds, while preserving Steven's source summaries.
+> **What this file is for:** Azure demand inputs and the Block 1 frozen-source inventory; David's reproducible processing adds input/output/weighted selection, the shared pool and fixed folds, while preserving Steven's source summaries. **New (12 Nov, review R22):** the pinned requirements install and import on Linux Python 3.13 (Colab's version); the Colab T4 check itself is still to be run with `colab_env_check.py`.
 
 # Data — what we have and how to get it
 
@@ -122,3 +122,20 @@ weighted research runs. A1 remains pending, so committed files use input only.
 Dependency pins are in `../requirements.txt`. `requirements-resolution.json`
 records a successful Windows Python 3.12 dependency resolution, including package
 artifact hashes; it is not a complete installed Colab/GPU environment lock.
+
+### Linux / Python 3.13 environment check (review R22, 12 Nov 2026, David's AI)
+
+Colab ran Python 3.13 in Steven's 10 Nov check, not the 3.12 used above. In a clean
+Linux x86_64 Python 3.13.18 virtual environment (no GPU), `pip install -r
+requirements.txt` from PyPI installed all 104 packages, including torch 2.8.0 built
+for CUDA 12.8 and its `nvidia-*-cu12` wheels. Every pinned package imports at its
+pinned version, `chronos.Chronos2Pipeline` imports, and all tests in `src/tests/`
+pass in it. The installed set is in `requirements-freeze-linux-py313.txt` (a record,
+not a second pin file). Notes: the pinned set has no scikit-learn, so `ml.py` uses
+LightGBM's native API; `requirements.txt` still says "Python 3.12" in its header.
+
+**Still open:** the same install on a Colab T4 runtime with a working GPU, NVML and
+CodeCarbon. A person runs `colab_env_check.py` there (instructions in the file; it
+fits no model) and pastes its output below before Phase A.
+
+**Colab environment check:** *(not yet run)*
