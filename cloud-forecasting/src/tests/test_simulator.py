@@ -36,6 +36,15 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(result["spare_server_hours"], 1/12)
         self.assertEqual(result["idle_kwh"], 1/6)
 
+    def test_fractional_spare_is_not_rounded_up(self):
+        # Review R46 (D52, D-M10). Capacity 1 -> 300 tokens per server-interval.
+        # Plan 450 -> 2 servers; actual 150 = 0.5 server. Whole spare = 2 - ceil(0.5) = 1
+        # server -> 1/12 h; fractional = 2 - 0.5 = 1.5 servers -> 1.5/12 = 0.125 h.
+        # Second interval: 0 servers, actual 300 -> 0 - 1 floored at 0.
+        r = sim.interval_metrics([450, -10], [[30]*5, [60]*5], 0, 1)
+        self.assertEqual(r["spare_server_hours"], 1/12)
+        self.assertEqual(r["fractional_spare_server_hours"], 0.125)
+
     def test_equality_is_not_short_and_negative_plan_is_zero(self):
         r = sim.interval_metrics([300, -100], [[60]*5, [0]*5], 0, 1)
         self.assertEqual(r["short_minutes"], 0)
@@ -140,9 +149,35 @@ class FileInterfaceTests(unittest.TestCase):
         self.assertEqual(sim.tune_margin("chat", 1, "naive_yday", 10, "constant"), -297)
         self.assertEqual(sim.tune_margin("chat", 1, "control_hod", 10, "hour_of_day"), [-297]*24)
 
+    def test_tune_margin_at_capacity_scale(self):
+        # Review R45 (D52, T40). Tune day: point 300 and 60 tokens every minute.
+        # Scale 1: 300/server-interval, step 3, one server needs plan > 0 -> c = -297.
+        # Scale 2: 600/server-interval, step 6, one server (120/min) is enough -> c = -294.
+        # Scale 0.5: 150/server-interval, step 1.5, 30/min per server, two servers
+        # needed -> plan > 150 -> c > -150 -> c = -148.5.
+        self.assertEqual(sim.tune_margin("chat", 1, "naive_yday", 10, "constant", capacity_scale=1.0), -297)
+        self.assertEqual(sim.tune_margin("chat", 1, "naive_yday", 10, "constant", 2.0), -294)
+        self.assertEqual(sim.tune_margin("chat", 1, "naive_yday", 10, "constant", 0.5), -148.5)
+        self.assertEqual(sim.tune_margin("chat", 1, "control_hod", 10, "hour_of_day", 2.0), [-294]*24)
+        # q99 = 600: c > -450 is feasible at scale 0.5, but the search starts at -U = -300.
+        self.assertEqual(sim.tune_margin("chat", 1, "lgbm_q99", 10, "q99_correction", 0.5), -300)
+        for bad in (0, -1, float("nan")):
+            with self.assertRaisesRegex(ValueError, "capacity_scale"):
+                sim.tune_margin("chat", 1, "naive_yday", 10, "constant", bad)
+
+    def test_fractional_spare_in_runs_row(self):
+        # Review R46. Scale 0.8 -> 240 tokens per server-interval. Plan 300 -> 2 servers;
+        # actual 300 needs ceil(1.25) = 2, so whole spare is 0; fractional is
+        # 2 - 1.25 = 0.75 per interval x 288 intervals / 12 = 18 server-hours.
+        row = sim.simulate("chat", 1, "naive_yday", 10, 0, capacity_scale=0.8)
+        self.assertEqual(row["short_minute_pct"], 0)
+        self.assertEqual(row["spare_server_hours"], 0)
+        self.assertAlmostEqual(row["fractional_spare_server_hours"], 18)
+
     def test_simulate_append_only_schema_and_placeholder(self):
         row = sim.simulate("chat", 1, "naive_yday", 10, 3)
         self.assertEqual(row["spare_server_hours"], 24)
+        self.assertEqual(row["fractional_spare_server_hours"], 24)
         self.assertEqual(row["idle_kwh"], 48)
         self.assertEqual(row["short_minute_pct"], 0)
         self.assertEqual(row["params_status"], "placeholder")
@@ -272,6 +307,20 @@ class CleanTreeTests(unittest.TestCase):
         self.git("add", "src/new_model.py")
         with self.assertRaisesRegex(RuntimeError, "Uncommitted"):
             sim.code_commit(self.root)
+
+    def test_assume_unchanged_or_skip_worktree_is_refused(self):
+        # Review R31: these flags hide edits from git status, so a dirty file looked clean.
+        for flag in ("--assume-unchanged", "--skip-worktree"):
+            self.git("update-index", flag, "src/model.py")
+            (self.root / "src/model.py").write_text("x = 4\n", encoding="utf-8")
+            self.assertEqual(self.git("status", "--porcelain").stdout, "")
+            with self.assertRaisesRegex(RuntimeError, "assume-unchanged or skip-worktree"):
+                sim.code_commit(self.root)
+            self.git("update-index", flag.replace("--", "--no-", 1), "src/model.py")
+            self.git("checkout", "--", "src/model.py")
+        # The same flags under results/ are allowed, like other changes there.
+        self.git("update-index", "--skip-worktree", "results/runs.csv")
+        self.assertEqual(len(sim.code_commit(self.root)), 40)
 
     def test_simulate_refuses_before_reading_inputs(self):
         (self.root / "src/model.py").write_text("x = 3\n", encoding="utf-8")

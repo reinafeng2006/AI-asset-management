@@ -100,10 +100,18 @@ class RunnerTests(unittest.TestCase):
             p.stop()
         self.tmp.cleanup()
 
-    def run_runner(self, versions, modules, repeats=1):
+    def run_runner(self, versions, modules, repeats=1, extra=()):
         args = ["--series", "chat", "--fold", "1", "--lead", "10", "--versions", versions,
-                "--repeats", str(repeats), "--approval", "TEST"]
+                "--repeats", str(repeats), "--approval", "TEST", *extra]
         runner.main(args, root=self.root, modules=modules, meter=FakeMeter, idle=fake_idle)
+
+    def test_capacity_scale_reaches_tune_margin(self):
+        # Review R45 (D52): the margin is re-tuned at the run's capacity scale.
+        with patch.object(simulator, "tune_margin", wraps=simulator.tune_margin) as tune:
+            self.run_runner("naive_yday", {"stat": FakeModule(["naive_yday"])}, extra=["--capacity-scale", "2"])
+        self.assertEqual(tune.call_args.args[5], 2.0)
+        runs = pd.read_csv(self.root / "results/runs.csv")
+        self.assertEqual(list(runs["capacity_scale"]), [2.0])
 
     def test_end_to_end_files_rows_and_phases(self):
         stat, ml = FakeModule(["naive_yday"]), FakeModule(["lgbm_q99"])

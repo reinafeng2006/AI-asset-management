@@ -331,7 +331,7 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
             print(f"{v}: forecasts and {len(energy)} energy rows written")
 
     for v in versions:                                            # margins from the tune day only (T5)
-        margin = simulator.tune_margin(a.series, a.fold, v, a.lead, margin_mode(v))
+        margin = simulator.tune_margin(a.series, a.fold, v, a.lead, margin_mode(v), a.capacity_scale)  # D52, R45
         row = simulator.simulate(a.series, a.fold, v, a.lead, margin, a.capacity_scale)
         print(f"{v}: runs.csv row {row['run_id']} written")
     print("Commit results/ now (contract checkpoint: one (module, fold) at a time).")

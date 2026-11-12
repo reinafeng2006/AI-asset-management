@@ -1,11 +1,15 @@
 """What this file is for: deterministic capacity accounting and margin tuning.
 
-Implements draft interfaces v0.3, with the v0.5 margin-search proposal (David,
-pending team agreement): grid n * step anchored at 0, searched over [-U, U] with
+Implements draft interfaces v0.7 sections 6-7, with the margin search decided in
+D52 (D-M7, David's v0.5 proposal): grid n * step anchored at 0, searched over [-U, U] with
 U = 5 * max 1-min demand + max(0, -min planned base), so c = U never has a short
 minute. New (review round 2, 12 Nov): demand_measure weighted reads
 capacity_tps_weighted (R02), and simulate() refuses to write a row unless
-cloud-forecasting/ is clean apart from results/ (R07, interfaces v0.6 section 7). No model is trained here: callers supply saved forecasts. Real runs still
+cloud-forecasting/ is clean apart from results/ (R07, interfaces v0.6 section 7). New (relay
+leg 5): tune_margin takes capacity_scale and tunes at the scaled capacity (D52, R45);
+runs.csv gets fractional_spare_server_hours as a check on whole spare servers (D52,
+D-M10, R46); flagged assume-unchanged/skip-worktree files count as dirty (R31).
+No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
 """
@@ -29,7 +33,7 @@ Margin = float | list[float]
 DEMAND_COLUMNS = ["interval_start_utc", "requests", "input_tokens", "output_tokens", "demand_tokens"]
 RUN_COLUMNS = ["run_id", "series", "version", "fold", "test_day", "lead_min", "goal",
                "capacity_scale", "demand_measure", "margin", "short_minute_pct",
-               "spare_server_hours", "idle_kwh", "forecast_wape", "params_status",
+               "spare_server_hours", "fractional_spare_server_hours", "idle_kwh", "forecast_wape", "params_status",
                "code_commit", "run_timestamp_utc"]
 CAPACITY_KEY = {"input": "capacity_tps_input", "output": "capacity_tps_output",
                 "weighted": "capacity_tps_weighted"}
@@ -72,9 +76,13 @@ def interval_metrics(forecast, minute_demand, margin, capacity_tps, idle_kw=0.0)
     short = m > capacity * 60 * servers[:, None]
     spare = np.maximum(servers - np.ceil(actual / (capacity * 300)), 0)
     hours = float(spare.sum() / 12)
+    # D52 (D-M10): whole spare servers are the headline; unused capacity without
+    # rounding the need up to whole servers is a check (interfaces sections 6-7, v0.7).
+    fractional = np.maximum(servers - actual / (capacity * 300), 0)
     return {"servers_on": servers, "short_minutes": int(short.sum()),
             "short_minute_pct": float(short.mean()), "spare_servers": spare,
-            "spare_server_hours": hours, "idle_kwh": hours * idle,
+            "spare_server_hours": hours, "fractional_spare_server_hours": float(fractional.sum() / 12),
+            "idle_kwh": hours * idle,
             "forecast_wape": float(np.abs(f - actual).sum() / actual.sum()) if actual.sum() else None}
 
 
@@ -162,7 +170,7 @@ def _params():
     manifest = json.loads((ROOT / "data/processed/manifest.json").read_text(encoding="utf-8"))
     if manifest.get("demand_measure") != measure:
         raise ValueError("Processed manifest demand_measure differs from params; rebuild data")
-    # interfaces section 3 (v0.4, pending D-IN5 / review R02-R03): weighted demand is in
+    # interfaces section 3 (v0.7, decided D52, D-IN5; review R02-R03): weighted demand is in
     # output-equivalent tokens, so it needs capacity_tps_weighted, never capacity_tps_input.
     key = CAPACITY_KEY[measure]
     used = [key, "idle_kw"] + (["w"] if measure == "weighted" else [])
@@ -272,18 +280,23 @@ def _day_inputs(series, fold, version, lead_min, day_key, params):
     return days, five, minute["demand_tokens"].to_numpy().reshape(288, 5), forecast, chosen
 
 
-def tune_margin(series, fold, version, lead_min, mode) -> Margin:
-    """Read saved tune forecasts only; return the tuned margin (interfaces section 6)."""
+def tune_margin(series, fold, version, lead_min, mode, capacity_scale=1.0) -> Margin:
+    """Read saved tune forecasts only; return the tuned margin (interfaces section 6).
+
+    The margin is tuned at capacity_tps x capacity_scale (decided D52, T40; review R45):
+    that capacity sets servers_on and short minutes in the search, and the grid step is
+    1/100 of a server-interval at the scaled capacity. capacity_scale=1 is the main run."""
     expected = "hour_of_day" if version == "control_hod" else ("q99_correction" if version.endswith("_q99") else "constant")
     if mode != expected:
         raise ValueError(f"{version} requires mode {expected}")
     p = _params()
+    scale = _positive(capacity_scale, "capacity_scale")
     days, five, minutes, forecasts, chosen = _day_inputs(series, fold, version, lead_min, "tune_day", p)
     shape = np.zeros(24)
     if mode == "hour_of_day":
         training = _demand(series, 5, days["train_start"], days["train_end"] + pd.Timedelta(days=1), p)
         shape = np.asarray(hour_of_day_shape(training["demand_tokens"]))
-    c = search_margin(forecasts[chosen].to_numpy(), minutes, p["capacity"], p["target"], shape[five.index.hour])
+    c = search_margin(forecasts[chosen].to_numpy(), minutes, p["capacity"] * scale, p["target"], shape[five.index.hour])
     return (shape + c).tolist() if mode == "hour_of_day" else c
 
 
@@ -317,12 +330,16 @@ def code_commit(root=None) -> str:
 
     Tracked changes, staged changes and untracked files all count (a new, uncommitted
     model file would change results), ignored files (raw data, caches) do not. So the
-    hash describes the code, data/processed and params.yaml that produced a row."""
+    hash describes the code, data/processed and params.yaml that produced a row.
+    Files flagged assume-unchanged (lowercase tag in git ls-files -v) or skip-worktree
+    (S) are refused too, since git status does not show their edits (review R31)."""
     root = Path(root or ROOT)
     spec = ["--", "."] + [f":(exclude){p}" for p in CLEAN_TREE_EXCLUDE]
     try:
         dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", *spec],
                                cwd=root, text=True, capture_output=True, check=True).stdout
+        tagged = subprocess.run(["git", "ls-files", "-v", *spec],
+                                cwd=root, text=True, capture_output=True, check=True).stdout
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, text=True,
                               capture_output=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError) as exc:
@@ -331,6 +348,11 @@ def code_commit(root=None) -> str:
         listed = "; ".join(dirty.strip().splitlines()[:10])
         raise RuntimeError("Uncommitted changes outside results/; commit them before writing results "
                            f"(interfaces section 7): {listed}")
+    hidden = [line for line in tagged.splitlines() if line[:1].islower() or line[:1] == "S"]
+    if hidden:
+        listed = "; ".join(hidden[:10])
+        raise RuntimeError("Files flagged assume-unchanged or skip-worktree outside results/ can hide edits "
+                           f"from git status; clear the flags before writing results (review R31): {listed}")
     return head
 
 
@@ -363,6 +385,7 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
            "lead_min": lead_min, "goal": "control" if version == "control_hod" else ("q99" if chosen == "q99_tokens" else "exact"),
            "capacity_scale": scale, "demand_measure": p["measure"], "margin": json.dumps(stored, allow_nan=False),
            "short_minute_pct": metrics["short_minute_pct"], "spare_server_hours": metrics["spare_server_hours"],
+           "fractional_spare_server_hours": metrics["fractional_spare_server_hours"],
            "idle_kwh": metrics["idle_kwh"], "forecast_wape": wape, "params_status": p["status"],
            "code_commit": commit, "run_timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     _append_run(ROOT / "results/runs.csv", row)
