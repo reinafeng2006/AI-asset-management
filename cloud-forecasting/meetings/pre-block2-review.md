@@ -17,13 +17,15 @@ Only these files are reviewed. Anything else found goes to the backlog.
 
 ## Rules for every round
 
+**Branch:** all rounds happen on the shared branch `h1-review`. It was created on 12 Nov from `block1-reina` at `07f316f`, after Steven's round 1. Personal branches stay for Block 2 work. After the people approve at the end of the meeting, `h1-review` is merged into `main` in one go.
+
 1. **Order:** each person runs their own AI, at most 3 rounds each.
    - **Cycle 1:** Steven's → David's → Reina's. Steven's AI starts because it had the least part in writing v0.6, so its check is the most independent. Reina's AI, which wrote v0.6, goes last and fixes what the other two found.
    - **Cycle 2:** David's → Steven's → Reina's.
    - **Cycle 3, if needed:** as cycle 1.
 
    Switching the direction changes who checks whom. In cycle 1 Steven's fixes are checked by David's AI, David's by Reina's and Reina's by Steven's; in cycle 2 the pairs are reversed. So by the end each person's fixes have been checked by both other AIs, and no AI runs twice in a row.
-2. **One AI at a time, on `block1-reina`:** pull first, make one commit named `Review round N (<name>'s AI)`, push, and say "done" in the meeting. The next person starts only after that.
+2. **One AI at a time, on `h1-review`:** pull first, make one commit named `Review round N (<name>'s AI)`, push, and say "done" in the meeting. The next person starts only after that.
 3. **In each round, the AI:**
    - verifies every issue marked `fixed` by someone else: `verified` or `reopened`, with the evidence;
    - adds new issues with `file:line`, class and type;
