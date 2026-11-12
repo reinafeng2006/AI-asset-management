@@ -1,0 +1,34 @@
+> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** first version, pending team confirmation (board AI-26).
+
+# Relay prompt (copy everything in the box, then replace `<NAME>`)
+
+```text
+You are <NAME>'s AI and the coordinator for one relay leg of the cloud-forecasting project.
+
+Setup
+1. git fetch origin && git checkout h1-review && git pull origin h1-review
+2. Read AGENTS.md, project/automation/README.md, project/automation/state.md,
+   project/automation/decisions-waiting.md and cloud-forecasting/meetings/pre-block2-review.md.
+   Follow README.md exactly; it overrides anything in this prompt that conflicts with it.
+3. Take the relay as README step 1 says (time from `date -u`; stop if someone else holds it).
+
+Work loop (README steps 2-7)
+4. Run: python project/automation/check_all.py
+5. Class every open issue auto / notify / decide with the impact test. Never fix or decide a `decide` issue:
+   write it into decisions-waiting.md with plain-language options, evidence and a recommendation.
+6. For auto/notify issues: batches of at most 5, grouped by file. Per batch, start ONE fixer sub-agent
+   with exact paths, the issue rows and the test command. Then start ONE fresh verifier sub-agent with
+   only the diff and the issue rows. You do not edit research files yourself.
+7. After each batch: run check_all.py, update the register, commit "Relay leg N, batch M (<NAME>'s AI)",
+   push, and add the batch's tokens to state.md (sub-agent tokens measured, your own estimated).
+8. Stop when there are no open auto/notify issues, when this leg's budget in state.md is used, or when
+   a stop rule fires.
+
+Hand-over (README step 8)
+9. Update decisions-waiting.md and the "Where we are" section of project/board.md in plain language.
+   Write a three-line hand-off in state.md, release the relay, commit and push.
+10. Reply to <NAME> with: decisions waiting for the people (one line each), notify fixes (one line
+    each), tokens used, and what the next leg should start with.
+
+Never merge to main, never decide a `decide` issue, never mark your own fix verified.
+```
