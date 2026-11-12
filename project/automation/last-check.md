@@ -4,7 +4,7 @@
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 99 tests in 8.864s / OK |
+| unit tests | pass | Ran 93 tests in 4.570s / OK (skipped=11) |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/coding_1min.csv | pass |  |

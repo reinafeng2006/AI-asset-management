@@ -143,4 +143,7 @@ LightGBM's native API; `requirements.txt` still says "Python 3.12" in its header
 CodeCarbon. A person runs `colab_env_check.py` there (instructions in the file; it
 fits no model) and pastes its output below before Phase A.
 
-**Colab environment check:** *(not yet run)*
+**Colab environment check:** run by Reina on 12 Nov 2026, 22:40 UTC, Colab T4 runtime, `h1-review` at `3a9964c` (R22). **Result: all checks passed** after one fix:
+- Python 3.13.16; numpy 2.2.6, pandas 2.2.3, statsforecast 2.0.3, lightgbm 4.6.0, torch 2.8.0+cu128, chronos 2.3.2, codecarbon 3.0.7, PyYAML 6.0.3, transformers 4.57.1, accelerate 1.11.0, all matching the pins; CUDA available (build 12.8), Tesla T4, CUDA matmul ok, NVML power reading 26 W.
+- CodeCarbon: no RAPL on Colab, so CPU energy falls back to a TDP-based constant estimate (as R13 expects); 10 s reading: CPU 0.000118 kWh, RAM 2.78e-05 kWh, Intel Xeon @ 2.00 GHz, 2 threads.
+- **Fix needed on Colab:** the first check failed to import chronos ("Could not import module 'PreTrainedModel'"). Colab's preinstalled torchvision 0.29.1 needs torch >= 2.14, which breaks transformers' import under our torch 2.8.0. `pip uninstall -y torchvision torchaudio`, then a session restart, fixed it. Every Colab setup must run this after installing `requirements.txt` (to be logged in the issue register once relay leg 6 is released). pip also warned about gradio, diffusers, google-genai and firebase-admin wanting newer huggingface-hub/httpx; these are Colab's own packages, unused here.

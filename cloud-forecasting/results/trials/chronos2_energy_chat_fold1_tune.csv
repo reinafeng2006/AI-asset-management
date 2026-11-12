@@ -1,0 +1,13 @@
+version,series,fold,phase,repeat,seconds,kwh,method,tool,hardware,component,timestamp_utc,note
+chronos2,chat,1,idle_baseline,1,60.0,0.0004418986400424772,measured,nvml,Tesla T4,gpu,2026-11-12T22:42:50Z,mean 26.5 W after a 30 s pause
+chronos2,chat,1,tune,1,1.4463720321655273,2.533472224685881e-05,measured,nvml,Tesla T4,gpu,2026-11-12T22:42:53Z,"mean 50.3 W, gross"
+chronos2,chat,1,tune,1,1.4463720321655273,1.9486628722221315e-05,estimated,codecarbon,Tesla T4,cpu,2026-11-12T22:42:53Z,
+chronos2,chat,1,tune,1,1.4463720321655273,4.58374962222226e-06,estimated,codecarbon,Tesla T4,ram,2026-11-12T22:42:53Z,
+chronos2,chat,1,idle_baseline,2,60.0,0.0004449187416724033,measured,nvml,Tesla T4,gpu,2026-11-12T22:44:23Z,mean 26.7 W after a 30 s pause
+chronos2,chat,1,tune,2,1.144054651260376,2.0493980338010526e-05,measured,nvml,Tesla T4,gpu,2026-11-12T22:44:25Z,"mean 52.0 W, gross"
+chronos2,chat,1,tune,2,1.144054651260376,1.4588195207636703e-05,estimated,codecarbon,Tesla T4,cpu,2026-11-12T22:44:25Z,
+chronos2,chat,1,tune,2,1.144054651260376,3.431349483333356e-06,estimated,codecarbon,Tesla T4,ram,2026-11-12T22:44:25Z,
+chronos2,chat,1,idle_baseline,3,60.0,0.00044759497019181653,measured,nvml,Tesla T4,gpu,2026-11-12T22:45:55Z,mean 26.8 W after a 30 s pause
+chronos2,chat,1,tune,3,1.1707432270050049,1.935231674654616e-05,measured,nvml,Tesla T4,gpu,2026-11-12T22:45:58Z,"mean 50.0 W, gross"
+chronos2,chat,1,tune,3,1.1707432270050049,1.4680145374306146e-05,estimated,codecarbon,Tesla T4,cpu,2026-11-12T22:45:58Z,
+chronos2,chat,1,tune,3,1.1707432270050049,3.45296661388943e-06,estimated,codecarbon,Tesla T4,ram,2026-11-12T22:45:58Z,
