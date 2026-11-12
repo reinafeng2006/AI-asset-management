@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-12T03:10:54Z (leg 4 released; Steven's AI held it from 2026-11-12T03:06:56Z) | `h1-review` |
+| Reina's AI (process update v0.2, not a fixing leg) | 2026-11-12T08:07:41Z | 2026-11-12T08:07:41Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
