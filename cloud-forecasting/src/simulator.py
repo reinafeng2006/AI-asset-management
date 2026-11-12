@@ -1,9 +1,11 @@
 """What this file is for: deterministic capacity accounting and margin tuning.
 
-Implements Reina's draft interfaces v0.3 (not yet team-approved). No model is
-trained here: callers supply saved forecasts. Real runs still require approval.
-Grid convention pending H1: -U + n * step, with U included as the last point.
-HOD quantiles use linear interpolation. Neither convention is a research result.
+Implements draft interfaces v0.3, with the v0.5 margin-search proposal (David,
+pending team agreement): grid n * step anchored at 0, searched over [-U, U] with
+U = 5 * max 1-min demand + max(0, -min planned base), so c = U never has a short
+minute. No model is trained here: callers supply saved forecasts. Real runs still
+require approval. HOD quantiles use linear interpolation. Neither convention is a
+research result.
 """
 from __future__ import annotations
 
@@ -70,11 +72,15 @@ def interval_metrics(forecast, minute_demand, margin, capacity_tps, idle_kw=0.0)
 
 
 def search_margin(forecast, minute_demand, capacity_tps, shortage_target=0.01, shape=0.0):
-    """Return the smallest feasible draft-v0.3 grid value by integer bisection.
+    """Return the smallest feasible grid value by integer bisection (interfaces v0.5 proposal).
 
-    Grid starts at -U, advances by 1/100 server-interval, and includes U.
+    Grid: c = n * step, step = 1/100 server-interval, anchored at 0 so the result
+    does not depend on U. Searched from the smallest grid value >= -U up to the
+    smallest grid value >= U, where U = 5 * max 1-min demand + max(0, -min(base))
+    and base = forecast + shape. At c >= U every interval plans at least 5 * max
+    1-min demand, so each minute's capacity covers the busiest minute and no
+    minute is short: the top of the range is always feasible.
     N x 5 fixtures are allowed here; public tune_margin requires a full day.
-    Raises instead of silently expanding the prescribed search domain.
     """
     capacity = _positive(capacity_tps, "capacity_tps")
     target = float(shortage_target)
@@ -83,28 +89,27 @@ def search_margin(forecast, minute_demand, capacity_tps, shortage_target=0.01, s
     # Validate shapes and values even when an endpoint would already pass.
     interval_metrics(forecast, minute_demand, shape, capacity)
     demand = np.asarray(minute_demand, dtype=float)
-    upper = float(demand.sum(axis=1).max())
+    base = np.asarray(forecast, dtype=float) + np.asarray(shape, dtype=float)
+    upper = 5 * float(demand.max()) + max(0.0, -float(base.min()))
     step = capacity * 300 * 0.01
-    last = math.ceil(2 * upper / step)
+    first, last = math.ceil(-upper / step), math.ceil(upper / step)
     allowed = math.floor(target * demand.size)
 
-    def grid(i):
-        return min(-upper + i * step, upper)
-
-    def passes(i):
-        result = interval_metrics(forecast, demand, np.asarray(shape) + grid(i), capacity)
+    def passes(n):
+        result = interval_metrics(forecast, demand, np.asarray(shape) + n * step, capacity)
         return result["short_minutes"] <= allowed
 
     if not passes(last):
-        raise ValueError("Margin U is infeasible; stop run and report (interfaces v0.3 section 6)")
-    lo, hi = 0, last
+        # Cannot happen by construction; kept as a guard (protocol section 9 pause trigger).
+        raise ValueError("Margin U is infeasible; stop run and report (interfaces section 6)")
+    lo, hi = first, last
     while lo < hi:
         mid = (lo + hi) // 2
         if passes(mid):
             hi = mid
         else:
             lo = mid + 1
-    return float(grid(lo))
+    return float(lo * step)
 
 
 def hour_of_day_shape(training):
@@ -259,7 +264,7 @@ def _day_inputs(series, fold, version, lead_min, day_key, params):
 
 
 def tune_margin(series, fold, version, lead_min, mode) -> Margin:
-    """Read saved tune forecasts only; return the draft-v0.3 tuned margin."""
+    """Read saved tune forecasts only; return the tuned margin (interfaces section 6)."""
     expected = "hour_of_day" if version == "control_hod" else ("q99_correction" if version.endswith("_q99") else "constant")
     if mode != expected:
         raise ValueError(f"{version} requires mode {expected}")

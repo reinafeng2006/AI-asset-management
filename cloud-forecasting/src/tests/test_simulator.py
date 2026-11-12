@@ -59,9 +59,20 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(sim.search_margin(np.full(20, 300), minutes, 1), -297)
         self.assertEqual(sim.search_margin(np.full(19, 300), minutes[:19], 1), 3)
 
-    def test_infeasible_upper_bound_stops(self):
-        with self.assertRaisesRegex(ValueError, "infeasible"):
-            sim.search_margin([-1000], [[60]*5], 1)
+    def test_upper_bound_always_feasible(self):
+        # Very negative forecast: U = 5*60 + 1000 = 1300. One server is needed,
+        # so planned > 0, i.e. c > 1000; first grid value (step 3) is 1002.
+        self.assertEqual(sim.search_margin([-1000], [[60]*5], 1), 1002)
+        # Burst in one minute: the old U (max 5-min total = 300) gave 2 servers,
+        # 120 tokens/minute < 300, and stopped as "infeasible". Five servers are
+        # needed, so planned > 1200, i.e. c > 900; first grid value is 903.
+        self.assertEqual(sim.search_margin([300], [[300, 0, 0, 0, 0]], 1), 903)
+
+    def test_grid_is_anchored_at_zero(self):
+        # Result is a multiple of the step whatever U is.
+        c = sim.search_margin([300], [[61, 59, 60, 60, 60]], 1)
+        self.assertEqual(c, 3)
+        self.assertEqual(c % 3, 0)
 
     def test_shapes_and_nonfinite_are_rejected(self):
         for args in [([float("nan")], [[0]*5], 0, 1),
