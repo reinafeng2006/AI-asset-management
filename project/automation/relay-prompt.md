@@ -1,4 +1,4 @@
-> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** v0.2 (D53): issues are classed level 1/2/3 by who can answer for them, decisions go to one owner, and a decision ledger feeds the workflow analyst.
+> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** the fixer, verifier and workflow analyst are active agents in `.claude/agents/` (D55). v0.2 (D53): issues are classed level 1/2/3 by who can answer for them, decisions go to one owner, and a decision ledger feeds the workflow analyst.
 
 # Relay prompt (copy everything in the box, then replace `<NAME>`)
 
@@ -19,12 +19,14 @@ Work loop (README steps 2-7)
    routed to its one owner (or the team), into decisions-waiting.md with options, evidence and a recommendation.
    Add a decision-ledger.csv row when people decide or a veto window closes. If the ledger has 10 new rows since
    the last review, or a gate is reached, start the workflow-analyst agent as the README says.
-6. For auto/notify issues: batches of at most 5, grouped by file. Per batch, start ONE fixer sub-agent
-   with exact paths, the issue rows and the test command. Then start ONE fresh verifier sub-agent with
-   only the diff and the issue rows. You do not edit research files yourself.
+6. For level-1 issues and decided level-2 items: batches of at most 5, grouped by file. Per batch, start the
+   `fixer` agent with exact paths, the issue rows, the source of truth and the test command (model: README
+   "Which model the fixer uses"). Then start a fresh `verifier` agent with only the diff command and the issue
+   rows. You do not edit research files yourself. If the `fixer`/`verifier` agents are not offered in your
+   session, start a new Claude Code session after pulling h1-review (agents load at session start).
 7. After each batch: run check_all.py, update the register, commit "Relay leg N, batch M (<NAME>'s AI)",
    push, and add the batch's tokens to state.md (sub-agent tokens measured, your own estimated).
-8. Stop when there are no open auto/notify issues, when this leg's budget in state.md is used, or when
+8. Stop when there are no open level-1 or level-2 items, when this leg's budget in state.md is used, or when
    a stop rule fires.
 
 Hand-over (README step 8)

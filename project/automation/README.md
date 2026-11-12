@@ -1,4 +1,4 @@
-> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch.
+> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D55:** the three roles are active agents in `.claude/agents/`. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch.
 
 # Automated relay (v0.2, adopted 12 Nov 2026, D53; v0.1: D51)
 
@@ -13,7 +13,7 @@ Most open issues are about internal consistency: code against spec, file formats
 
 ## Who does what
 
-The three sub-agent roles are drafted as Claude Code agent files in `project/automation/agents/`. They are not active until the people approve and copy them into `.claude/agents/`.
+The three sub-agent roles are **active Claude Code agents** in `.claude/agents/` (`fixer`, `verifier`, `workflow-analyst`; activated 12 Nov, D55). Any Claude Code session on this branch loads them; start them by name. `project/automation/agents/README.md` explains them.
 
 | Role | Who | Does | Never |
 | --- | --- | --- | --- |
@@ -126,11 +126,11 @@ Evidence behind the rule (12 Nov):
 3. **Sort.**
    - Class every open issue level 1, 2 or 3 (see "Decision rights"). Level 1: fix in a batch. Level 2: carry it out, then post a one-line veto notice to the one owner in `decisions-waiting.md`. Level 3: write it, routed to its one owner (or the team), into `decisions-waiting.md` with options, evidence and a recommendation.
    - Add a ledger row when people decide a level-3 item or a level-2 veto window closes.
-   - If the ledger has 10 new rows since the last analyst review, or a gate is reached, start the workflow analyst (fresh agent, ~80k tokens) and stop the leg after it.
+   - If the ledger has 10 new rows since the last analyst review, or a gate is reached, start the `workflow-analyst` agent (~80k tokens), give it today's date from `date -u`, then start a `verifier` on any rules it changed, and stop the leg after that.
 4. **Fix in batches.**
    - Group the open level-1 issues and decided level-2 items by file, at most 5 per batch.
-   - Start one fixer per batch, giving it exact file paths, issue rows and the test command.
-5. **Verify.** Start a fresh verifier for that batch with the diff and the issue rows only. Mark each issue `verified` or `reopened`.
+   - Start the `fixer` agent once per batch, giving it exact file paths, issue rows, the source of truth and the test command. Pick its model by "Which model the fixer uses".
+5. **Verify.** Start a fresh `verifier` agent for that batch with the diff command and the issue rows only. Mark each issue `verified` or `reopened`.
 6. **Save.**
    - Run `check_all.py` again.
    - Commit (`Relay leg N, batch M (<name>'s AI)`) and push.

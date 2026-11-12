@@ -343,3 +343,12 @@ D54 — 2026-11-12. **The workflow analyst may change rules, not only propose; t
 - **Fixer model:** sonnet for `check_all.py` failures and wording with the exact text given. Opus for code changes, repairs of reopened issues, text that must state what the code does, and anything reopened once. The model is recorded per batch, so the analyst can tune the rule. Evidence: sonnet on wording verified 4 of 4 (leg 1); sonnet writing D52 into the documents needed 13 corrections and mis-placed two citations (leg 3).
 - **Files:** `project/automation/README.md` (sections "Changing the rules" and "Which model the fixer uses"); `agents/workflow-analyst.md`, `agents/fixer.md` (drafts, still not active); `archive/README.md`; `check_all.py` (archive-age check).
 - **Numbering:** approvals and go/no-go will be D55.
+
+D55 — 2026-11-12. **The three relay roles are active Claude Code agents** (Reina; David and Steven asked to confirm).
+- **What:** `fixer`, `verifier` and `workflow-analyst` moved from the drafts folder to `.claude/agents/`, the only copy, so drafts and active files cannot drift apart. Every Claude Code session on `h1-review` (and on `main` after the merge) loads them at start.
+- **Limits:**
+  - the verifier has no edit tools;
+  - the fixer edits only the files it is given, and its model is chosen per batch (D54);
+  - the analyst may change workflow rules except the five people-only rules (D54).
+- **Process:** the relay prompt and README now start the agents by name. `project/automation/agents/README.md` explains them, and `check_all.py` validates their frontmatter.
+- **Numbering:** decision numbers are no longer reserved in advance. Approvals and go/no-go will take the next free number when they happen.

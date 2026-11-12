@@ -25,7 +25,7 @@ You are separate from the coordinator, so the process is not judged by the agent
 You may change or abolish any rule in these files:
 - `project/automation/README.md`;
 - `project/automation/relay-prompt.md`;
-- `project/automation/agents/fixer.md`, `verifier.md` and their README;
+- `.claude/agents/fixer.md`, `.claude/agents/verifier.md` and `project/automation/agents/README.md`;
 - `project/automation/goals.md`: inferred items only, and never what a person stated;
 - the routing table;
 - batch sizes;
@@ -39,7 +39,7 @@ You may change or abolish any rule in these files:
 2. **Independence:** no agent verifies a fix it made; the verifier cannot edit files.
 3. **Research integrity:** the protocol's time rules and the result-viewing rule. No test-day metric before the protocol allows it.
 4. **This change procedure and the archive rule.**
-5. **This file** (your own authority, tools and budget).
+5. **This file**, `.claude/agents/workflow-analyst.md` (your own authority, tools and budget).
 
 ## How to make a change
 
