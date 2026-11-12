@@ -1,4 +1,4 @@
-> **What this file is for:** the agreed meaning and limits of every term the research question depends on, plus the list of decisions still open, so the protocol, code and report all use the terms the same way. **New so far:** demand is measured in tokens rather than requests, because server load depends on tokens; which token count to use (A1) was reopened after Microsoft's SageServe turned out to forecast input tokens. The other 16 decisions (A2–A6, B1–B5, C1–C4) are listed below in the order we will take them.
+> **What this file is for:** the agreed meaning and limits of every term the research question depends on, plus the list of decisions still open, so the protocol, code and report all use the terms the same way. **New so far:** demand is measured in tokens rather than requests, because server load depends on tokens; which token count to use (A1) was reopened after Microsoft's SageServe turned out to forecast input tokens. The other decisions (A2–A6, B1–B6, C1–C4) were taken at the H1 meeting (D52, 12 Nov 2026) and are ticked below with the result under each; the terms below are not yet rewritten to match, so where a term disagrees with its D52 result (e.g. term 1, output tokens in the main analysis), D52 governs.
 
 # Definitions and boundaries
 
@@ -12,35 +12,51 @@ Reorganised on 6 Nov 2026 after the [industry-practice](industry-practice.md) se
 
 **A. What we run** (shapes the simulation; decide first)
 
-- [ ] **A1 🆕 Which tokens measure demand** (term 1; B3 was chosen earlier and is now reopened). Options: output only, input only, a weighted sum, or keep B3. Reason for reopening: SageServe forecasts *input* tokens per second, which suggests input is the bottleneck for prompt-heavy traffic.
-- [ ] **A2 🆕 Lead time and decision interval** (term 3). Options: 5, 10 or 15 min, or one in the main analysis and another as a check. SageServe reports about 10 min to redeploy and re-provisioning about every 15 min. A longer lead time makes forecasting matter more.
-- [ ] **A3 🆕 Baseline** (term 9). Options: "same time last week + fixed margin" only, or also a reactive baseline driven by utilization thresholds, which is the real industry baseline.
-- [ ] **A4 🆕 How many no-AI controls** (term 5). Options: the hour-of-day margin only, or also a margin set as a percentage of recent load, as SageServe does.
-- [ ] **A5 Reliability definition and where margins are tuned** (term 6). What counts as "short"? Is the margin tuned on a separate calibration span or on the test data (the latter is leakage)? Steven's point: at 5-min resolution, 1% is only about 3 short intervals a day; options are 1-min intervals or more test days.
-- [ ] **A6 Training data.** Options: BurstGPT, or the first Azure days with BurstGPT as a fallback. Steven's point: BurstGPT comes from a different service.
+- [x] **A1 🆕 Which tokens measure demand** (term 1; B3 was chosen earlier and is now reopened). Options: output only, input only, a weighted sum, or keep B3. Reason for reopening: SageServe forecasts *input* tokens per second, which suggests input is the bottleneck for prompt-heavy traffic.
+  - **D52 result:** Decided (D52): weighted, 0.47 × input + output; input-only and output-only are checks; `data/processed` is rebuilt before any forecast.
+- [x] **A2 🆕 Lead time and decision interval** (term 3). Options: 5, 10 or 15 min, or one in the main analysis and another as a check. SageServe reports about 10 min to redeploy and re-provisioning about every 15 min. A longer lead time makes forecasting matter more.
+  - **D52 result:** Decided (D52, with the protocol): lead time 10 min in the main analysis; 5 and 15 min are re-forecast variations (protocol §3).
+- [x] **A3 🆕 Baseline** (term 9). Options: "same time last week + fixed margin" only, or also a reactive baseline driven by utilization thresholds, which is the real industry baseline.
+  - **D52 result:** Decided (D52, minor items pass (D-m1)): leave the reactive baseline out; named as a limitation.
+- [x] **A4 🆕 How many no-AI controls** (term 5). Options: the hour-of-day margin only, or also a margin set as a percentage of recent load, as SageServe does.
+  - **D52 result:** Decided (D52, minor items pass): leave the second control out unless time allows; `control_hod` is the no-AI control.
+- [x] **A5 Reliability definition and where margins are tuned** (term 6). What counts as "short"? Is the margin tuned on a separate calibration span or on the test data (the latter is leakage)? Steven's point: at 5-min resolution, 1% is only about 3 short intervals a day; options are 1-min intervals or more test days.
+  - **D52 result:** Decided (D52, D-M4): short = demand above capacity in a 1-minute check; the margin is tuned on a separate tune day; the reliability band comes from a pre-test check (tune 13 May, measure 14 May, copy-yesterday) before any test-day result is read, fallback 0.75%–1.5%.
+- [x] **A6 Training data.** Options: BurstGPT, or the first Azure days with BurstGPT as a fallback. Steven's point: BurstGPT comes from a different service.
+  - **D52 result:** Decided (D52, D-IN1–D-IN4): David's data and folds are accepted; training uses the Azure trace days only, and BurstGPT is not training data (D29).
 
 **B. How electricity is counted**
 
-- [ ] **B1 Counting waste** (term 2). Options: whole spare servers only; unused capacity counted proportionally; or whole spare servers in the main analysis with rounding waste reported separately.
-- [ ] **B2 Server default boundaries** (term 2): servers that are off use 0 W; switching on or off costs no energy; 1.86 kW was measured on a training node; sharing assumes both services run the same model.
-- [ ] **B3 Data-centre overhead (PUE).** Exclude it, or multiply by a PUE factor.
-- [ ] **B4 What the model's own electricity includes** (term 11). Training and forecasting are included. Are tuning and Chronos pre-training included? Over what period is training energy spread?
-- [ ] **B5 Headroom time window** (term 12). Saved and used electricity must cover the same span.
+- [x] **B1 Counting waste** (term 2). Options: whole spare servers only; unused capacity counted proportionally; or whole spare servers in the main analysis with rounding waste reported separately.
+  - **D52 result:** Decided (D52, D-M10): whole spare servers are the headline; fractional unused capacity is a check.
+- [x] **B2 Server default boundaries** (term 2): servers that are off use 0 W; switching on or off costs no energy; 1.86 kW was measured on a training node; sharing assumes both services run the same model.
+  - **D52 result:** Decided (D52, minor items pass): the defaults stand (off = 0 W; switching costs excluded; 1.86 kW from a training node; same model on both services).
+- [x] **B3 Data-centre overhead (PUE).** Exclude it, or multiply by a PUE factor.
+  - **D52 result:** Decided (D52, minor items pass (D-m5)): exclude PUE and state it.
+- [x] **B4 What the model's own electricity includes** (term 11). Training and forecasting are included. Are tuning and Chronos pre-training included? Over what period is training energy spread?
+  - **D52 result:** Decided (D52, D-IN1–D-IN4): Steven's energy rules in `notes/energy-accounting.md` are accepted. Training and test-day forecasting count; hyperparameter search and Chronos-2 pre-training do not. Training kWh is counted in full against each test day (energy-accounting.md).
+- [x] **B5 Headroom time window** (term 12). Saved and used electricity must cover the same span.
+  - **D52 result:** Decided (D52, with `notes/energy-accounting.md`): saved and used electricity cover the same test-day span, per fold.
 
-- [ ] **B6 Spare capacity vs saved electricity** (David, 6 Nov). Fewer reserved servers does not prove fewer powered servers: spare capacity may be reassigned, kept warm or switched off, and these lead to different sustainability conclusions. David's proposal:
+- [x] **B6 Spare capacity vs saved electricity** (David, 6 Nov). Fewer reserved servers does not prove fewer powered servers: spare capacity may be reassigned, kept warm or switched off, and these lead to different sustainability conclusions. David's proposal:
   - report spare server-hours as the main modelled outcome (counted per B1);
   - report electricity savings only for the switch-off case, as eligible server-hours × idle power, stating off-state power and excluded switching costs (B2);
   - for reassignment, report capacity freed for other work, not electricity avoided, because a system-wide energy claim would need a counterfactual for that work;
   - use the same baseline, time window and switch-off assumption for headroom (B5), and label it conditional.
 
   Proposal v0.9 adopts the main point: server-hours, with electricity under the switch-off assumption. Also linked to A2: whether a server is switched off, kept warm or lent elsewhere changes how long it takes to come back.
+  - **D52 result:** Decided (D52): spare server-hours are the main modelled outcome; electricity only under the switch-off assumption, headroom labelled conditional.
 
 **C. How results are interpreted**
 
-- [ ] **C1 Definition of "add up / overlap"** (term 10), e.g. the saving from two options together compared with the sum of their savings alone.
-- [ ] **C2 Fleet-size scaling** (term 13). Options: scale results proportionally, or simulate scaled demand. Larger fleets see smoother demand, so proportional scaling may overstate savings.
-- [ ] **C3 What "AI becomes more efficient" scales** (term 14). Options: the forecaster's energy only, or idle server power as well. Scaling only the forecaster favours bigger models.
-- [ ] **C4 CO₂ conversion** (Steven's point). None, or one line using a grid emission factor.
+- [x] **C1 Definition of "add up / overlap"** (term 10), e.g. the saving from two options together compared with the sum of their savings alone.
+  - **D52 result:** Decided (D52, D-M2): the interaction number plus its 2×2 table, against copy-yesterday on separate servers.
+- [x] **C2 Fleet-size scaling** (term 13). Options: scale results proportionally, or simulate scaled demand. Larger fleets see smoother demand, so proportional scaling may overstate savings.
+  - **D52 result:** Decided (D52, with protocol T8): fleet size is simulated from subsampled demand at fixed seeds, not scaled proportionally; it can only make the fleet smaller (so it cannot reach the proposal's 1,000 servers).
+- [x] **C3 What "AI becomes more efficient" scales** (term 14). Options: the forecaster's energy only, or idle server power as well. Scaling only the forecaster favours bigger models.
+  - **D52 result:** Decided (D52, D-M3): only forecaster energy is divided by 2 and 10; scaling idle power too cancels out, and a note says so.
+- [x] **C4 CO₂ conversion** (Steven's point). None, or one line using a grid emission factor.
+  - **D52 result:** Decided (D52, minor items pass): one line with a stated grid factor, report only.
 
 ## 1. Demand
 

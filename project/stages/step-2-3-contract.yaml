@@ -1,18 +1,22 @@
 # What this file is for: the Step 2-3 contract for the cloud study -- what the team is authorised to run from
-# H1 (10 Nov) through Block 2, with budgets, acceptance checks and stop conditions. Draft v0.2 by Reina (M3),
-# 10 Nov 2026. New in v0.2 (fixes B6/B7 of notes/h1-protocol-walkthrough.md): the work is split into a Step 3
+# H1 (10 Nov) through Block 2, with budgets, acceptance checks and stop conditions. Draft v0.3 by Reina (M3),
+# 12 Nov 2026. New in v0.3: D52 written in (staged Phase A start; the pre-test reliability check runs before any
+# test-day result is read). v0.2 (10 Nov 2026) added (fixes B6/B7 of notes/h1-protocol-walkthrough.md): the work is split into a Step 3
 # validation batch (chat fold 1) and a formal-execution phase that needs its own recorded team decision;
 # acceptance checks are numeric, follow the cut order, and are listed in step-2-3-checks.yaml; per-person
 # budgets, checkpoints, retry and recovery rules are added. Binding only when the team approves it at H1 and
 # the freeze_record / human_authorization fields are filled.
 status: draft
 id: STEP-2-3-CLOUD
-version: 0.2
-supersedes: 0.1 (7 Nov 2026, kept in Git history)
+version: 0.3
+version_note: D52 written in
+supersedes: 0.2 (10 Nov 2026, kept in Git history)
 objective: >
-  Freeze the protocol (cloud-forecasting/protocol.md v0.2) and, in two phases, run the core experiments on the
-  Azure chat series (Stages 1-2). Phase A (Step 3 validation, authorised by H1 approval): chat fold 1, all 10
-  versions end to end -- forecast, margin, simulator, runs.csv row, energy log (1 repeat) and headroom.
+  Freeze the protocol (cloud-forecasting/protocol.md v0.3) and, in two phases, run the core experiments on the
+  Azure chat series (Stages 1-2). Phase A (Step 3 validation, authorised by H1 approval): chat fold 1, with a staged start (D52):
+  copy-yesterday, lgbm, nn, chronos2 first (the _q99 versions in the first batch: interpretation of D52, proposed); ets and arima once written in stat.py; control_hod together with copy-yesterday because it needs only naive_yday forecasts (interpretation of D52, proposed) --
+  forecast, margin, simulator, runs.csv row, energy log (1 repeat) and headroom. The pre-test reliability check (D-M4)
+  runs before any test-day result is read.
   Phase B (formal execution, NOT authorised by H1 approval): chat folds 2-4 plus 3 energy repeats for all folds,
   started only after the team records a formal-execution decision on the Phase A results. Block 3 (full grid,
   variations, extensions) needs a separate approval at H3/H4.
@@ -20,7 +24,8 @@ entry_route: C   # Step 1 entry type C = candidate research questions (docs/step
 phases:
   - id: A
     name: Step 3 validation batch
-    scope: chat, fold 1, lead 10, capacity scale 1.0, all 10 versions, 1 energy repeat
+    scope: "chat, fold 1, lead 10, capacity scale 1.0, 1 energy repeat; staged start (D52) -- first copy-yesterday (naive_yday) with control_hod (needs only naive_yday forecasts; interpretation of D52, proposed), lgbm, nn, chronos2, and the _q99 versions in the first batch (interpretation of D52, proposed); then ets and arima once written in stat.py (all 10 versions by the end of Phase A)"
+    pre_test_check: "The pre-test reliability check (D-M4: tune 13 May, measure 14 May, copy-yesterday; fallback band 0.75-1.5%) runs before any test-day result is read"
     reason_for_choice: Fold 1 is the cheapest fold and exercises every module; the result is a pipeline check, its ranking is not read as a finding
     deadline: 12 Nov 2026 18:00 UTC
     pass_criteria: [CHK-01, CHK-02, CHK-04, CHK-05, CHK-06, CHK-07]  # see step-2-3-checks.yaml, applied to fold 1 only
@@ -34,13 +39,13 @@ phases:
 scope_and_exclusions:
   - "In scope: chat series, folds 1-4, lead 10 min, capacity scale 1.0, demand_measure as decided (A1)."
   - "In scope: versions naive_yday, ets, arima, lgbm, nn, chronos2, lgbm_q99, nn_q99, chronos2_q99, control_hod."
-  - "In scope: energy logging on Colab GPU (1 repeat in Phase A, 3 repeats and the median in Phase B); headroom per interfaces.md section 8."
+  - "In scope: energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (1 repeat in Phase A, 3 repeats and the median in Phase B); headroom per interfaces.md section 8."
   - "Excluded until separately approved: coding and pool series, variations, Alibaba/BurstGPT extensions."
   - "Excluded: hyperparameter search, re-estimating parameters between tune and test day, paid compute, any change of method after seeing test results (protocol section 5)."
 input_artifact_versions:
   - proposal: cloud-forecasting/proposal.md v1.3 (commit b2b48e5)
-  - protocol: cloud-forecasting/protocol.md v0.2 (commit hash recorded at freeze)
-  - interfaces: cloud-forecasting/interfaces.md v0.6 draft (commit hash recorded at freeze)
+  - protocol: cloud-forecasting/protocol.md v0.3 draft (commit hash recorded at freeze)
+  - interfaces: cloud-forecasting/interfaces.md v0.7 draft (commit hash recorded at freeze)
   - data: Azure LLM Inference Trace 2024, sha256 a0cc9b96...3941 (conv), 71de5c55...448f (code)
   - params: cloud-forecasting/params.yaml (Steven; commit hash recorded at freeze)
   - energy_accounting: cloud-forecasting/notes/energy-accounting.md (Steven; commit hash recorded at freeze)
@@ -49,7 +54,7 @@ input_artifact_versions:
 assumptions:
   - Spare servers can be switched off (D31); otherwise results are freed capacity, not saved electricity.
   - One capacity value applies to every server; ranges tested in Block 3.
-  - Energy measured on a single Colab GPU type; GPU energy measured (NVML), CPU/RAM estimated (CodeCarbon), as defined in notes/energy-accounting.md.
+  - Energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type; GPU energy measured (NVML), CPU/RAM estimated (CodeCarbon), as defined in notes/energy-accounting.md.
 upstream_dependencies:
   - Block 1 deliverables of David (data, folds, simulator, requirements), Steven (params.yaml, energy-accounting rules) and Reina (interfaces, protocol, Chronos-2 trial).
   - Phase B depends on the recorded Phase A decision.
@@ -97,8 +102,7 @@ acceptance_criteria_and_check_methods:
     check_ids: [CHK-04]
     check_method: Compute each version's pooled short-minute share over all test-day minutes from runs.csv.
     threshold: >
-      At least 8 of the 10 versions (or of the versions kept after cuts, rounded down to 80%) inside the band approved
-      at H1 (proposed 0.5%-2%). Versions outside the band are reported and flagged, never dropped. Fewer than 80% in band
+      At least 8 of the 10 versions (or of the versions kept after cuts, rounded down to 80%) inside the band (set by the pre-test check, D-M4, D52; fallback 0.75%-1.5%). Versions outside the band are reported and flagged, never dropped. Fewer than 80% in band
       is a pause trigger (protocol section 9), not a silent pass.
     required_evidence: runs.csv; reliability table in stage2-summary.md
   - id: C4
@@ -110,7 +114,7 @@ acceptance_criteria_and_check_methods:
     verification_verdict: pending
     check_ids: [CHK-05]
     check_method: Check results/energy/ files against interfaces.md section 5 and notes/energy-accounting.md.
-    threshold: Phase A 1 repeat, Phase B 3 repeats per kept version and fold, all on one GPU type (a type change is logged and reported)
+    threshold: "Phase A 1 repeat, Phase B 3 repeats per kept version and fold, energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (a type change is logged and reported)"
     required_evidence: energy logs
   - id: C5
     requirement: Simulator and margin search compute what interfaces.md section 6 specifies.

@@ -1,6 +1,8 @@
-> **What this file is for:** the exact file formats and function signatures that let David, Steven and Reina work independently and still plug together: demand data, folds, parameters, forecasts, energy logs, simulator calls and run results. **New:** draft v0.6 (12 Nov 2026, Reina's role M3): fixes needed before Block 2, each marked "v0.6, proposed" and pending agreement of all three (§9). They are: the demand measure is fixed before any forecast and the data rebuilt for it (§1); `w` and all capacity values change together (§3); `forecast()` gets a `days` argument so tune and test passes are timed separately (§4); the statsforecast calls that update ETS and ARIMA without refitting, checked in the 2.0.3 source (§4); a `FIT`/`clear()` rule so training is timed separately (§4); fixed random seeds (§4); a device for each version (§5, team decision T34); results only from a clean working tree, with the forecast commit kept in the energy `note` (§7, simulator change pending, David); the CodeCarbon CPU formula corrected (§5); and headroom carries the shortage rates and a meaning for negative values (§8). Open items for Block 3 stay on the board (T40–T46). If rejected, those parts revert to v0.5. v0.5 (11 Nov 2026, David): fixes found in a review of v0.4, each marked "v0.5, proposed" and pending agreement of all three (§9): a margin-search bound that is always feasible and a grid anchored at 0 (§6), lead time in energy file names (§5), one `demand_measure` per results tree (§1), and clarifications of test-day bounds, empty vs 0, `short_minute_pct`, WAPE for q99 versions, net energy and `control_hod` headroom. One open question is listed in §6 (margin under capacity variations). If rejected, those parts revert to v0.4. v0.4 (10 Nov 2026, Reina's role M3) adds Steven's three requested changes as **proposals pending H1 decision D-IN5**, each marked "v0.4, pending D-IN5": energy logs get a `component` column and a separate `tune` phase (§5), weighted demand gets its own capacity (§3), and headroom is specified to match `src/headroom.py` (§8). If D-IN5 is rejected, those marked parts revert to v0.3. v0.3 specified the margin search, the "fit once, then filter forward" rule and the `params_status` values; v0.2 corrected `horizon_steps`. This file supersedes the old "Interfaces" list in schedule.md. It is frozen when the team approves it at the H1 meeting (planned for 10 Nov, not yet held on 12 Nov), and from then on changes only if all three agree.
+> **What this file is for:** the exact file formats and function signatures that let David, Steven and Reina work independently and still plug together: demand data, folds, parameters, forecasts, energy logs, simulator calls and run results. **New:** draft v0.7 (12 Nov 2026): D52 decisions written in; ready for approval (D-AP4). Parts D52 decided are marked "(decided, D52)": D-IN5 accepted (component column, separate `tune` phase, weighted capacity), `demand_measure` = weighted (input-only and output-only are checks), the device per version, "fit once, then filter forward", the margin search, re-tuning the margin at each capacity scale (5-point grid), and C3 scaling. Parts it did not decide keep their "proposed" marker. v0.6 (12 Nov 2026, Reina's role M3): fixes needed before Block 2, each marked "v0.6, proposed" and pending agreement of all three (§9). They are: the demand measure is fixed before any forecast and the data rebuilt for it (§1); `w` and all capacity values change together (§3); `forecast()` gets a `days` argument so tune and test passes are timed separately (§4); the statsforecast calls that update ETS and ARIMA without refitting, checked in the 2.0.3 source (§4); a `FIT`/`clear()` rule so training is timed separately (§4); fixed random seeds (§4); a device for each version (§5, team decision T34); results only from a clean working tree, with the forecast commit kept in the energy `note` (§7, simulator change pending, David); the CodeCarbon CPU formula corrected (§5); and headroom carries the shortage rates and a meaning for negative values (§8). Open items for Block 3 stay on the board (T40–T46). If rejected, those parts revert to v0.5. v0.5 (11 Nov 2026, David): fixes found in a review of v0.4, each marked "v0.5, proposed" and pending agreement of all three (§9): a margin-search bound that is always feasible and a grid anchored at 0 (§6), lead time in energy file names (§5), one `demand_measure` per results tree (§1), and clarifications of test-day bounds, empty vs 0, `short_minute_pct`, WAPE for q99 versions, net energy and `control_hod` headroom. One open question is listed in §6 (margin under capacity variations). If rejected, those parts revert to v0.4. v0.4 (10 Nov 2026, Reina's role M3) adds Steven's three requested changes as **proposals pending H1 decision D-IN5**, each marked "v0.4, pending D-IN5": energy logs get a `component` column and a separate `tune` phase (§5), weighted demand gets its own capacity (§3), and headroom is specified to match `src/headroom.py` (§8). If D-IN5 is rejected, those marked parts revert to v0.3. v0.3 specified the margin search, the "fit once, then filter forward" rule and the `params_status` values; v0.2 corrected `horizon_steps`. This file supersedes the old "Interfaces" list in schedule.md. It is frozen when the team approves it at the H1 meeting (planned for 10 Nov, not yet held on 12 Nov), and from then on changes only if all three agree.
 
-# Interfaces (draft v0.6)
+# Interfaces (draft v0.7)
+
+**Status:** draft v0.7 (12 Nov 2026): D52 decisions written in; ready for approval (D-AP4).
 
 All paths are relative to `cloud-forecasting/`. CSV files are UTF-8, comma-separated, with a header row. Owners are listed in `schedule.md`, "Code and file owners".
 
@@ -30,12 +32,12 @@ All paths are relative to `cloud-forecasting/`. CSV files are UTF-8, comma-separ
 | `output_tokens` | int | Sum of generated tokens |
 | `demand_tokens` | int | The demand used by every model and the simulator |
 
-- `demand_tokens` is computed according to `demand_measure` in `params.yaml`: `input` (default until A1 is decided), `output`, or `weighted` (= w × input + output, rounded).
+- `demand_tokens` is computed according to `demand_measure` in `params.yaml`: `weighted` (= w × input + output, rounded; decided, D52, A1), with `input` and `output` as checks.
 - Rows are continuous, with no gaps; an interval with no requests has 0s.
 - The pool series sums chat and coding row by row over 12–16 May only.
 - A 0 means the trace records no requests in that interval. The processed series cannot tell an outage in the source logs from real zero demand; this is a limitation of the source data, not a missing value (v0.5, proposed).
 - **One `demand_measure` per results tree** (v0.5, proposed). The processed data, `data/processed/manifest.json`, every forecast, energy log and `runs.csv` row use the measure in `params.yaml`; the simulator refuses to run if the manifest and `params.yaml` differ. File names and `run_id` do not carry the measure, so a run with another measure goes into a separate copy of `results/`, never the same one.
-- **Order** (v0.6, proposed). The team decides `demand_measure` (A1) before any forecast is run. If it differs from the measure in `manifest.json`, David rebuilds `data/processed/` with `prepare_demand.py` (for `weighted`, with `w` from `params.yaml`) and records the commit. Every forecast is made from that commit. Forecasts made from another measure are discarded, never rescaled.
+- **Order** (decided, D52). The team decided `demand_measure` (A1: weighted) before any forecast is run. If it differs from the measure in `manifest.json`, David rebuilds `data/processed/` with `prepare_demand.py` (for `weighted`, with `w` from `params.yaml`) and records the commit. Every forecast is made from that commit. Forecasts made from another measure are discarded, never rescaled.
 
 ## 2. Fold calendar — owner: David
 
@@ -64,16 +66,16 @@ capacity_tps_input:      # input tokens/s one server can process
   range: [null, null]    # [low, high] used in sensitivity
   status: placeholder    # verified | estimate | placeholder
 capacity_tps_output: {...}
-capacity_tps_weighted: {...}   # v0.4, pending D-IN5: output-equivalent tokens/s, for demand_measure: weighted
+capacity_tps_weighted: {...}   # decided, D52 (D-IN5): output-equivalent tokens/s, for demand_measure: weighted
 w: {...}                 # input-token cost relative to output token
 idle_kw: {...}           # idle power of one 8xH100 server, kW
-demand_measure: input    # input | output | weighted (A1)
+demand_measure: weighted   # input | output | weighted; decided weighted (D52, A1); the others are checks
 lead_min_main: 10
 shortage_target: 0.01    # max share of short minutes, tuned on tune day
 ```
 
-- The simulator reads the capacity that matches `demand_measure`: `capacity_tps_input` for `input`, `capacity_tps_output` for `output`, and **`capacity_tps_weighted` for `weighted`** (v0.4, pending D-IN5; v0.3 wrongly used `capacity_tps_input`, whose unit does not match weighted demand, walkthrough M2).
-- **`w` and capacity change together** (v0.6, proposed). `w` and all three capacity values (`capacity_tps_input`, `capacity_tps_output`, `capacity_tps_weighted`) come from one fit of one serving setup; input and output capacities also use the chat token mix (relay leg 1, proposed) (Steven's `params.yaml`: capacity_tps_weighted = latency_factor ÷ decode seconds per output token, w = prefill ÷ decode seconds per token). A sensitivity run changes them together, never `w` or one capacity alone. The simulator change to `capacity_tps_weighted` is still pending (David), and is needed only if A1 chooses `weighted`.
+- The simulator reads the capacity that matches `demand_measure`: `capacity_tps_input` for `input`, `capacity_tps_output` for `output`, and **`capacity_tps_weighted` for `weighted`** (decided, D52; v0.3 wrongly used `capacity_tps_input`, whose unit does not match weighted demand, walkthrough M2).
+- **`w` and capacity change together** (v0.6, proposed). `w` and all three capacity values (`capacity_tps_input`, `capacity_tps_output`, `capacity_tps_weighted`) come from one fit of one serving setup; input and output capacities also use the chat token mix (relay leg 1, proposed) (Steven's `params.yaml`: capacity_tps_weighted = latency_factor ÷ decode seconds per output token, w = prefill ÷ decode seconds per token). A sensitivity run changes them together, never `w` or one capacity alone. `simulator.py` already reads `capacity_tps_weighted` for `weighted` (R02, verified).
 - **Other keys** (v0.6, proposed). `params.yaml` may hold further keys (Steven's fit inputs, `latency_factor`, `pue`, `ai_efficiency_scale`). Readers ignore keys they do not use, and the simulator reads only the keys listed above.
 - **Row status:** each `runs.csv` row gets the *weakest* status of the parameters it uses, in the order `verified` > `estimate` > `placeholder`. `verified` and `estimate` rows are results; an `estimate` row is reported with its source and range. A `placeholder` row is not a result and is re-simulated once the value is sourced.
 
@@ -105,7 +107,9 @@ def forecast(series: str, fold: int, lead_min: int, goal: str = "exact",
 
 **Rules every model must follow** (`protocol.md` time rules T1–T4):
 - Only data with `interval_start_utc < decision_time_utc` may be used as input.
-- **Fit once, then filter forward.** Parameters (coefficients, weights, tree splits, smoothing constants) are estimated once on the training days and never re-estimated. At each decision time the model *may* take in all observations before that time as inputs, without changing parameters: ETS and ARIMA update their state by filtering with fixed parameters. With the pinned statsforecast 2.0.3 this is `AutoETS.forward()` and `AutoARIMA.forward()`: the 2.0.3 source passes the fitted ARIMA coefficients as fixed values and reuses the fitted ETS smoothing parameters and initial state. Pass the series from `train_start` up to the decision time (v0.6, proposed; replaces a statsmodels example, a library that is not installed; Steven confirms in `stat.py`); LightGBM and the NN build lag features from observed values; Chronos-2 uses them as context. So every model forecasts `horizon_steps` ahead of its latest observation, never "2 days ahead of the end of training".
+- **Fit once, then filter forward** (decided, D52, D-M6). Parameters (coefficients, weights, tree splits, smoothing constants) are estimated once on the training days and never re-estimated. At each decision time the model *may* take in all observations before that time as inputs, without changing parameters: ETS and ARIMA update their state by filtering with fixed parameters. With the pinned statsforecast 2.0.3 this is `AutoETS.forward()` and `AutoARIMA.forward()`: the 2.0.3 source passes the fitted ARIMA coefficients as fixed values and reuses the fitted ETS smoothing parameters and initial state. Pass the series from `train_start` up to the decision time (v0.6, proposed; replaces a statsmodels example, a library that is not installed; Steven confirms in `stat.py`); LightGBM and the NN build lag features from observed values; Chronos-2 uses them as context. So every model forecasts `horizon_steps` ahead of its latest observation, never "2 days ahead of the end of training".
+- **Season for ETS and ARIMA** (decided, D52, R21). Subtract an hour-of-day profile computed from the training days, fit non-seasonal ETS/ARIMA to the rest, then add the profile back. The same in every fold.
+- **`*_q99` versions** (decided, D52, R23). A 99% version takes its point forecast from its exact twin's saved file, so no model is fitted twice.
 - Hyperparameters are fixed in the code, not tuned on the tune day or the test day.
 - **`FIT` and `clear()`** (v0.6, proposed; relay leg 1). A module whose versions fit parameters also exposes `FIT: dict[str, Callable]` with the same arguments as `VERSIONS` (it fits and caches, never refits) and `clear()` (it forgets the fit, so each energy repeat measures training). The runner then times a separate `train` phase; without them, fitting falls into the first forecast call, is logged as `tune`, and is left out of headroom. `ml.py` already does this; `stat.py` must follow it (`naive_yday` needs neither).
 - **Fixed random seeds** (v0.6, proposed). Every source of randomness (LightGBM, the NN's initial weights and data order, Chronos-2 sampling if any) uses a seed fixed in the code and written in the module docstring. GPU kernels that are not deterministic are allowed, within contract check C7's tolerance (1% for the NN).
@@ -117,23 +121,23 @@ The forecast is saved by the caller to `results/forecasts/<version>_<series>_fol
 
 **File:** `results/energy/<version>_<series>_fold<k>_lead<L>.csv` (v0.5, proposed: v0.4 had no lead time, so runs at 5, 10 and 15 minutes overwrote one file). Trial and check output goes to `results/trials/` instead.
 
-**One row per component** (v0.4, pending D-IN5). A measured number and an estimated number are never added together in one row.
+**One row per component** (decided, D52, D-IN5). A measured number and an estimated number are never added together in one row.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
 | `version`, `series`, `fold`, `lead_min` | — | As above (`lead_min` v0.5, proposed). Versions computed by the same call (e.g. `chronos2` and `chronos2_q99`) each get their own rows with the same values |
-| `phase` | string | `train`: fitting on the training days, once per fold. `forecast`: all forecasts for the **test day**. `tune`: all forecasts for the tune day (v0.4, pending D-IN5: logged, but not in the main headroom). `idle_baseline`: GPU idle draw measured for 60 s right before a repeat, after a 30 s pause. To log `tune` and `forecast` separately, a model forecasts the tune day and the test day in two separately timed passes after its single fit (v0.5, proposed); a model that cannot separate them logs one `forecast` row and says so in `note` |
+| `phase` | string | `train`: fitting on the training days, once per fold. `forecast`: all forecasts for the **test day**. `tune`: all forecasts for the tune day (decided, D52, D-IN5: logged, but not in the main headroom). `idle_baseline`: GPU idle draw measured for 60 s right before a repeat, after a 30 s pause. To log `tune` and `forecast` separately, a model forecasts the tune day and the test day in two separately timed passes after its single fit (v0.5, proposed); a model that cannot separate them logs one `forecast` row and says so in `note` |
 | `repeat` | int | 1, 2, 3 … (the median over repeats is used) |
 | `seconds` | float | Wall-clock time |
 | `kwh` | float | Energy of this component, **gross** (including idle draw) |
 | `method` | string | `measured` or `estimated` |
 | `tool` | string | e.g. `nvml`, `codecarbon` |
 | `hardware` | string | Exact device name, e.g. `Tesla T4` |
-| `component` | string | `gpu`, `cpu` or `ram` (v0.4, pending D-IN5) |
+| `component` | string | `gpu`, `cpu` or `ram` (decided, D52, D-IN5) |
 | `timestamp_utc` | time | When the row was written, from the machine clock |
 | `note` | string | Optional free text, e.g. the idle draw in W |
 
-**Device per version** (v0.6, proposed; the team decides at H1, board T34). Each version runs on one fixed device, because the device changes energy several-fold:
+**Device per version** (decided, D52, R06/T34). Each version runs on one fixed device, because the device changes energy several-fold, and all run on the same Colab T4 runtime:
 
 | Versions | Device | Energy rows |
 | --- | --- | --- |
@@ -147,10 +151,10 @@ What counts and how each component is labelled is set in `notes/energy-accountin
 ## 6. Simulator — owner: David
 
 ```python
-def tune_margin(series, fold, version, lead_min, mode) -> Margin:
+def tune_margin(series, fold, version, lead_min, mode, capacity_scale=1.0) -> Margin:
     """mode: 'constant' | 'hour_of_day' | 'q99_correction'.
     Searches one scalar c (tokens per 5-min interval) on the tune day only,
-    as specified in 'Margin search' below. Constant and q99_correction -> float c;
+    at the given capacity_scale (decided D52, not yet implemented), as specified in 'Margin search' below. Constant and q99_correction -> float c;
     hour_of_day -> list of 24 floats (c + e_h)."""
 
 def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dict:
@@ -169,11 +173,11 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
 1. **Target.** Allowed short minutes on the tune day: `K = floor(shortage_target × minutes_in_day) = floor(0.01 × 1440) = 14`.
 2. **One scalar.** Every mode searches a single scalar `c` (tokens per 5-min interval). Constant and q99 modes use `margin = c`. `control_hod` uses `margin[h] = c + e_h` (step 3).
 3. **Hour-of-day shape for `control_hod`.** `e_h` = the 99th percentile of the `naive_yday` error (`actual − forecast`) over the 5-min intervals in UTC hour h of the **training days** for which a previous day exists. In fold 1 only the second training day has a previous day, so each `e_h` rests on 12 errors; this is reported as a limitation of the control in fold 1. The shape is fixed from training data, and only the level `c` is tuned. This replaces "24 separately smallest margins", which has no single answer and per hour would force zero short minutes.
-4. **Domain and sign.** `c` may be negative in every mode, since a forecaster may over-predict. The search interval is `[−U, U]` with `U = 5 × max tune-day 1-min demand_tokens + max(0, −min base)`, where `base` is the planned demand before `c` (point forecast, `q99_tokens`, or `naive_yday` point + `e_h`) (v0.5, proposed). Why: shortage is checked per minute, and each minute gets 1/5 of an interval's capacity. v0.4 used the max 5-min total, which a one-minute burst or a negative forecast can leave short, so step 6 could fire on valid data. With the new `U`, every interval at `c = U` plans at least 5 × the busiest minute, so no minute is short.
-5. **Method.** The number of short minutes cannot increase as `c` grows, because `servers_on` cannot decrease. So use bisection on `c` over the grid `c = n × step`, `step = 0.01 × capacity_tps × capacity_scale × 300` tokens (1/100 of one server-interval), **anchored at 0** so the result does not depend on `U` (v0.5, proposed), from the smallest grid value ≥ −U to the smallest grid value ≥ U. Return the **smallest grid value** with at most K short minutes. Ties go to the smallest `c`.
+4. **Domain and sign.** `c` may be negative in every mode, since a forecaster may over-predict. The search interval is `[−U, U]` with `U = 5 × max tune-day 1-min demand_tokens + max(0, −min base)`, where `base` is the planned demand before `c` (point forecast, `q99_tokens`, or `naive_yday` point + `e_h`) (decided, D52, D-M7). Why: shortage is checked per minute, and each minute gets 1/5 of an interval's capacity. v0.4 used the max 5-min total, which a one-minute burst or a negative forecast can leave short, so step 6 could fire on valid data. With the new `U`, every interval at `c = U` plans at least 5 × the busiest minute, so no minute is short.
+5. **Method.** The number of short minutes cannot increase as `c` grows, because `servers_on` cannot decrease. So use bisection on `c` over the grid `c = n × step`, `step = 0.01 × capacity_tps × capacity_scale × 300` tokens (1/100 of one server-interval), **anchored at 0** so the result does not depend on `U` (decided, D52, D-M7), from the smallest grid value ≥ −U to the smallest grid value ≥ U. Return the **smallest grid value** with at most K short minutes. Ties go to the smallest `c`.
 6. **Edge cases.** By construction `c = U` has no short minutes (step 4). The check stays as a guard: if it ever fails, stop that run and report it as a pause trigger (protocol §9).
 7. **Same fit.** The tune-day forecasts come from the same fitted model as the test-day forecasts (T2). The margin is then applied unchanged to the test day.
-8. **Open (v0.5): margin under capacity variations.** `tune_margin` has no `capacity_scale`, so margins are tuned at 1.0 and `simulate` applies them unchanged at 0.5 and 2.0. A server then holds a different number of tokens, so the test-day short-minute rate is no longer held near 1%. Decide at H1: (a) re-tune the margin at each `capacity_scale` (add `capacity_scale` to `tune_margin`), or (b) keep the margin tuned at 1.0 and report that the variation changes both spare capacity and shortage.
+8. **Margin under capacity variations** (decided, D52, T40). The margin is re-tuned at each `capacity_scale` of the 5-point grid ×2, ×1, ½, ¼, 1/10, so the short-minute rate is held near 1% at each (`tune_margin` must take `capacity_scale` (decided, D52), but it is not yet in `simulator.py`; David adds it. The grid step in step 5 uses the same scale).
 
 **Formulas:**
 - `servers_on = ceil(planned / (capacity_tps × capacity_scale × 300))`
@@ -181,6 +185,7 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
 - `spare = servers_on − ceil(actual_5min / (capacity_tps × capacity_scale × 300))`, floored at 0.
 - `spare_server_hours = Σ spare × 5/60`
 - `idle_kwh = spare_server_hours × idle_kw`, valid only under the switch-off assumption.
+- **Counting waste** (decided, D52, D-M10). Whole spare servers (`spare` above) are the headline. Fractional unused capacity (`servers_on − actual_5min / (capacity_tps × capacity_scale × 300)`, floored at 0) is reported as a check; its column is added to `runs.csv` when the simulator is changed (David).
 
 ## 7. Run results — written by `simulate()`; append-only
 
@@ -191,7 +196,7 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
 | `run_id` | string | `<version>_<series>_f<k>_L<lead>_c<capacity_scale>` |
 | `series`, `version`, `fold`, `test_day`, `lead_min` | — | As above |
 | `goal` | string | `exact`, `q99` or `control` |
-| `capacity_scale` | float | 1.0 main; 0.5 and 2.0 for the variations |
+| `capacity_scale` | float | 1.0 main; 2.0, 0.5, 0.25 and 0.1 for the variations (5-point grid, decided, D52) |
 | `demand_measure` | string | `input`, `output` or `weighted` |
 | `margin` | string | JSON: a number, or a list of 24 numbers |
 | `short_minute_pct` | float | Share of test-day minutes that were short, as a **fraction** 0–1, despite the name (target ≤ 0.01) (v0.5, proposed: matches `simulator.py`) |
@@ -199,7 +204,7 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
 | `idle_kwh` | float | Over the test day, switch-off assumption |
 | `forecast_wape` | float | Σ\|point − actual\| ÷ Σ actual over the test day's 5-min intervals. Always the point forecast, also for `*_q99` versions; empty if Σ actual = 0 (v0.5, proposed: matches `simulator.py`) |
 | `params_status` | string | `verified`, `estimate` or `placeholder`: the weakest status among the parameters used (§3) |
-| `code_commit` | string | Git hash of the code that produced the row. Rows are written only from a clean working tree, so the hash fully describes code, data and `params.yaml`. `simulate()` refuses to write otherwise (v0.6, proposed; simulator change pending, David, board T35). `code_commit` is the commit at simulation time; the commit that produced the forecasts is recorded in the version's energy-log `note` (the runner already writes it there). A later re-simulation from saved forecasts (e.g. Block 3 capacity variations) lists both commits in `project/decisions.md` (v0.6, proposed; relay leg 1) |
+| `code_commit` | string | Git hash of the code that produced the row. Rows are written only from a clean working tree, so the hash fully describes code, data and `params.yaml`. `simulate()` refuses to write otherwise (implemented in `simulator.py:315`, `:343`; R07, verified). `code_commit` is the commit at simulation time; the commit that produced the forecasts is recorded in the version's energy-log `note` (the runner already writes it there). A later re-simulation from saved forecasts (e.g. Block 3 capacity variations) lists both commits in `project/decisions.md` (v0.6, proposed; relay leg 1) |
 | `run_timestamp_utc` | time | When the row was written |
 
 Energy columns are not in `runs.csv`; headroom joins `runs.csv` with the energy logs.
@@ -214,7 +219,7 @@ Energy columns are not in `runs.csv`; headroom joins `runs.csv` with the energy 
 | --- | --- |
 | `series`, `version`, `fold`, `lead_min`, `capacity_scale`, `demand_measure` | Keys. A run is compared only with the `naive_yday` run with the same keys |
 | `energy_basis` | `gross` (main) or `net` (check: GPU energy minus the idle floor measured just before each repeat, floored at 0; CPU and RAM rows stay in unchanged) (v0.5, proposed: matches `src/headroom.py`) |
-| `ai_efficiency_scale` | 1 (main), 2 or 10. Forecaster energy only is divided by this (C3, Steven's P-M2-4); idle power is unchanged |
+| `ai_efficiency_scale` | 1 (main), 2 or 10. Forecaster energy only is divided by this (decided, D52, C3; Steven's P-M2-4); idle power is unchanged, because scaling idle power too cancels out of the headroom ratio |
 | `saved_kwh` | `idle_kwh(naive_yday) − idle_kwh(version)` on the test day |
 | `extra_model_kwh` | (model energy of the version − model energy of `naive_yday`) ÷ `ai_efficiency_scale` |
 | `headroom` | `saved_kwh ÷ extra_model_kwh`; empty if the denominator ≤ 0. Always empty for `control_hod`, which uses `naive_yday`'s energy (denominator 0); its `saved_kwh` is still reported (v0.5, proposed) |

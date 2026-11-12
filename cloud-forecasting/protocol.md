@@ -1,15 +1,15 @@
-> **What this file is for:** the executable research protocol (Step 2) for the cloud study. It fixes, before any test-day result is seen, what we run, in what order, under which time rules, and how results may be read. **New:** draft v0.2 (10 Nov 2026, Reina, M3). It fixes four blocking gaps found by the independent H1 walkthrough (`notes/h1-protocol-walkthrough.md`): a pre-set rule for deciding which option wins (§5), "fit once, then filter forward" for every model (T2, T4), a fully specified margin search (§3.5 → interfaces §6), and the split of the contract into a validation batch followed by formal runs. v0.1 (7 Nov) corrected the forecast horizon to 3 steps for a 10-minute lead. The new rules are proposals for team approval at H1.
+> **What this file is for:** the executable research protocol (Step 2) for the cloud study. It fixes, before any test-day result is seen, what we run, in what order, under which time rules, and how results may be read. **New:** draft v0.3 (12 Nov 2026): the team's H1 decisions (D52) are written into §3 (weighted demand, ETS/ARIMA season method, 99% twin forecasts, device per version, staged Phase A start, capacity grid, company-trace setups), §4 (fit once, then filter forward: decided), §5 (reliability band from a pre-test check, winner rule confirmed, whole-server headline, development-data rule, C1 and C3) and the Outstanding choices table, which now shows each choice as decided. The protocol is ready for approval as v1.0 (D-AP3). v0.2 (10 Nov 2026, Reina, M3) fixed four blocking gaps found by the independent H1 walkthrough (`notes/h1-protocol-walkthrough.md`): a pre-set rule for deciding which option wins (§5), "fit once, then filter forward" for every model (T2, T4), a fully specified margin search (§3.5 → interfaces §6), and the split of the contract into a validation batch followed by formal runs. v0.1 (7 Nov) corrected the forecast horizon to 3 steps for a 10-minute lead. The new rules are proposals for team approval at H1.
 
 # Research protocol — cloud forecasting (Step 2)
 
-**Status:** draft, ready for team review (David, Steven) · **Version:** 0.2 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.6 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.2 (draft)
+**Status:** draft v0.3 (12 Nov 2026): D52 written in; ready for approval as v1.0 (D-AP3) · **Version:** 0.3 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.7 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.3 (draft)
 
 ## Decision summary
 
 **Approach.** We simulate a provider that, every 5 minutes, decides how many GPU servers to run 10 minutes later. It uses each forecasting version plus a tuned margin, on real Azure demand. Options are compared at comparable reliability: margins are tuned toward ≤1% short minutes on a separate day. The outcome is spare server-hours, which equal idle electricity only under the switch-off assumption (D31). For a bigger model, headroom = extra idle electricity saved ÷ extra forecasting electricity, both measured against copy-yesterday.
 
 **Alternatives set aside**, each with its reason:
-- A reactive scaling baseline (A3): proposed to leave out and name as a limitation.
+- A reactive scaling baseline (A3): left out (decided, D52, minor items) and named as a limitation.
 - Tuning hyperparameters: fixed defaults instead, to protect the test days.
 - Refitting models between the tune day and the test day: rejected, because the margin would no longer match the model.
 - BurstGPT as training data: rejected in D29.
@@ -51,23 +51,28 @@
 
 ### 3. Procedure
 
-1. **Series:** chat, coding and pool (12–16 May). Demand is in tokens per `demand_measure`. Decisions are made on 5-minute intervals and shortage is checked on 1-minute intervals.
+1. **Series:** chat, coding and pool (12–16 May). Demand is in **weighted tokens** (0.47 × input + output; decided, D52, A1). Input-only and output-only are checks. `data/processed` is rebuilt for the weighted measure before any forecast. Decisions are made on 5-minute intervals and shortage is checked on 1-minute intervals.
 2. **Folds (D36):** train on days 1…k, tune on day k+1, test on day k+2. Test days are chat 15–18 May, coding 13–16 May and pool 15–16 May. The **main result uses all folds**. A **pre-declared check** drops fold 1 (2 training days); if the ranking changes, we report it.
 3. **Versions (10), the same for every series:**
    - exact goal: `naive_yday`, `ets`, `arima`, `lgbm`, `nn`, `chronos2`;
    - 99% goal: `lgbm_q99`, `nn_q99`, `chronos2_q99`;
    - no-AI control: `control_hod`.
+
+   Season method for `ets` and `arima` (decided, D52): subtract an hour-of-day profile computed from the training days, fit non-seasonal ETS/ARIMA to the rest, add the profile back; the same in every fold. A `*_q99` version takes its point forecast from its exact twin's saved file, so no model is fitted twice. LightGBM/NN design is David's `ml.py` (approved, D52). Device per version (decided, D52): `naive_yday`, `control_hod`, `ets`, `arima` and LightGBM on CPU; the NN and Chronos-2 on GPU; all on the same Colab T4 runtime.
 4. **Forecast:** for every 5-minute interval of the tune day and the test day, the decision time is `t = target_start − lead`. The last known interval is `[t−5, t)`, so the target is **lead/5 + 1 steps** ahead: 3 steps at 10 min, 2 at 5 min and 4 at 15 min. *(Correction: workflow.md and earlier notes said 2 steps for 10 min.)*
 5. **Margin:** tuned on the tune day to the smallest value with at most 14 of 1,440 short minutes (1%), by bisection on one scalar. It may be negative. The full algorithm is in interfaces.md §6, "Margin search". The modes are: constant for exact versions; hour-of-day for `control_hod`, where the shape comes from the training days' copy-yesterday errors and only the level is tuned; and an additive correction for `*_q99`.
 6. **Test:** apply the tuned margin on the test day and write one `runs.csv` row per run.
-7. **Energy:** log train and forecast energy on the Colab GPU with 3 repeats and use the median. GPU energy is measured with NVML; CPU and RAM are estimated by CodeCarbon. What counts follows `notes/energy-accounting.md`.
+7. **Energy:** log train and forecast energy on each version's device (item 3) with 3 repeats and use the median. GPU energy is measured with NVML; CPU and RAM are estimated by CodeCarbon. What counts follows `notes/energy-accounting.md`.
 8. **Headroom:** run `src/headroom.py` (interfaces.md §8).
 9. **Variations (Block 3):**
-   - re-simulate only: capacity ×½ and ×2, and weighted tokens;
+   - re-simulate only: capacity on a 5-point grid ×2, ×1, ½, ¼, 1/10, with the margin re-tuned at each point (decided, D52); input-only and output-only tokens as checks;
    - re-forecast: lead time 5 and 15 min;
    - fleet size: requests subsampled at fixed seeds before any split;
    - AI efficiency ×2 and ×10: rescale.
+   - company traces: the same three setups for every trace, H100 TP2 (w 0.37), H100 TP8 (w 0.47) and H200 TP4 (w 0.61) (decided, D52).
 10. **Extensions (only if H4 is met):** Alibaba m-large (10-minute steps, so a 10-min lead time is 2 steps by the same rule) and BurstGPT, using the same pipeline with only training and tuning redone. Any adjustment the data force is written here before the first extension run.
+
+11. **Phase A staged start (decided, D52):** Steven writes `naive_yday` (copy-yesterday) first; the chat fold-1 test batch then runs with copy-yesterday, `lgbm`, `nn` and `chronos2`. Including the `lgbm_q99`, `nn_q99` and `chronos2_q99` versions in the first batch is an interpretation of D52, proposed. `ets` and `arima` join once written in `stat.py`; `control_hod` runs together with copy-yesterday because it needs only `naive_yday` forecasts (interpretation of D52, proposed). The reliability-band check (§5) runs before any test-day result is read.
 
 **Reproducibility:** every `runs.csv` row records `code_commit` and `params_status`. Forecast and energy files follow interfaces.md. Results can be rebuilt from a clean checkout with `requirements.txt`.
 
@@ -76,7 +81,7 @@
 | # | Rule |
 | --- | --- |
 | T1 | A forecast for a target interval uses only intervals with `interval_start < decision_time`, where `decision_time = target_start − lead` |
-| T2 | **Fit once, then filter forward.** Model parameters are estimated on training days only and never re-estimated. At each decision time any model may take in observations before that time as inputs (ETS/ARIMA state, lag features, Chronos-2 context) without changing parameters (interfaces §4) |
+| T2 | **Fit once, then filter forward** (decided, D52). Model parameters are estimated on training days only and never re-estimated. At each decision time any model may take in observations before that time as inputs (ETS/ARIMA state, lag features, Chronos-2 context) without changing parameters (interfaces §4) |
 | T3 | Hyperparameters are fixed in the code before any run; they are never chosen using the tune day or the test day |
 | T4 | Scaling constants that are part of a fitted model are fitted on training days only. Normalisation computed only from the input window before the decision time (Chronos-2) is allowed |
 | T5 | Margins are tuned on the tune day only. The test day never influences any choice |
@@ -92,12 +97,13 @@
 
 **Decision rule (fixed before any post-H1 viewing; proposed for H1 approval).** With 4 test days per series (2 for the pool) we make no significance claims. All statements are descriptive, and each is read from a rule set in advance:
 
-1. **Main statistic** per version and series: the *total* spare server-hours over all of that series' test days (folds), together with the *pooled* short-minute share over all test-day minutes. Per-fold values are always reported alongside.
-2. **Comparable reliability.** A version enters a ranking claim only if its pooled short-minute share lies in the approved band (proposed 0.5%–2%). Versions outside the band are reported in every table with a flag and are excluded from "wins" claims.
-3. **A beats B** (*positive*) if, with both in the band, A has lower total spare server-hours **and** lower spare server-hours in at least 3 of 4 folds (2 of 2 for the pool). **B beats A** (*negative*) by the same rule reversed. Anything else is *inconclusive* and is reported as such, with the size of the difference.
-4. **The three options** are each measured as a saving against `naive_yday` on separate servers. Bigger forecaster = `chronos2` (the largest model, declared now so the choice does not depend on test results) versus `naive_yday`; every other exact-goal model is also reported against `naive_yday`. Smarter goal = `*_q99` versus its exact twin. Sharing = pooled versus separate servers on 15–16 May only, both with the same version. The "most savings" option is the one that beats the other two under rule 3 on the series where all three are measured. If no option beats both, the answer is "no single winner" (inconclusive).
-5. **Headroom > 1** (*positive*) if the median headroom across folds is above 1 and headroom is above 1 in at least 3 of 4 folds. Below 1 by the same rule is *negative*; anything else is *inconclusive*. A claim needs measured energy for both versions; with estimated energy it is labelled "estimated".
+1. **Main statistic** per version and series: the *total* spare server-hours over all of that series' test days (folds), together with the *pooled* short-minute share over all test-day minutes. Per-fold values are always reported alongside. The headline counts whole spare servers; fractional unused capacity is reported as a check (decided, D52).
+2. **Comparable reliability.** A version enters a ranking claim only if its pooled short-minute share lies in the reliability band. The band is set by a pre-test check, before any test-day result is read: tune on 13 May, measure on 14 May, using copy-yesterday. If the check cannot be run, the fallback is 0.75%–1.5% (decided, D52, D-M4). Versions outside the band are reported in every table with a flag and are excluded from "wins" claims.
+3. **A beats B** (*positive*, confirmed in D52 (D-M5)) if, with both in the band, A has lower total spare server-hours **and** lower spare server-hours in at least 3 of 4 folds (2 of 2 for the pool). **B beats A** (*negative*) by the same rule reversed. Anything else is *inconclusive* and is reported as such, with the size of the difference.
+4. **The three options** are each measured as a saving against `naive_yday` on separate servers. Bigger forecaster = `chronos2` (the largest model, declared now so the choice does not depend on test results) versus `naive_yday`; every other exact-goal model is also reported against `naive_yday`. Smarter goal = `*_q99` versus its exact twin. Sharing = pooled versus separate servers on 15–16 May only, both with the same version. "Add up" (C1, decided, D52) is the interaction number, saving(A+B) − saving(A) − saving(B) against copy-yesterday on separate servers, shown with its 2×2 table. The "most savings" option is the one that beats the other two under rule 3 on the series where all three are measured. If no option beats both, the answer is "no single winner" (inconclusive).
+5. **Headroom > 1** (*positive*) if the median headroom across folds is above 1 and headroom is above 1 in at least 3 of 4 folds. Below 1 by the same rule is *negative*; anything else is *inconclusive*. The same winner rule applies to headroom > 1 (decided, D52). "AI more efficient" (C3, decided, D52): only forecaster energy is divided by 2 and 10; scaling idle power too cancels out of the ratio, and this is noted wherever C3 is reported. A claim needs measured energy for both versions; with estimated energy it is labelled "estimated".
 6. **Robustness:** the pre-declared drop-fold-1 check (§3.2) applies rules 1–5 to folds 2–4 (requiring 2 of 3 folds). If a conclusion changes, both are reported, and the main result stays the all-fold one.
+- **Development data (decided, D52, D-M9):** no test-day metric is computed for a model before its settings are committed.
 - **Result-viewing rule:** before the protocol and contract are approved at H1, nobody looks at test-day results except the two approved Block 1 checks. After H1, results may be read as they arrive, but methods, margins, criteria and stop rules do not change because of them. Any change is a versioned amendment (§10), and all affected runs are redone.
 
 ### 6. Pilot evidence
@@ -135,26 +141,33 @@ Pause and ask the team before continuing if:
 
 Each change gets a new protocol version, an entry in `project/decisions.md`, and a list of affected runs, which are then redone.
 
-## Outstanding choices (proposed answers; team decides at H1)
+## Outstanding choices (decided in D52, 12 Nov 2026; David and Steven may object, and an objection becomes a recorded amendment)
 
 | Issue | Material? | Proposed answer | Owner |
 | --- | --- | --- | --- |
-| A1 which tokens | Material | `input` in the main analysis; `output` as a check (evidence: `definitions.md` A1, coding output median 8 tokens) | Team |
-| A3 reactive baseline | Minor | Leave out; named as a limitation in the proposal and report | Team |
-| A4 second no-AI control (percentage of recent load) | Minor | Leave out unless time allows; `control_hod` is the control | Team |
-| B2 server defaults | Minor | Off = 0 W; switching costs excluded; 1.86 kW from a training node (Steven to confirm); sharing assumes the same model on both services | Steven → Team |
-| B3 PUE | Minor | Exclude and state it (Steven's evidence) | Steven → Team |
-| C1 "add up / overlap" | Material | Interaction = saving(A+B) − saving(A) − saving(B), on the same test days | Team |
-| C3 "AI more efficient" | Material | Report both: forecaster energy only ÷2/÷10, and idle power ÷2/÷10 as well | Steven → Team |
-| C4 CO₂ line | Minor | One line with a stated grid factor, report only | Team |
-| Comparable-reliability band | Material | Treat runs as comparable when the reached shortage rate is between 0.5% and 2%; report all runs either way | Team |
-| Decision rule for "which option wins" (§5) | Material | Totals over folds, in-band only, win = lower total and lower in ≥3 of 4 folds, otherwise inconclusive | Team |
-| Using new observations (T2, T4) | Material | "Fit once, then filter forward" for every model; same 3-step horizon for all | Team; Steven and David confirm feasibility for ETS/ARIMA and LightGBM/NN |
-| Margin search and `control_hod` shape (interfaces §6) | Material | Bisection on one scalar, negative allowed, 1/100 server resolution; `control_hod` = training-day 99th-percentile hourly error shape + tuned level | Team; David implements |
-| Validation batch before formal runs (contract v0.2) | Material | Chat fold 1, all 10 versions end to end, by 12 Nov; formal-execution decision recorded 12 Nov | Team |
-| Point forecast for Chronos-2 | Minor | Median (0.5 quantile) | Reina |
-| Alibaba token conversion | Minor (extension) | Rate × mean input tokens per request from `chunk-i-dataset.json`, per window | Reina |
-| Capacity value | Material | Pending Steven's source (`params.yaml`) | Steven |
+| A1 which tokens | Material | Decided (D52): `weighted` (0.47 × input + output) in the main analysis; input-only and output-only as checks (evidence: `definitions.md` A1, coding output median 8 tokens) | Team |
+| A3 reactive baseline | Minor | Decided (D52, minor items pass): leave out; named as a limitation in the proposal and report | Team |
+| A4 second no-AI control (percentage of recent load) | Minor | Decided (D52, minor items pass): leave out unless time allows; `control_hod` is the control | Team |
+| B2 server defaults | Minor | Decided (D52, minor items pass): off = 0 W; switching costs excluded; 1.86 kW from a training node (Steven to confirm); sharing assumes the same model on both services | Steven → Team |
+| B3 PUE | Minor | Decided (D52, minor items pass): exclude and state it (Steven's evidence) | Steven → Team |
+| C1 "add up / overlap" | Material | Decided (D52): the interaction number, saving(A+B) − saving(A) − saving(B), plus its 2×2 table, against copy-yesterday on separate servers, on the same test days | Team |
+| C3 "AI more efficient" | Material | Decided (D52): forecaster energy only ÷2/÷10, with a note that scaling idle power too cancels out | Steven → Team |
+| C4 CO₂ line | Minor | Decided (D52, minor items pass): one line with a stated grid factor, report only | Team |
+| Comparable-reliability band | Material | Decided (D52, D-M4): band set by a pre-test check (tune 13 May, measure 14 May, copy-yesterday) before any test-day result is read; fallback 0.75%–1.5%; report all runs either way | Team |
+| Decision rule for "which option wins" (§5) | Material | Decided (D52, D-M5): totals over folds, in-band only, win = lower total and lower in ≥3 of 4 folds (2 of 2 for the pool), otherwise inconclusive; same rule for headroom > 1 | Team |
+| Using new observations (T2, T4) | Material | Decided (D52, D-M6): "fit once, then filter forward" for every model; same 3-step horizon for all | Team; Steven and David confirm feasibility for ETS/ARIMA and LightGBM/NN |
+| Margin search and `control_hod` shape (interfaces §6) | Material | Decided (D52, D-M7): bisection on one scalar, negative allowed, 1/100 server resolution, David's always-feasible search; `control_hod` = training-day 99th-percentile hourly error shape + tuned level | Team; David implements |
+| Validation batch before formal runs (contract v0.3) | Material | Decided (D52, R20): staged start. Chat fold 1 with copy-yesterday, LightGBM, NN and Chronos-2 first; their 99% versions in the first batch and `control_hod` together with copy-yesterday (needs only `naive_yday` forecasts) are an interpretation of D52, proposed; `ets` and `arima` join once written in `stat.py`; go/no-go and the Phase B decision not yet taken (D52) | Team |
+| Point forecast for Chronos-2 | Minor | Decided (D52, minor items pass): median (0.5 quantile) | Reina |
+| Alibaba token conversion | Minor (extension) | Needs decision (people): minor item D-m14 passed "rate × mean input tokens", but under the weighted measure chosen in D52 this would be rate × (w × mean input + mean output) per window (R36); the two conflict, so it is not decided | Reina |
+| Capacity value | Material | Decided (D52, D-IN1–D-IN4): Steven's parameters accepted; capacity and w stay labelled "estimate" with their ranges | Steven |
+| ETS/ARIMA season (R21) | Material | Decided (D52): subtract a training-day hour-of-day profile, fit non-seasonal, add back; same in every fold | Steven |
+| LightGBM/NN design and 99% versions (R23) | Material | Decided (D52): David's `ml.py` design approved; a 99% version takes its point forecast from its exact twin's saved file | David |
+| Device per version (R06, T34) | Material | Decided (D52): copy-yesterday, control, ETS, ARIMA, LightGBM on CPU; NN and Chronos-2 on GPU; same Colab T4 runtime | Team |
+| Counting waste (D-M10) | Material | Decided (D52): whole spare servers are the headline; fractional unused capacity is a check | Team |
+| Development data (D-M9) | Material | Decided (D52): no test-day metric before a model's settings are committed | Team |
+| Capacity variations (Block 3, T40) | Material | Decided (D52): 5-point grid ×2, ×1, ½, ¼, 1/10, margin re-tuned at each | Team |
+| Company traces (Block 3, R35) | Material | Decided (D52): the same three setups for every trace, H100 TP2 w 0.37 / H100 TP8 w 0.47 / H200 TP4 w 0.61 | Reina |
 
 ## Independent review
 

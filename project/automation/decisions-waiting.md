@@ -17,6 +17,7 @@ The full H1 list, 41 items, is on the [checklist page](https://claude.ai/artifac
 | 5 | **David and Steven: consent to the field log** (D-P5) | Records about their effort | Now |
 | 6 | **Steven writes `stat.py`**, starting with copy-yesterday (R43) | Phase A needs copy-yesterday | Now |
 | 7 | **A person runs `data/colab_env_check.py` on a Colab T4** (R22), and the Chronos-2 trial (D50) | The relay can't reach Colab | Before Phase A |
+| 8 | **Alibaba demand under weighted tokens** (R50, Block 3): minor item D-m14 said "rate × mean input tokens", but weighted tokens (D52) would mean rate × (w × mean input + mean output). Which applies? | The two passed choices conflict; ServeGen has output tokens (R36), so the weighted form is possible | Before Block 3. AI recommendation: the weighted form, so all traces use the same measure |
 
 ### Block 3 (decided 12 Nov, D52)
 
