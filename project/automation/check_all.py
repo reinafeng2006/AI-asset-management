@@ -105,11 +105,12 @@ def register() -> None:
 
 
 def summary_lines() -> None:
-    """The rule (AGENTS.md, Reina, 6 Nov 2026) covers reference files created from 6 Nov on."""
+    """The rule (AGENTS.md, Reina, 6 Nov 2026) covers reference files created from 6 Nov on.
+    Agent definition files (*/agents/*.md) are exempt: Claude Code needs them to start with frontmatter."""
     log = subprocess.run(["git", "log", "--diff-filter=A", "--since=2026-11-06", "--name-only", "--format="],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
     added = {l for l in log if l.endswith(".md") and "archive/" not in l and "/README" not in l
-             and not l.startswith("README")}
+             and not l.startswith("README") and "/agents/" not in l}  # agent files start with frontmatter
     missing = []
     for rel in sorted(added):
         f = ROOT / rel
@@ -119,12 +120,32 @@ def summary_lines() -> None:
           ", ".join(missing))
 
 
+def agent_files() -> None:
+    """Agent definition files must have frontmatter Claude Code can load (name, description, tools, model)."""
+    import yaml
+    bad = []
+    files = sorted((ROOT / "project" / "automation" / "agents").glob("*.md")) + sorted((ROOT / ".claude" / "agents").glob("*.md"))
+    for f in files:
+        if f.name == "README.md":
+            continue
+        text = f.read_text(encoding="utf-8")
+        try:
+            meta = yaml.safe_load(text.split("---")[1]) if text.startswith("---") else None
+            missing = [k for k in ("name", "description", "tools", "model") if not meta or k not in meta]
+            if missing:
+                bad.append(f"{f.relative_to(ROOT)}: missing {missing}")
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"{f.relative_to(ROOT)}: frontmatter does not parse ({type(e).__name__})")
+    check(f"agent definition frontmatter ({len(files) - sum(1 for f in files if f.name == 'README.md')} files)", not bad, "; ".join(bad))
+
+
 def main() -> int:
     run_tests()
     file_formats()
     version_references()
     register()
     summary_lines()
+    agent_files()
     failed = [r for r in results if not r[1]]
     out = ["> **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator "
            "and the people can see which zero-token checks pass without re-running them. Overwritten on every run.",

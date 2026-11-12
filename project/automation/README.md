@@ -13,6 +13,8 @@ Most open issues are about internal consistency: code against spec, file formats
 
 ## Who does what
 
+The three sub-agent roles are drafted as Claude Code agent files in `project/automation/agents/`. They are not active until the people approve and copy them into `.claude/agents/`.
+
 | Role | Who | Does | Never |
 | --- | --- | --- | --- |
 | **Coordinator** | The AI session of whoever holds the relay (one at a time) | Runs `check_all.py`, sorts issues by impact, sends batches to a fixer, sends each fix to a fresh verifier, commits after every batch, writes the people's digest, hands over | Fixes research files itself, or verifies its own work |
