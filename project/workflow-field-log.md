@@ -1,4 +1,4 @@
-> **What this file is for:** the field log that links this project to Reina's research-workflow project. It records how each workflow practice actually performed here (who did what, human or AI, cost, what it caught or missed), so that only practices with evidence move into the next workflow version. **New (10 Nov 2026):** first entries, backfilled from the H1-day session. The independent AI walkthrough found 8 blocking gaps for 182k tokens in 6 minutes. Two errors made by the coordinating AI were caught by its own checks before commit. One of its errors reached the user, who was given a wrong account of an error, and is logged as a miss. FL-07 records a gap in how AI work was handed to the humans, and the decision list added to the board to close it.
+> **What this file is for:** the field log that links this project to Reina's research-workflow project. It records how each workflow practice actually performed here (who did what, human or AI, cost, what it caught or missed), so that only practices with evidence move into the next workflow version. **New (10 Nov 2026):** first entries, backfilled from the H1-day session. The independent AI walkthrough found 8 blocking gaps for 182k tokens in 6 minutes. Two errors made by the coordinating AI were caught by its own checks before commit. One of its errors reached the user, who was given a wrong account of an error, and is logged as a miss. FL-07 records a gap in how AI work was handed to the humans, and the decision list added to the board to close it. FL-09 records the first automated relay leg: 325k measured agent tokens for 4 fixes and an independent check of David's code, with two coordinator slips caught in the same leg.
 
 # Workflow field log (cloud-forecasting → research-workflow)
 
@@ -156,3 +156,30 @@
   - The same session repeated the mistake after already logging the first one in conversation, so a note was not enough.
 - **Generalisation:** an AI should never type a timestamp itself. Leave the field empty, let the store set it, or read the server time first. The workflow could state this as a rule for every record an AI writes.
 - **Tier:** candidate.
+
+### FL-09 · 2026-11-12 · H1 meeting · First relay leg (automated fixer and verifier agents)
+
+- **Practice:** the automated relay adopted in D51 (`project/automation/`): coordinator, fixer agent, fresh verifier agent; a free script check first.
+- **Task:** leg 1 on `h1-review`.
+  - Batch 1: four wording fixes, made by a fixer on a cheaper model and verified by a fresh agent on a cheaper model.
+  - Batch 2: verification only, on the strongest model, of David's round-2 code (simulator, `ml.py`, runner).
+- **Actors:** Reina's AI session as coordinator; three sub-agents; the people only adopted the process.
+- **Resources (measured by the harness):**
+  - batch 1: fixer 97,515 and verifier 97,211 tokens;
+  - batch 2: verifier 130,534 tokens;
+  - total 325,260 sub-agent tokens.
+  - The coordinator's own tokens are unavailable.
+  - The batch 1 verifier estimated its own use at about 25k, roughly 4× too low, the same pattern as FL-01.
+- **Outcome:**
+  - 4 issues fixed and verified.
+  - 6 earlier fixes by David's AI independently verified, with file:line evidence and a test run after installing LightGBM and torch outside the repo.
+  - 6 new code issues found, one material (R27: missing energy tool only triggers a warning).
+  - The people spent no time on any of it.
+- **Misses by the coordinator:**
+  1. It logged "40 pass" for batch 1 when the suite had 64 tests (8 skipped in this sandbox). Corrected in batch 2.
+  2. It committed batch 2 with `check_all.py` failing: a false alarm from its own wording, "not David's AI", matched by the self-verification rule. Corrected one commit later.
+- **Generalisation:**
+  - A narrow wording batch still costs about 100k tokens per agent, because each agent cold-starts. Batching more issues per agent is likely cheaper than more agents.
+  - The checker should match a structured verifier field, not free text.
+  - Test counts should come from the checker's own output, never be typed.
+- **Tier:** tried here.
