@@ -39,6 +39,7 @@
 | D60 | 12 Nov | Weighted-token rounding confirmed; Colab check passed; Chronos-2 trial run |
 | D61 | 12 Nov | Primary outcome = net saving; winner rule uses the headroom rule's labels; headroom rule kept; R62 applied |
 | D62 | 12 Nov | Descriptive check: would ranking by headroom change any option-A winner? (not a winner rule) |
+| D63 | 12 Nov | Results read in three layers: single-switch winners, combination table, dials (Block 3 proposal) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -400,3 +401,9 @@ D62 — 2026-11-12 (recorded 2026-11-12T23:35:02Z). **A descriptive headroom-ran
 - **Why only option A:** for option B (`chronos2_q99` shares one call with its twin) extra energy is about zero, for option C (one forecaster instead of two) it is negative, and for the no-AI control it is zero, so headroom is undefined or misleading there.
 - **Why:** net saving ranks by total energy saved; headroom by efficiency. With forecaster energy about 50,000 times smaller than a spare server-hour (AI-41), the two usually agree; the check shows whether they do, so the presentation can answer "would a different measure change the winner?".
 - **To do (relay, level 1):** write it into protocol §5 (after rule 5) and the step-2-3 check registry; the register ID is assigned when this record is merged into h1-review after relay leg 7.
+
+D63 — 2026-11-12 (recorded 2026-11-12T23:40:02Z). **Results are read in three layers** (Reina: "这三层非常合理", these three layers are very reasonable).
+1. **Main result (rules frozen):** each option is one switch, changed alone against the common baseline (copy-yesterday, exact goal, separate fleets); the winner rule (rule 3, net saving) says which single switch saves most. A winner does not mean "use only that option".
+2. **Combination table:** switches turned on together (2×2×2: forecaster × goal × fleet), with the interaction, saving(both) − saving(each alone), to show whether options add up or cut the same waste. Descriptive; part of the option-C structure (#11).
+3. **Dials (Block 3 proposal):** how far to turn each switch, e.g. the quantile level (90%, 95%), the share of capacity pooled, or a blend of forecasters. Each setting is chosen on the tune day, never the test day. A new analysis, so it needs its own recorded approval before it runs.
+- **Still open in #11:** the five calculation rules for option C (common days 15–16 May; coding re-run on the pool's calendar; separate arm = chat + coding summed; two forecasters vs one; separate-arm reliability as total short minutes ÷ total minutes) and the optional time-of-day breakdown.
