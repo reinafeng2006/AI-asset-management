@@ -38,6 +38,7 @@
 | D59 | 12 Nov | Study guide: who explains which decision (study page) |
 | D60 | 12 Nov | Weighted-token rounding confirmed; Colab check passed; Chronos-2 trial run |
 | D61 | 12 Nov | Primary outcome = net saving; winner rule uses the headroom rule's labels; headroom rule kept; R62 applied |
+| D62 | 12 Nov | Descriptive check: would ranking by headroom change any option-A winner? (not a winner rule) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -392,3 +393,10 @@ D61 — 2026-11-12 (recorded 2026-11-12T23:13:57Z). **Reina's answers on the rea
 - **The headroom rule stays** (Reina asked to confirm): rule 5, headroom > 1 for versions in the reliability band, read as a ratio of totals over the test days plus at least 3 of 4 days (2 of 2 for the pool). Rules 3 and 5 now share one structure: in-band versions only, a total over the test days plus consistency on at least 3 of 4 days, otherwise inconclusive, and the same pending/estimated labels.
 - **R62: apply.** contract.yaml:8-9 names D-AP6 and David's part of D-AP1 as still open.
 - **Not decided here:** option C counting (#11); Reina asked for a full calculation structure of the three options first.
+
+D62 — 2026-11-12 (recorded 2026-11-12T23:35:02Z). **A descriptive headroom-ranking check is added** (Reina; protocol amendment, declared before any test-day result is seen).
+- **What:** for option A only (each exact-goal model against copy-yesterday, where the forecaster's extra energy is clearly positive), report whether ranking the in-band versions by total headroom (rule 5's ratio of totals) instead of total net saving would change any winner under rule 3's structure. The check is reported whatever it shows.
+- **Not a winner rule:** winners are still decided only by net saving (rule 3; D56, D61). The check is descriptive and never used to pick, drop or relabel a winner.
+- **Why only option A:** for option B (`chronos2_q99` shares one call with its twin) extra energy is about zero, for option C (one forecaster instead of two) it is negative, and for the no-AI control it is zero, so headroom is undefined or misleading there.
+- **Why:** net saving ranks by total energy saved; headroom by efficiency. With forecaster energy about 50,000 times smaller than a spare server-hour (AI-41), the two usually agree; the check shows whether they do, so the presentation can answer "would a different measure change the winner?".
+- **To do (relay, level 1):** write it into protocol §5 (after rule 5) and the step-2-3 check registry; the register ID is assigned when this record is merged into h1-review after relay leg 7.
