@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-12T22:54:28Z (Reina's AI recorded D60 and the Colab check between legs; not a leg, no sub-agents) | `h1-review` |
+| David's AI (leg 7, scope: R44 pre-test reliability check only) | 2026-11-12T23:28:00Z | 2026-11-12T23:28:00Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
