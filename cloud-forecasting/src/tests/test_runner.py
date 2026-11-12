@@ -1,0 +1,196 @@
+"""What this file is for: synthetic end-to-end checks of David's runner (src/runner.py): files and columns it
+writes, one fit then separately timed tune and test passes, append-only outputs, the clean-tree rule (R07),
+the same-call pairing of chronos2/chronos2_q99 and the GPU cool-down rule (R15). New (review round 2, 12 Nov).
+Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
+no Colab, no model run."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src import runner, simulator  # noqa: E402
+from src.common import target_intervals, horizon_steps  # noqa: E402
+
+
+class FakeModule:
+    """Forecasts a constant 300 tokens; counts fits so 'fit once' can be checked."""
+
+    def __init__(self, versions):
+        self.fits, self.calls = 0, []
+        self.VERSIONS = {v: self._forecast(v) for v in versions}
+        self.FIT = {v: self._fit for v in versions if v != "naive_yday"}
+
+    def clear(self):
+        self.fitted = False
+
+    def _fit(self, series, fold, lead, **kw):
+        if not getattr(self, "fitted", False):
+            self.fits += 1
+            self.fitted = True
+
+    def _forecast(self, version):
+        def f(series, fold, lead, days=("tune", "test"), **kw):
+            self.calls.append((version, days))
+            t = target_intervals(series, fold, days)
+            return pd.DataFrame({"decision_time_utc": (t - pd.Timedelta(minutes=lead)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                 "target_start_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                 "horizon_steps": horizon_steps(lead), "point_tokens": 300.0,
+                                 "q99_tokens": 360.0 if version.endswith("_q99") else np.nan})
+        return f
+
+
+class FakeMeter:
+    def __init__(self, gpu):
+        self.gpu = gpu
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.result = {"seconds": 2.0, "cpu_kwh": 1e-5, "ram_kwh": 5e-6, "cpu_name": "Fake Xeon",
+                       "cpu_threads": 2, "ram_gb": 12.7, "cc_version": "3.0.7"}
+        if self.gpu:
+            self.result.update(gpu_kwh=2e-5, gpu_name="Tesla T4", gpu_mean_w=36.0)
+        return False
+
+
+def fake_idle():
+    return {"seconds": 60.0, "kwh": 60 * 11.0 / 3.6e6, "gpu_name": "Tesla T4", "note": "waited 10 s: reached"}
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        self.git = lambda *a: subprocess.run([*git, *a], cwd=self.root, check=True, capture_output=True, text=True)
+        (self.root / "data/processed").mkdir(parents=True)
+        (self.root / "data/processed/manifest.json").write_text(json.dumps({"demand_measure": "input"}), encoding="utf-8")
+        params = {"demand_measure": "input", "shortage_target": 0.01,
+                  "capacity_tps_input": {"value": 1, "status": "placeholder"},
+                  "idle_kw": {"value": 2, "status": "placeholder"}}
+        (self.root / "params.yaml").write_text(yaml.safe_dump(params), encoding="utf-8")
+        pd.DataFrame([dict(series="chat", fold=1, train_start="2024-05-12", train_end="2024-05-13",
+                           tune_day="2024-05-14", test_day="2024-05-15")]).to_csv(
+                               self.root / "data/processed/folds.csv", index=False)
+        for res, periods in [(1, 5760), (5, 1152)]:
+            idx = pd.date_range("2024-05-12", periods=periods, freq=f"{res}min", tz="UTC")
+            pd.DataFrame({"interval_start_utc": idx.strftime("%Y-%m-%dT%H:%M:%SZ"), "requests": res,
+                          "input_tokens": 60 * res, "output_tokens": 120 * res,
+                          "demand_tokens": 60 * res}).to_csv(self.root / f"data/processed/chat_{res}min.csv", index=False)
+        self.git("init", "-q")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "fixture")
+        self.patches = [patch.object(simulator, "ROOT", self.root)]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def run_runner(self, versions, modules, repeats=1):
+        args = ["--series", "chat", "--fold", "1", "--lead", "10", "--versions", versions,
+                "--repeats", str(repeats), "--approval", "TEST"]
+        runner.main(args, root=self.root, modules=modules, meter=FakeMeter, idle=fake_idle)
+
+    def test_end_to_end_files_rows_and_phases(self):
+        stat, ml = FakeModule(["naive_yday"]), FakeModule(["lgbm_q99"])
+        self.run_runner("naive_yday,lgbm_q99,control_hod", {"stat": stat, "ml": ml}, repeats=2)
+        runs = pd.read_csv(self.root / "results/runs.csv")
+        self.assertEqual(list(runs["version"]), ["naive_yday", "lgbm_q99", "control_hod"])
+        self.assertEqual(list(runs.columns), simulator.RUN_COLUMNS)
+        self.assertEqual(runs["code_commit"].iloc[0], self.git("rev-parse", "HEAD").stdout.strip())
+        self.assertTrue((runs["short_minute_pct"] <= 0.01).all())
+        fc = pd.read_csv(self.root / "results/forecasts/lgbm_q99_chat_fold1_lead10.csv")
+        self.assertEqual(list(fc.columns), runner.FORECAST_COLUMNS)
+        self.assertEqual(len(fc), 576)
+        energy = pd.read_csv(self.root / "results/energy/lgbm_q99_chat_fold1_lead10.csv")
+        self.assertEqual(list(energy.columns), runner.ENERGY_COLUMNS)
+        self.assertEqual(set(energy["phase"]), {"idle_baseline", "train", "tune", "forecast"})
+        self.assertEqual(set(energy.loc[energy.phase != "idle_baseline", "component"]), {"cpu", "ram"})  # CPU version
+        self.assertEqual(set(energy["repeat"]), {1, 2})
+        self.assertTrue(energy["note"].str.contains("approval TEST").all())
+        self.assertEqual(ml.fits, 2)                                  # once per repeat, never per pass
+        self.assertEqual([d for _, d in ml.calls], [("tune",), ("test",)] * 2)
+        naive_e = pd.read_csv(self.root / "results/energy/naive_yday_chat_fold1_lead10.csv")
+        self.assertNotIn("train", set(naive_e["phase"]))              # no separate fit: no train rows
+
+    def test_outputs_are_never_overwritten(self):
+        self.run_runner("naive_yday", {"stat": FakeModule(["naive_yday"])})
+        before = (self.root / "results/runs.csv").read_bytes()
+        with self.assertRaises(SystemExit):
+            self.run_runner("naive_yday", {"stat": FakeModule(["naive_yday"])})
+        self.assertEqual((self.root / "results/runs.csv").read_bytes(), before)
+
+    def test_dirty_tree_is_refused_before_any_output(self):
+        (self.root / "params.yaml").write_text("demand_measure: output\n", encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Uncommitted"):
+            self.run_runner("naive_yday", {"stat": FakeModule(["naive_yday"])})
+        self.assertFalse((self.root / "results").exists())
+
+    def test_approval_is_required(self):
+        with self.assertRaises(SystemExit):
+            runner.main(["--fold", "1"], root=self.root, modules={}, meter=FakeMeter, idle=fake_idle)
+
+    def test_chronos_pair_is_one_call_with_identical_energy(self):
+        self.assertEqual(runner.plan(["chronos2", "chronos2_q99"]), [("chronos2_q99", ["chronos2", "chronos2_q99"])])
+        self.assertEqual(runner.plan(["chronos2"]), [("chronos2", ["chronos2"])])
+        self.assertEqual(runner.plan(["naive_yday", "control_hod"]), [("naive_yday", ["naive_yday"])])
+        mod = FakeModule(["chronos2_q99"])
+        with patch.dict(runner.MODULE_OF, {"chronos2": "chronos", "chronos2_q99": "chronos"}), \
+                patch.object(runner, "GPU_VERSIONS", set()):
+            self.run_runner("chronos2,chronos2_q99", {"chronos": mod})
+        a = pd.read_csv(self.root / "results/energy/chronos2_chat_fold1_lead10.csv")
+        b = pd.read_csv(self.root / "results/energy/chronos2_q99_chat_fold1_lead10.csv")
+        pd.testing.assert_series_equal(a["kwh"], b["kwh"])
+        self.assertTrue(pd.read_csv(self.root / "results/forecasts/chronos2_chat_fold1_lead10.csv")["q99_tokens"].isna().all())
+        self.assertEqual(len(mod.calls), 2)                           # one tune pass + one test pass in total
+
+
+class EnergyRuleTests(unittest.TestCase):
+    def test_gpu_version_logs_gpu_measured_and_cpu_ram_estimated(self):
+        m = FakeMeter(True)
+        with m:
+            pass
+        rows = runner.energy_rows(m.result, {"version": "nn", "series": "chat", "fold": 1, "lead_min": 10,
+                                             "note": "n"}, "forecast", 1, True)
+        self.assertEqual([(r["component"], r["method"]) for r in rows],
+                         [("gpu", "measured"), ("cpu", "estimated"), ("ram", "estimated")])
+        self.assertIn("2 threads", rows[1]["note"])                   # R14: CPU model and threads recorded
+
+    def test_cool_down_waits_for_ten_seconds_below_15_w(self):
+        class Sampler:
+            def __enter__(self):
+                self.kwh, self.name, self.mean_w = 1e-4, "Tesla T4", 11.0
+                return self
+
+            def __exit__(self, *e):
+                return False
+
+        watts = iter([31.0] * 6 + [12.0] * 20)
+        slept = []
+        b = runner.idle_baseline(read_w=lambda: next(watts, 12.0), sleep=slept.append, sampler=Sampler)
+        self.assertIn("reached", b["note"])
+        self.assertNotIn("NOT", b["note"])
+        self.assertEqual(sum(slept[:-1]), 15)   # 1st reading only checks NVML; 5 warm s, then 10 s below 15 W
+        self.assertEqual(slept[-1], 60)
+        hot = runner.idle_baseline(read_w=lambda: 31.0, sleep=lambda s: None, sampler=Sampler)
+        self.assertIn("NOT reached", hot["note"])
+        self.assertIn("180 s", hot["note"])
+
+    def test_no_nvml_means_no_baseline(self):
+        self.assertIsNone(runner.idle_baseline(read_w=lambda: None, sleep=lambda s: None))
+
+
+if __name__ == "__main__":
+    unittest.main()

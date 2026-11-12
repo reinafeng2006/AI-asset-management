@@ -3,7 +3,9 @@
 Implements draft interfaces v0.3, with the v0.5 margin-search proposal (David,
 pending team agreement): grid n * step anchored at 0, searched over [-U, U] with
 U = 5 * max 1-min demand + max(0, -min planned base), so c = U never has a short
-minute. No model is trained here: callers supply saved forecasts. Real runs still
+minute. New (review round 2, 12 Nov): demand_measure weighted reads
+capacity_tps_weighted (R02), and simulate() refuses to write a row unless
+cloud-forecasting/ is clean apart from results/ (R07, interfaces v0.6 section 7). No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
 """
@@ -29,6 +31,11 @@ RUN_COLUMNS = ["run_id", "series", "version", "fold", "test_day", "lead_min", "g
                "capacity_scale", "demand_measure", "margin", "short_minute_pct",
                "spare_server_hours", "idle_kwh", "forecast_wape", "params_status",
                "code_commit", "run_timestamp_utc"]
+CAPACITY_KEY = {"input": "capacity_tps_input", "output": "capacity_tps_output",
+                "weighted": "capacity_tps_weighted"}
+# Paths (relative to cloud-forecasting/) that may differ from HEAD when a row is written:
+# results/ holds the outputs themselves (interfaces section 7, v0.6; review R07).
+CLEAN_TREE_EXCLUDE = ("results",)
 
 
 def _finite(values, label, nonnegative=False):
@@ -155,7 +162,9 @@ def _params():
     manifest = json.loads((ROOT / "data/processed/manifest.json").read_text(encoding="utf-8"))
     if manifest.get("demand_measure") != measure:
         raise ValueError("Processed manifest demand_measure differs from params; rebuild data")
-    key = "capacity_tps_output" if measure == "output" else "capacity_tps_input"
+    # interfaces section 3 (v0.4, pending D-IN5 / review R02-R03): weighted demand is in
+    # output-equivalent tokens, so it needs capacity_tps_weighted, never capacity_tps_input.
+    key = CAPACITY_KEY[measure]
     used = [key, "idle_kw"] + (["w"] if measure == "weighted" else [])
     levels = {"verified": 0, "estimate": 1, "placeholder": 2}
     statuses = []
@@ -303,12 +312,35 @@ def _append_run(path, row):
         lock.unlink()
 
 
+def code_commit(root=None) -> str:
+    """HEAD hash, only if cloud-forecasting/ is clean apart from results/ (review R07, board T35).
+
+    Tracked changes, staged changes and untracked files all count (a new, uncommitted
+    model file would change results), ignored files (raw data, caches) do not. So the
+    hash describes the code, data/processed and params.yaml that produced a row."""
+    root = Path(root or ROOT)
+    spec = ["--", "."] + [f":(exclude){p}" for p in CLEAN_TREE_EXCLUDE]
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", *spec],
+                               cwd=root, text=True, capture_output=True, check=True).stdout
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, text=True,
+                              capture_output=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError(f"Cannot read git state in {root}; results need a commit") from exc
+    if dirty.strip():
+        listed = "; ".join(dirty.strip().splitlines()[:10])
+        raise RuntimeError("Uncommitted changes outside results/; commit them before writing results "
+                           f"(interfaces section 7): {listed}")
+    return head
+
+
 def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dict:
     """Apply a supplied margin to the full test day and append one result row.
 
     Call only after approval. No forecast is generated and no energy measured.
     Unit tests redirect ROOT to synthetic temporary files.
     """
+    commit = code_commit()      # refuse before any work if the tree is dirty (R07)
     p = _params()
     scale = _positive(capacity_scale, "capacity_scale")
     days, five, minutes, forecasts, chosen = _day_inputs(series, fold, version, lead_min, "test_day", p)
@@ -326,8 +358,7 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
     # WAPE always uses the point forecast, including q99-goal runs.
     actual = five["demand_tokens"].to_numpy()
     wape = float(np.abs(forecasts["point_tokens"].to_numpy() - actual).sum() / actual.sum()) if actual.sum() else None
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    row = {"run_id": f"{version}_{series}_f{fold}_L{lead_min}_c{scale}",
+    row ={"run_id": f"{version}_{series}_f{fold}_L{lead_min}_c{scale}",
            "series": series, "version": version, "fold": fold, "test_day": days["test_day"].date().isoformat(),
            "lead_min": lead_min, "goal": "control" if version == "control_hod" else ("q99" if chosen == "q99_tokens" else "exact"),
            "capacity_scale": scale, "demand_measure": p["measure"], "margin": json.dumps(stored, allow_nan=False),
