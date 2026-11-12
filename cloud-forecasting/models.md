@@ -1,4 +1,4 @@
-> **What this file is for:** the single specification of every forecasting model in the study: what each version takes in, how it is built, how it is trained, what it outputs and which of the three options it stands for. It is checked against the code on every run of `project/automation/check_all.py`, so it cannot drift. **New (12 Nov 2026):** first version, written from `src/models/ml.py`, `src/models/chronos.py`, `src/simulator.py` and decisions D52–D56. `stat.py` (copy-yesterday, ETS, ARIMA) is specified but not written yet.
+> **What this file is for:** the single specification of every forecasting model in the study: what each version takes in, how it is built, how it is trained, what it outputs and which of the three options it stands for. Its machine-readable block (end of file) is checked against the code by `project/automation/check_all.py`; the prose is not checked automatically and is kept current by the rule below. **New (12 Nov 2026):** first version, written from `src/models/ml.py`, `src/models/chronos.py`, `src/simulator.py` and decisions D52–D56; the prose was then corrected after an independent check (12 Nov). `stat.py` (copy-yesterday, ETS, ARIMA) is specified but not written yet.
 
 # Model specification
 
@@ -8,29 +8,34 @@
 
 | Option | What changes | Versions compared | Headline comparison |
 | --- | --- | --- | --- |
-| **A. Bigger forecaster** | The forecaster; everything else is the same | `naive_yday`, `ets`, `arima`, `lgbm`, `nn`, `chronos2` (all exact goal) | `chronos2` against `naive_yday` (named in advance, D52) |
+| **A. Bigger forecaster** | The forecaster; everything else is the same | `naive_yday`, `ets`, `arima`, `lgbm`, `nn`, `chronos2` (all exact goal) | `chronos2` against `naive_yday` (declared in advance, protocol §5 rule 4) |
 | **B. Smarter goal** | The forecast target: the 99th percentile instead of the expected value | `lgbm_q99`, `nn_q99`, `chronos2_q99`, each against its exact twin | Each `*_q99` against its twin |
-| **C. Sharing servers** | The fleet: one shared fleet for chat and coding instead of two | The same version on `pool` against the sum of `chat` and `coding` | 15–16 May only (the days both services cover) |
-| No-AI control | No forecaster beyond copy-yesterday; an hour-of-day margin | `control_hod` | Reported alongside A |
+| **C. Sharing servers** | The fleet: one shared fleet for chat and coding instead of two | The same version on `pool` against the sum of `chat` and `coding` | 15–16 May only: the pool's two test days (the pool series covers 12–16 May, when both services have data) |
+| No-AI control | No forecaster beyond copy-yesterday; an hour-of-day margin | `control_hod` | The no-AI control (protocol §3 item 3). It uses `naive_yday`'s energy, so its headroom is always empty; its saving is still reported (interfaces §8). Where it is shown in results is not decided yet. |
+
+Not yet specified: which quantities are summed for "chat + coding" (spare servers and idle kWh) and how forecaster energy counts when the separate fleets run two models and the pool runs one; this changes option C's net saving and is a decision for Reina (method).
 
 **How results are read (D52, D56).** For each option:
 1. **net energy saving** (under the switch-off assumption) = idle electricity saved against copy-yesterday − the forecaster's extra electricity;
-2. **headroom** = saved ÷ extra, kept so that a result in which the bigger forecaster "always wins" is still informative about by how much;
+2. **headroom** = saved ÷ extra, with the break-even point across the capacity grid, kept so that a result in which the bigger forecaster "always wins" is still informative about by how much;
 3. **spare server-hours**, which do not depend on the switch-off assumption.
 
-The winner rule is: lower total and lower on at least 3 of 4 days, otherwise inconclusive.
+`net_saved_kwh` and the break-even point are not yet in `src/headroom.py` (R53, open).
+
+**Winner rule** (D52, D-M5; protocol §5 rule 3): with both versions inside the reliability band, A beats B if it is better in total over the test days **and** on at least 3 of 4 days (2 of 2 for the pool); otherwise inconclusive. D56 applies this rule to the net saving (higher is better); protocol §5 still words it for spare server-hours until R53 is applied. The same rule applies to headroom > 1.
 
 ## What every model shares
 
 | Item | Rule |
 | --- | --- |
 | Target | Weighted demand per 5-minute interval: 0.47 × input tokens + output tokens (D52) |
-| Lead time | 10 minutes. The decision for interval T is made at t = T − 10 min; the last complete interval is [t − 5, t), so the target is **3 steps** ahead |
+| Lead time | 10 minutes. The decision for interval T is made at t = T − 10 min; the last complete interval is [t − 5, t), so the target is **3 steps** ahead. 10 minutes in the main analysis; 5 and 15 minutes (2 and 4 steps) are Block 3 variations |
 | Training | Parameters are fitted **once**, on the training days only. At each decision time a model may use every observation before t as input, without changing its parameters ("fit once, then filter forward", D52) |
 | Days | The tune day sets the safety margin; the test day gives the result. Neither is used for fitting |
-| Margin | One number per model, tuned on the tune day: the smallest extra capacity with at most 14 of 1,440 short minutes. It may be negative |
-| Seeds | Fixed in the code (seed 0) |
-| Device and energy | CPU on the Colab T4 runtime: `naive_yday`, `control_hod`, `ets`, `arima`, `lgbm`, `lgbm_q99`. GPU (T4): `nn`, `nn_q99`, `chronos2`, `chronos2_q99` (D52). Training, tune-day and test-day forecasting are timed separately |
+| Folds | The main result uses all folds; a pre-declared check drops fold 1 (2 training days) (protocol §3 item 2) |
+| Margin | One tuned number c per version, series, fold, lead time and capacity scale (re-tuned at each point of the capacity grid, D52; `tune_margin` in `simulator.py` does not yet take `capacity_scale`, R45). It is the smallest value on a grid of 1/100 server-interval with at most 14 of 1,440 short minutes on the tune day (shortage_target 0.01). It may be negative. `control_hod` applies c + e_h (24 values) |
+| Seeds | `ml.py`: seed 0 for LightGBM and torch. `chronos.py` sets no seed; whether Chronos-2 inference has any randomness has not been checked (interfaces §4 asks for a seed for "Chronos-2 sampling if any"). `stat.py`: not written |
+| Device and energy | CPU on the Colab T4 runtime: `naive_yday`, `control_hod`, `ets`, `arima`, `lgbm`, `lgbm_q99`. GPU (T4): `nn`, `nn_q99`, `chronos2`, `chronos2_q99` (D52). Training (only for versions that fit: `ml.py` now, `stat.py` once written), the tune-day pass and the test-day pass are timed separately; `tune` is logged but left out of headroom. `naive_yday`, `control_hod` and Chronos-2 have no `train` phase; `control_hod` uses `naive_yday`'s energy |
 
 ## Version by version
 
@@ -40,7 +45,7 @@ The winner rule is: lower total and lower on at least 3 of 4 days, otherwise inc
 
 ### `control_hod`: no-AI control
 - **Forecast:** `naive_yday`'s forecast.
-- **Margin instead of one number:** for each UTC hour h, e_h = the 99th percentile of copy-yesterday's errors (actual − forecast) in that hour on the training days, plus one level c tuned on the tune day. The margin in hour h is c + e_h.
+- **Margin instead of one number:** for each UTC hour h, e_h = the 99th percentile of copy-yesterday's errors (actual − forecast) in that hour on the training days that have a previous day (in fold 1 only the second training day, so each e_h rests on 12 errors, a reported limitation), plus one level c tuned on the tune day. The margin in hour h is c + e_h.
 - **Code:** the shape is computed in `src/simulator.py` (`hour_of_day_shape`); it uses `naive_yday`'s forecast file.
 
 ### `ets` and `arima`: statistical models
@@ -49,19 +54,20 @@ The winner rule is: lower total and lower on at least 3 of 4 days, otherwise inc
   2. fit a non-seasonal model to the rest;
   3. add the profile back.
 
-  This is the same in every fold, because fold 1 has only 2 training days, too few for a 288-step daily season.
-- **Library:** statsforecast 2.0.3, `AutoETS` and `AutoARIMA`. Parameters are chosen by the library's automatic search on the training days only. At each decision time `forward()` updates the state with new observations and keeps the fitted parameters.
-- **Code:** `src/models/stat.py` (**not written yet**; Steven, R43). It must also provide `FIT` and `clear()`, so training is timed separately.
+  This is the same in every fold (R21: on 576 points AutoETS with season 288 chose a non-seasonal model in a synthetic check; a seasonal ARIMA with m = 288 is impractical).
+- **Library:** statsforecast 2.0.3, `AutoETS` and `AutoARIMA`, fitted on the training days only. Proposed (interfaces v0.6, Steven confirms in `stat.py`): at each decision time `forward()` is given the series from `train_start` up to the decision time and filters with the fitted parameters; the module provides `FIT` and `clear()` so training is timed separately. Still to specify in `stat.py`: the profile's statistic (mean or median), its resolution (24 hourly values or 288 slots), and that the profile is also removed from the observations given to `forward()`.
+- **Code:** `src/models/stat.py` (**not written yet**; Steven, R43).
 
 ### `lgbm`: gradient-boosted trees
-- **Inputs (14):** the 11 most recent complete intervals before the last one, each minus the last; the same interval one day earlier minus the last; the time of day as sin and cos.
-- **Output:** the change from the last value, Δ = y(T) − y(last). The forecast is ŷ(T) = y(last) + Δ. Working with changes lets the model follow a level it never saw in 2 training days.
+- **Inputs (14):** the 11 most recent complete intervals before the last one, each minus the last; the same interval one day earlier minus the last; the target interval's time of day (minute of day ÷ 1440) as sin and cos.
+- **Output:** the change from the last value, Δ = y(T) − y(last). The forecast is ŷ(T) = y(last) + Δ. Working with changes is meant to let the model follow a level it never saw in training (a design rationale, not tested).
+- **Status:** the design was approved in D52, although `ml.py`'s docstring still calls it a proposal.
 - **Model:** LightGBM 4.6.0, squared-error regression, 200 rounds, learning rate 0.05, 15 leaves, at least 20 rows per leaf, no row or column sampling, one thread, deterministic.
 - **Training rows:** fold 1 has 288, from the second training day only, because the first has no "yesterday".
 - **Code:** `src/models/ml.py`.
 
 ### `nn`: small neural network
-- **Inputs and output:** the same 14 inputs and the same Δ target as `lgbm`. Inputs and target are standardised with training-day statistics only.
+- **Inputs and output:** the same 14 inputs and the same Δ target as `lgbm`. Inputs are standardised with training-day mean and sd (a zero sd is set to 1); the target is divided by its training-day sd (not centred).
 - **Model:** a multilayer perceptron, 14 → 64 → 64 → 1, ReLU activations, about 5,200 parameters. Adam, learning rate 0.001, 500 full-batch epochs, mean-squared error. Deterministic mode only while fitting and predicting.
 - **Code:** `src/models/ml.py`.
 
@@ -72,9 +78,9 @@ The winner rule is: lower total and lower on at least 3 of 4 days, otherwise inc
 - **Code:** `src/models/chronos.py`. Its size (parameter count) has not been checked here.
 
 ### `lgbm_q99`, `nn_q99`, `chronos2_q99`: the 99% goal (option B)
-- **LightGBM:** quantile objective with α = 0.99. **NN:** pinball loss at 0.99. **Chronos-2:** the 0.99 quantile from the same call as `chronos2`.
-- **Planned demand:** the 99% forecast plus a small correction margin, tuned the same way, which may be negative.
-- **Point forecast (for accuracy only):** taken from the exact twin's saved forecast file, so no model is fitted twice (D52). **Code status:** `ml.py` still refits the twin inside the same call; changing this is R40.
+- **LightGBM:** quantile objective with α = 0.99. **NN:** pinball loss at 0.99. **Chronos-2:** the 0.99 quantile; `chronos2_q99` runs one call that returns both quantiles (interfaces §5 lets versions computed by the same call share energy rows).
+- **Planned demand:** the 99% forecast plus a correction c, tuned the same way (mode `q99_correction`), which may be negative.
+- **Point forecast (for accuracy only):** taken from the exact twin's saved forecast file, so no model is fitted twice (D52). **Code status:** `ml.py` still refits the twin inside the same call; changing this is R40. `chronos.py` takes `point_tokens` from the median of its own call, so nothing is fitted twice; it does not read the twin's file.
 
 ## Machine-readable block (checked against the code)
 

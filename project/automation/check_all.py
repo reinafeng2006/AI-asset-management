@@ -197,8 +197,14 @@ def model_spec() -> None:
     for key, val in spec["ml"]["lgbm"].items():
         if ml_env.get("LGBM_PARAMS", {}).get(key) != val:
             diffs.append(f"ml.lgbm.{key}: spec {val} vs code {ml_env.get('LGBM_PARAMS', {}).get(key)}")
-    if ml_env.get("N_LAGS", 0) - 1 + 3 != spec["ml"]["n_inputs"]:
-        diffs.append(f"ml.n_inputs: spec {spec['ml']['n_inputs']} vs code {ml_env.get('N_LAGS', 0) - 1 + 3}")
+    feat = None
+    for node in ast.parse((ROOT / spec["ml"]["file"]).read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "FEATURES" for t in node.targets):
+            # Evaluate the list expression with only N_LAGS and range available (repo code, no imports).
+            feat = eval(compile(ast.Expression(node.value), "FEATURES", "eval"),
+                        {"__builtins__": {}, "range": range}, {"N_LAGS": ml_env.get("N_LAGS")})
+    if feat is None or len(feat) != spec["ml"]["n_inputs"]:
+        diffs.append(f"ml.n_inputs: spec {spec['ml']['n_inputs']} vs code {None if feat is None else len(feat)} (len(FEATURES))")
     if sorted(ml_versions) != sorted(spec["ml"]["versions"]):
         diffs.append(f"ml versions: spec {spec['ml']['versions']} vs code {ml_versions}")
     ch_path = ROOT / spec["chronos"]["file"]
