@@ -48,6 +48,7 @@
   4. **The people:** approve the protocol, interfaces and contract on an exact commit, then go/no-go and the merge into `main`.
 - **19 Nov check-in.** A 10-minute talk (team, idea, plan, status, contributions). Results are not required. Own slides due 16 Nov (AI-18).
 - **Workflow v0.2 adopted (12 Nov, D53):** people now see only decisions they can answer for, each routed to one owner. Three items the relay had sent to people are settled by the AI under the new rules: headroom read as a total (consistency with D52), the minor-item count, and the Alibaba conversion. The last is open for Reina's veto for 48 hours. A workflow-analyst agent reviews the decision ledger at each gate (AI-31).
+- **`main` updated (12 Nov):** fast-forwarded to `h1-review` at `01bbbf3`. It now has D52–D55, interfaces v0.7, contract v0.3, `ml.py`, the runner and the three agents. **David and Steven: update your branches from `main`** (for example `git pull --rebase origin main`) before writing more code, so `stat.py` follows interfaces v0.7. This is not approval: the protocol still has R39 and R51 open, and Phase A needs a go/no-go. The relay stays on `h1-review` until then.
 - **Biggest risk.** Time: Phase A has slipped past 12 Nov, and H2 (14 Nov) needs the statistical and ML models run on all chat folds. The decisions are now the bottleneck, not the code.
 
 ## AI decisions you need to know
