@@ -352,3 +352,17 @@ D55 — 2026-11-12. **The three relay roles are active Claude Code agents** (Rei
   - the analyst may change workflow rules except the five people-only rules (D54).
 - **Process:** the relay prompt and README now start the agents by name. `project/automation/agents/README.md` explains them, and `check_all.py` validates their frontmatter.
 - **Numbering:** decision numbers are no longer reserved in advance. Approvals and go/no-go will take the next free number when they happen.
+
+D56 — 2026-11-12. **Results are read as net energy saving first, then headroom; both are computed** (Reina, method owner; David and Steven asked to confirm).
+- **Why (Reina):** the three options should be compared by what is saved after the forecaster's own electricity, so the net saving comes first. Headroom (saved ÷ extra) stays, because the study looked at it to avoid a dull "the bigger forecaster always wins": the ratio shows by how much, and where it stops paying. Adding one number costs little.
+- **Order for every comparison:**
+  1. net energy saving under the switch-off assumption = idle kWh saved against copy-yesterday − extra forecaster kWh;
+  2. headroom = saved ÷ extra, with the break-even point across the capacity grid;
+  3. spare server-hours, which do not depend on the switch-off assumption.
+
+  The winner rule (D52) applies to the net saving.
+- **To implement (R53, level 1):**
+  - `src/headroom.py` adds a `net_saved_kwh` column (per efficiency scale and energy basis);
+  - interfaces §8;
+  - protocol §5 (the order above).
+- **Model specification:** `cloud-forecasting/models.md` is created as the single model specification, checked against the code by `check_all.py` (Reina's request, same day).

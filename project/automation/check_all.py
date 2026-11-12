@@ -155,6 +155,81 @@ def archive_age() -> None:
     check("archive folders at most 7 days old", not old, "delete: " + ", ".join(old) if old else "")
 
 
+def model_spec() -> None:
+    """cloud-forecasting/models.md's machine-readable block must match the model code (read with ast, not imported)."""
+    import ast
+    import yaml
+    spec_file = CF / "models.md"
+    if not spec_file.exists():
+        check("model spec matches code", False, "cloud-forecasting/models.md missing")
+        return
+    m = re.search(r"```yaml\n(.*?)```", spec_file.read_text(encoding="utf-8").split("## Machine-readable block")[-1], re.S)
+    spec = yaml.safe_load(m.group(1)) if m else None
+    diffs = []
+
+    def consts(path):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        env, versions = {}, []
+        for node in tree.body:
+            if isinstance(node, ast.Assign):
+                for tgt in node.targets:
+                    if isinstance(tgt, ast.Name) and tgt.id == "VERSIONS" and isinstance(node.value, ast.Dict):
+                        versions = [k.value for k in node.value.keys if isinstance(k, ast.Constant)]
+                    names = [tgt] if isinstance(tgt, ast.Name) else (tgt.elts if isinstance(tgt, ast.Tuple) else [])
+                    vals = [node.value] if isinstance(tgt, ast.Name) else (node.value.elts if isinstance(node.value, ast.Tuple) else [])
+                    for n, v in zip(names, vals):
+                        if isinstance(n, ast.Name):
+                            try:
+                                env[n.id] = ast.literal_eval(v)
+                            except Exception:  # noqa: BLE001
+                                if isinstance(v, ast.Call) and getattr(v.func, "id", "") == "dict":
+                                    env[n.id] = {kw.arg: (ast.literal_eval(kw.value) if not isinstance(kw.value, ast.Name)
+                                                          else env.get(kw.value.id)) for kw in v.keywords}
+        return env, versions
+
+    if not spec:
+        check("model spec matches code", False, "no machine-readable block in models.md")
+        return
+    ml_env, ml_versions = consts(ROOT / spec["ml"]["file"])
+    for key in ("SEED", "N_LAGS", "QUANTILE", "LGBM_ROUNDS", "NN_HIDDEN", "NN_EPOCHS", "NN_LR"):
+        if ml_env.get(key) != spec["ml"][key]:
+            diffs.append(f"ml.{key}: spec {spec['ml'][key]} vs code {ml_env.get(key)}")
+    for key, val in spec["ml"]["lgbm"].items():
+        if ml_env.get("LGBM_PARAMS", {}).get(key) != val:
+            diffs.append(f"ml.lgbm.{key}: spec {val} vs code {ml_env.get('LGBM_PARAMS', {}).get(key)}")
+    if ml_env.get("N_LAGS", 0) - 1 + 3 != spec["ml"]["n_inputs"]:
+        diffs.append(f"ml.n_inputs: spec {spec['ml']['n_inputs']} vs code {ml_env.get('N_LAGS', 0) - 1 + 3}")
+    if sorted(ml_versions) != sorted(spec["ml"]["versions"]):
+        diffs.append(f"ml versions: spec {spec['ml']['versions']} vs code {ml_versions}")
+    ch_path = ROOT / spec["chronos"]["file"]
+    ch_env, ch_versions = consts(ch_path)
+    for key in ("MODEL_ID", "MODEL_REVISION"):
+        if ch_env.get(key) != spec["chronos"][key]:
+            diffs.append(f"chronos.{key}: spec {spec['chronos'][key]} vs code {ch_env.get(key)}")
+    lv = re.search(r"levels = (\[[^\]]*\])", ch_path.read_text(encoding="utf-8"))
+    if not lv or ast.literal_eval(lv.group(1)) != spec["chronos"]["quantile_levels"]:
+        diffs.append("chronos quantile levels differ from spec")
+    if sorted(ch_versions) != sorted(spec["chronos"]["versions"]):
+        diffs.append(f"chronos versions: spec {spec['chronos']['versions']} vs code {ch_versions}")
+    stat_path = ROOT / spec["stat"]["file"]
+    if stat_path.exists():
+        _, st_versions = consts(stat_path)
+        if spec["stat"].get("status") == "not written yet":
+            diffs.append("stat.py exists but models.md still says 'not written yet'")
+        elif sorted(st_versions) != sorted(spec["stat"]["versions"]):
+            diffs.append(f"stat versions: spec {spec['stat']['versions']} vs code {st_versions}")
+    elif spec["stat"].get("status") != "not written yet":
+        diffs.append("models.md says stat.py exists, but it does not")
+    sim = (CF / "src" / "simulator.py").read_text(encoding="utf-8")
+    if f"np.quantile(values, {spec['control']['hod_shape_quantile']}" not in sim:
+        diffs.append("control_hod shape quantile differs from spec")
+    sys.path.insert(0, str(CF))
+    from src.common import horizon_steps  # light import: pandas only
+    if horizon_steps(spec["lead_min"]) != spec["horizon_steps"]:
+        diffs.append("horizon_steps differs from spec")
+    check("model spec (models.md) matches code", not diffs, "; ".join(diffs))
+
+
 def main() -> int:
     run_tests()
     file_formats()
@@ -163,6 +238,7 @@ def main() -> int:
     summary_lines()
     agent_files()
     archive_age()
+    model_spec()
     failed = [r for r in results if not r[1]]
     out = ["> **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator "
            "and the people can see which zero-token checks pass without re-running them. Overwritten on every run.",
