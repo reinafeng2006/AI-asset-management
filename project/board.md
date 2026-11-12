@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 12 Nov 2026, 20:07 UTC, by Reina's AI session (relay leg 5). Before that: the repo restructure (D57, D58), same day. Earlier updates are in git and in `project/automation/state.md`.*
+*Last updated: 12 Nov 2026, 22:08 UTC, by Reina's AI session (during the team meeting: path to the first experiment). Before that: relay leg 5, same day.*
 
 - **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Four relay legs have run.
 - **Ready:**
@@ -41,13 +41,16 @@
   - `models.md`, checked against the code.
   - 69 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
-- **Before Block 2 can start** (Phase A: copy-yesterday, ML and Chronos-2 first):
-  1. **Relay, no people needed:** the protocol and contract wording is done (leg 5), and so is the simulator (margins per capacity, fractional spare column). Still to do in code: the twin's point forecast and device rule in the runner (R40, R41, R33, R34), weighted data rebuild (R37), and net saving in `headroom.py` (R53, R16, R17).
-  2. **Steven:** `stat.py`, starting with copy-yesterday (R43).
-  3. **A person on Colab:** the T4 package check (R22) and the Chronos-2 trial (D50).
-  4. **The people:** go/no-go for Phase A. Reina decides how option C is counted (#11) and says whether to apply R62's last sentence (#14); the team decides the result-viewing rule (#13, D-AP6) with the go/no-go. See `project/automation/decisions-waiting.md`.
+- **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov); 13 Nov if steps 1–2 land tomorrow.
+  1. **Steven: copy-yesterday in `stat.py` (R43).** Every option is measured against it, and the no-AI control uses its forecasts. ETS and ARIMA can follow later (Phase A is staged).
+  2. **Relay leg 6 (anyone's AI, in parallel with step 1):** rebuild the data with weighted demand (R37); runner fixes: the 99% versions' point forecast from the twin's file (R40), the device per version (R41), R33, R34. Install LightGBM and torch first. Fits one leg.
+  3. **A person on Colab: the T4 package check (R22)**, about 5 minutes.
+  4. **Pre-test reliability check (R44)**, after steps 1–2: copy-yesterday tuned on 13 May, measured on 14 May. This sets the reliability band before any test day.
+  5. **Team at H2: go/no-go for Phase A**, together with the result-viewing rule (D-AP6, decisions-waiting #13). Before it: David answers whether his check showed test-day numbers (D-AP1, #4); Reina says whether to apply R62's last sentence (#14).
+  6. **Run Phase A** on Colab: copy-yesterday, the control, ML and Chronos-2 on chat fold 1.
+- **Needed before anyone reads results, not before runs start:** net saving in `headroom.py` (R53, R16, R17) and Reina's option C counting (#11).
 - **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below).
-- **Biggest risk.** Time: Phase A has slipped past 12 Nov, and H2 (14 Nov) needs the statistical and ML models run on all chat folds.
+- **Biggest risk.** Time: the schedule wanted the statistical and ML models run on all chat folds by H2 (14 Nov); at best Phase A will be done by then. Agree at H2 how Phase B fits before H3.
 
 ## AI decisions you need to know
 
