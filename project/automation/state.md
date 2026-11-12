@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | — | `h1-review` |
+| Reina's AI (cloud session, leg 1) | 2026-11-12T01:07:20Z | 2026-11-12T01:07:20Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
