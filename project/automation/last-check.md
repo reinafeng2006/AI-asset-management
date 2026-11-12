@@ -4,7 +4,7 @@
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 69 tests in 2.604s / OK (skipped=9) |
+| unit tests | pass | Ran 69 tests in 3.215s / OK (skipped=9) |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/coding_1min.csv | pass |  |
@@ -13,5 +13,5 @@
 | format cloud-forecasting/data/processed/pool_5min.csv | pass |  |
 | format folds.csv | pass |  |
 | interface version references (current v0.6) | pass |  |
-| issue register rules (34 issues) | pass |  |
+| issue register rules (36 issues) | pass |  |
 | 'What this file is for' line on reference files added since 6 Nov (28) | pass |  |

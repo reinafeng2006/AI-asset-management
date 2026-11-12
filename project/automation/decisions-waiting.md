@@ -14,6 +14,14 @@ The full H1 list, 41 items, is on the [checklist page](https://claude.ai/artifac
 | 6 | **Device for each version** | Energy depends heavily on the device | Statistical models and LightGBM on CPU, the NN and Chronos-2 on GPU, all on the same Colab T4 runtime | Accept | R06, R14 |
 | — | ~~Adopt the automated relay~~ | — | — | **Decided 12 Nov (D51)** | board AI-27 |
 
+### For Block 3 (does not block Block 2)
+
+| # | Decision | Why it matters for results | Options | AI recommendation | Register |
+| --- | --- | --- | --- | --- | --- |
+| 7 | **Hardware and software setup when comparing companies' traces** (Azure main, Alibaba ServeGen extension) | The extension asks whether the winner changes with the demand pattern. If each company's trace also got its own `w` and capacity, a changed ranking could come from the assumed hardware instead of the demand, and no company publishes its per-token costs | (a) The same `w`/capacity pair for every trace, plus the same sensitivity scenarios for all of them: low H100 TP2 (w 0.37), main H100 TP8 (w 0.47), high H200 TP4 (w 0.61), all from the NVIDIA table. (b) A guessed `w` per company. (c) A separate variation for split input/output machine pools (as in Microsoft's Splitwise research): a different system model, not a different `w` | (a): it isolates the demand effect, and the scenarios still test whether rankings survive different setups. (b) would be invented precision. Consider (c) only if time allows | R35 |
+
+**Finding for decision 7 (Reina's AI, 12 Nov, needs an independent check):** ServeGen's `chunk-i-dataset.json` holds separate input-token and output-token length distributions per client and 6-hour window. Checked in `m-large/chunk-0-dataset.json` at the pinned commit `d70c8b2`. So weighted demand is possible for Alibaba: request rate × (w × mean input + mean output) per window; the means are enough, so the two distributions need not be joined (R36).
+
 All other H1 items (the method choices D-M2–D-M10, inputs, minor items, approvals) remain on the [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) (R12).
 
 **Fixes that moved numbers (`notify`):** none yet. No results exist yet, so no fix has moved a number.
