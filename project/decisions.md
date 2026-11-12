@@ -34,6 +34,9 @@
 | D55 | 12 Nov | The three relay agents are active |
 | D56 | 12 Nov | **Results order:** net saving, then headroom and break-even, then spare server-hours |
 | D57 | 12 Nov | Repo restructure: archived Block 1 start-up, brainstorm, D01–D24, closed register rows, old hand-offs |
+| D58 | 12 Nov | Reina's answers on the restructure: D57 confirmed; AGENTS.md shortened; calibration history archived; T12 closed |
+| D59 | 12 Nov | Study guide: who explains which decision (study page) |
+| D60 | 12 Nov | Weighted-token rounding confirmed; Colab check passed; Chronos-2 trial run |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -379,3 +382,5 @@ D59 — 2026-11-12 (recorded 2026-11-12T22:14:53Z). **Everyone learns the decisi
   - source `project/explainers.json`; generated `project/explainers.md`; the study page https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii has a self-test, shared "I can explain this" ticks and an "Ask or object" box. The box is also where David and Steven confirm or object to the D52 choices.
 - **Rule:** the AGENTS.md handoff rule now adds a card for every new board row that could be asked about in the presentation.
 - **Assignment** (the AI's proposal; each person may swap cards): by owner of the work (D48), so each person explains what they built.
+
+D60 — 2026-11-12 (recorded 2026-11-12T22:54:28Z). **Weighted-token rounding confirmed** (Reina, R70, decisions-waiting #15). The rebuilt weighted demand (R37) rounds 0.47 × input + output half-even per service-minute, then sums; this is now the confirmed convention for weighted research runs. It moves at most ±1 token on 188 tie minutes (89 chat, 99 coding). Same session: the Colab T4 package check (R22) passed after removing Colab's torchvision (new issue R74), and the approved Chronos-2 trial (D50) ran on a T4 (`cloud-forecasting/results/trials/`, feasibility output).
