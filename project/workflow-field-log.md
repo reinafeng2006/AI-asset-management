@@ -183,3 +183,19 @@
   - The checker should match a structured verifier field, not free text.
   - Test counts should come from the checker's own output, never be typed.
 - **Tier:** tried here.
+
+### FL-10 · 2026-11-12 · H1 meeting · Decision rights by who can answer for them (v0.2), and two coordination slips
+
+- **Practice:** human-gate design. v0.1 sent anything uncertain to people ("when unsure, people decide"). Reina's proposal, adopted as D53, assigns each decision by who can answer for it, routes it to one owner, and learns the boundary from a decision ledger.
+- **Evidence that led to it:**
+  - In one day the relay sent 9 items to people; 4 of them were consistency questions or followed from an earlier human choice (#8–#10, R03).
+  - In D52, 20 decisions were made, 19 with a recommendation shown. All 19 followed the recommendation, none was tested blind, and the time spent was not measured.
+  - A 100% follow rate cannot tell good recommendations from rubber-stamping. Hence the blind checks in v0.2.
+- **Coordination slips (Reina's AI):**
+  1. It gave a board row the next free number in its own view (AI-30), while another session had already used AI-30 on the published page. Corrected to AI-31.
+  2. An unquoted shell heredoc turned backtick-quoted file names into commands, so text disappeared from the D53 record. Repaired at once.
+- **Generalisation:**
+  - Hand IDs out from a script that reads every place they are used, never "last row + 1".
+  - Write records through a quoted heredoc or a file editor, never a heredoc the shell can expand.
+  - The human-gate rule "who can answer for it" is a candidate for research-workflow v0.9, with the ledger as its evidence.
+- **Tier:** tried here (v0.2 from 12 Nov). First analyst review at H2.
