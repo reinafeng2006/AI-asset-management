@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 12 Nov 2026, 22:08 UTC, by Reina's AI session (during the team meeting: path to the first experiment). Before that: relay leg 5, same day.*
+*Last updated: 12 Nov 2026, by Steven's AI session (copy-yesterday written). Before that: 22:08 UTC, Reina's AI session (during the team meeting: path to the first experiment); relay leg 5, same day.*
 
 - **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Four relay legs have run.
 - **Ready:**
@@ -42,7 +42,7 @@
   - 69 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
 - **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov); 13 Nov if steps 1–2 land tomorrow.
-  1. **Steven: copy-yesterday in `stat.py` (R43).** Every option is measured against it, and the no-AI control uses its forecasts. ETS and ARIMA can follow later (Phase A is staged).
+  1. **Steven: copy-yesterday in `stat.py` (R43). Written and tested (12 Nov, Steven's AI): `naive_yday` = the demand one day earlier, 6 tests including a no-look-ahead test; all checks pass.** It needs a check by someone other than Steven before Phase A (the next relay leg's verifier can do it). ETS and ARIMA follow later (Phase A is staged).
   2. **Relay leg 6 (anyone's AI, in parallel with step 1):** rebuild the data with weighted demand (R37); runner fixes: the 99% versions' point forecast from the twin's file (R40), the device per version (R41), R33, R34. Install LightGBM and torch first. Fits one leg.
   3. **A person on Colab: the T4 package check (R22)**, about 5 minutes.
   4. **Pre-test reliability check (R44)**, after steps 1–2: copy-yesterday tuned on 13 May, measured on 14 May. This sets the reliability band before any test day.

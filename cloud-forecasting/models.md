@@ -41,7 +41,7 @@ Not yet specified: which quantities are summed for "chat + coding" (spare server
 
 ### `naive_yday`: copy yesterday (baseline)
 - **Forecast:** the demand in the same interval one day earlier, ŷ(T) = y(T − 1 day).
-- **Parameters:** none. **Code:** `src/models/stat.py` (**not written yet**; Steven, R43).
+- **Parameters:** none. **Code:** `src/models/stat.py` (`forecast_naive_yday`; written 12 Nov, Steven's AI, R43 part 1; tests in `src/tests/test_stat.py`; awaiting a non-author check).
 
 ### `control_hod`: no-AI control
 - **Forecast:** `naive_yday`'s forecast.
@@ -108,8 +108,9 @@ chronos:
   quantile_levels: [0.5, 0.99]
 stat:
   file: cloud-forecasting/src/models/stat.py
-  versions: [naive_yday, ets, arima]
-  status: not written yet
+  versions: [naive_yday]
+  planned: [ets, arima]
+  status: naive_yday written (R43 part 1); ets and arima not written yet
 control:
   hod_shape_quantile: 0.99
 ```
