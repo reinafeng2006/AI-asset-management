@@ -50,13 +50,17 @@ def _net_gpu(rows: pd.DataFrame, idle: pd.DataFrame) -> pd.Series:
     return out
 
 
-def model_energy(energy: pd.DataFrame, version: str, series: str, fold: int, net: bool = False):
+def model_energy(energy: pd.DataFrame, version: str, series: str, fold: int, net: bool = False,
+                 lead_min: int | None = None):
     """(kWh per test day, method) for one model on one fold.
 
     Per phase: sum the components of each repeat, then take the median over repeats; phases are added.
     method is `measured` (all rows measured), `estimated` (none measured), `mixed`, or `pending` (no log)."""
     v = ENERGY_ALIAS.get(version, version)
     sel = energy[(energy["version"] == v) & (energy["series"] == series) & (energy["fold"] == fold)]
+    # interfaces v0.5 (proposed): energy logs carry lead_min; logs without it (v0.4) are used as before.
+    if lead_min is not None and "lead_min" in sel.columns:
+        sel = sel[sel["lead_min"] == lead_min]
     total, methods = 0.0, set()
     for phase in MAIN_PHASES:
         rows = sel[sel["phase"] == phase]
@@ -96,8 +100,8 @@ def compute(runs: pd.DataFrame, energy: pd.DataFrame, scales=(1, 2, 10), net: bo
             continue
         b = match.iloc[0]
         saved = float(b["idle_kwh"]) - float(r["idle_kwh"])
-        e_v, m_v = model_energy(energy, r["version"], r["series"], int(r["fold"]), net)
-        e_b, m_b = model_energy(energy, BASELINE, r["series"], int(r["fold"]), net)
+        e_v, m_v = model_energy(energy, r["version"], r["series"], int(r["fold"]), net, int(r["lead_min"]))
+        e_b, m_b = model_energy(energy, BASELINE, r["series"], int(r["fold"]), net, int(r["lead_min"]))
         method = _combine(m_v, m_b)
         status = max(r["params_status"], b["params_status"], key=lambda s: order.get(s, 3))
         for k in scales:

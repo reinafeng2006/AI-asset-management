@@ -77,6 +77,13 @@ class HeadroomTest(unittest.TestCase):
         runs.loc[runs.version == "lgbm", "capacity_scale"] = 2.0
         self.assertTrue((H.compute(runs, self.energy).version != "lgbm").all())
 
+    def test_energy_is_matched_by_lead_time(self):
+        # interfaces v0.5 (proposed): logs carry lead_min; another lead's rows must not be added in.
+        energy = pd.concat([self.energy.assign(lead_min=10),
+                            self.energy.assign(lead_min=5, kwh=self.energy["kwh"] * 100)], ignore_index=True)
+        r = self.row(H.compute(self.runs, energy), "lgbm")
+        self.assertAlmostEqual(r.extra_model_kwh, 0.026)
+
 
 if __name__ == "__main__":
     unittest.main()

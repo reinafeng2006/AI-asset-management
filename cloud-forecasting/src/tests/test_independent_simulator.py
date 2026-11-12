@@ -4,7 +4,8 @@ At capacity=1 token/s, one server handles 300 tokens/interval and 60/minute.
 Forecasts [300,600,0] provision [1,2,0] servers. Demands total [300,61,1].
 Only the last interval's first minute is short. Whole spare servers [0,1,0]
 give 1/12 server-hour and, at synthetic idle=2 kW, 1/6 kWh. WAPE=540/362.
-With zero allowed short minutes, grid spacing=3 and U=300, c=0 fails and c=3
+With zero allowed short minutes and grid spacing=3 (grid anchored at 0;
+U=5*61=305 only bounds the search), c=0 fails and c=3
 passes; c=3 is the first feasible grid point. With one allowed short minute,
 c=-300 fails (six short minutes), c=-297 passes (one short minute).
 """
