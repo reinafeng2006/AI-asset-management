@@ -1,5 +1,10 @@
-"""What this file is for: hand-checkable data and fold checks, without model runs."""
+"""What this file is for: hand-checkable data and fold checks, without model runs.
+
+New (12 Nov, relay leg 6, R37): the reproduction test rebuilds with the measure and w that the
+committed manifest records (weighted, D52), not the input-only default.
+"""
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -55,7 +60,8 @@ class PreparationTests(unittest.TestCase):
         # Data integrity/reproduction only: does not forecast, tune or evaluate a model.
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
-            result = prep.prepare(output=out)
+            manifest = json.loads((DATA / "processed" / "manifest.json").read_text(encoding="utf-8"))
+            result = prep.prepare(output=out, measure=manifest["demand_measure"], weight=manifest["w"])
             for entry in result["artifacts"]:
                 self.assertEqual((out / entry["path"]).read_bytes(),
                                  (DATA / "processed" / entry["path"]).read_bytes())

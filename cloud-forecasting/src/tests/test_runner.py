@@ -4,7 +4,9 @@ the same-call pairing of chronos2/chronos2_q99 and the GPU cool-down rule (R15).
 New (12 Nov, relay leg 2): missing energy components stop the run (R27), the root must equal simulator.ROOT
 (R32), and a module's load() runs before any measured phase (R26). New (12 Nov, relay leg 6): CPU versions
 get no GPU idle rows (D52, R41/R28); a 99% ML version runs after its exact twin and is refused without the
-twin's forecasts (R40); an energy-check failure lists the files already written (R34).
+twin's forecasts (R40); an energy-check failure lists the files already written (R34). New (12 Nov, relay
+leg 6, R68): every forecast gets a provenance record, and a 99% version refuses a twin file with no record, an
+edited CSV, a debug twin in a result run, or a twin from a commit whose code differs (results-only commits pass).
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -193,6 +195,65 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "run lgbm first"):
             self.run_runner("lgbm_q99", {"ml": FakeModule(["lgbm_q99"])})
         self.assertFalse((self.root / "results").exists())
+
+    def commit_results(self):
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "results")
+
+    def twin_then_q99(self, between=None, twin_extra=(), q99_extra=()):
+        """Run lgbm, commit results (as the runner asks), optionally change something, then run lgbm_q99."""
+        self.run_runner("lgbm", {"ml": FakeModule(["lgbm"])}, extra=twin_extra)
+        self.commit_results()
+        if between:
+            between()
+        self.run_runner("lgbm_q99", {"ml": FakeModule(["lgbm_q99"])}, extra=q99_extra)
+
+    def test_twin_provenance_recorded_in_same_run(self):
+        # R68: the twin written in this run carries the current commit; the q99 energy note names it.
+        self.run_runner("lgbm,lgbm_q99", {"ml": FakeModule(["lgbm", "lgbm_q99"])})
+        head = self.git("rev-parse", "HEAD").stdout.strip()
+        f = self.root / "results/forecasts/lgbm_chat_fold1_lead10.csv"
+        rec = json.loads(runner.meta_path(f).read_text(encoding="utf-8"))
+        self.assertEqual(rec["code_commit"], head)
+        self.assertEqual(rec["approval"], "TEST")
+        self.assertFalse(rec["debug"])
+        self.assertEqual(list(pd.read_csv(f).columns), runner.FORECAST_COLUMNS)     # CSV columns unchanged
+        energy = pd.read_csv(self.root / "results/energy/lgbm_q99_chat_fold1_lead10.csv")
+        self.assertTrue(energy["note"].str.contains(f"twin lgbm from commit {head[:12]}, approval TEST").all())
+
+    def test_twin_from_results_only_commit_is_accepted(self):
+        self.twin_then_q99()
+        self.assertTrue((self.root / "results/forecasts/lgbm_q99_chat_fold1_lead10.csv").exists())
+
+    def test_twin_from_other_code_commit_is_refused(self):
+        def change_code():
+            (self.root / "model_change.py").write_text("X = 1\n", encoding="utf-8")
+            self.commit_results()
+        with self.assertRaisesRegex(SystemExit, "differ from the current commit"):
+            self.twin_then_q99(between=change_code)
+        self.assertFalse((self.root / "results/forecasts/lgbm_q99_chat_fold1_lead10.csv").exists())
+
+    def test_twin_without_record_is_refused(self):
+        def drop_record():
+            runner.meta_path(self.root / "results/forecasts/lgbm_chat_fold1_lead10.csv").unlink()
+            self.commit_results()
+        with self.assertRaisesRegex(SystemExit, "no provenance record"):
+            self.twin_then_q99(between=drop_record)
+
+    def test_edited_twin_csv_is_refused(self):
+        def edit():
+            f = self.root / "results/forecasts/lgbm_chat_fold1_lead10.csv"
+            df = pd.read_csv(f)
+            df.loc[0, "point_tokens"] = 1.0
+            f.unlink()
+            df.to_csv(f, index=False)
+            self.commit_results()
+        with self.assertRaisesRegex(SystemExit, "changed after the runner wrote it"):
+            self.twin_then_q99(between=edit)
+
+    def test_debug_twin_refused_in_result_run(self):
+        with self.assertRaisesRegex(SystemExit, "DEBUG run"):
+            self.twin_then_q99(twin_extra=["--allow-missing-energy"])
 
     def test_energy_failure_lists_files_already_written(self):
         # R34: a later version failing the energy check names the earlier version's files.

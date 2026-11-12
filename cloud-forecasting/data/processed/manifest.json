@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "demand_measure": "input",
-  "w": null,
+  "demand_measure": "weighted",
+  "w": "0.47",
   "rounding": "half-even per service-minute; sum minutes and services",
   "source_repository_commit": "edeefe6923011b60ba1af3ac9b9e8fb33fac9427",
   "sources": [
@@ -26,67 +26,67 @@
     {
       "path": "chat_1min.csv",
       "rows": 10080,
-      "sha256": "101dfd2d5d4b7bc68033f18c2692588701b37307a69d1018390a01ac21654b9a",
+      "sha256": "de75d4fa7cde81df75d5bac430b2996156795a34e9ff06d403858dd8aa8a8934",
       "totals": {
         "requests": 27303999,
         "input_tokens": 44548646118,
         "output_tokens": 2880822750,
-        "demand_tokens": 44548646118
+        "demand_tokens": 23818686402
       }
     },
     {
       "path": "chat_5min.csv",
       "rows": 2016,
-      "sha256": "9e09dce63ab35af15c6acb928d3ea133e111d5e3dee5186d1882f04996b2c710",
+      "sha256": "0181372259fa0e02da13f48da8b2e2698e9b93c9395d879b0d61f7a5f13fbd97",
       "totals": {
         "requests": 27303999,
         "input_tokens": 44548646118,
         "output_tokens": 2880822750,
-        "demand_tokens": 44548646118
+        "demand_tokens": 23818686402
       }
     },
     {
       "path": "coding_1min.csv",
       "rows": 10080,
-      "sha256": "be8930d16923f3dd9903b8c28a4648ae0e147f42a26a30bf6393f1b41ae2f0fc",
+      "sha256": "8118967c10770182a8cd61e6c684831954b7781714c292464f9fc368a01954ea",
       "totals": {
         "requests": 16803695,
         "input_tokens": 42198710773,
         "output_tokens": 381271302,
-        "demand_tokens": 42198710773
+        "demand_tokens": 20214665403
       }
     },
     {
       "path": "coding_5min.csv",
       "rows": 2016,
-      "sha256": "fbd8de85143472b3ba6a1b1728d19c883caf60fdf0a192803bc51ec382e6e6b2",
+      "sha256": "8845da32959b7ecf3cfb29eae3ebd68ad687ff3532ce3834a50dca4646154d8d",
       "totals": {
         "requests": 16803695,
         "input_tokens": 42198710773,
         "output_tokens": 381271302,
-        "demand_tokens": 42198710773
+        "demand_tokens": 20214665403
       }
     },
     {
       "path": "pool_1min.csv",
       "rows": 7200,
-      "sha256": "781ee67e661668f6a11f6bf25b96de7cdb187fadfea5508a41788c90e77644bf",
+      "sha256": "3f4e9c0e80f5a5eb7d17fd8c6904f394407ac6e1d90e6715f3b6f424d91df310",
       "totals": {
         "requests": 34067132,
         "input_tokens": 67480386725,
         "output_tokens": 2476879396,
-        "demand_tokens": 67480386725
+        "demand_tokens": 34192661166
       }
     },
     {
       "path": "pool_5min.csv",
       "rows": 1440,
-      "sha256": "a937f3d8c7d5bd3e4e7a5f5d11e55445cf890029ac2ce9ff977b11a0e488dd36",
+      "sha256": "4a5c6c6b6a91d710099d6f6125851aacdccf53a328bbaf1a09cb077929b0f8c7",
       "totals": {
         "requests": 34067132,
         "input_tokens": 67480386725,
         "output_tokens": 2476879396,
-        "demand_tokens": 67480386725
+        "demand_tokens": 34192661166
       }
     },
     {

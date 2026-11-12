@@ -3,7 +3,8 @@ behind the shared forecast() interface (interfaces.md section 4). Owner: David. 
 first version, written so Phase A can run end to end (review R20); seeds fixed (R08). Tested on made-up data
 only; nothing here has been run on Azure data. David's design is approved (decided, D52, R23); it is frozen
 once the first approved run starts (T3). New (12 Nov, relay leg 6): a `*_q99` version takes `point_tokens`
-from its exact twin's saved forecast file instead of refitting the twin (decided, D52; review R40).
+from its exact twin's saved forecast file instead of refitting the twin (decided, D52; review R40). New (12 Nov,
+relay leg 6, R68): before a `*_q99` call the runner checks the twin file's provenance record (runner.check_twin).
 
 Model (both families, the same inputs):
 - Target interval T, decision time t = T - lead_min. The last complete interval is [t-5, t) and is called
@@ -20,7 +21,8 @@ Model (both families, the same inputs):
   from its exact twin's saved forecast file, results/forecasts/<twin>_<series>_fold<k>_lead<L>.csv (path from
   runner.forecast_path under simulator.ROOT), so no model is fitted twice and its energy is its own fit and
   forecasts only (decided, D52, R23; review R40). A missing twin file, or one whose rows do not match the
-  targets, stops the call with an error; the runner runs the twin first (runner.plan).
+  targets, stops the call with an error; the runner runs the twin first (runner.plan). The runner also refuses a
+  twin file that it did not record as written at the current code (R68: runner.check_twin, `<file>.meta.json`).
 
 Fixed hyperparameters (T3), not tuned on any data:
 - LightGBM 4.6.0 (native `lgb.train`; the pinned set has no scikit-learn): 200 rounds, learning rate 0.05,
@@ -177,7 +179,9 @@ def twin_points(twin_version: str, series: str, fold: int, lead_min: int, target
     """`point_tokens` for `targets` from the exact twin's saved forecast file (D52, R40); never fits anything.
 
     `twin_file` defaults to runner.forecast_path(simulator.ROOT, twin_version, ...). A missing file, a missing
-    target, a different decision time or horizon, or a non-finite point raises, never a silent fallback."""
+    target, a different decision time or horizon, or a non-finite point raises, never a silent fallback.
+    Provenance (which code commit wrote the file) is checked by the runner before the call, runner.check_twin
+    (R68); called directly (tests), this function does not check it."""
     from pathlib import Path
     if twin_file is None:
         from .. import simulator

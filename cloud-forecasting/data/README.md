@@ -1,4 +1,4 @@
-> **What this file is for:** Azure demand inputs and the Block 1 frozen-source inventory; David's reproducible processing adds input/output/weighted selection, the shared pool and fixed folds, while preserving Steven's source summaries. **New (12 Nov, review R22):** the pinned requirements install and import on Linux Python 3.13 (Colab's version); the Colab T4 check itself is still to be run with `colab_env_check.py`.
+> **What this file is for:** Azure demand inputs and the Block 1 frozen-source inventory; David's reproducible processing adds input/output/weighted selection, the shared pool and fixed folds, while preserving Steven's source summaries. **New (12 Nov, relay leg 6, R37):** `processed/` is rebuilt with weighted demand, 0.47 × input + output (decided, D52). **Earlier (12 Nov, review R22):** the pinned requirements install and import on Linux Python 3.13 (Colab's version); the Colab T4 check itself is still to be run with `colab_env_check.py`.
 
 # Data — what we have and how to get it
 
@@ -89,7 +89,8 @@ The original Azure-only `fetch_data.sh` is preserved.
 
 `processed/` contains exactly the five interface columns
 `interval_start_utc,requests,input_tokens,output_tokens,demand_tokens` in each demand
-CSV. The default `demand_tokens` equals input tokens; UTC timestamps end in `Z`.
+CSV. The committed `demand_tokens` is weighted demand, 0.47 × input + output tokens
+(decided, D52; rebuilt in relay leg 6, R37); UTC timestamps end in `Z`.
 `chat` and `coding` each contain 10,080 one-minute / 2,016 five-minute rows. `pool`
 contains 7,200 / 1,440 rows over 12–16 May only. Every count and token column is
 summed when pooling, and every five-minute row equals its five one-minute rows.
@@ -105,19 +106,23 @@ Missing rows fail validation; an explicitly observed zero row stays zero.
 Raw downloads have been checked separately; this processor reuses the archived
 summaries, rather than claiming to have re-aggregated all raw requests.
 
-To prepare alternatives in separate directories (avoid invalidating existing forecasts):
+The committed files come from the last command below (measure and w read from
+`params.yaml`). To prepare the input-only and output-only checks in separate
+directories (avoid invalidating existing forecasts):
 
 ```bash
 python cloud-forecasting/data/prepare_demand.py --demand-measure output --output cloud-forecasting/data/processed-output
-python cloud-forecasting/data/prepare_demand.py --demand-measure weighted --weight 0.5 --output cloud-forecasting/data/processed-weighted
+python cloud-forecasting/data/prepare_demand.py --demand-measure input --output cloud-forecasting/data/processed-input
 python cloud-forecasting/data/prepare_demand.py --params cloud-forecasting/params.yaml
 ```
 
-`0.5` is an illustrative argument, **not a sourced parameter or approved choice**.
+w = 0.47 comes from `params.yaml` (an estimate with its range there); pass
+`--weight` only for a labelled sensitivity check.
 Weighted rounding is explicit: decimal half-even per service-minute, then sum
 minutes/services. This preserves conservation but can differ from rounding the
 pooled or five-minute token sum once; Reina must confirm this convention before
-weighted research runs. A1 remains pending, so committed files use input only.
+weighted research runs. A1 is decided (D52, weighted), so the committed files use
+weighted demand; the rounding convention itself has no separate recorded decision.
 
 Dependency pins are in `../requirements.txt`. `requirements-resolution.json`
 records a successful Windows Python 3.12 dependency resolution, including package

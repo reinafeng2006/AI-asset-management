@@ -1,5 +1,6 @@
 # What this file is for: the external numbers the simulator needs, in the format of interfaces.md §3 (draft v0.3),
-# each with value, unit, source, range and status. New (10 Nov, Steven/M2): no placeholders remain. Capacity and w
+# each with value, unit, source, range and status. New (12 Nov, relay leg 6, R37): demand_measure is weighted (D52);
+# data/processed was rebuilt for it with w = 0.47. (10 Nov, Steven/M2): no placeholders remain. Capacity and w
 # come from NVIDIA TensorRT-LLM benchmarks (Llama 3.1 70B FP8, 8×H100), the same hardware as idle power (Latif et al.,
 # 8×H100 HGX). Status: verified = copied from a source read in full; estimate = derived or assumed, method stated.
 # All sources were read by Steven's Claude session (web reader or data files), not yet opened by a person.
@@ -50,7 +51,7 @@ idle_kw:
   status: verified
   note: "Measured on an idle training node; no measurement of an idle inference server with a model loaded was found."
 
-demand_measure: input      # interface default until A1 is decided; Steven proposes 'weighted' (P-M2-3)
+demand_measure: weighted   # decided, D52 (A1, R37): w x input + output with w above; input and output are checks
 lead_min_main: 10          # SageServe ~10 min redeploy; Runpod blog 1.5-5.4 min single-server cold start; range 5-15
 shortage_target: 0.01
 

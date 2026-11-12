@@ -8,7 +8,10 @@ not a result) is given (R27); the `root` argument must equal simulator.ROOT (R32
 weights) is timed before any measured phase and counted in none (R26). New (12 Nov, relay leg 6): CPU versions
 get no GPU idle_baseline rows (decided, D52; R41, R28); CUBLAS_WORKSPACE_CONFIG is set here before torch is
 imported (R33); `lgbm_q99`/`nn_q99` read their exact twin's saved forecasts, so the plan runs the twin first
-(D52, R40); an energy-check failure lists the files already written (R34).
+(D52, R40); an energy-check failure lists the files already written (R34). New (12 Nov, relay leg 6, R68): every
+forecast file gets a `<file>.meta.json` record (code commit, approval, debug flag, SHA-256 of the CSV); a 99% ML
+version refuses a twin file with no record, a changed CSV, a debug twin in a non-debug run, or a commit whose
+code, data or params differ from the current commit (only results/ may differ: results are committed between runs).
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -35,9 +38,12 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import importlib
+import json
 import os
 import platform
+import subprocess
 import time
 from pathlib import Path
 
@@ -266,6 +272,52 @@ def energy_path(root: Path, version: str, series: str, fold: int, lead: int) -> 
     return root / f"results/energy/{version}_{series}_fold{fold}_lead{lead}.csv"
 
 
+def meta_path(forecast_file: Path) -> Path:
+    """Provenance record of one forecast file (R68); forecast CSV columns stay as in interfaces section 4."""
+    return forecast_file.with_name(forecast_file.name + ".meta.json")
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_meta(forecast_file: Path, commit: str, approval: str, debug: bool) -> Path:
+    """Record which code commit and approval wrote `forecast_file` (R68). Append-only like the CSV."""
+    record = {"code_commit": commit, "approval": approval, "debug": debug, "sha256": _sha256(forecast_file)}
+    path = meta_path(forecast_file)
+    with path.open("x", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(record, indent=2) + "\n")
+    return path
+
+
+def check_twin(root: Path, twin: str, series: str, fold: int, lead: int, commit: str, debug: bool) -> str:
+    """A 99% version may read its twin's forecasts only if the runner recorded them under the current code (R68).
+
+    Refuses (SystemExit) a twin file with no record, a CSV changed since it was written, a debug twin in a
+    non-debug run, or a recorded commit whose tree outside results/ differs from `commit`. Commits that only
+    add results are allowed, because results are committed between runs. Returns a note for the energy rows."""
+    f = forecast_path(root, twin, series, fold, lead)
+    m = meta_path(f)
+    if not f.exists() or not m.exists():
+        raise SystemExit(f"{twin}'s forecasts {f} have no provenance record {m.name} (R68): the twin must be "
+                         "written by this runner at the current code commit; run it again into a clean results/")
+    rec = json.loads(m.read_text(encoding="utf-8"))
+    if rec.get("sha256") != _sha256(f):
+        raise SystemExit(f"{f} changed after the runner wrote it (SHA-256 differs from {m.name}); R68")
+    if rec.get("debug") and not debug:
+        raise SystemExit(f"{f} comes from a DEBUG run (not a result); a result run cannot use it (R68)")
+    tc = str(rec.get("code_commit") or "")
+    if tc != commit:
+        spec = ["--", "."] + [f":(exclude){x}" for x in simulator.CLEAN_TREE_EXCLUDE]
+        diff = subprocess.run(["git", "diff", "--name-only", tc, commit, *spec], cwd=root, text=True,
+                              capture_output=True)
+        if not tc or diff.returncode != 0 or diff.stdout.strip():
+            changed = "; ".join(diff.stdout.split()[:10]) or diff.stderr.strip() or "no commit recorded"
+            raise SystemExit(f"{f} was written at commit {tc[:12] or '?'}, whose code, data or params differ "
+                             f"from the current commit {commit[:12]} ({changed}); R68: rerun {twin} first")
+    return f"twin {twin} from commit {tc[:12]}, approval {rec.get('approval')}"
+
+
 def plan(versions: list[str]) -> list[tuple[str, list[str]]]:
     """Order of calls: (version to run, versions it produces). control_hod needs no call (naive_yday forecasts).
     If both versions of a SAME_CALL pair are requested, one call of the q99 version produces both. A TWIN_FILE
@@ -336,6 +388,11 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
             device, note = "cpu", note + "; DEBUG: GPU version run on CPU, not a result"
     if a.allow_missing_energy:
         note += "; DEBUG: missing energy components allowed, not a result"
+    debug = "DEBUG" in note
+    for v in versions:                                            # R68: check a twin from an earlier run now
+        twin = TWIN_FILE.get(v)
+        if twin and twin not in versions:
+            check_twin(root, twin, a.series, a.fold, a.lead, commit, debug)
 
     modules, written = modules or {}, []
     try:
@@ -346,7 +403,10 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
                 raise SystemExit(f"Refusing to overwrite results for {produced}: "
                                  f"{[str(p) for p in targets if p.exists()]}")
             mod = modules.get(MODULE_OF[call]) or load_module(call)
-            fc, rows = run_group(call, a.series, a.fold, a.lead, a.repeats, note, module=mod, meter=meter,
+            call_note = note
+            if call in TWIN_FILE:                                 # R68: twin written at this code, recorded
+                call_note += "; " + check_twin(root, TWIN_FILE[call], a.series, a.fold, a.lead, commit, debug)
+            fc, rows = run_group(call, a.series, a.fold, a.lead, a.repeats, call_note, module=mod, meter=meter,
                                  idle=idle, device=device if call in GPU_VERSIONS else None,
                                  strict_energy=not a.allow_missing_energy)
             for v in produced:
@@ -355,6 +415,7 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
                     out["q99_tokens"] = np.nan
                 write_new(forecast_path(root, v, a.series, a.fold, a.lead), out)
                 written.append(forecast_path(root, v, a.series, a.fold, a.lead))
+                written.append(write_meta(written[-1], commit, a.approval, debug))
                 energy = pd.DataFrame([{**row, "version": v} for row in rows], columns=ENERGY_COLUMNS)
                 write_new(energy_path(root, v, a.series, a.fold, a.lead), energy)
                 written.append(energy_path(root, v, a.series, a.fold, a.lead))

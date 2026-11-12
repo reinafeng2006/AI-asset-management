@@ -1,7 +1,9 @@
 """What this file is for: checks of Steven's statistical forecasters (src/models/stat.py). New (12 Nov, R43
 part 1): `naive_yday` returns the interfaces §4 columns, equals the value one day earlier, never uses data at or
 after the decision time (poison-future test), and runs the tune and test days separately or together with the
-same result. Uses a made-up series on the chat fold calendar; no Azure data."""
+same result. Uses a made-up series on the chat fold calendar; no Azure data.
+New (12 Nov, relay leg 6, R67): the poison-future test poisons from each of several sampled rows' own decision
+time onward and checks that row; a NaN value one day before a target raises ValueError."""
 import sys
 import unittest
 from pathlib import Path
@@ -37,19 +39,26 @@ class NaiveYday(unittest.TestCase):
         self.assertTrue(((t - d) == pd.Timedelta(minutes=10)).all())
 
     def test_no_look_ahead(self):
-        """Values at or after each decision time are replaced with garbage; forecasts must not change."""
+        """For each sampled row, values at or after that row's decision time are replaced with garbage;
+        that row's forecast must not change."""
         base = stat.VERSIONS["naive_yday"]("chat", 1, 10, y=self.y)
-        targets = target_intervals("chat", 1)
-        first_decision = targets[0] - pd.Timedelta(minutes=10)
+        n = len(base)
+        sample = sorted({0, 1, 2, 143, 287, 288, 289, 431, n - 2, n - 1})
+        for i in sample:
+            with self.subTest(row=i):
+                decision = pd.Timestamp(base["decision_time_utc"].iloc[i])
+                poisoned = self.y.copy()
+                poisoned[poisoned.index >= decision] = -1e12
+                out = stat.VERSIONS["naive_yday"]("chat", 1, 10, y=poisoned)
+                self.assertEqual(out["target_start_utc"].iloc[i], base["target_start_utc"].iloc[i])
+                self.assertEqual(out["point_tokens"].iloc[i], base["point_tokens"].iloc[i])
+        # the check has teeth: poisoning from the start of yesterday's interval onward changes the row
+        i = sample[-1]
+        target = pd.Timestamp(base["target_start_utc"].iloc[i])
         poisoned = self.y.copy()
-        poisoned[poisoned.index >= first_decision] = -1e12
-        # only the first target's inputs are guaranteed before its decision time when the whole future is poisoned
-        out = stat.VERSIONS["naive_yday"]("chat", 1, 10, days=("tune",), y=poisoned)
-        self.assertEqual(out["point_tokens"].iloc[0], base["point_tokens"].iloc[0])
-        # every input used is strictly before its own decision time
-        t = pd.to_datetime(base["target_start_utc"], utc=True)
-        d = pd.to_datetime(base["decision_time_utc"], utc=True)
-        self.assertTrue(((t - pd.Timedelta(days=1)) < d).all())
+        poisoned[poisoned.index >= target - pd.Timedelta(days=1)] = -1e12
+        out = stat.VERSIONS["naive_yday"]("chat", 1, 10, y=poisoned)
+        self.assertNotEqual(out["point_tokens"].iloc[i], base["point_tokens"].iloc[i])
 
     def test_days_split_matches_joint(self):
         joint = stat.VERSIONS["naive_yday"]("chat", 2, 10, y=self.y)
@@ -67,6 +76,13 @@ class NaiveYday(unittest.TestCase):
         gap = self.y.drop(self.y.index[(self.y.index >= f["train_end"]) & (self.y.index < f["tune_day"])])
         with self.assertRaises(ValueError):
             stat.VERSIONS["naive_yday"]("chat", 1, 10, days=("tune",), y=gap)
+
+    def test_nan_yesterday_fails(self):
+        target = target_intervals("chat", 1, ("tune",))[5]
+        holed = self.y.copy()
+        holed[target - pd.Timedelta(days=1)] = np.nan
+        with self.assertRaisesRegex(ValueError, "not a finite number"):
+            stat.VERSIONS["naive_yday"]("chat", 1, 10, days=("tune",), y=holed)
 
     def test_ets_arima_not_registered_yet(self):
         self.assertNotIn("ets", stat.VERSIONS)

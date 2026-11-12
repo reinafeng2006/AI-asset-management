@@ -3,6 +3,8 @@ New (12 Nov, R43 part 1): `naive_yday` (copy yesterday), the baseline every opti
 no-AI control `control_hod` reuses its forecasts. ETS and ARIMA (D52 season method: remove a training-day
 hour-of-day profile, fit non-seasonal models, add the profile back; statsforecast 2.0.3 `forward()`) are
 still to be written and are not registered yet, so the runner refuses them instead of running a stub.
+New (12 Nov, relay leg 6, R67): a missing (NaN) or infinite demand value one day before a target raises
+ValueError instead of becoming a NaN forecast.
 
 naive_yday: point forecast for target interval T = observed demand in the interval T - 1 day.
 No parameters, no fitting, no randomness (so no FIT, clear() or seed). It uses only data before the
@@ -38,7 +40,13 @@ def forecast_naive_yday(series: str, fold: int, lead_min: int = 10, days=("tune"
     assert (src < decision).all()                        # time rule T1: inputs strictly before decision time
     out = pd.DataFrame({"decision_time_utc": decision, "target_start_utc": targets})
     out["horizon_steps"] = horizon_steps(lead_min)
-    out["point_tokens"] = y.reindex(src).to_numpy(dtype="float64")
+    values = y.reindex(src).to_numpy(dtype="float64")
+    bad = ~np.isfinite(values)
+    if bad.any():
+        i = int(np.argmax(bad))
+        raise ValueError(f"Demand one day before target {targets[i]} is not a finite number "
+                         f"(needed {src[i]})")
+    out["point_tokens"] = values
     out["q99_tokens"] = np.nan
     for c in ("decision_time_utc", "target_start_utc"):
         out[c] = out[c].dt.strftime("%Y-%m-%dT%H:%M:%SZ")
