@@ -37,6 +37,7 @@
 | D58 | 12 Nov | Reina's answers on the restructure: D57 confirmed; AGENTS.md shortened; calibration history archived; T12 closed |
 | D59 | 12 Nov | Study guide: who explains which decision (study page) |
 | D60 | 12 Nov | Weighted-token rounding confirmed; Colab check passed; Chronos-2 trial run |
+| D61 | 12 Nov | Primary outcome = net saving; winner rule uses the headroom rule's labels; headroom rule kept; R62 applied |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -384,3 +385,10 @@ D59 — 2026-11-12 (recorded 2026-11-12T22:14:53Z). **Everyone learns the decisi
 - **Assignment** (the AI's proposal; each person may swap cards): by owner of the work (D48), so each person explains what they built.
 
 D60 — 2026-11-12 (recorded 2026-11-12T22:54:28Z). **Weighted-token rounding confirmed** (Reina, R70, decisions-waiting #15). The rebuilt weighted demand (R37) rounds 0.47 × input + output half-even per service-minute, then sums; this is now the confirmed convention for weighted research runs. It moves at most ±1 token on 188 tie minutes (89 chat, 99 coding). Same session: the Colab T4 package check (R22) passed after removing Colab's torchvision (new issue R74), and the approved Chronos-2 trial (D50) ran on a T4 (`cloud-forecasting/results/trials/`, feasibility output).
+
+D61 — 2026-11-12 (recorded 2026-11-12T23:13:57Z). **Reina's answers on the reading rules** (decisions-waiting #14, #17, #18).
+- **Primary outcome (R71): (a)** net energy saving is the primary outcome, as D56 reads results; spare server-hours are reported third (they need no switch-off assumption). The relay rewrites protocol.md :9 and :95.
+- **Pending or estimated energy in the winner rule (R73): (a)** the winner rule (rule 3) uses the labels of the headroom rule (rule 5): pending energy gives no winner claim; estimated energy gives a claim labelled "estimated".
+- **The headroom rule stays** (Reina asked to confirm): rule 5, headroom > 1 for versions in the reliability band, read as a ratio of totals over the test days plus at least 3 of 4 days (2 of 2 for the pool). Rules 3 and 5 now share one structure: in-band versions only, a total over the test days plus consistency on at least 3 of 4 days, otherwise inconclusive, and the same pending/estimated labels.
+- **R62: apply.** contract.yaml:8-9 names D-AP6 and David's part of D-AP1 as still open.
+- **Not decided here:** option C counting (#11); Reina asked for a full calculation structure of the three options first.
