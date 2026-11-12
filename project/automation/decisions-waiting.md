@@ -16,4 +16,6 @@ The full H1 list, 41 items, is on the [checklist page](https://claude.ai/artifac
 
 All other H1 items (the method choices D-M2–D-M10, inputs, minor items, approvals) remain on the [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) (R12).
 
-**Fixes that moved numbers (`notify`):** none yet.
+**Fixes that moved numbers (`notify`):** none yet. No results exist yet, so no fix has moved a number.
+
+**Note from relay leg 1 (12 Nov):** David's ML forecasters and runner passed an independent check: no look-ahead, training-only fitting, separate timing of training and forecasting, results only from committed code. The check was not of the design itself, which is still decision 4. One finding needs care before the first run (R27, being fixed by the relay): if an energy-measuring tool is missing, the runner only warns, so energy could be silently understated. Decision 6 (device per version) also decides R28.

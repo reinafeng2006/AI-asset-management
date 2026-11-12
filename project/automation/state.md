@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (cloud session, leg 1) | 2026-11-12T01:07:20Z | 2026-11-12T01:09:16Z | `h1-review` |
+| nobody | — | 2026-11-12T01:14:37Z (leg 1 released; Reina's AI held it from 2026-11-12T01:07:20Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -20,8 +20,12 @@
 
 | Leg | Holder | Batch | Commit | Issues fixed | Verified | Reopened | Decide issues added | Tests | Sub-agent tokens (measured) | Coordinator tokens (estimated) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Reina's AI | 1 | see this commit | R13, R18, R24, R25 (interfaces §3–§5, §7; energy-accounting.md) | R13, R18, R24, R25 | — | — | 40 pass | fixer 97,515 + verifier 97,211 = 194,726 | not measured |
+| 1 | Reina's AI | 1 | see this commit | R13, R18, R24, R25 (interfaces §3–§5, §7; energy-accounting.md) | R13, R18, R24, R25 | — | — | 64 run: 56 pass, 8 skipped (no LightGBM/torch in this sandbox) | fixer 97,515 + verifier 97,211 = 194,726 | not measured |
+| 1 | Reina's AI | 2 | see this commit | — (verification only) | R02, R07, R08; ML parts of R09 and R20; Linux part of R22 | — | — (6 new auto issues R27–R32) | 64 run: 56 pass, 8 skipped here; the verifier installed LightGBM 4.6.0 and torch 2.8.0 CPU outside the repo: 64/64 pass | verifier 130,534 | not measured |
 
 ## Hand-off note
 
-*(The leg that ends writes three lines here: where it stopped, what is half done, what to start with.)*
+**Leg 1 (Reina's AI, ended 2026-11-12T01:14:24Z):** 325,260 sub-agent tokens used (measured) of 400k. Coordinator tokens not measured.
+1. **Done:** R13, R18, R24 and R25 fixed and verified. David's round-2 code verified (R02, R07, R08; ML parts of R09, R20; Linux part of R22). New `auto` issues R27–R32 logged (all David's files; R27 is material).
+2. **Half done:** nothing. Open `auto` work for the next leg: R27 first (material), then R16, R17, R26, R29–R32. R28 waits for the device decision (R06).
+3. **Start the next leg with:** batch R27 + R29 + R30 (runner and ml.py). The test sandbox needs LightGBM and torch installed, or 8 tests are skipped. Blocked on people: R01, R03, R06, R12, R19, R21, R23; `stat.py` (Steven) waits for R21; the Colab T4 check (R22) needs a person.
