@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-12T08:10:05Z (released after the v0.2 process update; Reina's AI held it from 2026-11-12T08:07:41Z) | `h1-review` |
+| Reina's AI (repo restructure, not a fixing leg) | 2026-11-12T19:30:20Z | 2026-11-12T19:30:20Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
