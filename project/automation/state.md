@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 2) | 2026-11-12T01:20:11Z | 2026-11-12T01:26:25Z | `h1-review` |
+| nobody (released by Steven's AI, leg 2) | — | 2026-11-12T01:27:22Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -30,3 +30,8 @@
 1. **Done:** R13, R18, R24 and R25 fixed and verified. David's round-2 code verified (R02, R07, R08; ML parts of R09, R20; Linux part of R22). New `auto` issues R27–R32 logged (all David's files; R27 is material).
 2. **Half done:** nothing. Open `auto` work for the next leg: R27 first (material), then R16, R17, R26, R29–R32. R28 waits for the device decision (R06).
 3. **Start the next leg with:** batch R27 + R29 + R30 (runner and ml.py). The test sandbox needs LightGBM and torch installed, or 8 tests are skipped. Blocked on people: R01, R03, R06, R12, R19, R21, R23; `stat.py` (Steven) waits for R21; the Colab T4 check (R22) needs a person.
+
+**Leg 2 (Steven's AI, ended 2026-11-12T01:27:22Z):** 244,859 sub-agent tokens used (measured) of 400k; coordinator ~60,000 (estimated). Stopped after 1 batch: the ~155k left would not cover another fixer + verifier pair (~200k+).
+1. **Done:** R26, R27 (material: a missing energy tool now stops the run unless `--allow-missing-energy`), R29, R30, R32 fixed and verified by a fresh agent; 69/69 tests pass. New `auto` issues R33 (CUBLAS env var set at import of ml.py; set once in runner.py before `import torch`) and R34 (`--allow-cpu-for-gpu-versions` now also needs `--allow-missing-energy`; partial files remain on failure), both David's files.
+2. **Half done:** nothing. Open `auto`: R16, R17 (headroom.py, Reina), R31, R33, R34 (David). R28 waits for R06.
+3. **Start the next leg with:** batch R16 + R17 (headroom.py), then R31 + R33 + R34. Install LightGBM and torch in the sandbox first. Blocked on people: R01, R03, R06, R12, R19, R21, R23; person actions: Colab T4 check (R22), `stat.py` (Steven; `naive_yday` does not depend on R21).
