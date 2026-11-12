@@ -2,11 +2,15 @@
 no look-ahead (CHK-02 poison-future test), fit once on training days only, fixed seeds and the q99 goal.
 New (review round 2, 12 Nov). Uses a made-up demand series on the chat fold calendar; no Azure data,
 no model run on real data. Skipped where LightGBM or torch is not installed. New (12 Nov, relay leg 2): NN fit
-and predict restore the process-wide deterministic setting (R29); CUBLAS_WORKSPACE_CONFIG is set (R30)."""
+and predict restore the process-wide deterministic setting (R29); CUBLAS_WORKSPACE_CONFIG is set (R30).
+New (12 Nov, relay leg 6): a `*_q99` version copies point_tokens from its twin's saved file and fits only the
+99% model; a missing twin file stops it (D52, R40)."""
 import importlib.util
 import os
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +30,15 @@ def synthetic():
     rng = np.random.default_rng(1)
     y = 1e6 + 4e5 * np.sin(2 * np.pi * minute / 1440) + 2e3 * np.arange(len(idx)) / 288 + rng.normal(0, 2e4, len(idx))
     return pd.Series(y, index=idx, name="demand_tokens")
+
+
+def twin_file(tmp, model, y, device=None):
+    """Save the exact twin's forecasts (tune + test) as the runner would; returns the path."""
+    kw = {"device": device} if device else {}
+    path = Path(tmp) / f"{model}_chat_fold1_lead10.csv"
+    ml.forecast("chat", 1, 10, "exact", model=model, y=y, **kw).to_csv(path, index=False)
+    ml.clear()
+    return path
 
 
 class FeatureTests(unittest.TestCase):
@@ -86,7 +99,7 @@ class LightGBMTests(unittest.TestCase):
             bad = y.copy()
             bad[bad.index >= decision] = poison
             ml.clear()
-            fitted = ml.fit("chat", 1, 10, "exact", "lgbm", y=bad)[0]
+            fitted = ml.fit("chat", 1, 10, "exact", "lgbm", y=bad)
             X, last = ml.features(bad, pd.DatetimeIndex([pd.Timestamp(clean["target_start_utc"].iloc[i])]), 10)
             got = fitted.predict(X)[0] + last[0]
             self.assertEqual(got, clean["point_tokens"].iloc[i])
@@ -103,19 +116,51 @@ class LightGBMTests(unittest.TestCase):
 
     def test_seeded_refit_is_identical(self):
         y = synthetic()
-        a = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y)
-        ml.clear()
-        b = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y)
+        with tempfile.TemporaryDirectory() as tmp:
+            tw = twin_file(tmp, "lgbm", y)
+            a = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y, twin_file=tw)
+            ml.clear()
+            b = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y, twin_file=tw)
         pd.testing.assert_frame_equal(a, b)
 
     def test_q99_fills_point_and_sits_above_it(self):
-        out = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=synthetic())
+        y = synthetic()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = ml.forecast("chat", 1, 10, "q99", model="lgbm", y=y, twin_file=twin_file(tmp, "lgbm", y))
         self.assertTrue(np.isfinite(out["point_tokens"]).all() and np.isfinite(out["q99_tokens"]).all())
         self.assertGreater((out["q99_tokens"] > out["point_tokens"]).mean(), 0.9)
 
+    def test_q99_reads_twin_file_and_does_not_fit_twin(self):
+        # D52 / R40: point_tokens are the twin's saved values; only the 99% model is fitted.
+        y = synthetic()
+        with tempfile.TemporaryDirectory() as tmp:
+            tw = twin_file(tmp, "lgbm", y)
+            saved = pd.read_csv(tw)
+            saved["point_tokens"] = np.arange(len(saved), dtype=float)          # marker values
+            saved.to_csv(tw, index=False)
+            with patch.object(ml, "_fit_lgbm", wraps=ml._fit_lgbm) as fit_spy:
+                out = ml.forecast("chat", 1, 10, "q99", days=("test",), model="lgbm", y=y, twin_file=tw)
+                ml.FIT["lgbm_q99"]("chat", 1, 10, y=y)
+        self.assertEqual([c.args[2] for c in fit_spy.call_args_list], ["q99"])  # one fit, the 99% goal only
+        self.assertEqual(list(ml._FITTED), [("lgbm", "q99", "chat", 1, 10)])
+        np.testing.assert_array_equal(out["point_tokens"], np.arange(288, 576, dtype=float))
+
+    def test_q99_default_twin_path_and_missing_twin_fails(self):
+        y = synthetic()
+        from src import simulator
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(simulator, "ROOT", Path(tmp)):
+                with self.assertRaisesRegex(FileNotFoundError, "run lgbm first"):
+                    ml.VERSIONS["lgbm_q99"]("chat", 1, 10, days=("tune",), y=y)
+                self.assertEqual(ml._FITTED, {})                                # nothing fitted before failing
+                (Path(tmp) / "results/forecasts").mkdir(parents=True)
+                twin_file(Path(tmp) / "results/forecasts", "lgbm", y)
+                out = ml.VERSIONS["lgbm_q99"]("chat", 1, 10, days=("tune",), y=y)
+        self.assertEqual(len(out), 288)
+
     def test_versions_registry(self):
         self.assertEqual(set(ml.VERSIONS), {"lgbm", "lgbm_q99", "nn", "nn_q99"})
-        out = ml.VERSIONS["lgbm_q99"]("chat", 1, 10, days=("tune",), y=synthetic())
+        out = ml.VERSIONS["lgbm"]("chat", 1, 10, days=("tune",), y=synthetic())
         self.assertEqual(len(out), 288)
 
 
@@ -126,9 +171,12 @@ class NNTests(unittest.TestCase):
 
     def test_seeded_cpu_refit_is_identical_and_q99_above_point(self):
         y = synthetic()
-        a = ml.forecast("chat", 1, 10, "q99", days=("tune",), model="nn", device="cpu", y=y)
-        ml.clear()
-        b = ml.forecast("chat", 1, 10, "q99", days=("tune",), model="nn", device="cpu", y=y)
+        with tempfile.TemporaryDirectory() as tmp:
+            tw = twin_file(tmp, "nn", y, device="cpu")
+            a = ml.forecast("chat", 1, 10, "q99", days=("tune",), model="nn", device="cpu", y=y, twin_file=tw)
+            self.assertEqual(list(ml._FITTED), [("nn", "q99", "chat", 1, 10)])   # R40: twin not refitted
+            ml.clear()
+            b = ml.forecast("chat", 1, 10, "q99", days=("tune",), model="nn", device="cpu", y=y, twin_file=tw)
         pd.testing.assert_frame_equal(a, b)
         self.assertTrue(np.isfinite(a[["point_tokens", "q99_tokens"]].to_numpy()).all())
         self.assertGreater((a["q99_tokens"] > a["point_tokens"]).mean(), 0.9)

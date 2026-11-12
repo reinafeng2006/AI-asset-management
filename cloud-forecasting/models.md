@@ -1,4 +1,4 @@
-> **What this file is for:** the single specification of every forecasting model in the study: what each version takes in, how it is built, how it is trained, what it outputs and which of the three options it stands for. Its machine-readable block (end of file) is checked against the code by `project/automation/check_all.py`; the prose is not checked automatically and is kept current by the rule below. **New (12 Nov 2026):** first version, written from `src/models/ml.py`, `src/models/chronos.py`, `src/simulator.py` and decisions D52–D56; the prose was then corrected after an independent check (12 Nov). `stat.py` (copy-yesterday, ETS, ARIMA) is specified but not written yet.
+> **What this file is for:** the single specification of every forecasting model in the study: what each version takes in, how it is built, how it is trained, what it outputs and which of the three options it stands for. Its machine-readable block (end of file) is checked against the code by `project/automation/check_all.py`; the prose is not checked automatically and is kept current by the rule below. **New (12 Nov 2026):** first version, written from `src/models/ml.py`, `src/models/chronos.py`, `src/simulator.py` and decisions D52–D56; the prose was then corrected after an independent check (12 Nov). `stat.py` (copy-yesterday, ETS, ARIMA) is specified but not written yet. **New (12 Nov, relay leg 6):** `ml.py`'s 99% versions now take the point forecast from the twin's saved file (R40).
 
 # Model specification
 
@@ -80,7 +80,7 @@ Not yet specified: which quantities are summed for "chat + coding" (spare server
 ### `lgbm_q99`, `nn_q99`, `chronos2_q99`: the 99% goal (option B)
 - **LightGBM:** quantile objective with α = 0.99. **NN:** pinball loss at 0.99. **Chronos-2:** the 0.99 quantile; `chronos2_q99` runs one call that returns both quantiles (interfaces §5 lets versions computed by the same call share energy rows).
 - **Planned demand:** the 99% forecast plus a correction c, tuned the same way (mode `q99_correction`), which may be negative.
-- **Point forecast (for accuracy only):** taken from the exact twin's saved forecast file, so no model is fitted twice (D52). **Code status:** `ml.py` still refits the twin inside the same call; changing this is R40. `chronos.py` takes `point_tokens` from the median of its own call, so nothing is fitted twice; it does not read the twin's file.
+- **Point forecast (for accuracy only):** taken from the exact twin's saved forecast file, so no model is fitted twice (D52). **Code status:** `ml.py` copies `point_tokens` from the twin's saved file `results/forecasts/<twin>_<series>_fold<k>_lead<L>.csv` and fits only the 99% model; a missing twin file stops the call, and the runner runs the twin first (R40, relay leg 6). `chronos.py` takes `point_tokens` from the median of its own call, so nothing is fitted twice; it does not read the twin's file.
 
 ## Machine-readable block (checked against the code)
 

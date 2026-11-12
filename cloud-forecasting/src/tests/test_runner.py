@@ -2,7 +2,9 @@
 writes, one fit then separately timed tune and test passes, append-only outputs, the clean-tree rule (R07),
 the same-call pairing of chronos2/chronos2_q99 and the GPU cool-down rule (R15). New (review round 2, 12 Nov).
 New (12 Nov, relay leg 2): missing energy components stop the run (R27), the root must equal simulator.ROOT
-(R32), and a module's load() runs before any measured phase (R26).
+(R32), and a module's load() runs before any measured phase (R26). New (12 Nov, relay leg 6): CPU versions
+get no GPU idle rows (D52, R41/R28); a 99% ML version runs after its exact twin and is refused without the
+twin's forecasts (R40); an energy-check failure lists the files already written (R34).
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -114,10 +116,10 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(list(runs["capacity_scale"]), [2.0])
 
     def test_end_to_end_files_rows_and_phases(self):
-        stat, ml = FakeModule(["naive_yday"]), FakeModule(["lgbm_q99"])
-        self.run_runner("naive_yday,lgbm_q99,control_hod", {"stat": stat, "ml": ml}, repeats=2)
+        stat, ml = FakeModule(["naive_yday"]), FakeModule(["lgbm", "lgbm_q99"])
+        self.run_runner("naive_yday,lgbm_q99,lgbm,control_hod", {"stat": stat, "ml": ml}, repeats=2)
         runs = pd.read_csv(self.root / "results/runs.csv")
-        self.assertEqual(list(runs["version"]), ["naive_yday", "lgbm_q99", "control_hod"])
+        self.assertEqual(list(runs["version"]), ["naive_yday", "lgbm_q99", "lgbm", "control_hod"])
         self.assertEqual(list(runs.columns), simulator.RUN_COLUMNS)
         self.assertEqual(runs["code_commit"].iloc[0], self.git("rev-parse", "HEAD").stdout.strip())
         self.assertTrue((runs["short_minute_pct"] <= 0.01).all())
@@ -126,12 +128,12 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(len(fc), 576)
         energy = pd.read_csv(self.root / "results/energy/lgbm_q99_chat_fold1_lead10.csv")
         self.assertEqual(list(energy.columns), runner.ENERGY_COLUMNS)
-        self.assertEqual(set(energy["phase"]), {"idle_baseline", "train", "tune", "forecast"})
-        self.assertEqual(set(energy.loc[energy.phase != "idle_baseline", "component"]), {"cpu", "ram"})  # CPU version
+        self.assertEqual(set(energy["phase"]), {"train", "tune", "forecast"})   # CPU version: no idle rows (R41)
+        self.assertEqual(set(energy["component"]), {"cpu", "ram"})
         self.assertEqual(set(energy["repeat"]), {1, 2})
         self.assertTrue(energy["note"].str.contains("approval TEST").all())
-        self.assertEqual(ml.fits, 2)                                  # once per repeat, never per pass
-        self.assertEqual([d for _, d in ml.calls], [("tune",), ("test",)] * 2)
+        self.assertEqual(ml.fits, 4)                                  # once per version and repeat, never per pass
+        self.assertEqual(ml.calls, [(v, d) for v in ("lgbm", "lgbm_q99") for d in [("tune",), ("test",)] * 2])
         naive_e = pd.read_csv(self.root / "results/energy/naive_yday_chat_fold1_lead10.csv")
         self.assertNotIn("train", set(naive_e["phase"]))              # no separate fit: no train rows
 
@@ -166,6 +168,62 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(pd.read_csv(self.root / "results/forecasts/chronos2_chat_fold1_lead10.csv")["q99_tokens"].isna().all())
         self.assertEqual(len(mod.calls), 2)                           # one tune pass + one test pass in total
 
+    def test_cpu_versions_get_no_idle_rows_gpu_versions_do(self):
+        # D52 device decision (R41, closes R28): idle() runs only for GPU versions.
+        calls = []
+
+        def idle():
+            calls.append(1)
+            return fake_idle()
+        _, rows = runner.run_group("lgbm", "chat", 1, 10, 2, "n", module=FakeModule(["lgbm"]), meter=FakeMeter,
+                                   idle=idle)
+        self.assertEqual(calls, [])
+        self.assertNotIn("idle_baseline", {r["phase"] for r in rows})
+        self.assertEqual({r["component"] for r in rows}, {"cpu", "ram"})
+        _, rows = runner.run_group("nn", "chat", 1, 10, 2, "n", module=FakeModule(["nn"]), meter=FakeMeter,
+                                   idle=idle)
+        self.assertEqual(len(calls), 2)                               # one per repeat
+        self.assertEqual(sum(r["phase"] == "idle_baseline" for r in rows), 2)
+        self.assertEqual(runner.GPU_VERSIONS, {"nn", "nn_q99", "chronos2", "chronos2_q99"})
+
+    def test_q99_twin_runs_first_and_is_required(self):
+        # R40: lgbm_q99 / nn_q99 read point_tokens from the twin's saved file, so the twin runs first.
+        self.assertEqual(runner.plan(["lgbm_q99", "nn_q99", "lgbm", "nn"]),
+                         [("lgbm", ["lgbm"]), ("lgbm_q99", ["lgbm_q99"]), ("nn", ["nn"]), ("nn_q99", ["nn_q99"])])
+        with self.assertRaisesRegex(SystemExit, "run lgbm first"):
+            self.run_runner("lgbm_q99", {"ml": FakeModule(["lgbm_q99"])})
+        self.assertFalse((self.root / "results").exists())
+
+    def test_energy_failure_lists_files_already_written(self):
+        # R34: a later version failing the energy check names the earlier version's files.
+        class FailSecond(FakeMeter):
+            def __exit__(self, *exc):
+                super().__exit__(*exc)
+                if self.gpu:
+                    del self.result["gpu_kwh"]
+                return False
+        mods = {"stat": FakeModule(["naive_yday"]), "ml": FakeModule(["nn"])}
+        args = ["--series", "chat", "--fold", "1", "--lead", "10", "--versions", "naive_yday,nn", "--approval", "TEST"]
+        torch_stub = type(sys)("torch")
+        torch_stub.cuda = type("cuda", (), {"is_available": staticmethod(lambda: True)})
+        with patch.dict(sys.modules, {"torch": torch_stub}), patch("builtins.print") as out, \
+                self.assertRaises(runner.MissingEnergy):
+            runner.main(args, root=self.root, modules=mods, meter=FailSecond, idle=fake_idle)
+        printed = " ".join(str(c.args[0]) for c in out.call_args_list)
+        self.assertIn("naive_yday_chat_fold1_lead10.csv", printed)
+        self.assertIn("Files already written", printed)
+
+    def test_cublas_setting_is_set_before_torch_for_gpu_versions(self):
+        # R33: set once by the runner, whatever the version order.
+        seen = []
+        torch_stub = type(sys)("torch")
+        torch_stub.cuda = type("cuda", (), {"is_available": staticmethod(
+            lambda: seen.append(runner.os.environ.get("CUBLAS_WORKSPACE_CONFIG")) or False)})
+        env = {k: v for k, v in runner.os.environ.items() if k != "CUBLAS_WORKSPACE_CONFIG"}
+        with patch.dict(runner.os.environ, env, clear=True), patch.dict(sys.modules, {"torch": torch_stub}):
+            with self.assertRaisesRegex(SystemExit, "CUDA"):
+                self.run_runner("chronos2,nn", {})                # Chronos-2 first: still set
+        self.assertEqual(seen, [runner.CUBLAS_WORKSPACE])
 
     def test_missing_energy_component_stops_unless_debug(self):
         class NoCodeCarbon(FakeMeter):

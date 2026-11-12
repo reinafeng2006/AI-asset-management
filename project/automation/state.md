@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 6) | 2026-11-12T22:31:37Z | 2026-11-12T22:31:37Z | `h1-review` |
+| Steven's AI (leg 6) | 2026-11-12T22:31:37Z | 2026-11-12T22:37:50Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -35,6 +35,7 @@
 | 5 | Reina's AI | 2 | see this commit | R45, R46, R47, R31 (simulator.py, runner.py, tests, interfaces §6–§7, models.md; fixer: opus) | R45, R46, R47, R31 | — | — (1 new level-1 issue R63) | all checks pass; 74 run, OK (9 skipped here) | fixer 70,339 + verifier 46,652 = 116,991 | not measured |
 | 5 | Reina's AI | 3 | see this commit | R60, R61, R62, R63 (protocol, contract, simulator docstring; fixer: sonnet) | R60, R61 | R62 (D-AP6 and D-AP1 shown as settled) | — (new R64) | all checks pass | fixer 38,227 + verifier 36,598 = 74,825 | not measured |
 | 5 | Reina's AI | 3 repair | see this commit | R62 repair, R64, R63 wording (fixer: opus, fresh) | R63, R64 | R62 (second time: contract :8-9; the #13 row was missing, since added) → decisions-waiting #14 | #13 (D-AP6, team), #14 (R62, Reina) | all checks pass | fixer 22,121 + verifier 35,548 = 57,669 | not measured |
+| 6 | Steven's AI | 1 | see this commit | R40, R41 (closes R28), R33, R34 (ml.py, runner.py, tests; models.md); fixer model: opus | R40, R41, R28, R33, R34; R43 part 1 (naive_yday) | — | — (new level 1: R66, R67, R68) | 86 run, 86 pass (LightGBM and torch installed); all checks pass | fixer 77,710 + verifier 47,349 = 125,059 | ~25,000 (estimated) |
 
 ## Hand-off note
 

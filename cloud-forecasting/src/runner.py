@@ -5,7 +5,10 @@ so Phase A (chat fold 1, lead 10, capacity x1) can run end to end (review R20). 
 data only; it has not been run on Azure data. New (12 Nov, relay leg 2): a missing energy component (GPU for GPU
 versions, CPU and RAM for every version) stops the run unless --allow-missing-energy (debug; rows then marked
 not a result) is given (R27); the `root` argument must equal simulator.ROOT (R32); a module's load() (Chronos-2
-weights) is timed before any measured phase and counted in none (R26).
+weights) is timed before any measured phase and counted in none (R26). New (12 Nov, relay leg 6): CPU versions
+get no GPU idle_baseline rows (decided, D52; R41, R28); CUBLAS_WORKSPACE_CONFIG is set here before torch is
+imported (R33); `lgbm_q99`/`nn_q99` read their exact twin's saved forecasts, so the plan runs the twin first
+(D52, R40); an energy-check failure lists the files already written (R34).
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -19,10 +22,14 @@ Energy, per notes/energy-accounting.md (Steven's rules; round-1 version):
   CodeCarbon; CPU model and thread count in `note` (R14);
 - phases `train` (only for modules that expose a separate fit), `tune` and `forecast` (test day), each timed
   separately after one fit (interfaces v0.5/v0.6 section 4);
-- before every repeat, an `idle_baseline`: wait until the GPU draws < 15 W for 10 s in a row (checked once a
+- before every repeat of a GPU version only, an `idle_baseline`: wait until the GPU draws < 15 W for 10 s in a row (checked once a
   second, give up after 180 s), then measure 60 s; the wait and whether 15 W was reached go in `note` (R15).
 Versions computed by one call (`chronos2` with `chronos2_q99`) are run once and get identical rows (section 5).
-Which device each version uses follows interfaces v0.6 section 5, which is still a team decision (review R06).
+Which device each version uses follows interfaces section 5 (decided, D52, R06): GPU for `nn`, `nn_q99`,
+`chronos2`, `chronos2_q99`; CPU for the rest, whose energy files have only cpu and ram rows.
+For every GPU version, CUBLAS_WORKSPACE_CONFIG=":4096:8" is set once before torch is imported (unless already
+set), so the NN and Chronos-2 run with the same cuBLAS setting whatever the version order (R33). It only takes
+effect if no cuBLAS handle exists yet, i.e. in a fresh process.
 """
 from __future__ import annotations
 
@@ -44,10 +51,13 @@ ALL_VERSIONS = ["naive_yday", "ets", "arima", "lgbm", "nn", "chronos2",
                 "lgbm_q99", "nn_q99", "chronos2_q99", "control_hod"]
 MODULE_OF = {"naive_yday": "stat", "ets": "stat", "arima": "stat", "lgbm": "ml", "lgbm_q99": "ml",
              "nn": "ml", "nn_q99": "ml", "chronos2": "chronos", "chronos2_q99": "chronos"}
-# interfaces v0.6 section 5 (proposed; team decision R06 / board T34): device per version.
+# interfaces section 5 (decided, D52, R06/T34): device per version; every other version runs on the CPU.
 GPU_VERSIONS = {"nn", "nn_q99", "chronos2", "chronos2_q99"}
 # Versions produced by the same call: the key is computed by running the value, then its q99 column is blanked.
 SAME_CALL = {"chronos2": "chronos2_q99"}
+# 99% versions that read point_tokens from their exact twin's saved forecast file (D52, R40): twin runs first.
+TWIN_FILE = {"lgbm_q99": "lgbm", "nn_q99": "nn"}
+CUBLAS_WORKSPACE = ":4096:8"                                       # R30/R33: set before torch is imported
 ENERGY_COLUMNS = ["version", "series", "fold", "lead_min", "phase", "repeat", "seconds", "kwh", "method", "tool",
                   "hardware", "component", "timestamp_utc", "note"]
 FORECAST_COLUMNS = ["decision_time_utc", "target_start_utc", "horizon_steps", "point_tokens", "q99_tokens"]
@@ -194,7 +204,9 @@ def load_module(version: str):
 
 def run_group(version: str, series: str, fold: int, lead: int, repeats: int, note: str, *, module=None,
               meter=Meter, idle=idle_baseline, device: str | None = None, strict_energy: bool = True):
-    """Fit and forecast one version `repeats` times. Returns ({version: forecast}, energy rows)."""
+    """Fit and forecast one version `repeats` times. Returns ({version: forecast}, energy rows).
+
+    `idle` (the GPU idle baseline) is called only for GPU versions (D52, R41/R28)."""
     module = module or load_module(version)
     gpu = version in GPU_VERSIONS
     kw = {"device": device} if device else {}
@@ -208,7 +220,7 @@ def run_group(version: str, series: str, fold: int, lead: int, repeats: int, not
         if hasattr(module, "clear"):
             module.clear()                                        # measure training in every repeat
         base = {"version": version, "series": series, "fold": fold, "lead_min": lead, "note": note}
-        b = idle()
+        b = idle() if gpu else None                               # CPU versions: no GPU idle rows (R41)
         if b is not None and b.get("kwh") is not None:
             rows.append({**base, "phase": "idle_baseline", "repeat": r, "seconds": b["seconds"], "kwh": b["kwh"],
                          "method": "measured", "tool": "nvml", "hardware": b.get("gpu_name") or "",
@@ -256,9 +268,17 @@ def energy_path(root: Path, version: str, series: str, fold: int, lead: int) -> 
 
 def plan(versions: list[str]) -> list[tuple[str, list[str]]]:
     """Order of calls: (version to run, versions it produces). control_hod needs no call (naive_yday forecasts).
-    If both versions of a SAME_CALL pair are requested, one call of the q99 version produces both."""
-    out, done = [], set()
+    If both versions of a SAME_CALL pair are requested, one call of the q99 version produces both. A TWIN_FILE
+    version is moved after its exact twin when both are requested, because it reads the twin's file (R40)."""
+    ordered = []
     for v in versions:
+        twin = TWIN_FILE.get(v)
+        if twin in versions and twin not in ordered:
+            ordered.append(twin)
+        if v not in ordered:
+            ordered.append(v)
+    out, done = [], set()
+    for v in ordered:
         if v in done or v == "control_hod":
             continue
         pair = next(((k, q) for k, q in SAME_CALL.items() if v in (k, q)), None)
@@ -281,7 +301,8 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
     ap.add_argument("--capacity-scale", type=float, default=1.0)
     ap.add_argument("--approval", required=True, help="decision ID that approves this run, e.g. D51")
     ap.add_argument("--allow-cpu-for-gpu-versions", action="store_true",
-                    help="debugging only: GPU versions on CPU; their energy rows are then not results")
+                    help="debugging only: GPU versions on CPU; their energy rows are then not results. "
+                         "Needs --allow-missing-energy too: on CPU there is no NVML (GPU) reading (R34)")
     ap.add_argument("--allow-missing-energy", action="store_true",
                     help="debugging only: write energy files even if NVML or CodeCarbon gave no reading (R27)")
     a = ap.parse_args(argv)
@@ -296,11 +317,16 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
     if "control_hod" in versions and "naive_yday" not in versions and not forecast_path(
             root, "naive_yday", a.series, a.fold, a.lead).exists():
         raise SystemExit("control_hod needs naive_yday forecasts: run naive_yday first or with it")
+    for v in versions:                                            # R40: a 99% version reads its twin's file
+        twin = TWIN_FILE.get(v)
+        if twin and twin not in versions and not forecast_path(root, twin, a.series, a.fold, a.lead).exists():
+            raise SystemExit(f"{v} takes point_tokens from {twin}'s saved forecasts (D52): run {twin} first or with it")
 
     commit = simulator.code_commit(root)                          # R07: refuse a dirty tree before any work
     note = f"commit {commit[:12]}; approval {a.approval}; {platform.node()}"
     device = None
     if any(v in GPU_VERSIONS for v in versions):
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", CUBLAS_WORKSPACE)   # R33: before torch, any version order
         import torch
         if torch.cuda.is_available():
             device = "cuda"
@@ -311,24 +337,32 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
     if a.allow_missing_energy:
         note += "; DEBUG: missing energy components allowed, not a result"
 
-    modules = modules or {}
-    for call, produced in plan(versions):
-        targets = [forecast_path(root, v, a.series, a.fold, a.lead) for v in produced]
-        targets += [energy_path(root, v, a.series, a.fold, a.lead) for v in produced]
-        if any(p.exists() for p in targets):
-            raise SystemExit(f"Refusing to overwrite results for {produced}: {[str(p) for p in targets if p.exists()]}")
-        mod = modules.get(MODULE_OF[call]) or load_module(call)
-        fc, rows = run_group(call, a.series, a.fold, a.lead, a.repeats, note, module=mod, meter=meter, idle=idle,
-                             device=device if call in GPU_VERSIONS else None,
-                             strict_energy=not a.allow_missing_energy)
-        for v in produced:
-            out = fc.copy()
-            if not v.endswith("_q99"):
-                out["q99_tokens"] = np.nan
-            write_new(forecast_path(root, v, a.series, a.fold, a.lead), out)
-            energy = pd.DataFrame([{**row, "version": v} for row in rows], columns=ENERGY_COLUMNS)
-            write_new(energy_path(root, v, a.series, a.fold, a.lead), energy)
-            print(f"{v}: forecasts and {len(energy)} energy rows written")
+    modules, written = modules or {}, []
+    try:
+        for call, produced in plan(versions):
+            targets = [forecast_path(root, v, a.series, a.fold, a.lead) for v in produced]
+            targets += [energy_path(root, v, a.series, a.fold, a.lead) for v in produced]
+            if any(p.exists() for p in targets):
+                raise SystemExit(f"Refusing to overwrite results for {produced}: "
+                                 f"{[str(p) for p in targets if p.exists()]}")
+            mod = modules.get(MODULE_OF[call]) or load_module(call)
+            fc, rows = run_group(call, a.series, a.fold, a.lead, a.repeats, note, module=mod, meter=meter,
+                                 idle=idle, device=device if call in GPU_VERSIONS else None,
+                                 strict_energy=not a.allow_missing_energy)
+            for v in produced:
+                out = fc.copy()
+                if not v.endswith("_q99"):
+                    out["q99_tokens"] = np.nan
+                write_new(forecast_path(root, v, a.series, a.fold, a.lead), out)
+                written.append(forecast_path(root, v, a.series, a.fold, a.lead))
+                energy = pd.DataFrame([{**row, "version": v} for row in rows], columns=ENERGY_COLUMNS)
+                write_new(energy_path(root, v, a.series, a.fold, a.lead), energy)
+                written.append(energy_path(root, v, a.series, a.fold, a.lead))
+                print(f"{v}: forecasts and {len(energy)} energy rows written")
+    except MissingEnergy:                                          # R34: say what an earlier version left behind
+        print("Energy check failed. Files already written (runs.csv has no rows for them): "
+              + (", ".join(str(p) for p in written) or "none"))
+        raise
 
     for v in versions:                                            # margins from the tune day only (T5)
         margin = simulator.tune_margin(a.series, a.fold, v, a.lead, margin_mode(v), a.capacity_scale)  # D52, R45

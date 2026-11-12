@@ -1,8 +1,9 @@
 """What this file is for: the machine-learning forecasters (versions `lgbm`, `lgbm_q99`, `nn`, `nn_q99`)
 behind the shared forecast() interface (interfaces.md section 4). Owner: David. New (review round 2, 12 Nov):
 first version, written so Phase A can run end to end (review R20); seeds fixed (R08). Tested on made-up data
-only; nothing here has been run on Azure data. Every modelling choice below is a PROPOSAL for the team
-(review R23, type decision) and may change before the first approved run; after that it is frozen (T3).
+only; nothing here has been run on Azure data. David's design is approved (decided, D52, R23); it is frozen
+once the first approved run starts (T3). New (12 Nov, relay leg 6): a `*_q99` version takes `point_tokens`
+from its exact twin's saved forecast file instead of refitting the twin (decided, D52; review R40).
 
 Model (both families, the same inputs):
 - Target interval T, decision time t = T - lead_min. The last complete interval is [t-5, t) and is called
@@ -15,8 +16,11 @@ Model (both families, the same inputs):
   each decision time ("filter forward"); parameters, trees and scaling constants never change.
 - Exact goal: LightGBM squared-error regression / MLP with mean-squared error.
   99% goal: LightGBM quantile objective (alpha 0.99) / MLP with pinball loss at 0.99. A `*_q99` version
-  must also fill `point_tokens` (interfaces v0.5), so it fits its exact twin as well, inside the same call;
-  its energy therefore includes both fits.
+  must also fill `point_tokens` (interfaces v0.5). It fits only its own 99% model and copies `point_tokens`
+  from its exact twin's saved forecast file, results/forecasts/<twin>_<series>_fold<k>_lead<L>.csv (path from
+  runner.forecast_path under simulator.ROOT), so no model is fitted twice and its energy is its own fit and
+  forecasts only (decided, D52, R23; review R40). A missing twin file, or one whose rows do not match the
+  targets, stops the call with an error; the runner runs the twin first (runner.plan).
 
 Fixed hyperparameters (T3), not tuned on any data:
 - LightGBM 4.6.0 (native `lgb.train`; the pinned set has no scikit-learn): 200 rounds, learning rate 0.05,
@@ -36,14 +40,16 @@ setting is restored afterwards, so a later version in the same process (Chronos-
 (review R29). CUBLAS_WORKSPACE_CONFIG=":4096:8" is set (if not already set) when this module is imported,
 before torch is imported here, so cuBLAS matrix products in the NN can be deterministic (review R30). It is an
 environment variable, so it is process-wide and only takes effect if no cuBLAS handle exists yet; remaining
-CUDA nondeterminism stays within C7's 1% tolerance.
+CUDA nondeterminism stays within C7's 1% tolerance. New (12 Nov, relay leg 6): the runner now sets the same
+value once, before it imports torch, for every GPU version (review R33), so under the runner this module's
+setdefault changes nothing; it is kept only so ml.py used on its own still gets the setting.
 """
 from __future__ import annotations
 
 import os
 from contextlib import contextmanager
 
-os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")      # R30: before torch is imported (lazily, below)
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")      # R30; the runner sets it first (R33), so harmless
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -156,37 +162,67 @@ class _MLP:
 
 def fit(series: str, fold: int, lead_min: int = 10, goal: str = "exact", model: str = "lgbm",
         device: str | None = None, y: pd.Series | None = None):
-    """Fit once on the training days (cached). A `*_q99` call also fits the exact twin (point_tokens)."""
+    """Fit the `goal` model once on the training days (cached). A `*_q99` call fits only the 99% model (D52)."""
     if model not in ("lgbm", "nn") or goal not in ("exact", "q99"):
         raise ValueError("model must be lgbm or nn, goal exact or q99")
-    goals = ("exact", "q99") if goal == "q99" else ("exact",)
-    X = target = None
-    for g in goals:
-        key = (model, g, series, fold, lead_min)
-        if key in _FITTED:
-            continue
-        if X is None:
-            X, target = training_rows(series, fold, lead_min, y)
-        _FITTED[key] = _fit_lgbm(X, target, g) if model == "lgbm" else _MLP(X, target, g, device)
-    return [_FITTED[(model, g, series, fold, lead_min)] for g in goals]
+    key = (model, goal, series, fold, lead_min)
+    if key not in _FITTED:
+        X, target = training_rows(series, fold, lead_min, y)
+        _FITTED[key] = _fit_lgbm(X, target, goal) if model == "lgbm" else _MLP(X, target, goal, device)
+    return _FITTED[key]
+
+
+def twin_points(twin_version: str, series: str, fold: int, lead_min: int, targets: pd.DatetimeIndex,
+                twin_file=None) -> np.ndarray:
+    """`point_tokens` for `targets` from the exact twin's saved forecast file (D52, R40); never fits anything.
+
+    `twin_file` defaults to runner.forecast_path(simulator.ROOT, twin_version, ...). A missing file, a missing
+    target, a different decision time or horizon, or a non-finite point raises, never a silent fallback."""
+    from pathlib import Path
+    if twin_file is None:
+        from .. import simulator
+        from ..runner import forecast_path
+        twin_file = forecast_path(Path(simulator.ROOT), twin_version, series, fold, lead_min)
+    twin_file = Path(twin_file)
+    if not twin_file.exists():
+        raise FileNotFoundError(f"{twin_version}_q99 needs its exact twin's forecasts {twin_file} (D52: point "
+                                f"forecast from the twin's saved file); run {twin_version} first or with it")
+    tw = pd.read_csv(twin_file).set_index("target_start_utc")
+    keys = targets.strftime("%Y-%m-%dT%H:%M:%SZ")
+    missing = keys.difference(tw.index)
+    if len(missing):
+        raise ValueError(f"{twin_file} has no row for {len(missing)} target(s), first {missing[0]}")
+    rows = tw.loc[keys]
+    decisions = (targets - pd.Timedelta(minutes=lead_min)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if (rows["decision_time_utc"].to_numpy() != decisions.to_numpy()).any() or \
+            (rows["horizon_steps"] != horizon_steps(lead_min)).any():
+        raise ValueError(f"{twin_file} has other decision times or horizon than lead {lead_min} min")
+    point = rows["point_tokens"].to_numpy(dtype=float)
+    if not np.isfinite(point).all():
+        raise ValueError(f"{twin_file} has missing point_tokens")
+    return point
 
 
 def forecast(series: str, fold: int, lead_min: int = 10, goal: str = "exact", days=("tune", "test"),
-             model: str = "lgbm", device: str | None = None, y: pd.Series | None = None) -> pd.DataFrame:
-    """Forecast every 5-minute interval of the named days (interfaces section 4). Never refits."""
+             model: str = "lgbm", device: str | None = None, y: pd.Series | None = None,
+             twin_file=None) -> pd.DataFrame:
+    """Forecast every 5-minute interval of the named days (interfaces section 4). Never refits.
+
+    goal "q99": `q99_tokens` from the 99% model, `point_tokens` from the twin's saved file (twin_points)."""
     y = load_demand(series) if y is None else y
-    fitted = fit(series, fold, lead_min, goal, model, device, y)
     targets = target_intervals(series, fold, days)
+    point = twin_points(model, series, fold, lead_min, targets, twin_file) if goal == "q99" else None
+    fitted = fit(series, fold, lead_min, goal, model, device, y)
     X, last = features(y, targets, lead_min)
     if not np.isfinite(X).all():
         bad = targets[~np.isfinite(X).all(axis=1)][0]
         raise ValueError(f"Missing observed demand before the decision time for target {bad}")
-    pred = [m.predict(X) + last for m in fitted]
+    pred = fitted.predict(X) + last
     out = pd.DataFrame({"decision_time_utc": targets - pd.Timedelta(minutes=lead_min),
                         "target_start_utc": targets})
     out["horizon_steps"] = horizon_steps(lead_min)
-    out["point_tokens"] = pred[0]
-    out["q99_tokens"] = pred[1] if goal == "q99" else np.nan
+    out["point_tokens"] = point if goal == "q99" else pred
+    out["q99_tokens"] = pred if goal == "q99" else np.nan
     for c in ("decision_time_utc", "target_start_utc"):
         out[c] = out[c].dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     return out
