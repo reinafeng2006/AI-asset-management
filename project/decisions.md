@@ -289,3 +289,30 @@ D51 — 2026-11-12. **H1 meeting: the team adopts the automated relay** (Reina, 
 - **File ownership:** fixers may fix `auto` issues in anyone's file; owners see every change in the leg log.
 - **Defaults in force until the team sets others:** 400k sub-agent tokens per leg; a cheaper model for mechanical fixes and the strongest for checking `notify` fixes and writing decision options.
 - **Not decided here:** the other H1 items, recorded as D52–D53 when decided.
+
+D52 — 2026-11-12 (recorded 2026-11-12T02:34:48Z). **H1 meeting: method and input decisions.** Reina chose at the meeting, one item at a time, from the options in `project/automation/decisions-waiting.md` and the checklist page. Each choice was the AI-recommended option. David and Steven are asked to confirm or object; an objection becomes a recorded amendment.
+- **Phase A (R20):** staged start. Steven writes copy-yesterday first; the chat fold-1 test batch then runs with copy-yesterday, LightGBM, the NN and Chronos-2. ETS/ARIMA join once written.
+- **Demand measure (A1, D-M1, R01; resolves R19):** weighted, 0.47 × input + output. Input-only and output-only are checks. `data/processed` is rebuilt for it before any forecast.
+- **ETS/ARIMA season (R21):** subtract an hour-of-day profile computed from the training days, fit non-seasonal ETS/ARIMA to the rest, add the profile back. The same in every fold.
+- **LightGBM/NN design (R23):** David's design in `ml.py` is approved. A 99% version takes its point forecast from its exact twin's saved file, so no model is fitted twice.
+- **File formats (D-IN5, R03):** all three of Steven's changes are accepted (component column, separate tune phase, weighted capacity).
+- **Device (R06, T34):** copy-yesterday, the control, ETS, ARIMA and LightGBM on CPU; the NN and Chronos-2 on GPU; all on the same Colab T4 runtime.
+- **Counting waste (D-M10):** whole spare servers are the headline; fractional unused capacity is a check.
+- **Reliability band (D-M4):** set from a pre-test check (tune 13 May, measure 14 May) before any test-day result is read. Fallback 0.75–1.5%.
+- **Winner rule (D-M5):** lower total AND lower on at least 3 of 4 days (2 of 2 for the pool), otherwise inconclusive. The same rule applies to headroom > 1.
+- **"Add up" (D-M2, C1):** the interaction number plus its 2×2 table, against copy-yesterday on separate servers.
+- **"AI more efficient" (D-M3, C3):** only forecaster energy is divided by 2 and 10, with a note that scaling idle power too cancels out.
+- **New observations (D-M6, T2/T4):** fit once, then filter forward.
+- **Margin and control (D-M7):** the proposed rule in interfaces §6, with David's always-feasible search.
+- **Development data (D-M9):** no test-day metric before a model's settings are committed.
+- **Capacity variations (Block 3, T40):** a 5-point grid (×2, ×1, ½, ¼, 1/10), with the margin re-tuned at each.
+- **Company traces (Block 3, R35):** the same three setups (H100 TP2 / H100 TP8 / H200 TP4) for every trace.
+- **Inputs (D-IN1–D-IN4):** Steven's parameters and energy rules and David's data, folds and simulator are accepted. Capacity and w stay labelled "estimate" with their ranges; the ML.ENERGY latency-factor source has been read only by AI.
+- **Minor items:** all 13 pass.
+- **Block 1 runs (D-AP2):** approved after the fact, as feasibility checks only.
+- **Test-day exposure (D-AP1), Reina's side:** only run times were seen, no forecast values or accuracy numbers. David's part (the copy-yesterday check) is still to be answered.
+- **Not yet decided:**
+  - approval of the protocol and interfaces on an exact commit, and the contract for Phase A only (D-AP3–D-AP6), all after these choices are written into the documents;
+  - go/no-go;
+  - field-log consent (D-P5, David and Steven);
+  - D-P items that the relay (D51) has replaced are marked so.

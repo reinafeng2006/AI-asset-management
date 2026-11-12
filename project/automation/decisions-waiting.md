@@ -4,17 +4,21 @@
 
 The full H1 list, 41 items, is on the [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy). This file holds the ones the review rounds have raised so far, most urgent first.
 
-| # | Decision | Why it matters for results | Options | AI recommendation | Register |
-| --- | --- | --- | --- | --- | --- |
-| 1 | **When Phase A runs.** `ml.py` and the runner now exist (David, round 2, tested on made-up data only); **`stat.py` (Steven) does not**, and a person still has to run `data/colab_env_check.py` on a Colab T4 | No full test batch is possible without `stat.py`. The 12 Nov target is missed | (a) Set a date for the full test batch once `stat.py` exists. (b) Run a first batch now with copy-yesterday*, LightGBM, the NN and Chronos-2, and add ETS/ARIMA later. (c) Keep all-or-nothing | (b) plus a date for (a): the pipeline gets tested end to end while `stat.py` is written. *Copy-yesterday is in `stat.py` too, so (b) needs at least that one function | R20, R09, R22 |
-| 2 | **Which tokens measure demand** (A1) | Changes every demand number and server count | Input / output / weighted (0.47 × input + output) | Weighted: one capacity fits chat, coding and the pool, and it removes R19 (input capacity overstates coding by up to ~11%). The simulator already supports it (R02, David) | R01, R19 |
-| 3 | **Season length for ETS and ARIMA** | Decides what the statistical models can learn. Chat's daily cycle is 288 five-minute steps, but fold 1 has only 2 training days, too few for a seasonal model (Steven's check, R21) | (a) No daily cycle: short-term models only. (b) Remove an hour-of-day profile computed from the training days, then fit non-seasonal ETS/ARIMA to the rest; the same in every fold. (c) Daily cycle only from fold 2 on | (b): the same method in every fold, and the daily pattern is still captured. (c) would make the models differ between folds. Reina's AI's view; Steven should weigh in. Steven's AI (leg 2) adds: whatever is chosen, `naive_yday` in `stat.py` does not depend on it and can be written now, which unblocks option 1(b) | R21 |
-| 4 | **LightGBM and neural-network design** (new, David proposes) | Hyperparameters must be fixed before any run (rule T3). These choices shape both models' accuracy and energy | Proposal in `ml.py`: inputs are the last 12 intervals and the same interval yesterday (relative to the last value) plus time of day; LightGBM 200 rounds, learning rate 0.05, 15 leaves; NN 2 layers of 64, 500 epochs; 99% versions with quantile loss. Open sub-choice: should a 99% version's point forecast come from refitting its exact twin (energy counts both fits) or from the twin's saved file? | Approve the design. For the sub-choice, take the twin's saved file, so no model is fitted twice and energy isn't double-counted | R23 |
-| 5 | **Steven's three file-format changes** (D-IN5) | Without them measured and estimated energy can't be kept apart | Accept all three / some / none | Accept all three | R03 |
-| 6 | **Device for each version** | Energy depends heavily on the device | Statistical models and LightGBM on CPU, the NN and Chronos-2 on GPU, all on the same Colab T4 runtime | Accept | R06, R14 |
-| — | ~~Adopt the automated relay~~ | — | — | **Decided 12 Nov (D51)** | board AI-27 |
+**Decided on 12 Nov (D52):** all six items that were here (Phase A plan, demand measure, season length, ML design, file formats, device), and the Block 3 company setup (#7), the method choices and the inputs. The relay now writes them into the documents and code (register R37–R44).
 
-### For Block 3 (does not block Block 2)
+**Still for the people:**
+
+| # | Decision or action | Why | When |
+| --- | --- | --- | --- |
+| 1 | **Approve the protocol (v1.0), the interfaces and the contract (Phase A only) on an exact commit** (D-AP3–D-AP6) | They become the frozen rules for every run | After the relay has written D52 into them (R38, R39, R42) |
+| 2 | **Go / no-go for Phase A** | Starts Block 2 | With the approvals |
+| 3 | **David and Steven confirm D52 or object** | The choices were made by Reina at the meeting | Now |
+| 4 | **David: did his copy-yesterday check show any test-day numbers?** (D-AP1) | Keeps the comparison clean | Now |
+| 5 | **David and Steven: consent to the field log** (D-P5) | Records about their effort | Now |
+| 6 | **Steven writes `stat.py`**, starting with copy-yesterday (R43) | Phase A needs copy-yesterday | Now |
+| 7 | **A person runs `data/colab_env_check.py` on a Colab T4** (R22), and the Chronos-2 trial (D50) | The relay can't reach Colab | Before Phase A |
+
+### Block 3 (decided 12 Nov, D52)
 
 | # | Decision | Why it matters for results | Options | AI recommendation | Register |
 | --- | --- | --- | --- | --- | --- |
