@@ -1,7 +1,7 @@
 # What this file is for: the Step 2-3 contract for the cloud study -- what the team is authorised to run from
 # H1 (10 Nov) through Block 2, with budgets, acceptance checks and stop conditions. Draft v0.3 by Reina (M3),
 # 12 Nov 2026. New in v0.3: D52 written in (staged Phase A start; the pre-test reliability check runs before any
-# test-day result is read). v0.2 (10 Nov 2026) added (fixes B6/B7 of notes/h1-protocol-walkthrough.md): the work is split into a Step 3
+# test-day result is read); relay leg 5 (12 Nov): Phase A scope and demand_measure worded as in D52 (R51). v0.2 (10 Nov 2026) added (fixes B6/B7 of notes/h1-protocol-walkthrough.md): the work is split into a Step 3
 # validation batch (chat fold 1) and a formal-execution phase that needs its own recorded team decision;
 # acceptance checks are numeric, follow the cut order, and are listed in step-2-3-checks.yaml; per-person
 # budgets, checkpoints, retry and recovery rules are added. Binding only when the team approves it at H1 and
@@ -24,7 +24,7 @@ entry_route: C   # Step 1 entry type C = candidate research questions (docs/step
 phases:
   - id: A
     name: Step 3 validation batch
-    scope: "chat, fold 1, lead 10, capacity scale 1.0, 1 energy repeat; staged start (D52) -- first copy-yesterday (naive_yday) with control_hod (needs only naive_yday forecasts; interpretation of D52, proposed), lgbm, nn, chronos2, and the _q99 versions in the first batch (interpretation of D52, proposed); then ets and arima once written in stat.py (all 10 versions by the end of Phase A)"
+    scope: "chat, fold 1, lead 10, capacity scale 1.0, 1 energy repeat; staged start (D52) -- first copy-yesterday (naive_yday) with control_hod (needs only naive_yday forecasts; interpretation of D52, proposed), lgbm, nn, chronos2, and the _q99 versions in the first batch (interpretation of D52, proposed); then ets and arima once written in stat.py"
     pre_test_check: "The pre-test reliability check (D-M4: tune 13 May, measure 14 May, copy-yesterday; fallback band 0.75-1.5%) runs before any test-day result is read"
     reason_for_choice: Fold 1 is the cheapest fold and exercises every module; the result is a pipeline check, its ranking is not read as a finding
     deadline: 12 Nov 2026 18:00 UTC
@@ -37,7 +37,7 @@ phases:
     deadline: H2 14 Nov (statistical and ML models), H3 18 Nov (all of Stages 1-2)
     pass_criteria: [CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, CHK-06, CHK-07, CHK-08]
 scope_and_exclusions:
-  - "In scope: chat series, folds 1-4, lead 10 min, capacity scale 1.0, demand_measure as decided (A1)."
+  - "In scope: chat series, folds 1-4, lead 10 min, capacity scale 1.0, demand_measure weighted, 0.47 × input + output (decided, D52, A1)."
   - "In scope: versions naive_yday, ets, arima, lgbm, nn, chronos2, lgbm_q99, nn_q99, chronos2_q99, control_hod."
   - "In scope: energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (1 repeat in Phase A, 3 repeats and the median in Phase B); headroom per interfaces.md section 8."
   - "Excluded until separately approved: coding and pool series, variations, Alibaba/BurstGPT extensions."

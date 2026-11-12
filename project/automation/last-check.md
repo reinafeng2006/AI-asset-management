@@ -4,7 +4,7 @@
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 69 tests in 2.574s / OK (skipped=9) |
+| unit tests | pass | Ran 69 tests in 2.552s / OK (skipped=9) |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/coding_1min.csv | pass |  |
@@ -13,7 +13,7 @@
 | format cloud-forecasting/data/processed/pool_5min.csv | pass |  |
 | format folds.csv | pass |  |
 | interface version references (current v0.7) | pass |  |
-| issue register rules (32 issues) | pass |  |
+| issue register rules (35 issues) | pass |  |
 | 'What this file is for' line on reference files added since 6 Nov (29) | pass |  |
 | agent definition frontmatter (3 files) | pass |  |
 | archive folders at most 7 days old | pass |  |

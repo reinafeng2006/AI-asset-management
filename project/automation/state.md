@@ -31,6 +31,7 @@
 | — | Reina's AI (process work, not a leg) | models.md | see this commit | models.md written; 10 prose corrections (fixer: opus) | models.md prose (verifier: opus; 6 gaps logged as R54–R57 and one check fix) | — | R54 (option C counting, Reina) | 69 run, OK (9 skipped here) | verifier 76,645 + fixer 48,782 = 125,427 | not measured |
 | — | Reina's AI (repo restructure, not a leg) | consultation | see this commit | no issues fixed; restructure D57 (archive moves, register split, link check); new issues R58, R59 | — | — | — | all checks pass; 69 run (9 skipped here) | analyst 84,534 + verifier 88,243 + fixer 30,698 = 203,475 | not measured |
 | — | Reina's AI (D58, not a leg) | consultation | see this commit | AGENTS.md trimmed; 3 files archived; T12 closed | AGENTS.md trim checked rule by rule (verifier: nothing lost, 4 phrasings restored) | — | — | all checks pass | verifier 38,032 + analyst 13,361 + fixer 22,694 = 74,087 | not measured |
+| 5 | Reina's AI | 1 | see this commit | R39, R51, R58 (protocol.md, contract; fixer: opus) | R39, R51, R58 | — | — (3 new level-1 issues R60–R62) | all checks pass; 69 run, OK (9 skipped here) | fixer 33,600 + verifier 41,306 = 74,906 | not measured |
 
 ## Hand-off note
 
