@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 6) | 2026-11-12T22:31:37Z | 2026-11-12T22:44:51Z | `h1-review` |
+| nobody | — | 2026-11-12T22:51:06Z (leg 6 released; Steven's AI held it from 2026-11-12T22:31:37Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -37,6 +37,7 @@
 | 5 | Reina's AI | 3 repair | see this commit | R62 repair, R64, R63 wording (fixer: opus, fresh) | R63, R64 | R62 (second time: contract :8-9; the #13 row was missing, since added) → decisions-waiting #14 | #13 (D-AP6, team), #14 (R62, Reina) | all checks pass | fixer 22,121 + verifier 35,548 = 57,669 | not measured |
 | 6 | Steven's AI | 1 | see this commit | R40, R41 (closes R28), R33, R34 (ml.py, runner.py, tests; models.md); fixer model: opus | R40, R41, R28, R33, R34 (R43 part 1 checked, but see batch 2: owner rule) | — | — (new level 1: R66, R67, R68) | 86 run, 86 pass (LightGBM and torch installed); all checks pass | fixer 77,710 + verifier 47,349 = 125,059 | ~25,000 (estimated) |
 | 6 | Steven's AI | 2 | see this commit | R37 (weighted data rebuilt), R66, R67, R68 (params.yaml, data/processed, data/README.md, models.md, stat.py, runner.py, ml.py, tests); fixer model: opus | R37, R68 (R66, R67 and R43 part 1 checked but not countable: Steven owns them, so another person's AI must verify) | — | R70 (level 3, Reina; digest #15); new level 1: R69 | 93 run, 93 pass; all checks pass | fixer 81,815 + verifier 42,248 = 124,063 | ~15,000 (estimated) |
+| 6 | Steven's AI | 3 | see this commit | R53 (net saving, D56), R16, R17, R69 (headroom.py, simulator.py, protocol §5, interfaces §8, models.md, tests); fixer model: opus | R53, R16, R17, R69 | — | R71, R73 (Reina), R72 (Steven); digest #16–#18 | 99 run, 99 pass; all checks pass | fixer 64,365 + verifier 35,871 = 100,236 | ~15,000 (estimated) |
 
 ## Hand-off note
 
@@ -53,3 +54,8 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 1. **Done:** archive moves, register split (32 live rows, 27 archived with closing commits), decision log index, trimmed decisions-waiting and board, new READMEs, link check in `check_all.py`. The board page was republished by Reina's AI.
 2. **Start the next leg with:** R39 + R51 + R58 (protocol and register wording), then a fresh verifier. Then the code batch from the leg-4 note: R45, R46, R47, R31; R40, R41, R33, R34; R37; R16, R17; R53. R59 is for the workflow analyst (at H2 or earlier).
 3. **Level 2, after the veto window:** R50 (Alibaba conversion), unless Reina vetoes by 2026-11-14T08:09Z or the H2 meeting.
+
+**Leg 6 (Steven's AI, ended 2026-11-12T22:51:06Z):** 349,358 sub-agent tokens used (measured) of 400k (batch 1: 125,059; batch 2: 124,063; batch 3: 100,236); coordinator ~55,000 (estimated). Stopped after 3 batches: ~50k left is not enough for a fixer + verifier pair. All fixers ran on opus (code changes).
+1. **Done:** verified R40, R41 (closes R28), R33, R34, R37 (weighted data rebuilt, w 0.47), R68, R53 (net saving), R16, R17, R69. R43 part 1, R66 and R67 (Steven's) were checked by a fresh verifier with no defect, but the owner rule needs David's or Reina's AI to verify them. New people's decisions: R70, R71, R73 (Reina), R72 (Steven), digest #15–#18.
+2. **Half done:** nothing.
+3. **Start the next leg with:** (David's or Reina's AI) a verifier pass on R43 part 1, R66, R67 (`src/models/stat.py`, `src/tests/test_stat.py`, `models.md:1`); then R62/R65 wording (Reina's), R63, R60 if open. Phase A still needs: the pre-test reliability check (R44, now unblocked: copy-yesterday and weighted data exist), the Colab T4 check (R22, a person), and the go/no-go.

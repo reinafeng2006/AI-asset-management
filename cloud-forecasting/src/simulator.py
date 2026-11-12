@@ -8,7 +8,9 @@ capacity_tps_weighted (R02), and simulate() refuses to write a row unless
 cloud-forecasting/ is clean apart from results/ (R07, interfaces v0.6 section 7). New (relay
 leg 5): tune_margin takes capacity_scale and tunes at the scaled capacity (D52, R45);
 runs.csv gets fractional_spare_server_hours as a check on whole spare servers (D52,
-D-M10, R46); flagged assume-unchanged/skip-worktree files count as dirty (R31).
+D-M10, R46); flagged assume-unchanged/skip-worktree files count as dirty (R31). New (12 Nov,
+relay leg 6): a weighted-demand manifest whose w differs from params.yaml w (exact decimal) is
+refused with both values in the error (R69).
 No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
@@ -185,8 +187,10 @@ def _params():
             raise ValueError(f"{name} needs provenance before being labelled {entry['status']}")
         statuses.append(entry["status"])
     if measure == "weighted":
+        # R69: exact decimal comparison, so stale processed data from another w never passes
         if manifest.get("w") is None or Decimal(str(manifest["w"])) != Decimal(str(p["w"]["value"])):
-            raise ValueError("Processed manifest w differs from params; rebuild data")
+            raise ValueError(f"Processed manifest w ({manifest.get('w')}) differs from params.yaml w "
+                             f"({p['w']['value']}); rebuild data for this w")
         if manifest.get("rounding") != "half-even per service-minute; sum minutes and services":
             raise ValueError("Unsupported weighted rounding convention in processed manifest")
     return {"capacity": _positive(p[key]["value"], key), "idle_kw": float(p["idle_kw"]["value"]),

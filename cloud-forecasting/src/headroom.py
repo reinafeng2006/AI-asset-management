@@ -3,6 +3,9 @@ both against copy-yesterday on the same test day (interfaces.md §8, notes/energ
 New (12 Nov): output also carries the version's and copy-yesterday's test-day shortage rates (interfaces v0.6 §8), so the reliability band can be applied when results are read; David added lead-time matching (v0.5). Written before any result exists and tested on made-up data only. Main figure:
 training once per fold + test-day forecasting, gross GPU energy, all components summed; checks: net of the
 GPU idle floor, and forecaster energy divided by 2 and 10 (C3: only the forecaster becomes more efficient).
+New (12 Nov, relay leg 6): `net_saved_kwh` = saved − extra, read first (decided, D56; R53); `measured_kwh_share`
+says how much of the version's counted energy was measured (R17); the net basis matches each GPU row to exactly
+one idle_baseline with the same version, series, fold, lead and repeat, and stops if there is none or more (R16).
 
 Run from cloud-forecasting/:  python -m src.headroom   (reads results/runs.csv and results/energy/*.csv)
 """
@@ -19,8 +22,8 @@ NO_TRAIN = {"naive_yday", "control_hod", "chronos2", "chronos2_q99"}   # nothing
 MAIN_PHASES = ("train", "forecast")                 # tune-day energy is logged but not in the main figure
 KEYS = ["series", "fold", "lead_min", "capacity_scale", "demand_measure"]
 OUT_COLUMNS = ["series", "version", "fold", "lead_min", "capacity_scale", "demand_measure", "energy_basis",
-               "ai_efficiency_scale", "saved_kwh", "extra_model_kwh", "headroom", "energy_method", "params_status",
-               "short_minute_pct", "baseline_short_minute_pct"]
+               "ai_efficiency_scale", "saved_kwh", "extra_model_kwh", "net_saved_kwh", "headroom", "energy_method",
+               "measured_kwh_share", "params_status", "short_minute_pct", "baseline_short_minute_pct"]
 
 
 def load_energy(folder: str) -> pd.DataFrame:
@@ -37,15 +40,27 @@ def load_energy(folder: str) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+IDLE_KEYS = ("version", "series", "fold", "lead_min", "repeat")   # runner.py: one idle_baseline per repeat
+
+
 def _net_gpu(rows: pd.DataFrame, idle: pd.DataFrame) -> pd.Series:
-    """GPU kWh minus the idle floor measured just before the same repeat (floored at 0)."""
+    """GPU kWh minus the idle floor measured just before the same repeat (floored at 0).
+
+    runner.py writes one idle_baseline per repeat of a GPU version, before that repeat's train, tune and
+    forecast phases, so the log identifies a baseline by IDLE_KEYS (it has no session column). Exactly one
+    baseline must match; none or several (e.g. two sessions appended for one repeat) raises (R16)."""
     out = rows["kwh"].astype(float).copy()
     for i, r in rows.iterrows():
         if r.get("component") != "gpu":
             continue
-        base = idle[idle["repeat"] == r["repeat"]]
-        if base.empty:
-            raise ValueError(f"No idle_baseline for repeat {r['repeat']}; cannot compute net energy")
+        base = idle
+        for k in IDLE_KEYS:
+            if k in base.columns and k in rows.columns:
+                base = base[base[k] == r[k]]
+        where = ", ".join(f"{k}={r[k]}" for k in IDLE_KEYS if k in rows.columns)
+        if len(base) != 1:
+            raise ValueError(f"{len(base)} idle_baseline rows match {where} {r['phase']}; need exactly one "
+                             "to compute net energy")
         watts = float(base["kwh"].iloc[0]) * 3.6e6 / float(base["seconds"].iloc[0])
         out[i] = max(float(r["kwh"]) - watts * float(r["seconds"]) / 3.6e6, 0.0)
     return out
@@ -53,31 +68,36 @@ def _net_gpu(rows: pd.DataFrame, idle: pd.DataFrame) -> pd.Series:
 
 def model_energy(energy: pd.DataFrame, version: str, series: str, fold: int, net: bool = False,
                  lead_min: int | None = None):
-    """(kWh per test day, method) for one model on one fold.
+    """(kWh per test day, method, measured share) for one model on one fold.
 
     Per phase: sum the components of each repeat, then take the median over repeats; phases are added.
-    method is `measured` (all rows measured), `estimated` (none measured), `mixed`, or `pending` (no log)."""
+    method is `measured` (all rows measured), `estimated` (none measured), `mixed`, or `pending` (no log).
+    measured share (R17) = measured kWh ÷ all kWh over every counted row (train and forecast, all repeats,
+    same energy basis); a ratio of sums, so it stays within [0, 1]. None if pending or the total is 0."""
     v = ENERGY_ALIAS.get(version, version)
     sel = energy[(energy["version"] == v) & (energy["series"] == series) & (energy["fold"] == fold)]
     # interfaces v0.5 (proposed): energy logs carry lead_min; logs without it (v0.4) are used as before.
     if lead_min is not None and "lead_min" in sel.columns:
         sel = sel[sel["lead_min"] == lead_min]
-    total, methods = 0.0, set()
+    total, methods, all_kwh, measured_kwh = 0.0, set(), 0.0, 0.0
     for phase in MAIN_PHASES:
         rows = sel[sel["phase"] == phase]
         if rows.empty:
             if phase == "train" and v in NO_TRAIN:
                 continue
-            return None, "pending"
+            return None, "pending", None
         kwh = _net_gpu(rows, sel[sel["phase"] == "idle_baseline"]) if net else rows["kwh"].astype(float)
         per_repeat = kwh.groupby(rows["repeat"]).sum()
         total += float(np.median(per_repeat.to_numpy()))
         methods |= set(rows["method"])
+        all_kwh += float(kwh.sum())
+        measured_kwh += float(kwh[rows["method"] == "measured"].sum())
+    share = measured_kwh / all_kwh if all_kwh > 0 else None
     if methods == {"measured"}:
-        return total, "measured"
+        return total, "measured", share
     if "measured" in methods:
-        return total, "mixed"
-    return total, "estimated"
+        return total, "mixed", share
+    return total, "estimated", share
 
 
 def _combine(m1: str, m2: str) -> str:
@@ -101,17 +121,22 @@ def compute(runs: pd.DataFrame, energy: pd.DataFrame, scales=(1, 2, 10), net: bo
             continue
         b = match.iloc[0]
         saved = float(b["idle_kwh"]) - float(r["idle_kwh"])
-        e_v, m_v = model_energy(energy, r["version"], r["series"], int(r["fold"]), net, int(r["lead_min"]))
-        e_b, m_b = model_energy(energy, BASELINE, r["series"], int(r["fold"]), net, int(r["lead_min"]))
+        e_v, m_v, share_v = model_energy(energy, r["version"], r["series"], int(r["fold"]), net,
+                                         int(r["lead_min"]))
+        e_b, m_b, _ = model_energy(energy, BASELINE, r["series"], int(r["fold"]), net, int(r["lead_min"]))
         method = _combine(m_v, m_b)
         status = max(r["params_status"], b["params_status"], key=lambda s: order.get(s, 3))
         for k in scales:
             extra = None if method == "pending" else (e_v - e_b) / k
             head = saved / extra if extra is not None and extra > 0 else None
+            # D56 (R53): net saving under the switch-off assumption, read before headroom
+            net_saved = None if extra is None else saved - extra
             rows.append({**{c: r[c] for c in KEYS}, "version": r["version"],
                          "energy_basis": "net" if net else "gross", "ai_efficiency_scale": k,
-                         "saved_kwh": saved, "extra_model_kwh": extra, "headroom": head,
-                         "energy_method": method, "params_status": status,
+                         "saved_kwh": saved, "extra_model_kwh": extra, "net_saved_kwh": net_saved,
+                         "headroom": head, "energy_method": method,
+                         "measured_kwh_share": None if method == "pending" else share_v,
+                         "params_status": status,
                          # interfaces v0.6 (proposed): carry reliability so the band can be applied when reading
                          "short_minute_pct": r.get("short_minute_pct"),
                          "baseline_short_minute_pct": b.get("short_minute_pct")})
