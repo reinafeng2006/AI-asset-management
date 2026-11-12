@@ -139,6 +139,22 @@ def agent_files() -> None:
     check(f"agent definition frontmatter ({len(files) - sum(1 for f in files if f.name == 'README.md')} files)", not bad, "; ".join(bad))
 
 
+def archive_age() -> None:
+    """Archived rule versions are kept 7 days (D54); older folders should be deleted by the next relay leg."""
+    import datetime as dt
+    base = ROOT / "project" / "automation" / "archive"
+    old = []
+    if base.exists():
+        today = dt.datetime.now(dt.timezone.utc).date()
+        for d in sorted(p for p in base.iterdir() if p.is_dir()):
+            try:
+                if (today - dt.date.fromisoformat(d.name)).days > 7:
+                    old.append(d.name)
+            except ValueError:
+                old.append(f"{d.name} (not a date)")
+    check("archive folders at most 7 days old", not old, "delete: " + ", ".join(old) if old else "")
+
+
 def main() -> int:
     run_tests()
     file_formats()
@@ -146,6 +162,7 @@ def main() -> int:
     register()
     summary_lines()
     agent_files()
+    archive_age()
     failed = [r for r in results if not r[1]]
     out = ["> **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator "
            "and the people can see which zero-token checks pass without re-running them. Overwritten on every run.",

@@ -1,12 +1,12 @@
-> **What this file is for:** the three relay roles (fixer, verifier, workflow analyst) written as Claude Code agent definition files, so every team member's AI starts them with the same rules and tool limits instead of each coordinator writing the prompts on the spot. **New (12 Nov 2026):** drafts by Reina's AI session; **not active** until the people approve and copy them into `.claude/agents/`.
+> **What this file is for:** the three relay roles (fixer, verifier, workflow analyst) written as Claude Code agent definition files, so every team member's AI starts them with the same rules and tool limits instead of each coordinator writing the prompts on the spot. **New (12 Nov 2026, D54):** the analyst may now change or abolish workflow rules (with an archive and roll-back), and the fixer's model is chosen per batch. Drafts by Reina's AI session; **not active** until the people approve and copy them into `.claude/agents/`.
 
 # Relay agent definitions (drafts)
 
 | File | Role | Tools | Model | Can edit files? |
 | --- | --- | --- | --- | --- |
-| `fixer.md` | Fixes one batch of at most 5 level-1 issues (or decided level-2 items) | Read, Edit, Write, Grep, Glob, Bash | sonnet (cheaper; mechanical fixes) | Yes, only the files the coordinator names |
+| `fixer.md` | Fixes one batch of at most 5 level-1 issues (or decided level-2 items) | Read, Edit, Write, Grep, Glob, Bash | sonnet by default; opus for code, repairs of reopened issues and text about code state (D54) | Yes, only the files the coordinator names |
 | `verifier.md` | Checks a batch it did not write: verified or reopened, with file:line evidence | Read, Grep, Glob, Bash | opus (strongest; correctness) | No. It has no edit tools; Bash is for reading, tests and `check_all.py` |
-| `workflow-analyst.md` | Reads the decision ledger and logs at each gate; proposes boundary, routing, budget or gate changes | Read, Grep, Glob, Edit | opus | Only `workflow-proposals.md` |
+| `workflow-analyst.md` | Reads the decision ledger and logs at each gate; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Read, Grep, Glob, Edit, Write | opus | Workflow files, except the rules only people may change |
 
 ## Why
 

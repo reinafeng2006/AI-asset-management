@@ -20,6 +20,9 @@
 
 | Leg | Holder | Batch | Commit | Issues fixed | Verified | Reopened | Decide issues added | Tests | Sub-agent tokens (measured) | Coordinator tokens (estimated) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+*From 12 Nov (D54), each batch also records the fixer model in the "Issues fixed" column, e.g. "(fixer: opus)". Earlier legs: leg 1 batch 1 sonnet; leg 3 batch 1 sonnet, repair sonnet (resumed); legs 2 and 4 not recorded.*
+
 | 1 | Reina's AI | 1 | see this commit | R13, R18, R24, R25 (interfaces §3–§5, §7; energy-accounting.md) | R13, R18, R24, R25 | — | — | 64 run: 56 pass, 8 skipped (no LightGBM/torch in this sandbox) | fixer 97,515 + verifier 97,211 = 194,726 | not measured |
 | 1 | Reina's AI | 2 | see this commit | — (verification only) | R02, R07, R08; ML parts of R09 and R20; Linux part of R22 | — | — (6 new auto issues R27–R32) | 64 run: 56 pass, 8 skipped here; the verifier installed LightGBM 4.6.0 and torch 2.8.0 CPU outside the repo: 64/64 pass | verifier 130,534 | not measured |
 | 2 | Steven's AI | 1 | see this commit | R26, R27, R29, R30, R32 (runner.py, ml.py, chronos.py; tests) | R26, R27, R29, R30, R32 | — | — (2 new auto issues R33, R34) | 69 run, 69 pass (LightGBM 4.6.0 and torch 2.8.0 installed in this sandbox, nothing skipped) | fixer 130,979 + verifier 113,880 = 244,859 | ~60,000 (estimated) |

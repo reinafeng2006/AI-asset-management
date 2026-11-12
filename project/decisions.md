@@ -333,3 +333,13 @@ D53 — 2026-11-12. **Relay v0.2: decisions go to whoever can answer for them, a
   - #10 is level 1: D52's "all 13 minor items" is correct; the list was D-m1 to D-m14 without D-m6 (R52 closed).
   - #8 is level 2: Alibaba demand uses the weighted form, superseding D-m14; Reina may veto (R50).
 - **Numbering:** approvals and go/no-go, earlier planned as D53, will be D54.
+
+D54 — 2026-11-12. **The workflow analyst may change rules, not only propose; the fixer's model is chosen per batch** (Reina; David and Steven asked to confirm).
+- **Why (Reina):** the analyst exists to keep the workflow improving, so it may abolish rules that no longer help. For safety, every old version is archived for a week so it can be retrieved if something goes wrong.
+- **Rule changes:**
+  - The analyst may change or abolish any workflow rule except five that only people change: (1) the level-3 list, where the analyst may lower but not raise a leg budget; (2) independence, meaning no self-verification and a verifier that cannot edit; (3) research integrity, meaning the time rules and the result-viewing rule; (4) the change procedure and archive rule; (5) the analyst's own file.
+  - **Procedure:** archive each changed file to `project/automation/archive/<date>/`; one logged change at a time, with evidence, effect, risk and roll-back in `workflow-proposals.md`; a fresh verifier checks consistency and authority; Reina, as workflow owner, is notified and may roll back at any time.
+  - **Retention:** archives are deleted after 7 days; git history keeps every version.
+- **Fixer model:** sonnet for `check_all.py` failures and wording with the exact text given. Opus for code changes, repairs of reopened issues, text that must state what the code does, and anything reopened once. The model is recorded per batch, so the analyst can tune the rule. Evidence: sonnet on wording verified 4 of 4 (leg 1); sonnet writing D52 into the documents needed 13 corrections and mis-placed two citations (leg 3).
+- **Files:** `project/automation/README.md` (sections "Changing the rules" and "Which model the fixer uses"); `agents/workflow-analyst.md`, `agents/fixer.md` (drafts, still not active); `archive/README.md`; `check_all.py` (archive-age check).
+- **Numbering:** approvals and go/no-go will be D55.

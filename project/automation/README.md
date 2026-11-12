@@ -1,4 +1,4 @@
-> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent proposes changes at each gate.
+> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch.
 
 # Automated relay (v0.2, adopted 12 Nov 2026, D53; v0.1: D51)
 
@@ -21,7 +21,7 @@ The three sub-agent roles are drafted as Claude Code agent files in `project/aut
 | **Fixer** | A sub-agent started by the coordinator for one batch | Fixes the listed level-1 issues (and carries out level-2 decisions) and runs the tests | Touches issues outside its batch, or decides `decide` issues |
 | **Verifier** | A **fresh** sub-agent with no fixer context | Checks each fix against the issue and the evidence: `verified` or `reopened` | Edits files |
 | **People** | Reina, David, Steven | Decide level-3 issues routed to them; may veto level-2 decisions; decide go/no-go, Phase B, interpretation and final claims; set budgets | Read every consistency fix (they may, but don't have to) |
-| **Workflow analyst** | A fresh sub-agent at each gate, or after every 10 new ledger rows | Reads the ledger and logs; writes evidence-based proposals to `workflow-proposals.md` | Changes any rule, the ledger or its own instructions |
+| **Workflow analyst** | A fresh sub-agent at each gate, or after every 10 new ledger rows | Reads the ledger and logs; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Changes the rules only people may change (see "Changing the rules") |
 
 **Where it runs:**
 - **One machine at a time.** A relay leg needs no meeting.
@@ -68,16 +68,53 @@ A decision belongs to whoever has the information to make it and can answer for 
 - **Workflow analyst** (a separate agent, started at fixed points):
   - **When:** at each hard-deadline gate (H2–H5), and whenever the ledger has 10 new rows.
   - **Reads only:** the ledger, `goals.md`, the leg log in `state.md`, issue-register counts and `project/workflow-field-log.md`.
-  - **Writes only:** `workflow-proposals.md`. Each proposal names the evidence counts, for example "12 of 12 decisions in category X followed the recommendation, 0 objections, 0 reversals". Proposals can:
+  - **Writes:** rule changes, each logged in `workflow-proposals.md`, plus proposals for the rules only people may change. Each proposal names the evidence counts, for example "12 of 12 decisions in category X followed the recommendation, 0 objections, 0 reversals". Proposals can:
     - move a category up or down a level;
     - change routing;
     - change a budget;
     - drop or add a gate;
     - suggest a check without the recommendation shown, to tell real agreement from rubber-stamping;
     - mark a field-log entry ready for the research-workflow project.
-  - **Never:** changes a rule, the ledger or its own instructions. A proposal takes effect only with a people's decision ID; the README version then goes up.
+  - **May change or abolish rules directly** (D54), archiving the old version first. See "Changing the rules".
   - **Budget:** about 80k sub-agent tokens per review (measured). It is a fresh agent each time, separate from the coordinator, so the process is not graded by the agent that runs it.
 - **Blind check:** when the analyst proposes it and the owner agrees, a level-3 question is sometimes shown without the AI recommendation, and the person is asked what they would choose and why. Matching answers support moving the category down; different answers keep it with people.
+
+## Changing the rules (D54)
+
+The workflow analyst may change or abolish any rule that no longer helps. It works in the README, the relay prompt, the fixer and verifier files, the routing, batch sizes, the model rule, gates that only implement approved decisions, and inferred items in `goals.md`.
+
+**Only the people may change:**
+1. the level-3 list (goals, scope, conclusions, budget and time, consent and data ethics, real compute, interpreting results). The analyst may lower a leg budget, never raise it;
+2. independence: no agent verifies its own fix, and the verifier cannot edit files;
+3. research integrity: the protocol's time rules and the result-viewing rule;
+4. this procedure and the archive rule;
+5. the analyst's own file.
+
+**Procedure for every change:**
+1. Archive each affected file unchanged in `project/automation/archive/<YYYY-MM-DD>/<same path>`.
+2. Make one change at a time, keeping the README, the relay prompt and the agent files consistent.
+3. Log it in `workflow-proposals.md` as `applied`, with the evidence, expected effect, risk and how to roll it back.
+4. A fresh verifier checks that the change is consistent and inside the analyst's authority.
+5. Reina, as workflow owner, is notified in `decisions-waiting.md` and may roll it back at any time.
+
+**Roll-back and clean-up.**
+- While the archive copy exists, restore it from there; after that, from git history, which keeps every version.
+- Archive folders older than 7 days are deleted by the next relay leg. `check_all.py` lists them.
+
+## Which model the fixer uses (D54)
+
+The coordinator picks the fixer's model per batch and records it in the leg log ("Fixer model" column), so the analyst can learn which choice needs fewer repairs.
+
+| Cheaper model (sonnet, the default in `fixer.md`) | Strongest model (opus, passed as an override) |
+| --- | --- |
+| Failures from `check_all.py` (formats, references) | Code changes |
+| Wording fixes where the issue gives the exact text | Repairs of anything a verifier reopened |
+| | Text that must state what the code actually does |
+| | Anything reopened once already |
+
+Evidence behind the rule (12 Nov):
+- Sonnet on mechanical wording (leg 1): 4 of 4 verified first time.
+- Sonnet writing D52 into the documents (leg 3): reopened with 13 corrections, mostly about what the code does; its repair then put two citations on the wrong items (R48).
 
 ## A relay leg, step by step
 
