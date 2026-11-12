@@ -275,3 +275,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** The three options are different switches, not rivals: knowing which matters most and whether they combine are separate questions.
 - **Rejected or limit:** Layers 2 and 3 are descriptive or proposed; only layer 1 makes winner claims.
 - **Likely question:** "If one option wins, why not use only that one?" → The options are separate switches that can be combined. The winner shows which single switch matters most; the combination table shows whether they add up.
+
+### Time of day and day of week
+*Status: decided (D65). Source: D65; protocol §5 (R78, R79).*
+
+- **What we decided:** Each test day is also split into four 6-hour blocks (UTC). For each block we report net saving, spare server-hours and short minutes; a block winner is claimed only if both methods are inside the reliability band within that block, and it never overrides the whole-day winner. Test days are labelled by weekday, and a check reruns the rules without the two days where copy-yesterday copies across a weekday/weekend boundary (chat 18 May, coding 13 May).
+- **Why:** Demand and its variability differ by hour, so the best method may differ by hour. Copy-yesterday is weak when Monday copies Sunday, which could make every model's saving look larger on those days.
+- **Rejected or limit:** Margins are tuned for the whole day, so per-block reliability differs; that is why block claims need the in-band check. A margin tuned per block is a Block 3 proposal; hourly carbon weights are not used for lack of a source; local time zone unknown, so blocks are in UTC.
+- **Likely question:** "Does the best method depend on the time of day or the weekday?" → We test it: results per 6-hour block, compared only where reliability is equal, and a check without the days where copy-yesterday crosses the weekend.

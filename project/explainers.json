@@ -402,6 +402,18 @@
    "q": "If one option wins, why not use only that one?",
    "a": "The options are separate switches that can be combined. The winner shows which single switch matters most; the combination table shows whether they add up.",
    "src": "D62; D63; D64; protocol §5"
+  },
+  {
+   "id": "r-time",
+   "owner": "Reina",
+   "title": "Time of day and day of week",
+   "status": "decided (D65)",
+   "what": "Each test day is also split into four 6-hour blocks (UTC). For each block we report net saving, spare server-hours and short minutes; a block winner is claimed only if both methods are inside the reliability band within that block, and it never overrides the whole-day winner. Test days are labelled by weekday, and a check reruns the rules without the two days where copy-yesterday copies across a weekday/weekend boundary (chat 18 May, coding 13 May).",
+   "why": "Demand and its variability differ by hour, so the best method may differ by hour. Copy-yesterday is weak when Monday copies Sunday, which could make every model's saving look larger on those days.",
+   "limits": "Margins are tuned for the whole day, so per-block reliability differs; that is why block claims need the in-band check. A margin tuned per block is a Block 3 proposal; hourly carbon weights are not used for lack of a source; local time zone unknown, so blocks are in UTC.",
+   "q": "Does the best method depend on the time of day or the weekday?",
+   "a": "We test it: results per 6-hour block, compared only where reliability is equal, and a check without the days where copy-yesterday crosses the weekend.",
+   "src": "D65; protocol §5 (R78, R79)"
   }
  ]
 }

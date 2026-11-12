@@ -41,6 +41,7 @@
 | D62 | 12 Nov | Descriptive check: would ranking by headroom change any option-A winner? (not a winner rule) |
 | D63 | 12 Nov | Results read in three layers: single-switch winners, combination table, dials (Block 3 proposal) |
 | D64 | 12 Nov | Option C counting and one calculation for all three options (five rules) |
+| D65 | 12 Nov | Per-period evaluation (4 × 6 h, secondary); time-aware margin as a Block 3 switch; no hourly carbon weights; day-of-week labels and check |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -419,3 +420,9 @@ D64 — 2026-11-12 (recorded 2026-11-12T23:45:33Z). **How option C (sharing) is 
   4. the separate arm pays for two forecasters, the pool for one;
   5. separate-arm reliability = total short minutes ÷ total minutes of both fleets (each fleet's own share also reported).
 - **To do (relay, level 1):** write this into protocol §5 rule 4 and models.md option C; add the coding-on-pool-calendar runs to the run list (R77).
+
+D65 — 2026-11-12 (recorded 2026-11-12T23:52:33Z). **Time of day and day of week** (Reina: "1 now, 2 Block 3, 3 not now, add the day-of-week check"). Declared before any test-day result is seen.
+1. **Now, a secondary result: evaluate by period.** Each test day is split into four fixed 6-hour blocks in UTC (00–06, 06–12, 12–18, 18–24; the trace's local time zone is not known here). For each block: net saving, spare server-hours and short-minute share per version. A block-level "A beats B" claim uses rule 3's structure inside the block (higher total over the test days and on at least 3 of 4 days, 2 of 2 for the pool) and is made only if both versions' short-minute share **within that block** is inside the reliability band. Block results never override the main (whole-day) winners. Needs the simulator to report per-block results (R80).
+2. **Block 3 proposal: a time-aware margin for every version** (an hour-of-day shape learned from the training days plus one level tuned on the tune day, as `control_hod` does), treated as a fourth switch in the layer-3 framework (D63). Needs its own approval before it runs.
+3. **Not now: hourly carbon-intensity or price weights.** No sourced hourly series for the datacenter's region; the constant grid factor (C4) stays, stated as a limitation.
+4. **Day-of-week check.** Every result table labels each test day with its weekday (12 May 2024 is a Sunday). Copy-yesterday is weakest where its reference day crosses a weekday/weekend boundary: chat 18 May (Saturday, copies Friday) and coding 13 May (Monday, copies Sunday); the pool's 15–16 May (Wed–Thu) are unaffected. A pre-declared robustness check re-applies rules 1–5 without those days (at least 2 of 3 remaining days for a win); if a conclusion changes, both are reported and the main result stays the all-day one.
