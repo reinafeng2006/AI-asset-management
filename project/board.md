@@ -41,6 +41,7 @@
   - `models.md`, checked against the code.
   - 69 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
+- **Learn while we work (D59):** the [study page](https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii) lists the decisions each of us must explain in the presentation (source: `project/explainers.md`). Tick what you can explain; ask or object on any card.
 - **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov); 13 Nov if steps 1–2 land tomorrow.
   1. **Steven: copy-yesterday in `stat.py` (R43). Written and tested (12 Nov, Steven's AI): `naive_yday` = the demand one day earlier, 6 tests including a no-look-ahead test; all checks pass.** It needs a check by someone other than Steven before Phase A (the next relay leg's verifier can do it). ETS and ARIMA follow later (Phase A is staged).
   2. **Relay leg 6 (anyone's AI, in parallel with step 1):** rebuild the data with weighted demand (R37); runner fixes: the 99% versions' point forecast from the twin's file (R40), the device per version (R41), R33, R34. Install LightGBM and torch first. Fits one leg.

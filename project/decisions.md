@@ -371,3 +371,11 @@ D58 — 2026-11-12 (recorded 2026-11-12T19:51:55Z). **Reina's answers on the res
   - the calibration history is one folder further away.
 - **T12 closed** (decisions-waiting #12): the multi-agent proposal is superseded by the relay (D51, D53, D55) and archived to `archive/cloud-block1/`. The contract's verifier line and the field log point to the new path.
 - **Consultation cost:** verifier 38,032 + analyst 13,361 + fixer 22,694 = 74,087 sub-agent tokens (measured).
+
+D59 — 2026-11-12 (recorded 2026-11-12T22:14:53Z). **Everyone learns the decisions they will explain, while the work goes on** (Reina, during the team meeting: "we want to proceed and learn at the same time. everyone needs to know the context and the decisions made that they are responsible for explaining in presentation").
+- **What:**
+  - a study guide of 31 decisions, each assigned to one explainer by area, matching the check-in slides: 4 for everyone, 8 David, 10 Steven, 9 Reina;
+  - each card gives what we decided, why, what we rejected or its limit, and the likely question with a short answer;
+  - source `project/explainers.json`; generated `project/explainers.md`; the study page https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii has a self-test, shared "I can explain this" ticks and an "Ask or object" box. The box is also where David and Steven confirm or object to the D52 choices.
+- **Rule:** the AGENTS.md handoff rule now adds a card for every new board row that could be asked about in the presentation.
+- **Assignment** (the AI's proposal; each person may swap cards): by owner of the work (D48), so each person explains what they built.

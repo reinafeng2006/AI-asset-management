@@ -22,6 +22,8 @@ Every new reference file starts with a one-sentence summary in a blockquote ("Wh
 
 Each row uses plain language and follows the same format: what was decided, why, what it changes, a likely question with its short answer, a status, and where it is recorded.
 
+**Who explains it (Reina, 12 Nov 2026, D59).** Each row that could be asked about in the presentation also gets a card in `project/explainers.json`, assigned to the one person whose area it is (David: data, simulator, ML; Steven: outside numbers, energy, statistical models; Reina: question, rulebook, Chronos-2, results; or everyone). Then run `python project/automation/build_explainers.py <page.html>`; Reina's AI session republishes the study page at https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii.
+
 **Status of a row.** A new row is `proposed` until a named human confirms it, changes it or reverses it, with a decision ID.
 
 **What stays out.** Routine coding, wording and formatting are not listed.
