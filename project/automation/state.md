@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (cloud session, leg 1) | 2026-11-12T01:07:20Z | 2026-11-12T01:07:20Z | `h1-review` |
+| Reina's AI (cloud session, leg 1) | 2026-11-12T01:07:20Z | 2026-11-12T01:09:16Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -20,6 +20,7 @@
 
 | Leg | Holder | Batch | Commit | Issues fixed | Verified | Reopened | Decide issues added | Tests | Sub-agent tokens (measured) | Coordinator tokens (estimated) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Reina's AI | 1 | see this commit | R13, R18, R24, R25 (interfaces §3–§5, §7; energy-accounting.md) | R13, R18, R24, R25 | — | — | 40 pass | fixer 97,515 + verifier 97,211 = 194,726 | not measured |
 
 ## Hand-off note
 
