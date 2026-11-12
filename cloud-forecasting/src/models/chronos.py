@@ -1,7 +1,9 @@
 """What this file is for: the Chronos-2 forecasters (versions `chronos2` and `chronos2_q99`) behind the
 shared forecast() interface (interfaces.md §4). Owner: Reina. Chronos-2 is used zero-shot (no training on
 our data); point forecast = median (0.5 quantile), 99% goal = the 0.99 quantile. New (10 Nov): forecast
-days are selectable (the trial uses the tune day only), and the output shape is asserted rather than assumed."""
+days are selectable (the trial uses the tune day only), and the output shape is asserted rather than assumed.
+New (12 Nov, relay leg 2): load(device) loads the weights up front, so the runner can time the model load
+outside every measured phase, as the trial does (review R26); forecast() reuses the loaded pipeline."""
 from __future__ import annotations
 import numpy as np
 import pandas as pd
@@ -20,6 +22,11 @@ def _pipeline(device: str | None = None):
     if device not in _PIPE:
         _PIPE[device] = Chronos2Pipeline.from_pretrained(MODEL_ID, revision=MODEL_REVISION, device_map=device)
     return _PIPE[device]
+
+
+def load(device: str | None = None):
+    """Load the pinned Chronos-2 weights onto `device` (cached). Not part of any energy phase (R26)."""
+    return _pipeline(device)
 
 
 def build_contexts(series: str, fold: int, lead_min: int = 10, days=("tune", "test")):

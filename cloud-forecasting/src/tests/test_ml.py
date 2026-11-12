@@ -1,8 +1,10 @@
 """What this file is for: synthetic checks of David's ML forecasters (src/models/ml.py): output schema,
 no look-ahead (CHK-02 poison-future test), fit once on training days only, fixed seeds and the q99 goal.
 New (review round 2, 12 Nov). Uses a made-up demand series on the chat fold calendar; no Azure data,
-no model run on real data. Skipped where LightGBM or torch is not installed."""
+no model run on real data. Skipped where LightGBM or torch is not installed. New (12 Nov, relay leg 2): NN fit
+and predict restore the process-wide deterministic setting (R29); CUBLAS_WORKSPACE_CONFIG is set (R30)."""
 import importlib.util
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -138,6 +140,17 @@ class NNTests(unittest.TestCase):
         X, t = ml.training_rows("chat", 1, 10, y)
         np.testing.assert_allclose(net.mu, X.mean(axis=0))
         self.assertAlmostEqual(net.t_sd, float(t.std()))
+
+    def test_deterministic_setting_is_restored_after_fit_and_predict(self):
+        import torch
+        self.assertEqual(os.environ.get("CUBLAS_WORKSPACE_CONFIG"), ":4096:8")       # R30 (setdefault)
+        before = torch.are_deterministic_algorithms_enabled()
+        try:
+            torch.use_deterministic_algorithms(False)
+            ml.forecast("chat", 1, 10, "exact", days=("tune",), model="nn", device="cpu", y=synthetic())
+            self.assertFalse(torch.are_deterministic_algorithms_enabled())          # R29
+        finally:
+            torch.use_deterministic_algorithms(before)
 
 
 if __name__ == "__main__":

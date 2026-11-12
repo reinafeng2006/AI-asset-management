@@ -1,6 +1,8 @@
 """What this file is for: synthetic end-to-end checks of David's runner (src/runner.py): files and columns it
 writes, one fit then separately timed tune and test passes, append-only outputs, the clean-tree rule (R07),
 the same-call pairing of chronos2/chronos2_q99 and the GPU cool-down rule (R15). New (review round 2, 12 Nov).
+New (12 Nov, relay leg 2): missing energy components stop the run (R27), the root must equal simulator.ROOT
+(R32), and a module's load() runs before any measured phase (R26).
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -157,6 +159,42 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(len(mod.calls), 2)                           # one tune pass + one test pass in total
 
 
+    def test_missing_energy_component_stops_unless_debug(self):
+        class NoCodeCarbon(FakeMeter):
+            def __exit__(self, *exc):
+                self.result = {"seconds": 2.0, "warning": "CodeCarbon unavailable: test"}
+                return False
+        args = ["--series", "chat", "--fold", "1", "--lead", "10", "--versions", "naive_yday", "--approval", "TEST"]
+        with self.assertRaisesRegex(runner.MissingEnergy, "cpu"):
+            runner.main(args, root=self.root, modules={"stat": FakeModule(["naive_yday"])}, meter=NoCodeCarbon,
+                        idle=fake_idle)
+        self.assertFalse((self.root / "results").exists())
+        runner.main(args + ["--allow-missing-energy"], root=self.root, modules={"stat": FakeModule(["naive_yday"])},
+                    meter=NoCodeCarbon, idle=fake_idle)
+        e = pd.read_csv(self.root / "results/energy/naive_yday_chat_fold1_lead10.csv")
+        self.assertTrue(e["note"].str.contains("DEBUG: missing energy").all())
+
+    def test_root_must_match_simulator_root(self):
+        with tempfile.TemporaryDirectory() as other:
+            with self.assertRaisesRegex(SystemExit, "simulator.ROOT"):
+                runner.main(["--fold", "1", "--versions", "naive_yday", "--approval", "TEST"], root=Path(other),
+                            modules={"stat": FakeModule(["naive_yday"])}, meter=FakeMeter, idle=fake_idle)
+        self.assertFalse((self.root / "results").exists())
+
+    def test_model_load_runs_before_any_measured_phase(self):
+        events = []
+        mod = FakeModule(["chronos2"])
+        mod.load = lambda **kw: events.append("load")
+
+        class Recording(FakeMeter):
+            def __enter__(self):
+                events.append("phase")
+                return self
+        runner.run_group("chronos2", "chat", 1, 10, 2, "n", module=mod, meter=Recording, idle=lambda: None)
+        self.assertEqual(events[0], "load")
+        self.assertEqual(events.count("load"), 1)
+
+
 class EnergyRuleTests(unittest.TestCase):
     def test_gpu_version_logs_gpu_measured_and_cpu_ram_estimated(self):
         m = FakeMeter(True)
@@ -187,6 +225,16 @@ class EnergyRuleTests(unittest.TestCase):
         hot = runner.idle_baseline(read_w=lambda: 31.0, sleep=lambda s: None, sampler=Sampler)
         self.assertIn("NOT reached", hot["note"])
         self.assertIn("180 s", hot["note"])
+
+    def test_gpu_version_without_nvml_reading_is_refused(self):
+        m = FakeMeter(False)
+        with m:
+            pass
+        base = {"version": "nn", "series": "chat", "fold": 1, "lead_min": 10, "note": "n"}
+        with self.assertRaisesRegex(runner.MissingEnergy, "gpu"):
+            runner.energy_rows(m.result, base, "forecast", 1, True)
+        rows = runner.energy_rows(m.result, base, "forecast", 1, True, strict=False)
+        self.assertEqual([r["component"] for r in rows], ["cpu", "ram"])
 
     def test_no_nvml_means_no_baseline(self):
         self.assertIsNone(runner.idle_baseline(read_w=lambda: None, sleep=lambda s: None))

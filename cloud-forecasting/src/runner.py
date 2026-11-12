@@ -2,7 +2,10 @@
 end: fit, tune-day and test-day forecasts, energy logs, margin tuning and one runs.csv row per version
 (interfaces.md sections 4-7; notes/energy-accounting.md). New (review round 2, 12 Nov): first version, written
 so Phase A (chat fold 1, lead 10, capacity x1) can run end to end (review R20). Tested on made-up models and
-data only; it has not been run on Azure data.
+data only; it has not been run on Azure data. New (12 Nov, relay leg 2): a missing energy component (GPU for GPU
+versions, CPU and RAM for every version) stops the run unless --allow-missing-energy (debug; rows then marked
+not a result) is given (R27); the `root` argument must equal simulator.ROOT (R32); a module's load() (Chronos-2
+weights) is timed before any measured phase and counted in none (R26).
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -67,7 +70,8 @@ def margin_mode(version: str) -> str:
 class Meter:
     """Measures one phase: wall time, GPU kWh (NVML, measured) if `gpu`, CPU and RAM kWh (CodeCarbon, estimated).
 
-    Missing tools give no row for that component and a warning in the note, never a made-up number."""
+    Missing tools give no row for that component, never a made-up number; energy_rows then stops the run
+    unless the debug flag is set (R27)."""
 
     def __init__(self, gpu: bool):
         self.gpu, self.result = gpu, {}
@@ -139,8 +143,15 @@ def idle_baseline(read_w=gpu_power_w, sleep=time.sleep, measure_s=IDLE_S, sample
                     f"{'reached' if reached else 'NOT reached (net check flagged)'}; mean {nv.mean_w:.1f} W"}
 
 
-def energy_rows(m: dict, base: dict, phase: str, repeat: int, gpu: bool) -> list[dict]:
-    """One row per component (interfaces section 5; energy-accounting.md section 2)."""
+class MissingEnergy(RuntimeError):
+    """An expected energy component was not measured (R27)."""
+
+
+def energy_rows(m: dict, base: dict, phase: str, repeat: int, gpu: bool, strict: bool = True) -> list[dict]:
+    """One row per component (interfaces section 5; energy-accounting.md section 2).
+
+    Strict (default): a missing expected component (gpu for GPU versions, cpu and ram always) raises
+    MissingEnergy, because headroom would silently understate energy (R27). Non-strict is for debugging only."""
     stamp, rows = utc_now(), []
     common = {**base, "phase": phase, "repeat": repeat, "seconds": m["seconds"], "timestamp_utc": stamp}
     warn = m.get("warning", "")
@@ -158,6 +169,13 @@ def energy_rows(m: dict, base: dict, phase: str, repeat: int, gpu: bool) -> list
             rows.append({**common, "kwh": m[f"{comp}_kwh"], "method": "estimated", "tool": "codecarbon",
                          "hardware": (m.get("cpu_name") if comp == "cpu" else f"{m.get('ram_gb')} GB") or "",
                          "component": comp, "note": cpu_note})
+        else:
+            warn += f" no {comp.upper()} reading: {comp} energy missing"
+    expected = {"gpu", "cpu", "ram"} if gpu else {"cpu", "ram"}
+    missing = sorted(expected - {r["component"] for r in rows})
+    if missing and strict:
+        raise MissingEnergy(f"{base['version']} {phase} repeat {repeat}: energy component(s) {missing} missing "
+                            f"({warn.strip()}); fix the meter or rerun with --allow-missing-energy (debug only)")
     if warn.strip():
         print(f"WARNING {base['version']} {phase} repeat {repeat}: {warn.strip()}")
     return rows
@@ -175,12 +193,16 @@ def load_module(version: str):
 
 
 def run_group(version: str, series: str, fold: int, lead: int, repeats: int, note: str, *, module=None,
-              meter=Meter, idle=idle_baseline, device: str | None = None):
+              meter=Meter, idle=idle_baseline, device: str | None = None, strict_energy: bool = True):
     """Fit and forecast one version `repeats` times. Returns ({version: forecast}, energy rows)."""
     module = module or load_module(version)
     gpu = version in GPU_VERSIONS
     kw = {"device": device} if device else {}
     fits = getattr(module, "FIT", {})
+    if hasattr(module, "load"):                                   # R26: weights load outside every phase
+        t0 = time.time()
+        module.load(**kw)
+        print(f"{version}: model load {time.time() - t0:.1f} s (timed separately; not counted in any phase)")
     rows, first, notes = [], None, []
     for r in range(1, repeats + 1):
         if hasattr(module, "clear"):
@@ -194,12 +216,12 @@ def run_group(version: str, series: str, fold: int, lead: int, repeats: int, not
         if version in fits:
             with meter(gpu) as m:
                 fits[version](series, fold, lead, **kw)
-            rows += energy_rows(m.result, base, "train", r, gpu)
+            rows += energy_rows(m.result, base, "train", r, gpu, strict_energy)
         parts = []
         for phase, day in (("tune", "tune"), ("forecast", "test")):
             with meter(gpu) as m:
                 part = module.VERSIONS[version](series, fold, lead, days=(day,), **kw)
-            rows += energy_rows(m.result, base, phase, r, gpu)
+            rows += energy_rows(m.result, base, phase, r, gpu, strict_energy)
             parts.append(part)
         fc = pd.concat(parts, ignore_index=True)
         if list(fc.columns) != FORECAST_COLUMNS:
@@ -260,8 +282,13 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
     ap.add_argument("--approval", required=True, help="decision ID that approves this run, e.g. D51")
     ap.add_argument("--allow-cpu-for-gpu-versions", action="store_true",
                     help="debugging only: GPU versions on CPU; their energy rows are then not results")
+    ap.add_argument("--allow-missing-energy", action="store_true",
+                    help="debugging only: write energy files even if NVML or CodeCarbon gave no reading (R27)")
     a = ap.parse_args(argv)
     root = Path(root or ROOT)
+    if root.resolve() != Path(simulator.ROOT).resolve():          # R32: margins and runs.csv use simulator.ROOT
+        raise SystemExit(f"runner root {root} differs from simulator.ROOT {simulator.ROOT}; "
+                         "tune_margin and simulate would read and write another tree")
     versions = [v.strip() for v in a.versions.split(",") if v.strip()]
     unknown = sorted(set(versions) - set(ALL_VERSIONS))
     if unknown or not versions or a.repeats < 1:
@@ -281,6 +308,8 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
             raise SystemExit("GPU versions need a CUDA GPU (interfaces section 5); none found")
         else:
             device, note = "cpu", note + "; DEBUG: GPU version run on CPU, not a result"
+    if a.allow_missing_energy:
+        note += "; DEBUG: missing energy components allowed, not a result"
 
     modules = modules or {}
     for call, produced in plan(versions):
@@ -290,7 +319,8 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
             raise SystemExit(f"Refusing to overwrite results for {produced}: {[str(p) for p in targets if p.exists()]}")
         mod = modules.get(MODULE_OF[call]) or load_module(call)
         fc, rows = run_group(call, a.series, a.fold, a.lead, a.repeats, note, module=mod, meter=meter, idle=idle,
-                             device=device if call in GPU_VERSIONS else None)
+                             device=device if call in GPU_VERSIONS else None,
+                             strict_energy=not a.allow_missing_energy)
         for v in produced:
             out = fc.copy()
             if not v.endswith("_q99"):

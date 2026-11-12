@@ -30,11 +30,23 @@ bagging/feature/data seeds) and for torch (`torch.manual_seed`, CPU and CUDA), w
 weights; training is full-batch, so there is no data order to randomise. `torch.use_deterministic_algorithms`
 is switched on with warn_only=True: CUDA kernels without a deterministic version are allowed within contract
 check C7's 1% tolerance, as interfaces section 4 permits.
+
+New (12 Nov, relay leg 2): deterministic mode is switched on only during NN fit and predict and the previous
+setting is restored afterwards, so a later version in the same process (Chronos-2) runs as it would alone
+(review R29). CUBLAS_WORKSPACE_CONFIG=":4096:8" is set (if not already set) when this module is imported,
+before torch is imported here, so cuBLAS matrix products in the NN can be deterministic (review R30). It is an
+environment variable, so it is process-wide and only takes effect if no cuBLAS handle exists yet; remaining
+CUDA nondeterminism stays within C7's 1% tolerance.
 """
 from __future__ import annotations
 
-import numpy as np
-import pandas as pd
+import os
+from contextlib import contextmanager
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")      # R30: before torch is imported (lazily, below)
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
 from ..common import load_demand, fold_days, target_intervals, horizon_steps, STEP_MIN
 
@@ -95,13 +107,28 @@ def _fit_lgbm(X, target, goal):
     return lgb.train(params, data, num_boost_round=LGBM_ROUNDS)
 
 
+@contextmanager
+def _deterministic():
+    """Deterministic torch algorithms inside the block only; the previous setting is restored (R29)."""
+    import torch
+    prev, prev_warn = torch.are_deterministic_algorithms_enabled(), torch.is_deterministic_algorithms_warn_only_enabled()
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    try:
+        yield
+    finally:
+        torch.use_deterministic_algorithms(prev, warn_only=prev_warn)
+
+
 class _MLP:
     """Small fully connected network; scaling constants come from training rows only (T4)."""
 
     def __init__(self, X, target, goal, device=None):
+        with _deterministic():
+            self._fit(X, target, goal, device)
+
+    def _fit(self, X, target, goal, device):
         import torch
         torch.manual_seed(SEED)
-        torch.use_deterministic_algorithms(True, warn_only=True)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.mu, self.sd = X.mean(axis=0), X.std(axis=0)
         self.sd[self.sd == 0] = 1.0
@@ -122,7 +149,7 @@ class _MLP:
 
     def predict(self, X):
         import torch
-        with torch.no_grad():
+        with _deterministic(), torch.no_grad():
             x = torch.tensor((X - self.mu) / self.sd, dtype=torch.float32, device=self.device)
             return self.net(x).cpu().numpy()[:, 0] * self.t_sd
 
