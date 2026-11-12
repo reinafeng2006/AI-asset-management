@@ -1,6 +1,6 @@
-> **What this file is for:** how the project's AI work runs automatically: one person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo. People see only the decisions that can change results. **New (12 Nov 2026):** adopted by the team at the H1 meeting (D51, board AI-27); it replaces the hand-run round-robin review from now on. The leg budget and model choice below are proposed defaults in force until the team sets others.
+> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent proposes changes at each gate.
 
-# Automated relay (v0.1, adopted 12 Nov 2026, D51)
+# Automated relay (v0.2, adopted 12 Nov 2026, D53; v0.1: D51)
 
 ## Why
 
@@ -16,24 +16,66 @@ Most open issues are about internal consistency: code against spec, file formats
 | Role | Who | Does | Never |
 | --- | --- | --- | --- |
 | **Coordinator** | The AI session of whoever holds the relay (one at a time) | Runs `check_all.py`, sorts issues by impact, sends batches to a fixer, sends each fix to a fresh verifier, commits after every batch, writes the people's digest, hands over | Fixes research files itself, or verifies its own work |
-| **Fixer** | A sub-agent started by the coordinator for one batch | Fixes the listed `auto` issues and runs the tests | Touches issues outside its batch, or decides `decide` issues |
+| **Fixer** | A sub-agent started by the coordinator for one batch | Fixes the listed level-1 issues (and carries out level-2 decisions) and runs the tests | Touches issues outside its batch, or decides `decide` issues |
 | **Verifier** | A **fresh** sub-agent with no fixer context | Checks each fix against the issue and the evidence: `verified` or `reopened` | Edits files |
-| **People** | Reina, David, Steven | Decide `decide` issues from the digest; approve exact versions at gates; set budgets | Read every consistency fix (they may, but don't have to) |
+| **People** | Reina, David, Steven | Decide level-3 issues routed to them; may veto level-2 decisions; decide go/no-go, Phase B, interpretation and final claims; set budgets | Read every consistency fix (they may, but don't have to) |
+| **Workflow analyst** | A fresh sub-agent at each gate, or after every 10 new ledger rows | Reads the ledger and logs; writes evidence-based proposals to `workflow-proposals.md` | Changes any rule, the ledger or its own instructions |
 
 **Where it runs:**
 - **One machine at a time.** A relay leg needs no meeting.
 - **When the holder's budget is used,** the next person starts the same prompt, and their AI continues from the files.
 - **Nothing important lives only in a chat.** All state is in the repo.
 
-## Impact test: who decides an issue?
+## Decision rights (v0.2): who can be responsible?
 
-| Class | Rule | Examples | Who |
+A decision belongs to whoever has the information to make it and can answer for it. People are not asked to sign off choices they cannot judge from the information they have.
+
+| Level | Who decides | What falls here | Examples |
 | --- | --- | --- | --- |
-| `auto` | Fixing it cannot change any number in a result, or it restores what an approved rule already says | Code that doesn't match the spec, wrong file formats, stale references, missing tests, documents out of sync | AI fixes and verifies; listed only in the run log |
-| `notify` | An `auto` fix that does change numbers, because the code had a bug relative to the approved spec | A simulator bug that miscounted short minutes | AI fixes and verifies; **listed in the digest** so people know results moved |
-| `decide` | It changes how a model is built, a parameter's value or source, how data is obtained or processed, how results are measured or read, or scope or budget | Season length for ETS/ARIMA, the demand measure, the reliability band, the device a model runs on | **People decide.** The AI writes plain-language options, evidence and a recommendation into the digest, and never decides |
+| **1. AI decides and fixes** | The AI; a separate verifier agent checks | Internal consistency: logic, variables, results complete, code matching an approved rule, formats, references, wording that contradicts a decision already made | A stale "proposed" marker; protocol text that contradicts D52; a counting mix-up in a record |
+| **2. AI decides, one owner informed, can veto** | The AI recommends and carries it out. **One** person whose expertise covers it gets a one-line notice in `decisions-waiting.md` and may veto within 48 hours or before the next gate, whichever comes first | Technical choices with one clear best answer, and choices that follow logically from a human decision | A file-format detail; the Alibaba conversion following from "weighted tokens" |
+| **3. People decide** | The named owner, or the whole team for goals, scope and conclusions | Goals and scope; trade-offs between values; anything stated in the report or presentation; budget and time; consent and data ethics; spending real compute (go/no-go, Phase B); interpreting results | The demand measure; Phase B go; the RQ2 headline wording |
 
-**When unsure,** the issue is classed `decide`. An issue reopened twice also becomes `decide`.
+**Routing by expertise** (from `schedule.md` roles and `goals.md`):
+- **David:** data, code, ML design.
+- **Steven:** parameters, energy accounting, statistical models.
+- **Reina:** method, interpretation, workflow.
+- **Team:** goals, scope, conclusions, budget.
+
+**When unsure:**
+- Between levels 1 and 2, choose level 2.
+- Between levels 2 and 3, choose level 3, and record that in the ledger.
+- A level-2 decision that is vetoed becomes level 3.
+
+**Gates (v0.2).** People approve **decisions**, not the documents that write them down. A document that only implements approved decisions passes once a fresh verifier and `check_all.py` have passed it. People's gates remain for:
+- go/no-go and Phase B (real compute);
+- interpreting results;
+- the final claims.
+
+## Learning the boundary
+
+- **Decision ledger** (`decision-ledger.csv`): one row per decision taken at level 2 or 3. It records:
+  - the options and the AI recommendation;
+  - what was chosen;
+  - whether the person followed the recommendation, objected or brought a new idea;
+  - time spent, when known;
+  - whether the decision was later reversed.
+
+  The coordinator adds rows when people decide and when a veto window closes.
+- **Goals** (`goals.md`): each person's stated goals, what they can answer for, risk tolerance, and preferences inferred from the ledger. Inferred items are marked as inferred until the person confirms them.
+- **Workflow analyst** (a separate agent, started at fixed points):
+  - **When:** at each hard-deadline gate (H2–H5), and whenever the ledger has 10 new rows.
+  - **Reads only:** the ledger, `goals.md`, the leg log in `state.md`, issue-register counts and `project/workflow-field-log.md`.
+  - **Writes only:** `workflow-proposals.md`. Each proposal names the evidence counts, for example "12 of 12 decisions in category X followed the recommendation, 0 objections, 0 reversals". Proposals can:
+    - move a category up or down a level;
+    - change routing;
+    - change a budget;
+    - drop or add a gate;
+    - suggest a check without the recommendation shown, to tell real agreement from rubber-stamping;
+    - mark a field-log entry ready for the research-workflow project.
+  - **Never:** changes a rule, the ledger or its own instructions. A proposal takes effect only with a people's decision ID; the README version then goes up.
+  - **Budget:** about 80k sub-agent tokens per review (measured). It is a fresh agent each time, separate from the coordinator, so the process is not graded by the agent that runs it.
+- **Blind check:** when the analyst proposes it and the owner agrees, a level-3 question is sometimes shown without the AI recommendation, and the person is asked what they would choose and why. Matching answers support moving the category down; different answers keep it with people.
 
 ## A relay leg, step by step
 
@@ -41,19 +83,20 @@ Most open issues are about internal consistency: code against spec, file formats
    - Pull `h1-review`.
    - Read `state.md`. If another person holds it and their last update is under 2 hours old, stop.
    - Otherwise write your name and the time (from `date -u`, never typed by hand), then commit and push. If the push fails, someone else took it first: stop.
-2. **Free checks.** Run `python project/automation/check_all.py`. Each failure becomes or refreshes an `auto` issue in the register.
+2. **Free checks.** Run `python project/automation/check_all.py`. Each failure becomes or refreshes a level-1 issue in the register.
 3. **Sort.**
-   - Class every open issue `auto`, `notify` or `decide` with the impact test.
-   - Put `decide` issues in `decisions-waiting.md`.
+   - Class every open issue level 1, 2 or 3 (see "Decision rights"). Level 1: fix in a batch. Level 2: carry it out, then post a one-line veto notice to the one owner in `decisions-waiting.md`. Level 3: write it, routed to its one owner (or the team), into `decisions-waiting.md` with options, evidence and a recommendation.
+   - Add a ledger row when people decide a level-3 item or a level-2 veto window closes.
+   - If the ledger has 10 new rows since the last analyst review, or a gate is reached, start the workflow analyst (fresh agent, ~80k tokens) and stop the leg after it.
 4. **Fix in batches.**
-   - Group the open `auto`/`notify` issues by file, at most 5 per batch.
+   - Group the open level-1 issues and decided level-2 items by file, at most 5 per batch.
    - Start one fixer per batch, giving it exact file paths, issue rows and the test command.
 5. **Verify.** Start a fresh verifier for that batch with the diff and the issue rows only. Mark each issue `verified` or `reopened`.
 6. **Save.**
    - Run `check_all.py` again.
    - Commit (`Relay leg N, batch M (<name>'s AI)`) and push.
    - Add the batch's tokens to `state.md` (sub-agent tokens as **measured** from the tool results; the coordinator's own as **estimated**).
-7. **Repeat 4–6** until there are no open `auto`/`notify` issues, or the leg budget is used, or a stop rule fires.
+7. **Repeat 4–6** until there are no open level-1 or level-2 items, or the leg budget is used, or a stop rule fires.
 8. **Hand over.**
    - Update `decisions-waiting.md` and the board's "Where we are" in plain language.
    - Write a three-line hand-off in `state.md` and release the relay.
@@ -71,7 +114,7 @@ A leg that is cut off (quota ends, laptop closes) loses at most one batch. Every
 
 ## What the people read
 
-- **`decisions-waiting.md`:** only `decide` issues and `notify` fixes. Each comes with a plain-language explanation, options, evidence and a recommendation.
+- **`decisions-waiting.md`:** only level-3 items routed to you, level-2 veto notices addressed to you, and fixes that moved numbers. Each comes with a plain-language explanation, options, evidence and a recommendation.
 - **The board's "Where we are"** and "AI decisions you need to know": unchanged.
 - **Everything else** (the register, the run log in `state.md`, `last-check.md`) is there to audit, not required reading.
 
@@ -79,4 +122,4 @@ A leg that is cut off (quota ends, laptop closes) loses at most one batch. Every
 
 - **Independence is between agents, not between companies.** The verifier is a separate agent with fresh context, but the same model family as the fixer. People still decide every `decide` item and approve exact versions at gates.
 - **Budgets are self-reported.** An AI cannot see how much of a person's subscription quota is left. The budget is a self-imposed cap, and saving after every batch covers sudden cut-offs.
-- **File ownership (needs a team decision).** Under this proposal, a fixer may fix `auto` issues in anyone's file, and the owner sees the change in the run log. `decide` issues stay with the owner's say.
+- **File ownership (decided in D51).** A fixer may fix level-1 issues in anyone's file, and the owner sees the change in the run log. `decide` issues stay with the owner's say.

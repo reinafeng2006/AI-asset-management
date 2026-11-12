@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (process update v0.2, not a fixing leg) | 2026-11-12T08:07:41Z | 2026-11-12T08:07:41Z | `h1-review` |
+| nobody | — | 2026-11-12T08:10:05Z (released after the v0.2 process update; Reina's AI held it from 2026-11-12T08:07:41Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -47,3 +47,8 @@
 1. **Done:** R48, R49 fixed and verified; the leg-3 D52 write-up re-checked by a fresh verifier: R38 (interfaces v0.7) and R42 (contract v0.3) verified. R39 (protocol) reopened a second time: protocol.md:104 reads headroom with the median across folds, D52 says total; now a people's decision (decisions-waiting #9). New: R51 (auto, stale "proposed" wording in protocol and contract), R52 (decision, "all 13 minor items" vs 14, linked to R50).
 2. **Half done:** nothing.
 3. **Start the next leg with:** the code batch for `src/simulator.py`: R45 (capacity_scale), R46 (fractional waste column), R47 (stale comment), R31 (skip-worktree); then runner/ml: R40, R41 (closes R28), R33, R34; then R37 (rebuild data, weighted); R16, R17 (headroom.py); R51 (wording, after #9 is decided if it touches protocol:104). LightGBM and torch must be installed in the sandbox.
+
+**Process update (Reina's AI, 2026-11-12T08:10:05Z, not a fixing leg; no sub-agents, 0 sub-agent tokens):** relay v0.2 adopted (D53). The README has the levels, routing, gates and analyst role. New files: `decision-ledger.csv` (D52 backfilled), `goals.md`, `workflow-proposals.md` (P01 applied). Items #9, #10 and #8 re-classed (R39 level 1, R52 closed, R50 level 2 with a veto window).
+1. **Start the next leg with:** R39 (protocol.md:104: headroom uses the total rule, as D52 says) together with R51 (stale wording), then a fresh verifier. Then the code batch from leg 4's note: R45, R46, R47, R31 (simulator); R40, R41, R33, R34 (runner/ml); R37 (rebuild data, weighted); R16, R17 (headroom.py).
+2. **Level 2, carry out after the veto window:** R50, the Alibaba conversion in protocol.md:162 and the extension text. Veto window until 48 h after this note or the H2 meeting, whichever comes first.
+3. **Workflow analyst:** first review at H2 (14 Nov), or earlier if the ledger gets 10 new rows.

@@ -316,3 +316,20 @@ D52 — 2026-11-12 (recorded 2026-11-12T02:34:48Z). **H1 meeting: method and inp
   - go/no-go;
   - field-log consent (D-P5, David and Steven);
   - D-P items that the relay (D51) has replaced are marked so.
+
+D53 — 2026-11-12. **Relay v0.2: decisions go to whoever can answer for them, and the boundary is learned in practice** (Reina, confirmed for the team; David and Steven asked to confirm).
+- **Why (Reina):** people and AIs never share the same level of detail. People cannot answer for consistency choices they cannot judge, and pushing those to people wastes time without adding responsibility. Which decisions belong to people should be learned from where people follow the AI, object or bring new ideas.
+- **Rules** (project/automation/README.md v0.2):
+  - **Three levels:** (1) AI decides and fixes; (2) AI decides, and one owner is informed and may veto within 48 h or before the next gate; (3) people decide.
+  - **Routing:** level-3 items go to the one person whose expertise covers them (David: data, code, ML; Steven: parameters, energy, statistical models; Reina: method, interpretation, workflow; the team for goals, scope, conclusions and budget).
+  - **Approvals:** documents that only implement approved decisions pass on an independent verifier plus check_all; people keep go/no-go, Phase B, interpretation and final claims.
+- **Learning:**
+  - a decision ledger (`project/automation/decision-ledger.csv`, backfilled with D52's 20 rows: 19 of 19 recommendations followed, none blind);
+  - `goals.md`;
+  - a separate workflow-analyst agent at each gate (or after 10 new ledger rows), about 80k tokens, writing proposals only to `workflow-proposals.md`;
+  - blind checks to tell agreement from rubber-stamping.
+- **Applied at once (P01):**
+  - #9 (headroom across folds) is level 1: the total rule, as D52 says "the same rule applies to headroom > 1"; the relay corrects protocol.md:104 (R39).
+  - #10 is level 1: D52's "all 13 minor items" is correct; the list was D-m1 to D-m14 without D-m6 (R52 closed).
+  - #8 is level 2: Alibaba demand uses the weighted form, superseding D-m14; Reina may veto (R50).
+- **Numbering:** approvals and go/no-go, earlier planned as D53, will be D54.

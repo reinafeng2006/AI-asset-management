@@ -1,4 +1,4 @@
-> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** adopted with the relay (D51, board AI-27).
+> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** v0.2 (D53): issues are classed level 1/2/3 by who can answer for them, decisions go to one owner, and a decision ledger feeds the workflow analyst.
 
 # Relay prompt (copy everything in the box, then replace `<NAME>`)
 
@@ -14,8 +14,11 @@ Setup
 
 Work loop (README steps 2-7)
 4. Run: python project/automation/check_all.py
-5. Class every open issue auto / notify / decide with the impact test. Never fix or decide a `decide` issue:
-   write it into decisions-waiting.md with plain-language options, evidence and a recommendation.
+5. Class every open issue level 1 / 2 / 3 (README "Decision rights", v0.2). Level 1: fix it. Level 2: carry it out
+   and post a one-line veto notice to its one owner in decisions-waiting.md. Level 3: never decide it; write it,
+   routed to its one owner (or the team), into decisions-waiting.md with options, evidence and a recommendation.
+   Add a decision-ledger.csv row when people decide or a veto window closes. If the ledger has 10 new rows since
+   the last review, or a gate is reached, start the workflow-analyst agent as the README says.
 6. For auto/notify issues: batches of at most 5, grouped by file. Per batch, start ONE fixer sub-agent
    with exact paths, the issue rows and the test command. Then start ONE fresh verifier sub-agent with
    only the diff and the issue rows. You do not edit research files yourself.
@@ -30,5 +33,5 @@ Hand-over (README step 8)
 10. Reply to <NAME> with: decisions waiting for the people (one line each), notify fixes (one line
     each), tokens used, and what the next leg should start with.
 
-Never merge to main, never decide a `decide` issue, never mark your own fix verified.
+Never merge to main, never decide a level-3 issue, never mark your own fix verified.
 ```

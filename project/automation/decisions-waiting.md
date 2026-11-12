@@ -1,4 +1,4 @@
-> **What this file is for:** the only list the people need to read between meetings: every open choice that can change a result (how models are built, parameter values and sources, how data is obtained, how results are measured, scope and budget), plus any AI fix that moved numbers. Each has plain-language options, evidence and a recommendation. **New (12 Nov 2026):** seeded from the review register and Steven's round 1; the relay keeps it current.
+> **What this file is for:** the only list the people need to read between meetings, under the v0.2 rules (D53). It has level-3 decisions, each routed to the one person (or the team) who can answer for it, and level-2 notices: decisions an AI has taken that its owner may veto. Each comes in plain language with options, evidence and a recommendation. **New (12 Nov, D53):** items #8–#10 were consistency questions or followed from earlier choices, so the AI settles them; #8 is open for Reina's veto.
 
 # Decisions waiting for the people
 
@@ -10,16 +10,16 @@ The full H1 list, 41 items, is on the [checklist page](https://claude.ai/artifac
 
 | # | Decision or action | Why | When |
 | --- | --- | --- | --- |
-| 1 | **Approve the protocol (v1.0), the interfaces and the contract (Phase A only) on an exact commit** (D-AP3–D-AP6) | They become the frozen rules for every run | After the relay has written D52 into them: R38 and R42 now verified (leg 4); the protocol waits on #9 (R39) and a wording fix (R51) |
+| 1 | **Approvals (v0.2 rule, D53):** the protocol, interfaces and contract pass once a fresh verifier and `check_all.py` have passed them. People approve **decisions**, not the documents that write them down; D52 is approved. Interfaces v0.7 and contract v0.3 are verified (leg 4). The protocol passes once the relay fixes #9 | No people's action needed for the documents | — |
 | 2 | **Go / no-go for Phase A** | Starts Block 2 | With the approvals |
 | 3 | **David and Steven confirm D52 or object** | The choices were made by Reina at the meeting | Now |
 | 4 | **David: did his copy-yesterday check show any test-day numbers?** (D-AP1) | Keeps the comparison clean | Now |
 | 5 | **David and Steven: consent to the field log** (D-P5) | Records about their effort | Now |
 | 6 | **Steven writes `stat.py`**, starting with copy-yesterday (R43) | Phase A needs copy-yesterday | Now |
 | 7 | **A person runs `data/colab_env_check.py` on a Colab T4** (R22), and the Chronos-2 trial (D50) | The relay can't reach Colab | Before Phase A |
-| 8 | **Alibaba demand under weighted tokens** (R50, Block 3): minor item D-m14 said "rate × mean input tokens", but weighted tokens (D52) would mean rate × (w × mean input + mean output). Which applies? | The two passed choices conflict; ServeGen has output tokens (R36), so the weighted form is possible | Before Block 3. AI recommendation: the weighted form, so all traces use the same measure |
-| 9 | **How "headroom > 1" is read across folds** (R39, new from relay leg 4). protocol.md:104 says the **median** headroom across folds is above 1 and at least 3 of 4 folds; D52 and the protocol's own table (:157) give the winner rule as the **total** and at least 3 of 4 (2 of 2 for the shared pool). Which applies to headroom? | It decides how the RQ2 headline is read, and the two can disagree when one fold has a very large or very small ratio | Before approving the protocol (#1). Options: (a) total: Σ idle kWh saved ÷ Σ extra forecaster kWh > 1, plus at least 3 of 4 folds (2 of 2 for the pool), matching the winner rule; (b) median across folds, as :104 says now. AI recommendation: (a), because D52 says the same rule applies and a ratio of totals weights each fold by its actual energy; the median stays as a check. The relay will not choose |
-| 10 | **D52 says "all 13 minor items pass", but there are 14** (R52; D-m14 is the Alibaba item, #8) | Only the Block 3 extension | Settle together with #8 |
+| 8 | **Level-2 notice to Reina (veto by 2026-11-14T08:09Z or the H2 meeting, whichever comes first): the AI decided that Alibaba demand uses the weighted form,** rate × (w × mean input + mean output) per 6-hour window, as D52 chose weighted tokens for every trace. This supersedes minor item D-m14 ("rate × mean input tokens"), which was passed before weighted was chosen (R50) | It follows from a higher-level decision. ServeGen has output-token distributions (R36) | No action unless you veto |
+| 9 | ~~How "headroom > 1" is read across folds~~ **Level 1, settled by the AI (D53):** D52 says "the same rule applies to headroom > 1" as to the winner rule, i.e. the total over folds plus at least 3 of 4 folds (2 of 2 for the pool). protocol.md:104's "median" is leftover text; the relay corrects it (R39) | Consistency with D52 | — |
+| 10 | ~~13 or 14 minor items~~ **Level 1, settled by the AI (D53):** the list passed in D52 had 13 items, D-m1 to D-m14 without D-m6 (which became D-M10). It included D-m14, which #8 now supersedes (R52) | A counting mix-up in the record | — |
 
 ### Block 3 (decided 12 Nov, D52)
 
@@ -31,7 +31,7 @@ The full H1 list, 41 items, is on the [checklist page](https://claude.ai/artifac
 
 All other H1 items (the method choices D-M2–D-M10, inputs, minor items, approvals) remain on the [checklist page](https://claude.ai/artifact/S9KGvD9GMLGEoCDKok4Gsy) (R12).
 
-**Fixes that moved numbers (`notify`):** none yet. No results exist yet, so no fix has moved a number.
+**Fixes that moved numbers:** none yet. No results exist yet, so no fix has moved a number.
 
 **Note from relay leg 1 (12 Nov):** David's ML forecasters and runner passed an independent check: no look-ahead, training-only fitting, separate timing of training and forecasting, results only from committed code. The check was not of the design itself, which is still decision 4. One finding needs care before the first run (R27, being fixed by the relay): if an energy-measuring tool is missing, the runner only warns, so energy could be silently understated. Decision 6 (device per version) also decides R28.
 
