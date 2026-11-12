@@ -52,6 +52,7 @@
   2. If go: a test batch on chat fold 1 by 12 Nov.
   3. If it passes: a team decision to run folds 2–4.
 - **New question (10 Nov): life-cycle assessment.** The AI recommends keeping the energy-only boundary and, at most, one "if the fleet shrinks" bound for manufacturing emissions in the Block 3 variations (AI-19). It does not change anything due at H1.
+- **Interface fixes before Block 2 (12 Nov).** David's branch `david/interfaces-v0.5-fixes` fixes eight points from the interface review. Reina's AI re-ran its tests (39 of 39 pass) and checked the new margin search on 3,000 random cases. Nine fixes must still land before Phase A (T30–T38); the most urgent is deciding the demand measure before any forecast is run (T31). Seven more can wait until Block 3 or H3 (T40–T46). AI-20 and AI-21 are on David's branch until it is merged.
 - **Biggest risk.** With so few servers, differences between forecasters are noisy, and more comparisons may be inconclusive. The protection is deciding how to count waste (D-M10) before any result is seen, and testing the capacity assumption with the ×½ variation (about 9–15 servers).
 
 ## AI decisions you need to know
@@ -97,6 +98,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-17 | 10 Nov | **How headroom is computed, written into code before any result exists** (`src/headroom.py`, interfaces v0.4 §8). The forecaster's electricity per test day = one training run + the test day's forecasts, with every component (GPU, CPU, RAM) added and the median of 3 repeats. Tune-day energy is left out. Gross GPU energy is the main figure, net of idle draw a check. "AI more efficient" divides only forecaster energy by 2 or 10. Results whose energy mixes measured GPU with estimated CPU/RAM are labelled "mixed". **The Chronos-2 trial now forecasts only 14 May** (chat fold 1's tune day), because every later tune day is an earlier fold's test day | "Is the forecaster's training energy charged fairly?" → yes: training counts in full against every test day, which is conservative against bigger models; spreading it over several days is a stated alternative | proposed | src/headroom.py, interfaces §8, src/trials/chronos2_trial.py |
 | AI-18 | 10 Nov | **Check-in talk built not to depend on results.** The course announcement asks for team, idea, plan, status and contributions, not finished results, so the 19 Nov talk is vision → method → plan and status → contributions → questions for the class, with each person presenting what they built. Only approved, non-author-checked numbers appear, labelled preliminary; feedback that would change the method goes through a recorded team decision, not on-the-spot edits. Changes D26's "check-in shows Stages 1–2" from a requirement to a bonus | "Why no results yet?" → we froze the rules before running anything; the first approved runs are on chat fold 1, and the full Stage 1–2 comparison is due 18 Nov | proposed | cloud-forecasting/checkin-2026-11-19.md, schedule.md |
 | AI-19 | 10 Nov | **No full life-cycle assessment (LCA); manufacturing (embodied) emissions stay outside the boundary, with at most one optional bound.** Reina asked whether LCA could be included. A full LCA needs manufacturing emissions of the H100 serving nodes and of the forecaster's GPU, their lifetimes and utilisation, and grid carbon intensity. None of these is sourced yet, and the AI's unverified understanding is that published hardware figures differ widely by method. It also answers a different question: switching a spare server off saves electricity, but avoids manufacturing emissions only if the operator buys fewer servers over the years, which our day-level simulation does not model. One constant grid factor (C4) cancels in headroom (saved ÷ used electricity) and changes only absolute numbers. Proposed: keep the energy-only boundary and state the direction of each omission. Leaving out serving-side embodied emissions understates savings, which is conservative against forecasting. Leaving out the forecaster's embodied emissions understates its cost, which favours it. Optionally, as a Block 3 variation, add one "if the fleet shrinks" bound that converts saved server-hours to embodied emissions with one sourced figure per server-hour. Nothing due at H1 changes | "Why no LCA or embodied carbon?" → our savings are server-hours switched off, which avoid electricity, not manufacturing; manufacturing emissions are avoided only if fewer servers are bought, which we show at most as a labelled bound | proposed | this board; definitions B2, C4; notes/energy-accounting.md §6 |
+| AI-22 | 12 Nov | **Recommendation: re-tune the safety margin at every capacity setting** (open item in David's interfaces v0.5 §6). Margins are tuned at full capacity today and reused at ×½ and ×2, so shortage drifts away from 1%. Spare servers would then mix two effects, a different fleet size and a different reliability. Re-tuning keeps every comparison at the same 1% target, which the study's "comparable reliability" rule needs. It also lets a wider capacity grid (proposed D-M11) be read as one curve. The cost is one extra re-tune per setting, on the tune day only, with no new forecasts | "Did the capacity variation change reliability too?" → no: the margin is re-tuned at each capacity to the same 1% target, so only the fleet size changes | proposed | board T40; interfaces v0.5 §6 step 8 |
 
 ## Block 1 (7–10 Nov) → H1
 
@@ -124,6 +126,46 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | T21 | Leakage and schema tests (CHK-02, CHK-07) | David (with Reina) | H+AI, CI | C | todo | T07 | 12 Nov | non-author reads output | — | – |
 | T22 | Phase A report and formal-execution proposal | Reina (coordinator) | AI drafts, H approves | B drafts, A decides | todo | T20, T21 | 12 Nov | — | — | – |
 | T23 | Phase B decision recorded in `decisions.md` | Team | H | A | todo | T22 | 12 Nov | — | — | – |
+
+## Interface fixes before Block 2 (review of interfaces v0.4, updated 12 Nov after David's v0.5 branch)
+
+David's branch `david/interfaces-v0.5-fixes` (`57b4863`, not merged) already proposes fixes for:
+- the test-day bounds;
+- 0 vs empty;
+- `short_minute_pct` being a fraction;
+- the point forecast for q99 versions;
+- lead time in energy file names;
+- one demand measure per results folder;
+- separately timed tune and test passes;
+- a margin search that can never fail (AI-20).
+
+Reina's AI session re-ran all 39 tests on that branch (pass) and checked the new search on 3,000 random cases with bursts and negative forecasts (no failure; result is always the smallest feasible grid value). It is still a proposal pending agreement of all three, and Steven remains the assigned simulator reviewer.
+
+**Must be done before Phase A** (chat fold 1, lead 10, capacity ×1):
+
+| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T30 | Agree interfaces v0.5 and D-IN5, then merge David's branch | Team, then Reina merges | H | A | todo | H1 | before T20 | non-author for each changed file | `david/interfaces-v0.5-fixes` | – |
+| T31 | Decide A1; if weighted, switch the simulator to `capacity_tps_weighted`, rebuild `data/processed` with w = 0.47 and record the commit. No forecast may run before this | Team (A1); David (code, data) | H+AI | A, then C | todo | H1 D-M1 | before T20 | Steven | — | – |
+| T32 | Add a `days` argument to the §4 `forecast()` signature (v0.5 has the rule but not the signature) and implement it in every module | Reina (wording); each module owner | H+AI | C | todo | T30 | before T20 | non-author per module | `chronos.py` already has it | – |
+| T33 | Name the statsforecast method that updates ETS/ARIMA state without refitting; §4 still cites statsmodels, which is not installed | Steven | H+AI | C | todo | — | before T20 | Reina | `requirements.txt` pins statsforecast only | – |
+| T34 | Fix the device of every version (CPU or GPU) in §5. State that CPU energy is a time-based CodeCarbon estimate (fixed wattage × run time) | Steven proposes; team decides | H | A | todo | — | before T20 | — | `notes/energy-accounting.md` §2 | – |
+| T35 | `simulate()` refuses to write a row, or flags it, when the working tree has uncommitted changes (today it records only the commit hash) | David | H+AI | C | todo | T30 | before T20 | Steven | `src/simulator.py` `code_commit` | – |
+| T36 | Fixed random seeds for LightGBM and the neural network, stated in §4 (needed for contract check C7) | David; Reina adds wording | H+AI | C | todo | — | before T20 | Reina | — | – |
+| T37 | `headroom.csv` carries the shortage rate or an in-band flag, so out-of-band headroom is not read as valid; define what negative headroom means | Reina | H+AI | C | todo | T30 | before T20 | David | `src/headroom.py` | – |
+| T38 | Update stale references: protocol and contract cite interfaces v0.3; the header still says "frozen 10 Nov" | Reina | AI | C | todo | T30 | before T20 | — | contract line 43, protocol header | – |
+
+**Before Block 3 or H3** (variations and sharing):
+
+| ID | Task | Owner | Executor | Authority | Status | Depends on | Due | Verifier | Evidence | Effort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T40 | Margins under capacity variations (v0.5 §6 step 8): re-tune per capacity scale (add `capacity_scale` to `tune_margin`) or report the drift. AI recommends re-tuning (AI-22) | Team; David implements | H+AI | A, then C | todo | — | before capacity runs | Steven | — | – |
+| T41 | Pool versus coding training-window confound in the sharing comparison (walkthrough M1) | David | H+AI | C, A if the design changes | todo | — | H3 | Reina | `folds.csv` | – |
+| T42 | Define "short" for the separate-server arm of the sharing comparison (walkthrough M8) | David | H+AI | A | todo | — | H3 | Steven | — | – |
+| T43 | `run_id` keys for variations: w and capacity setup scenarios, output check, capacity grid (walkthrough M6) | Reina, David | H+AI | C | todo | D-M11 if adopted | before Block 3 | Steven | — | – |
+| T44 | Write into §3 that w and capacity always change together; list Steven's extra `params.yaml` keys; say that input capacity assumes chat's output mix | Reina, Steven | AI | C | todo | — | before Block 3 | Steven | — | – |
+| T45 | Make the step length a parameter in §0 and §4 (Alibaba data uses 10-minute steps) | Reina | AI | C | todo | — | before extensions | — | `src/common.py` already has it | – |
+| T46 | Wording: one interval can be both short (per minute) and spare (5-minute average); forecaster energy is measured on a T4, idle power is an H100 node's | Reina | AI | C | todo | — | anytime | — | — | – |
 
 ## 19 Nov check-in
 
