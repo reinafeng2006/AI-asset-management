@@ -1,10 +1,10 @@
 > **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator and the people can see which zero-token checks pass without re-running them. Overwritten on every run.
 
-# Last check: 15 of 15 pass
+# Last check: 29 of 29 pass
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 120 tests in 9.965s / OK |
+| unit tests | pass | Ran 120 tests in 11.299s / OK |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/coding_1min.csv | pass |  |
@@ -12,8 +12,22 @@
 | format cloud-forecasting/data/processed/pool_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/pool_5min.csv | pass |  |
 | format folds.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/lgbm_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/lgbm_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/naive_yday_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/nn_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/nn_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/lgbm_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/lgbm_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/naive_yday_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/nn_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/nn_q99_chat_fold1_lead10.csv | pass |  |
 | interface version references (current v0.7) | pass |  |
-| issue register rules (77 issues) | pass |  |
+| issue register rules (80 issues) | pass |  |
 | 'What this file is for' line on reference files added since 6 Nov (33) | pass |  |
 | agent definition frontmatter (3 files) | pass |  |
 | archive folders at most 7 days old | pass |  |
