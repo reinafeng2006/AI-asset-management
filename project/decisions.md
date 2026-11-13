@@ -45,6 +45,7 @@
 | D66 | 12 Nov | Gross forecaster energy decides the winner; net of idle is a check (Steven, #16) |
 | D67 | 13 Nov | Energy–reliability trade-off curve: margins also tuned to 0.5% and 2% (secondary; winners stay at 1%) |
 | D68 | 13 Nov | Workflow analyst also reviews relay efficiency (legs, tokens, causes of extra legs) |
+| D69 | 13 Nov | Analyst in its own daily sessions: quick check every day, full review at gates |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -446,3 +447,10 @@ D68 — 2026-11-13 (recorded 2026-11-13T00:52:01Z). **The workflow analyst also 
 - **What:** `.claude/agents/workflow-analyst.md` gains item 7, relay efficiency: legs per gate; tokens per leg and per fixed or verified issue; legs that fixed nothing; extra legs counted by cause (decisions made during legs, owner-rule splits, reopens, scope changes, coordination conflicts); start-up overhead; a one-line efficiency summary in every report.
 - **Input for the next review (H2, 14 Nov):** Reina's AI's observations, appended to `workflow-proposals.md` as input to be tested against the data, not as findings.
 - **Archive:** the previous analyst file is in git (the 7-day folder is for the analyst's own changes; this change is a person's).
+
+D69 — 2026-11-13 (recorded 2026-11-13T00:56:33Z). **The workflow analyst runs more often, in its own sessions** (Reina: "i need the analyst to be checking and used more frequently, so we can adopt improvements in time").
+- **Quick check every day** (about 40k tokens): what changed since the last check, small evidence-backed changes or proposals, and the relay-efficiency line (D68).
+- **Full review at each gate** (H2 14 Nov, H3 18 Nov, H4 23 Nov, H5 30 Nov; about 80k tokens), or when 10 or more ledger rows are unreviewed.
+- **Own scheduled session, not inside a fixing leg:** a scheduled task opens a fresh session each morning; it takes the relay only if it is free and releases it at once, so a burst of decisions no longer consumes a fixing leg (as in leg 8). Fallback: a leg may start a quick check only if 20 or more ledger rows are unreviewed and no analyst session ran in the last 24 hours.
+- **Files changed:** `.claude/agents/workflow-analyst.md` (modes; people-only, D54 rule 5), `project/automation/README.md` and `relay-prompt.md` (when the analyst runs). Earlier versions are in git.
+- **Cost:** about 0.7–1 million tokens over 14–30 Nov (quick checks plus four full reviews, plus a verifier when rules change). Reina may stop or change the schedule at any time.

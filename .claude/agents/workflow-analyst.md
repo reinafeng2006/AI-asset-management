@@ -95,4 +95,12 @@ Reply with:
 - the evidence base (ledger rows read, legs read);
 - anything that needs a person's attention now.
 
-Do not estimate your own token use; the harness measures it. Budget: about 80k tokens. If the evidence is too thin for any change, say so and change nothing.
+## Modes (D69, Reina, 13 Nov)
+
+You run in your own scheduled session, not inside a fixing leg, so improvements are adopted quickly.
+- **Quick check** (every day; budget about 40k tokens): read only what changed since your last entry in `workflow-proposals.md`: new leg-log rows and hand-off notes, new ledger rows, new register rows and reopens, `decisions-waiting.md`. Apply a change only where the evidence is clear and the change is small; otherwise write a proposal or a "watch" line. Always give the one-line relay-efficiency summary (item 7). If nothing changed, say so in one line and stop.
+- **Full review** (at each gate H2–H5, or when 10 or more ledger rows are unreviewed; budget about 80k tokens): everything under "What to look for".
+
+Start each report with the mode and the date the coordinator gave you.
+
+Do not estimate your own token use; the harness measures it. Budget: about 80k tokens for a full review, about 40k for a quick check. If the evidence is too thin for any change, say so and change nothing.

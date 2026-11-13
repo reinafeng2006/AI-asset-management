@@ -21,7 +21,7 @@ The three sub-agent roles are **active Claude Code agents** in `.claude/agents/`
 | **Fixer** | A sub-agent started by the coordinator for one batch | Fixes the listed level-1 issues (and carries out level-2 decisions) and runs the tests | Touches issues outside its batch, or decides level-3 issues |
 | **Verifier** | A **fresh** sub-agent with no fixer context | Checks each fix against the issue and the evidence: `verified` or `reopened` | Edits files |
 | **People** | Reina, David, Steven | Decide level-3 issues routed to them; may veto level-2 decisions; decide go/no-go, Phase B, interpretation and final claims; set budgets | Read every consistency fix (they may, but don't have to) |
-| **Workflow analyst** | A fresh sub-agent at each gate, or after every 10 new ledger rows | Reads the ledger and logs; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Changes the rules only people may change (see "Changing the rules") |
+| **Workflow analyst** | Its own scheduled session (D69): a quick check every day, a full review at each gate (H2–H5) | Reads the ledger and logs; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Changes the rules only people may change (see "Changing the rules") |
 
 **Where it runs:**
 - **One machine at a time.** A relay leg needs no meeting.
@@ -66,7 +66,7 @@ A decision belongs to whoever has the information to make it and can answer for 
   The coordinator adds rows when people decide and when a veto window closes.
 - **Goals** (`goals.md`): each person's stated goals, what they can answer for, risk tolerance, and preferences inferred from the ledger. Inferred items are marked as inferred until the person confirms them.
 - **Workflow analyst** (a separate agent, started at fixed points):
-  - **When:** at each hard-deadline gate (H2–H5), and whenever the ledger has 10 new rows.
+  - **When (D69, Reina, 13 Nov):** in its own scheduled session, never inside a fixing leg. A **quick check** every day (about 40k tokens: what changed since the last check) and a **full review** at each gate, H2 14 Nov, H3 18 Nov, H4 23 Nov and H5 30 Nov (about 80k). The scheduled session takes the relay only if it is free and releases it at once. Fallback: if 20 or more ledger rows are unreviewed and no analyst session ran in the last 24 hours, a leg's coordinator may start a quick check.
   - **Reads only:** the ledger, `goals.md`, the leg log in `state.md`, issue-register counts and `project/workflow-field-log.md`.
   - **Writes:** rule changes, each logged in `workflow-proposals.md`, plus proposals for the rules only people may change. Each proposal names the evidence counts, for example "12 of 12 decisions in category X followed the recommendation, 0 objections, 0 reversals". Proposals can:
     - move a category up or down a level;
@@ -126,7 +126,7 @@ Evidence behind the rule (12 Nov):
 3. **Sort.**
    - Class every open issue level 1, 2 or 3 (see "Decision rights"). Level 1: fix in a batch. Level 2: carry it out, then post a one-line veto notice to the one owner in `decisions-waiting.md`. Level 3: write it, routed to its one owner (or the team), into `decisions-waiting.md` with options, evidence and a recommendation.
    - Add a ledger row when people decide a level-3 item or a level-2 veto window closes.
-   - If the ledger has 10 new rows since the last analyst review, or a gate is reached, start the `workflow-analyst` agent (~80k tokens), give it today's date from `date -u`, then start a `verifier` on any rules it changed, and stop the leg after that.
+   - The workflow analyst runs in its own scheduled session (D69), not in a leg. Only if 20 or more ledger rows are unreviewed and no analyst session ran in the last 24 hours, start the `workflow-analyst` agent in quick mode (~40k tokens), give it today's date from `date -u`, then start a `verifier` on any rules it changed, and continue the leg if budget remains.
 4. **Fix in batches.**
    - Group the open level-1 issues and decided level-2 items by file, at most 5 per batch.
    - **Owner order (13 Nov, analyst P03).** A fix to a person's file counts as verified only when another person's AI verifies it (AGENTS.md: every deliverable is checked by someone other than its author; applied this way since leg 6). So batch first the issues in files the leg holder does **not** own (owner column of the register). Leave issues in the holder's own files to the next leg held by someone else. Only when nothing else is open, fix them, mark them `fixed` and write "awaiting non-owner verification" in the register's "Verified by" column, for the next leg to verify in its first batch.

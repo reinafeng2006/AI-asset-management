@@ -21,8 +21,8 @@ Work loop (README steps 2-7)
 5. Class every open issue level 1 / 2 / 3 (README "Decision rights", v0.2). Level 1: fix it. Level 2: carry it out
    and post a one-line veto notice to its one owner in decisions-waiting.md. Level 3: never decide it; write it,
    routed to its one owner (or the team), into decisions-waiting.md with options, evidence and a recommendation.
-   Add a decision-ledger.csv row when people decide or a veto window closes. If the ledger has 10 new rows since
-   the last review, or a gate is reached, start the workflow-analyst agent as the README says.
+   Add a decision-ledger.csv row when people decide or a veto window closes. The workflow analyst runs in its
+   own scheduled session (D69); start it only in the fallback case the README describes.
 6. For level-1 issues and decided level-2 items: batches of at most 5, grouped by file, issues in files
    you (<NAME>) do not own first (README step 4, "Owner order"). Per batch, start the
    `fixer` agent with exact paths, the issue rows, the source of truth and the test command (model: README
