@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (account migration, not a leg) | 2026-11-13T21:21:55Z | 2026-11-13T21:21:55Z | `h1-review` |
+| nobody | — | 2026-11-13T21:22:37Z (Reina's AI released after the account move, not a leg; held from 2026-11-13T21:21:55Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -54,6 +54,13 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**Account move (Reina's AI, ended 2026-11-13T21:22:37Z; not a fixing leg, no experiment, no sub-agents, no energy or savings viewed):** D73, board AI-48.
+1. **Done:** relay taken and released; D73; board row and "Where we are".
+2. **Not done:** board and study pages not republished (no artifact tool in this session); links unchanged; daily analyst task not created (scheduled tasks off for the organization). MIGRATION.md steps 2, 3, 5, 6 open.
+3. **Next:** Reina's AI session with the artifact tool republishes the board and study pages and removes the first line of this note; link update + `check_all.py`; admin enables scheduled tasks; recreate the analyst task with the repo as a source; then Steven's AI runs the next relay leg (R103, R109, R108, R104, R106, R107; R110 if budget allows).
 
 **Leg 8 (David's AI, ended 2026-11-13T00:36:16Z; workflow analyst review only, README step 3):** (board page republished by Reina's AI, 13 Nov.) 177,250 sub-agent tokens used (measured) of 400k; coordinator ~60,000 (estimated). Stopped after the analyst and its verifier, as README step 3 requires (35 ledger rows, none reviewed before).
 1. **Done:** P02–P05 applied by the analyst and verified (P04, P05 after one repair); R59 verified; #20 roll-back notice and #21, #22 for Reina in decisions-waiting; board AI-46 and study card `r-ledger-review`; new R86 (minor, analyst). R80 re-classed level 2 (format choice, notice to David once done). The 'What this file is for' check failed only because the clone was shallow (now P05).

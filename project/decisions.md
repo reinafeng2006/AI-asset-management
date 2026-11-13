@@ -49,6 +49,7 @@
 | D70 | 13 Nov | **Phase A go**: chat fold 1, 8 versions, band 0.75–1.5%, viewing after the go, D-AP1 clean |
 | D71 | 13 Nov | Band scaled to each trade-off target confirmed; contract approval fields filled |
 | D72 | 13 Nov | **Phase A pause resolved:** compare at equal achieved reliability (interpolated at 1% achieved; targets 0.5–5%); declared before viewing savings |
+| D73 | 13 Nov | Project moved to a new Claude account: relay and records only; pages and the daily analyst task not yet migrated (publishing tool absent, scheduled tasks off) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -482,3 +483,8 @@ D72 — 2026-11-13 (recorded 2026-11-13T03:01:55Z; 12 Nov 2026, 21:01 CST). **Ph
   6. Contract C3 becomes: at least 80% of versions bracket s* = 1%; otherwise pause.
 - **Specifics** (target grid, s* levels, interpolation) are the AI's proposal under the team's choice (b); Reina may change them, but only before any energy or savings figure is viewed.
 - **To do (relay):** the re-simulate command (R103, David's file); the analysis code for matched comparison (new); the protocol §5/§10 amendment and contract C3 (Reina's files); then re-simulate Phase A. All by an AI that does not own the files it verifies.
+
+D73 — 2026-11-13 (recorded 2026-11-13T21:22:37Z; 13 Nov 2026, 15:22 CST). **Project moved to a new Claude account (Reina's request); migration partly done.** Reina's AI session in the new account read the repo (branch `h1-review`, commit `72a3223`) and took the relay as a non-leg session. Scope per Reina: no experiment, no re-simulation, no relay fixing leg, no viewing of energy or savings (D72 rule kept).
+- **Done:** repository access and the relay hold/release; this record; board row AI-48 and "Where we are".
+- **Not done, and why:** (1) the board page and the study page were **not republished**: this session has no artifact-publishing tool, so there are no new links; the old links in `AGENTS.md`, `README.md`, `project/board.md`, `project/explainers-url.txt`, `project/automation/README.md` and `scheduled-analyst-prompt.md` are unchanged and the old pages are out of date (MIGRATION.md steps 2, 3, 5 still open). (2) The daily workflow-analyst task was **not recreated**: creating it was refused with "Scheduled tasks are off for your organization" (admin setting Organization settings → Capabilities). No workaround was tried. The old task `trig_01BBtJeRv7BqEnbGGGDYvJA8` is therefore still the only one, in the old account (MIGRATION.md step 6 still open; do not delete it until the new one exists).
+- **Needs a person:** Reina publishes the two pages from a session that has the artifact tool (or asks the organization admin), then gives the new links so the link update and `check_all.py` can be run; an organization admin enables scheduled tasks; then the task is recreated with the repo attached as a source (steps in the hand-off).

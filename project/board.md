@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 12 Nov 2026, 21:11 CST (Chicago), by Reina's AI session. Earlier states are in git and `project/automation/state.md`.*
+*Last updated: 13 Nov 2026, 15:22 CST (Chicago), by Reina's AI session (account move). Earlier states are in git and `project/automation/state.md`.*
 
 - **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It is **paused for one fix in how results are compared**, decided before anyone looked at energy or savings (D72). No result has been read.
 - **Ready:**
@@ -37,6 +37,7 @@
   - all rules D52–D72 written in or recorded; 120 tests pass; the daily workflow-analyst check is scheduled (D69);
   - the study page for the presentation (D59).
 - **Missing:**
+  - the account move: new board and study page links, then link updates in the repo; the daily analyst task (needs an admin to enable scheduled tasks, D73); the old task keeps running meanwhile;
   - the matched-reliability comparison (D72): a re-simulate command (R103), the analysis code (R109) and the protocol amendment (R108);
   - the re-simulation of Phase A at 0.5%–5% targets (R110);
   - ETS and ARIMA (Steven, R43 part 2), which join later.
@@ -119,6 +120,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-45 | 13 Nov | **Energy is also compared at three reliability levels, not only one** (D67, decided by Reina after asking why the band has a lower bound). Besides the main 1% short-minute target, every method's margin is re-tuned to 0.5% and 2%, giving each method an energy–reliability curve. Winners are still decided at 1% inside the band; the curves show whether a method is better at every level or whether rankings cross. Cheap: forecasts are reused, only the simulation is repeated | "Isn't reliability something you care about too?" → yes: the main comparison holds reliability equal so energy can be compared fairly, and the trade-off curves show each method's energy at 0.5%, 1% and 2% shortage | confirmed (Reina, D67) | protocol §5 (R84); simulator (R85) |
 | AI-46 | 13 Nov | **The workflow analyst's first review of how the people decide** (relay leg 8, David's AI ran it because the decision ledger had more than 10 unreviewed rows). Findings: all 33 AI recommendations so far were followed and none reversed; since the H1 meeting, Reina added a condition, question or new idea to 9 of her 13 decisions. Four workflow rules changed: plain levels 1/2/3 in the relay files; a leg fixes other people's files first so they can be independently checked; inferred preferences now cite the ledger; shallow clones are deepened before the free checks. Two questions go to Reina: a first blind check at H2, and whether to relax the owner-verification rule (AI: keep it) | "Isn't the team just rubber-stamping the AI?" → we can't tell yet from agreement alone, so we propose a blind check: the person answers before seeing the AI's recommendation | applied (rules P02–P05, Reina may roll back, decisions-waiting #20); proposed (P06, P07: #21, #22) | `project/automation/workflow-proposals.md` P02–P09; `goals.md` |
 | AI-47 | 13 Nov | **Phase A versions will be compared at the same achieved reliability** (D72; the team chose this option, the AI proposed the details). Phase A's margins, tuned on 14 May, left 7 of 8 versions more reliable than planned on 15 May (0%–0.69% short minutes against a 0.75%–1.5% band), so comparing their energy directly would be unfair. Each version's margin is re-tuned on the tune day to 0.5%, 1%, 1.5%, 2%, 3% and 5%, the test day is re-simulated from saved forecasts, and energy is read at 1% achieved short minutes (0.5% secondary) by interpolation, never extrapolated. Decided before anyone looked at energy or savings | "Your models all missed the reliability target, so how is the comparison fair?" → we compare each model's energy at the same reliability it actually achieved, read from curves we committed to before looking at any energy result | confirmed (team, D72; details proposed by the AI) | protocol §5, §10 (R108); decisions D72 |
+| AI-48 | 13 Nov | **Account move done only in part.** The repo and relay moved to the new Claude account; the board page, study page and daily analyst task did not, because this session cannot publish pages and the organization has scheduled tasks switched off. Nothing about the research changed and no result was viewed (D72 rule) | "Did the move change any result?" → no; no experiment or re-simulation was run, only records were changed | proposed | decisions D73, pages/MIGRATION.md |
 
 ## Tasks
 
