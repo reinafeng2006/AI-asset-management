@@ -18,7 +18,8 @@ New (13 Nov, relay leg 10, R97): simulate writes the runs.csv row first and the 
 block write fails, the runs.csv row just appended is removed again. A block write that fails part-way can still
 leave some block rows in runs_blocks.csv; a rerun with the same run_id is then refused until they are removed by
 hand (R99). New (13 Nov, relay leg 10, R101): if another writer holds the lock during that undo, the error says
-the runs.csv row was not rolled back and must be checked by hand.
+the runs.csv row was not rolled back and must be checked by hand; the original block-write error stays in the
+traceback (R102).
 No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
@@ -399,7 +400,7 @@ def _undo_append(path, before, after):
     try:
         lock_stream = lock.open("x", encoding="utf-8")
     except FileExistsError:  # R101: another writer holds the lock; never remove it, say what is left behind
-        raise RuntimeError(f"{path.name} is locked by another writer; run row not rolled back, check it by hand") from None
+        raise RuntimeError(f"{path.name} is locked by another writer; run row not rolled back, check it by hand")
     try:
         with lock_stream:
             if path.stat().st_size != after:

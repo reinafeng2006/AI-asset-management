@@ -1,10 +1,14 @@
 """What this file is for: the one-cell check (review R22) that the pinned requirements.txt installs and imports
 on the Colab T4 runtime every reported run uses, and that the GPU, NVML and CodeCarbon work there. New (review
 round 2, 12 Nov, David's AI): written for a person to run; it trains and forecasts nothing, so it needs no
-run approval. Paste the output into data/README.md, "Colab environment check".
+run approval. Paste the output into data/README.md, "Colab environment check". New (13 Nov, relay leg 10, R74):
+the setup below removes Colab's preinstalled torchvision and torchaudio, which break `import chronos` under
+torch 2.8.0.
 
 In a fresh Colab T4 GPU runtime, from the repository root:
     !pip install -q -r cloud-forecasting/requirements.txt
+    !pip uninstall -y torchvision torchaudio
+    (then restart the session: Runtime > Restart session, and run the next line)
     !python cloud-forecasting/data/colab_env_check.py
 """
 import importlib

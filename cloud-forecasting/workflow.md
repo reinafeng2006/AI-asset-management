@@ -1,4 +1,4 @@
-> **What this file is for:** the end-to-end workflow of the formal model, the starting point for the Step 2 protocol, so everyone can see what runs in what order and which settings are still open. **New:** after the v0.13 fixes the baseline is "copy yesterday", because one week of data has no "last week". Reliability is checked minute by minute while servers are decided every 5 minutes. Each 7-day series is tested on 4 rotating days, so 1% means about 58 short minutes instead of about 6. The main result uses all folds; the check drops the fold with only 2 training days (D36).
+> **What this file is for:** the end-to-end workflow of the formal model, the starting point for the Step 2 protocol, so everyone can see what runs in what order and which settings are still open. **New:** after the v0.13 fixes the baseline is "copy yesterday", because one week of data has no "last week". Reliability is checked minute by minute while servers are decided every 5 minutes. Each 7-day series is tested on 4 rotating days, so 1% means about 58 short minutes instead of about 6. The main result uses all folds; the check drops the fold with only 2 training days (D36). **New (13 Nov, relay leg 10):** the outcome list now names net energy saving as primary (D61; R87).
 
 # Formal model workflow (draft for the Step 2 protocol)
 
@@ -58,7 +58,7 @@ flowchart TD
 7. **Tune** on the tune day: the smallest margin with at most 1% of minutes short. This is a constant for fixed-margin versions, one value per hour for the control, and a small correction for 99%-goal versions so that every version reaches exactly the same reliability.
 8. **Test** on the test day with the tuned margin, and record achieved reliability and spare server-hours.
 9. **Outcomes per run:**
-   - spare server-hours (main outcome);
+   - net energy saving under the switch-off assumption (primary, D61); spare server-hours (reported third);
    - electricity under the switch-off assumption = server-hours × idle power;
    - forecast error;
    - achieved reliability.

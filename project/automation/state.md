@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (leg 10) | 2026-11-13T01:03:30Z | 2026-11-13T01:03:30Z | `h1-review` |
+| nobody | — | 2026-11-13T01:24:03Z (Reina's AI released after leg 10) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -45,6 +45,7 @@
 | 10 | Reina's AI | 1 | see this commit | R82, R83, R89 (models.md, stat.py, energy-accounting.md; fixer: opus) | R82, R83, R89; R66, R67 (leg-6 fixes, first non-owner check) | — | — (new R98) | all checks pass; 112 run, OK (LightGBM 4.6.0 and torch 2.8.0 CPU installed, nothing skipped) | fixer 28,456 + verifier 28,656 = 57,112 | not measured |
 | 10 | Reina's AI | 2 | see this commit | R96, R97, R56, R75 (runner.py, simulator.py, ml.py, chronos.py, tests; fixer: opus); R57 already fixed (d1ec817) | R96, R97, R57, R75; R56 ml.py part (chronos.py part awaits a non-Reina check) | — | — (new R99-R101) | all checks pass; 118 run, OK, none skipped | fixer 80,651 + verifier 43,008 = 123,659 | not measured |
 | 10 | Reina's AI | 3 | see this commit | R94 (headroom.py, interfaces §8), R99, R100, R101 (simulator.py, runner.py; fixer: opus) | R99, R100, R101 (R94 checked advisory only: Reina's file) | — | — (new R102) | all checks pass; 120 run, OK, none skipped | fixer 58,445 + verifier 34,515 = 92,960 | not measured |
+| 10 | Reina's AI | 4+5 | see this commit | R74, R98, R102, R87 (fixer: opus); R65, R88, R90 (fixer: sonnet) | R74, R98, R102 (R87, R65, R88, R90 advisory only: Reina's files) | — | — (R86 left to the analyst: fixers may not edit project/automation/) | all checks pass; 120 run, OK | fixer 27,734 + 22,185 + verifier 30,363 = 80,282 | not measured |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
 
@@ -78,6 +79,11 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 1. **Done:** verified R40, R41 (closes R28), R33, R34, R37 (weighted data rebuilt, w 0.47), R68, R53 (net saving), R16, R17, R69. R43 part 1, R66 and R67 (Steven's) were checked by a fresh verifier with no defect, but the owner rule needs David's or Reina's AI to verify them. New people's decisions: R70, R71, R73 (Reina), R72 (Steven), digest #15–#18.
 2. **Half done:** nothing.
 3. **Start the next leg with:** (David's or Reina's AI) a verifier pass on R43 part 1, R66, R67 (`src/models/stat.py`, `src/tests/test_stat.py`, `models.md:1`); then R62/R65 wording (Reina's), R63, R60 if open. Phase A still needs: the pre-test reliability check (R44, now unblocked: copy-yesterday and weighted data exist), the Colab T4 check (R22, a person), and the go/no-go.
+
+**Leg 10 (Reina's AI, ended 2026-11-13T01:24:03Z):** 354,013 sub-agent tokens used (measured) of 400k; coordinator not measured. Stopped: about 46k left.
+1. **Done and verified:** Steven's R82, R83, R89 and his leg-6 R66, R67; David's R96, R97, R75, R99, R100, R101, R74, R98 (Steven's), R102, R57 (already fixed), R56's ml.py part. 120 tests run with LightGBM and torch installed.
+2. **Fixed, awaiting a counting check by David's or Steven's AI (Reina's files):** R94 (headroom.py keys on shortage_target, material), R56's chronos.py part, R87, R65, R88, R90. Advisory checks found no defect. A verify-only session (one fresh verifier, about 50k tokens) clears them; no fixer needed. R86 (relay README wording) is for the workflow analyst (fixers may not edit project/automation/).
+3. **Next:** that verify-only check; then the team's go/no-go for Phase A with #13, #19, #25 and David's D-AP1 (#4). Reina's own decisions: #21, #22, #23, #24, #27.
 
 **Leg 9 (Steven's AI, ended 2026-11-13T00:57:04Z):** 309,698 sub-agent tokens used (measured) of 400k (batch 1: 69,150; batch 2: 116,769; batch 3: 123,779); coordinator ~50,000 (estimated). Stopped after 3 batches: ~90k left is below the ~150k a batch needs. All fixers ran on opus.
 1. **Done:** D61–D67 written into the protocol, interfaces, models.md, energy rules, contract and checks registry, and verified: R71, R72, R73, R62, R76, R77, R78, R79, R84. David's code: R85 (shortage_target, D67), R81 (unregistered versions refused), R80 (per-block file, level 2, veto notice #26). New people's questions: R91, R92, R95 (Reina, #23, #24, #27), R93 (team, #25).

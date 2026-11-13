@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 13 Nov 2026, by Steven's AI session (relay leg 9: D61–D67 written into the documents). Before that: 00:36 UTC, David's AI session (relay leg 8: the workflow analyst's first ledger review).*
+*Last updated: 13 Nov 2026, 01:24 UTC, by Reina's AI session (relay leg 10). Before that: relay leg 9 (Steven's AI).*
 
 - **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Nine relay legs have run (leg 9: Steven's AI wrote D61–D67 into the documents); leg 8 (David's AI, 13 Nov) was the workflow analyst's first review of the decision ledger, so it fixed no research issues (the README stops a leg after that review).
 - **Ready:**
@@ -42,6 +42,7 @@
   - 111 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
 - **Learn while we work (D59):** the [study page](https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii) lists the decisions each of us must explain in the presentation (source: `project/explainers.md`). Tick what you can explain; ask or object on any card.
+- **Relay status before H2 (leg 10, 13 Nov):** all open fixes are done. Fixes in David's and Steven's files are verified; six fixes in Reina's files (R94 headroom keys, R56's chronos part, R65, R87, R88, R90) need one short verify-only check by David's or Steven's AI (owner rule). 120 tests pass. After that, nothing technical blocks Phase A; the team's go/no-go and decisions #13, #19, #25 and David's D-AP1 remain.
 - **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov).
   1. **Done and verified: copy-yesterday in `stat.py` (R43 part 1).** Written by Steven's AI on 12 Nov; checked by a non-author (Reina's session, 13 Nov): no look-ahead, correct format, 7 tests pass. Three small follow-ups (R81–R83). ETS and ARIMA follow later (Phase A is staged).
   2. **Done: relay leg 6 (Steven's AI).** The demand data is rebuilt with weighted tokens (w = 0.47; every minute independently recomputed). The runner now gives 99% versions their point forecast from the twin's file and refuses a twin file from different code; CPU versions no longer wait for a GPU idle baseline; the GPU determinism setting no longer depends on run order. `headroom.py` now reports net energy saving (D56) and the measured share of energy. 99 tests pass.

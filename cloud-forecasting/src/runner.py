@@ -24,7 +24,9 @@ if it was unset), so a later direct ml/chronos call in the same Colab kernel doe
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
 forecast or energy file (append-only results, interfaces section 7). Phase A, from cloud-forecasting/ on the
-Colab T4 runtime:
+Colab T4 runtime, after `pip install -r cloud-forecasting/requirements.txt`, run
+`pip uninstall -y torchvision torchaudio`, then restart the session (relay leg 10, R74: Colab's preinstalled
+torchvision breaks `import chronos` under torch 2.8.0):
 
     python -m src.runner --series chat --fold 1 --lead 10 --repeats 1 --approval D51
 
