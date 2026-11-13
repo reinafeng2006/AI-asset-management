@@ -29,9 +29,9 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 13 Nov 2026, 00:36 UTC, by David's AI session (relay leg 8: the workflow analyst's first ledger review). Before that: Reina's AI session (D67 trade-off curve; prompt for relay leg 8).*
+*Last updated: 13 Nov 2026, by Steven's AI session (relay leg 9: D61–D67 written into the documents). Before that: 00:36 UTC, David's AI session (relay leg 8: the workflow analyst's first ledger review).*
 
-- **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Eight relay legs have run; leg 8 (David's AI, 13 Nov) was the workflow analyst's first review of the decision ledger, so it fixed no research issues (the README stops a leg after that review).
+- **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Nine relay legs have run (leg 9: Steven's AI wrote D61–D67 into the documents); leg 8 (David's AI, 13 Nov) was the workflow analyst's first review of the decision ledger, so it fixed no research issues (the README stops a leg after that review).
 - **Ready:**
   - data, folds and simulator (David);
   - parameters and the energy rules (Steven);
@@ -39,7 +39,7 @@
   - the Chronos-2 code (Reina);
   - interfaces v0.7 and contract v0.3, verified;
   - `models.md`, checked against the code.
-  - 69 tests pass where LightGBM and torch are installed.
+  - 111 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
 - **Learn while we work (D59):** the [study page](https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii) lists the decisions each of us must explain in the presentation (source: `project/explainers.md`). Tick what you can explain; ask or object on any card.
 - **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov).
@@ -48,6 +48,7 @@
   3. **Done: Colab T4 package check (R22) and the Chronos-2 trial (D50)**, run by Reina, 12 Nov. All packages work after removing Colab's torchvision (R74, a setup step to add). Chronos-2 forecasts one day in about 1.2 s for about 0.00004 kWh (feasibility output).
   4. **Pre-test reliability check (R44): done (relay leg 7, verified).** Copy-yesterday tuned on Mon 13 May (0.90% short), measured on Tue 14 May: 0% short, a shift of −1.0 point. It is mostly a weekend effect (tuning day follows a Sunday). The team picks the band at H2 (decisions-waiting #19; AI recommends the 0.75–1.5% fallback).
   5. **Relay leg 8 (David's AI, 13 Nov): workflow review only.** Four workflow rules changed and verified (decisions-waiting #20, Reina may roll back); two workflow questions for Reina (#21 blind check at H2, #22 owner-verification rule). The next leg should start with Reina's or Steven's files (R76–R79, R84, R82, R83, and the decided R62, R71–R73 wording), then David's (R56, R57, R74, R75, R80, R81, R85) for another person's AI to verify.
+  5b. **Done: relay leg 9 (Steven's AI, 13 Nov).** Every decision from D61 to D67 is now written into the protocol, interfaces, `models.md`, the energy rules, the contract and the checks list, each checked sentence by sentence by a separate agent: net saving is the primary outcome, gross energy decides the winner, option C is counted as D64 says, results by 6-hour block and by weekday, and the 0.5%/1%/2% trade-off curve. David's code now re-tunes margins at any shortage target, writes a per-block results file (his format to veto, #26) and refuses models not yet written. Four new questions for Reina and the team on counting option C and per-block energy (#23–#25, #27). **Before any trade-off-curve run, `headroom.py` must tell rows at different targets apart (R94, next leg).**
   6. **Team at H2: go/no-go for Phase A**, together with the result-viewing rule (D-AP6, decisions-waiting #13). Before it: David answers whether his check showed test-day numbers (D-AP1, #4); Reina says whether to apply R62's last sentence (#14).
   7. **Run Phase A** on Colab: copy-yesterday, the control, ML and Chronos-2 on chat fold 1.
 - **Needed before anyone reads results, not before runs start:** decided today: primary outcome = net saving and the energy labels (D61), option C counting and the three reading layers (D63, D64), a descriptive headroom check (D62), per-period evaluation and the day-of-week check (D65), and **gross energy decides the winner, net of idle as a check (D66, Steven)**. The relay writes them into the protocol (R71, R72, R73, R76–R79); David's simulator adds per-block output (R80). Still open: the reliability band (#19, team), the result-viewing rule (#13, team).

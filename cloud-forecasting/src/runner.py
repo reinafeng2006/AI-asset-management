@@ -12,6 +12,9 @@ imported (R33); `lgbm_q99`/`nn_q99` read their exact twin's saved forecasts, so 
 forecast file gets a `<file>.meta.json` record (code commit, approval, debug flag, SHA-256 of the CSV); a 99% ML
 version refuses a twin file with no record, a changed CSV, a debug twin in a non-debug run, or a commit whose
 code, data or params differ from the current commit (only results/ may differ: results are committed between runs).
+New (13 Nov, relay leg 9): `--shortage-target` (default params.yaml `shortage_target`, 0.01) reaches tune_margin and
+simulate, as `--capacity-scale` does (decided, D67; R85); a version not registered in its module's VERSIONS (e.g.
+ets, arima) is refused with a clear message before any version runs or writes files (R81).
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -351,6 +354,9 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
     ap.add_argument("--versions", default=",".join(ALL_VERSIONS))
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--capacity-scale", type=float, default=1.0)
+    ap.add_argument("--shortage-target", type=float, default=None,
+                    help="margin-search target; default params.yaml shortage_target (0.01). "
+                         "0.005 and 0.02 are the trade-off curve points (D67, R85)")
     ap.add_argument("--approval", required=True, help="decision ID that approves this run, e.g. D51")
     ap.add_argument("--allow-cpu-for-gpu-versions", action="store_true",
                     help="debugging only: GPU versions on CPU; their energy rows are then not results. "
@@ -394,7 +400,12 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
         if twin and twin not in versions:
             check_twin(root, twin, a.series, a.fold, a.lead, commit, debug)
 
-    modules, written = modules or {}, []
+    modules, written, loaded = modules or {}, [], {}
+    for call, produced in plan(versions):                         # R81: refuse unregistered versions up front
+        loaded[call] = modules.get(MODULE_OF[call]) or load_module(call)
+        if call not in getattr(loaded[call], "VERSIONS", {}):     # the call computes every version in `produced`
+            raise SystemExit(f"{call} is not registered in src/models/{MODULE_OF[call]}.py (VERSIONS) yet; "
+                             "nothing was run or written. Leave it out with --versions (review R81)")
     try:
         for call, produced in plan(versions):
             targets = [forecast_path(root, v, a.series, a.fold, a.lead) for v in produced]
@@ -402,7 +413,7 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
             if any(p.exists() for p in targets):
                 raise SystemExit(f"Refusing to overwrite results for {produced}: "
                                  f"{[str(p) for p in targets if p.exists()]}")
-            mod = modules.get(MODULE_OF[call]) or load_module(call)
+            mod = loaded[call]
             call_note = note
             if call in TWIN_FILE:                                 # R68: twin written at this code, recorded
                 call_note += "; " + check_twin(root, TWIN_FILE[call], a.series, a.fold, a.lead, commit, debug)
@@ -426,8 +437,9 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
         raise
 
     for v in versions:                                            # margins from the tune day only (T5)
-        margin = simulator.tune_margin(a.series, a.fold, v, a.lead, margin_mode(v), a.capacity_scale)  # D52, R45
-        row = simulator.simulate(a.series, a.fold, v, a.lead, margin, a.capacity_scale)
+        margin = simulator.tune_margin(a.series, a.fold, v, a.lead, margin_mode(v), a.capacity_scale,
+                                       a.shortage_target)                          # D52, R45; D67, R85
+        row = simulator.simulate(a.series, a.fold, v, a.lead, margin, a.capacity_scale, a.shortage_target)
         print(f"{v}: runs.csv row {row['run_id']} written")
     print("Commit results/ now (contract checkpoint: one (module, fold) at a time).")
 

@@ -10,7 +10,10 @@ leg 5): tune_margin takes capacity_scale and tunes at the scaled capacity (D52, 
 runs.csv gets fractional_spare_server_hours as a check on whole spare servers (D52,
 D-M10, R46); flagged assume-unchanged/skip-worktree files count as dirty (R31). New (12 Nov,
 relay leg 6): a weighted-demand manifest whose w differs from params.yaml w (exact decimal) is
-refused with both values in the error (R69).
+refused with both values in the error (R69). New (13 Nov, relay leg 9): tune_margin and simulate take
+shortage_target (default params.yaml shortage_target) for the energy-reliability trade-off curve, and runs.csv
+records it in a shortage_target column, also in run_id (decided, D67; R85); simulate also writes four rows per run
+to results/runs_blocks.csv, one per 6-hour UTC block, whose sums equal the daily totals (D65 item 1; R80).
 No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
@@ -34,9 +37,15 @@ ROOT = Path(__file__).resolve().parents[1]
 Margin = float | list[float]
 DEMAND_COLUMNS = ["interval_start_utc", "requests", "input_tokens", "output_tokens", "demand_tokens"]
 RUN_COLUMNS = ["run_id", "series", "version", "fold", "test_day", "lead_min", "goal",
-               "capacity_scale", "demand_measure", "margin", "short_minute_pct",
+               "capacity_scale", "shortage_target", "demand_measure", "margin", "short_minute_pct",
                "spare_server_hours", "fractional_spare_server_hours", "idle_kwh", "forecast_wape", "params_status",
                "code_commit", "run_timestamp_utc"]
+# D65 item 1 (R80): per-block results, four fixed 6-hour UTC blocks of each test day, in results/runs_blocks.csv.
+BLOCK_HOURS = 6
+BLOCK_COLUMNS = ["run_id", "series", "version", "fold", "test_day", "lead_min", "goal", "capacity_scale",
+                 "shortage_target", "demand_measure", "block_utc", "block_start_utc", "block_minutes",
+                 "short_minutes", "short_minute_share", "spare_server_hours", "fractional_spare_server_hours",
+                 "idle_kwh", "params_status", "code_commit", "run_timestamp_utc"]
 CAPACITY_KEY = {"input": "capacity_tps_input", "output": "capacity_tps_output",
                 "weighted": "capacity_tps_weighted"}
 # Paths (relative to cloud-forecasting/) that may differ from HEAD when a row is written:
@@ -82,6 +91,7 @@ def interval_metrics(forecast, minute_demand, margin, capacity_tps, idle_kw=0.0)
     # rounding the need up to whole servers is a check (interfaces sections 6-7, v0.7).
     fractional = np.maximum(servers - actual / (capacity * 300), 0)
     return {"servers_on": servers, "short_minutes": int(short.sum()),
+            "short_by_interval": short.sum(axis=1), "fractional_spare_servers": fractional,
             "short_minute_pct": float(short.mean()), "spare_servers": spare,
             "spare_server_hours": hours, "fractional_spare_server_hours": float(fractional.sum() / 12),
             "idle_kwh": hours * idle,
@@ -151,6 +161,39 @@ def hour_of_day_shape(training):
             raise ValueError(f"No training-only errors for UTC hour {hour}")
         shape.append(float(np.quantile(values, 0.99, method="linear")))
     return shape
+
+
+def _target(value):
+    target = float(value)
+    if not math.isfinite(target) or not 0 < target < 1:
+        raise ValueError("shortage_target must be in (0, 1)")
+    return target
+
+
+def block_metrics(metrics, starts, idle_kw):
+    """Split interval_metrics output into four 6-hour UTC blocks (D65 item 1; review R80).
+
+    starts: the UTC start of each 5-min interval of one full test day. Each block's sums
+    add up exactly to the daily totals in interval_metrics (same per-interval values)."""
+    starts = pd.DatetimeIndex(starts)
+    if len(starts) != len(metrics["spare_servers"]) or str(starts.tz) != "UTC":
+        raise ValueError("Block split needs one UTC start per interval")
+    block = starts.hour // BLOCK_HOURS
+    out = []
+    for b in range(24 // BLOCK_HOURS):
+        mask = block == b
+        if not mask.any():
+            raise ValueError("Block split needs a full day with every block present")
+        hours = float(metrics["spare_servers"][mask].sum() / 12)
+        minutes = int(mask.sum()) * 5
+        short = int(metrics["short_by_interval"][mask].sum())
+        out.append({"block_utc": f"{b * BLOCK_HOURS:02d}-{(b + 1) * BLOCK_HOURS:02d}",
+                    "block_start_utc": starts[mask][0].strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "block_minutes": minutes, "short_minutes": short, "short_minute_share": short / minutes,
+                    "spare_server_hours": hours,
+                    "fractional_spare_server_hours": float(metrics["fractional_spare_servers"][mask].sum() / 12),
+                    "idle_kwh": hours * float(idle_kw)})
+    return out
 
 
 def _identifier(value):
@@ -284,28 +327,46 @@ def _day_inputs(series, fold, version, lead_min, day_key, params):
     return days, five, minute["demand_tokens"].to_numpy().reshape(288, 5), forecast, chosen
 
 
-def tune_margin(series, fold, version, lead_min, mode, capacity_scale=1.0) -> Margin:
+def tune_margin(series, fold, version, lead_min, mode, capacity_scale=1.0, shortage_target=None) -> Margin:
     """Read saved tune forecasts only; return the tuned margin (interfaces section 6).
 
     The margin is tuned at capacity_tps x capacity_scale (decided D52, T40; review R45):
     that capacity sets servers_on and short minutes in the search, and the grid step is
-    1/100 of a server-interval at the scaled capacity. capacity_scale=1 is the main run."""
+    1/100 of a server-interval at the scaled capacity. capacity_scale=1 is the main run.
+    shortage_target None means params.yaml shortage_target (0.01, the main target); 0.005 and
+    0.02 give the trade-off curve points (decided, D67; review R85)."""
     expected = "hour_of_day" if version == "control_hod" else ("q99_correction" if version.endswith("_q99") else "constant")
     if mode != expected:
         raise ValueError(f"{version} requires mode {expected}")
     p = _params()
     scale = _positive(capacity_scale, "capacity_scale")
+    target = _target(p["target"] if shortage_target is None else shortage_target)
     days, five, minutes, forecasts, chosen = _day_inputs(series, fold, version, lead_min, "tune_day", p)
     shape = np.zeros(24)
     if mode == "hour_of_day":
         training = _demand(series, 5, days["train_start"], days["train_end"] + pd.Timedelta(days=1), p)
         shape = np.asarray(hour_of_day_shape(training["demand_tokens"]))
-    c = search_margin(forecasts[chosen].to_numpy(), minutes, p["capacity"] * scale, p["target"], shape[five.index.hour])
+    c = search_margin(forecasts[chosen].to_numpy(), minutes, p["capacity"] * scale, target, shape[five.index.hour])
     return (shape + c).tolist() if mode == "hour_of_day" else c
 
 
-def _append_run(path, row):
-    """Single-writer append with schema/duplicate checks; refuses overlap."""
+def _existing_ids(path, columns):
+    """run_ids already in an append-only file; refuses a file whose header differs."""
+    if not path.exists() or path.stat().st_size == 0:
+        return set()
+    with path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != columns:
+            raise ValueError(f"Existing {path.name} schema differs; refusing to alter it")
+        return {r["run_id"] for r in reader}
+
+
+def _append_run(path, row, columns=None):
+    """Single-writer append with schema/duplicate checks; refuses overlap.
+
+    row may be one dict or a list of dicts sharing one run_id (the per-block file, R80)."""
+    columns = columns or RUN_COLUMNS
+    rows = row if isinstance(row, list) else [row]
     path.parent.mkdir(parents=True, exist_ok=True)
     lock = path.with_suffix(".csv.lock")
     # Exclusive lock creation serializes local writers. Never remove somebody else's lock.
@@ -313,18 +374,13 @@ def _append_run(path, row):
     try:
         with lock_stream:
             exists = path.exists() and path.stat().st_size > 0
-            if exists:
-                with path.open(newline="", encoding="utf-8") as stream:
-                    reader = csv.DictReader(stream)
-                    if reader.fieldnames != RUN_COLUMNS:
-                        raise ValueError("Existing runs.csv schema differs; refusing to alter it")
-                    if any(r["run_id"] == row["run_id"] for r in reader):
-                        raise ValueError(f"Run {row['run_id']} already exists; append-only output preserved")
+            if {r["run_id"] for r in rows} & _existing_ids(path, columns):
+                raise ValueError(f"Run {rows[0]['run_id']} already exists; append-only output preserved")
             with path.open("a", newline="", encoding="utf-8") as stream:
-                writer = csv.DictWriter(stream, fieldnames=RUN_COLUMNS)
+                writer = csv.DictWriter(stream, fieldnames=columns)
                 if not exists:
                     writer.writeheader()
-                writer.writerow(row)
+                writer.writerows(rows)
     finally:
         lock.unlink()
 
@@ -361,15 +417,18 @@ def code_commit(root=None) -> str:
     return head
 
 
-def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dict:
+def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0, shortage_target=None) -> dict:
     """Apply a supplied margin to the full test day and append one result row.
 
     Call only after approval. No forecast is generated and no energy measured.
+    shortage_target is the target the margin was tuned at (None: params.yaml), recorded in
+    runs.csv and run_id (D67, R85). Also appends four per-block rows to results/runs_blocks.csv (D65, R80).
     Unit tests redirect ROOT to synthetic temporary files.
     """
     commit = code_commit()      # refuse before any work if the tree is dirty (R07)
     p = _params()
     scale = _positive(capacity_scale, "capacity_scale")
+    target = _target(p["target"] if shortage_target is None else shortage_target)
     days, five, minutes, forecasts, chosen = _day_inputs(series, fold, version, lead_min, "test_day", p)
     margin_values = _finite(margin, "margin")
     if version == "control_hod":
@@ -385,13 +444,20 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0) -> dic
     # WAPE always uses the point forecast, including q99-goal runs.
     actual = five["demand_tokens"].to_numpy()
     wape = float(np.abs(forecasts["point_tokens"].to_numpy() - actual).sum() / actual.sum()) if actual.sum() else None
-    row ={"run_id": f"{version}_{series}_f{fold}_L{lead_min}_c{scale}",
+    row = {"run_id": f"{version}_{series}_f{fold}_L{lead_min}_c{scale}_t{target}",
            "series": series, "version": version, "fold": fold, "test_day": days["test_day"].date().isoformat(),
            "lead_min": lead_min, "goal": "control" if version == "control_hod" else ("q99" if chosen == "q99_tokens" else "exact"),
-           "capacity_scale": scale, "demand_measure": p["measure"], "margin": json.dumps(stored, allow_nan=False),
+           "capacity_scale": scale, "shortage_target": target, "demand_measure": p["measure"], "margin": json.dumps(stored, allow_nan=False),
            "short_minute_pct": metrics["short_minute_pct"], "spare_server_hours": metrics["spare_server_hours"],
            "fractional_spare_server_hours": metrics["fractional_spare_server_hours"],
            "idle_kwh": metrics["idle_kwh"], "forecast_wape": wape, "params_status": p["status"],
            "code_commit": commit, "run_timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    _append_run(ROOT / "results/runs.csv", row)
+    blocks = [{**{k: row[k] for k in BLOCK_COLUMNS if k in row}, **b}
+              for b in block_metrics(metrics, five.index, p["idle_kw"])]
+    runs_path, blocks_path = ROOT / "results/runs.csv", ROOT / "results/runs_blocks.csv"
+    for path, columns in ((runs_path, RUN_COLUMNS), (blocks_path, BLOCK_COLUMNS)):
+        if row["run_id"] in _existing_ids(path, columns):  # check both files before writing either (R80)
+            raise ValueError(f"Run {row['run_id']} already exists in {path.name}; append-only output preserved")
+    _append_run(blocks_path, blocks, BLOCK_COLUMNS)
+    _append_run(runs_path, row)
     return row

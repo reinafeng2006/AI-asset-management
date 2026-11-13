@@ -7,6 +7,8 @@ get no GPU idle rows (D52, R41/R28); a 99% ML version runs after its exact twin 
 twin's forecasts (R40); an energy-check failure lists the files already written (R34). New (12 Nov, relay
 leg 6, R68): every forecast gets a provenance record, and a 99% version refuses a twin file with no record, an
 edited CSV, a debug twin in a result run, or a twin from a commit whose code differs (results-only commits pass).
+New (13 Nov, relay leg 9): --shortage-target reaches tune_margin, simulate and runs.csv (D67, R85), and an
+unregistered version (ets) is refused before anything runs or is written (R81).
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -116,6 +118,26 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(tune.call_args.args[5], 2.0)
         runs = pd.read_csv(self.root / "results/runs.csv")
         self.assertEqual(list(runs["capacity_scale"]), [2.0])
+
+    def test_shortage_target_reaches_tune_margin_and_simulate(self):
+        # Review R85 (D67): --shortage-target goes to both calls and into runs.csv; default is params.yaml.
+        with patch.object(simulator, "tune_margin", wraps=simulator.tune_margin) as tune, \
+                patch.object(simulator, "simulate", wraps=simulator.simulate) as sim_call:
+            self.run_runner("naive_yday", {"stat": FakeModule(["naive_yday"])}, extra=["--shortage-target", "0.02"])
+        self.assertEqual(tune.call_args.args[6], 0.02)
+        self.assertEqual(sim_call.call_args.args[6], 0.02)
+        runs = pd.read_csv(self.root / "results/runs.csv")
+        self.assertEqual(list(runs["shortage_target"]), [0.02])
+        self.assertEqual(list(runs["run_id"]), ["naive_yday_chat_f1_L10_c1.0_t0.02"])
+        self.assertEqual(len(pd.read_csv(self.root / "results/runs_blocks.csv")), 4)   # R80: four UTC blocks
+
+    def test_unregistered_version_refused_before_anything_runs(self):
+        # Review R81: ets is in ALL_VERSIONS but not registered in stat.VERSIONS yet.
+        stat = FakeModule(["naive_yday"])
+        with self.assertRaisesRegex(SystemExit, "ets is not registered in src/models/stat.py"):
+            self.run_runner("naive_yday,ets", {"stat": stat})
+        self.assertEqual(stat.calls, [])
+        self.assertFalse((self.root / "results").exists())
 
     def test_end_to_end_files_rows_and_phases(self):
         stat, ml = FakeModule(["naive_yday"]), FakeModule(["lgbm", "lgbm_q99"])
