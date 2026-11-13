@@ -414,6 +414,18 @@
    "q": "Does the best method depend on the time of day or the weekday?",
    "a": "We test it: results per 6-hour block, compared only where reliability is equal, and a check without the days where copy-yesterday crosses the weekend.",
    "src": "D65; protocol §5 (R78, R79)"
+  },
+  {
+   "id": "r-curve",
+   "owner": "Reina",
+   "title": "Reliability: the band and the trade-off curve",
+   "status": "decided (D67); band pending (#19)",
+   "what": "Energy is compared at equal reliability: a method enters winner claims only if its test-day share of short minutes is inside the band (proposed 0.75%–1.5%). Besides the 1% target, every margin is also tuned to 0.5% and 2%, giving each method an energy–reliability curve.",
+   "why": "A method can save energy just by letting users wait more (too few servers), or waste energy by being over-cautious (too many). The band rules out both for winner claims; the curve shows the whole trade-off.",
+   "limits": "Winners are decided at 1% only; the curves are descriptive. Margins are tuned on one day, so test-day reliability drifts.",
+   "q": "Isn't reliability something you care about too?",
+   "a": "Yes. The main comparison holds reliability equal so energy is compared fairly, and the trade-off curves show each method's energy at 0.5%, 1% and 2% shortage.",
+   "src": "D52 (D-M4); D67; protocol §5"
   }
  ]
 }

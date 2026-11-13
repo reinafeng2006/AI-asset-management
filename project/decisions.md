@@ -43,6 +43,7 @@
 | D64 | 12 Nov | Option C counting and one calculation for all three options (five rules) |
 | D65 | 12 Nov | Per-period evaluation (4 × 6 h, secondary); time-aware margin as a Block 3 switch; no hourly carbon weights; day-of-week labels and check |
 | D66 | 12 Nov | Gross forecaster energy decides the winner; net of idle is a check (Steven, #16) |
+| D67 | 13 Nov | Energy–reliability trade-off curve: margins also tuned to 0.5% and 2% (secondary; winners stay at 1%) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -432,3 +433,10 @@ D66 — 2026-11-12 (recorded 2026-11-13T00:08:29Z). **Which forecaster energy de
 1. The winner rule (protocol §5 rule 3) and headroom use **gross** forecaster energy at `ai_efficiency_scale` 1: GPU energy integrated over the run including the GPU's idle floor, plus estimated CPU and RAM. This is the case where a GPU is kept on just to forecast, and it is conservative against GPU forecasters (NN, Chronos-2).
 2. **Net of idle** (GPU energy minus the idle baseline measured before each repeat) and the C3 efficiency scales are reported as checks. If the gross and net conclusions differ, both are reported and the main result stays the gross one.
 3. This confirms Steven's Block 1 proposal P-M2-2 (`notes/block1-steven.md`), which until now was only proposed (interfaces §8 `energy_basis`, `notes/energy-accounting.md` §3).
+
+D67 — 2026-11-13 (recorded 2026-11-13T00:19:26Z). **An energy–reliability trade-off curve is added** (Reina: "add the trade-off curve"). Declared before any test-day result is seen.
+- **What:** besides the main 1% shortage target, every version's margin is also re-tuned on the tune day to **0.5%** and **2%** short minutes (the same margin search, `shortage_target` changed), and the test day is re-simulated at each target. For each version this gives three points of energy saved (net saving, spare server-hours) against test-day short-minute share: its trade-off curve.
+- **How it is read:** secondary and descriptive. Winners are still decided only at the 1% target with the reliability band (rule 3). The curves report, per series, whether one version is better at every target or whether rankings cross (e.g. "A wins if 2% is acceptable, B if 0.5% is required"); a crossing is reported, not used to pick a winner.
+- **Cost:** re-simulation only; forecasts are reused (like the capacity grid), so no new model runs or Colab time.
+- **Why:** reliability matters in its own right (Reina); comparing energy at one reliability level only would hide methods that are better when users must be served more reliably.
+- **To do:** protocol §5 and the check registry (R84, Reina's file); the margin search and runner accept a shortage target and `runs.csv` records it (R85, David's file).

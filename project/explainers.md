@@ -283,3 +283,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Demand and its variability differ by hour, so the best method may differ by hour. Copy-yesterday is weak when Monday copies Sunday, which could make every model's saving look larger on those days.
 - **Rejected or limit:** Margins are tuned for the whole day, so per-block reliability differs; that is why block claims need the in-band check. A margin tuned per block is a Block 3 proposal; hourly carbon weights are not used for lack of a source; local time zone unknown, so blocks are in UTC.
 - **Likely question:** "Does the best method depend on the time of day or the weekday?" → We test it: results per 6-hour block, compared only where reliability is equal, and a check without the days where copy-yesterday crosses the weekend.
+
+### Reliability: the band and the trade-off curve
+*Status: decided (D67); band pending (#19). Source: D52 (D-M4); D67; protocol §5.*
+
+- **What we decided:** Energy is compared at equal reliability: a method enters winner claims only if its test-day share of short minutes is inside the band (proposed 0.75%–1.5%). Besides the 1% target, every margin is also tuned to 0.5% and 2%, giving each method an energy–reliability curve.
+- **Why:** A method can save energy just by letting users wait more (too few servers), or waste energy by being over-cautious (too many). The band rules out both for winner claims; the curve shows the whole trade-off.
+- **Rejected or limit:** Winners are decided at 1% only; the curves are descriptive. Margins are tuned on one day, so test-day reliability drifts.
+- **Likely question:** "Isn't reliability something you care about too?" → Yes. The main comparison holds reliability equal so energy is compared fairly, and the trade-off curves show each method's energy at 0.5%, 1% and 2% shortage.
