@@ -2,6 +2,8 @@
 # acceptance check, with method, verifier and status, so verdicts are recorded once and reused rather than repeated.
 # New (10 Nov 2026, Reina, M3): created to fix walkthrough finding B7 (contract checks had empty check_ids). Every
 # verdict is pending; nothing here has been run. Format: templates/check-registry.yaml.
+# New (13 Nov, relay leg 9): CHK-09 (headroom-ranking check, D62, R76), CHK-10 (per-period results, D65, R78) and
+# CHK-11 (energy-reliability trade-off curve, D67, R84) added; all pending.
 checks:
   - id: CHK-01
     artifact_version_and_portion: results/runs.csv (chat rows)
@@ -74,5 +76,45 @@ checks:
     verdict: pending
     authors_and_material_contributors: [David, Steven, Reina]
     verifier: the assigned non-author pair per module
+    validity: undetermined
+  # CHK-09 to CHK-11 (13 Nov, relay leg 9) check protocol section 5 analyses added by D62, D65 and D67. No contract
+  # criterion covers them yet, so criterion_id is null; authors and verifier are not assigned yet.
+  - id: CHK-09
+    artifact_version_and_portion: results reading for option A (protocol section 5, rule 5, headroom-ranking check)
+    criterion_id: null
+    method: >
+      Descriptive check (D62, R76): for option A only, rank the in-band exact-goal versions against copy-yesterday by
+      total headroom (ratio of totals) instead of total net saving, under rule 3's structure; report whether any winner
+      would change, whatever it shows. Pass if the check is reported and no winner is picked, dropped or relabelled by it.
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [to be assigned]
+    verifier: to be assigned (a non-author)
+    validity: undetermined
+  - id: CHK-10
+    artifact_version_and_portion: per-period results (protocol section 5, secondary analyses; needs per-block simulator output, R80)
+    criterion_id: null
+    method: >
+      Check (D65 item 1, R78): each test day split into four 6-hour UTC blocks (00-06, 06-12, 12-18, 18-24); net saving,
+      spare server-hours and short-minute share reported per block and version; a block-level win uses rule 3's
+      structure inside the block and only when both versions' within-block short-minute share is in the reliability
+      band; no block result overrides a whole-day winner.
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [to be assigned]
+    verifier: to be assigned (a non-author)
+    validity: undetermined
+  - id: CHK-11
+    artifact_version_and_portion: energy-reliability trade-off curves (protocol section 5, secondary analyses; runner support is R85)
+    criterion_id: null
+    method: >
+      Check (D67, R84): every version's margin re-tuned on the tune day at 0.5% and 2% short minutes, test day
+      re-simulated with forecasts reused, shortage target recorded per run; three points per version (net saving,
+      spare server-hours against test-day short-minute share); crossings reported; winners decided only at 1% with the
+      reliability band.
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [to be assigned]
+    verifier: to be assigned (a non-author)
     validity: undetermined
 reuse_assessments: []
