@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 11, verify only) | 2026-11-13T01:32:03Z | 2026-11-13T01:32:03Z | `h1-review` |
+| nobody | — | 2026-11-13T01:34:11Z (Steven's AI released after leg 11, verify only; held from 2026-11-13T01:32:03Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -46,6 +46,7 @@
 | 10 | Reina's AI | 2 | see this commit | R96, R97, R56, R75 (runner.py, simulator.py, ml.py, chronos.py, tests; fixer: opus); R57 already fixed (d1ec817) | R96, R97, R57, R75; R56 ml.py part (chronos.py part awaits a non-Reina check) | — | — (new R99-R101) | all checks pass; 118 run, OK, none skipped | fixer 80,651 + verifier 43,008 = 123,659 | not measured |
 | 10 | Reina's AI | 3 | see this commit | R94 (headroom.py, interfaces §8), R99, R100, R101 (simulator.py, runner.py; fixer: opus) | R99, R100, R101 (R94 checked advisory only: Reina's file) | — | — (new R102) | all checks pass; 120 run, OK, none skipped | fixer 58,445 + verifier 34,515 = 92,960 | not measured |
 | 10 | Reina's AI | 4+5 | see this commit | R74, R98, R102, R87 (fixer: opus); R65, R88, R90 (fixer: sonnet) | R74, R98, R102 (R87, R65, R88, R90 advisory only: Reina's files) | — | — (R86 left to the analyst: fixers may not edit project/automation/) | all checks pass; 120 run, OK | fixer 27,734 + 22,185 + verifier 30,363 = 80,282 | not measured |
+| 11 | Steven's AI (verify only) | 1 | see this commit | verify-only: R94, R56 (chronos.py), R65, R87, R88, R90 (Reina's leg-10 fixes) | R94, R56, R65, R87, R88, R90 | — | — (no new issues) | 120 run, 120 pass; all checks pass | verifier 46,329 | ~8,000 (estimated) |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
 
