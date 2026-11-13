@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-13T01:34:11Z (Steven's AI released after leg 11, verify only; held from 2026-11-13T01:32:03Z) | `h1-review` |
+| Reina's AI (account migration, not a leg) | 2026-11-13T21:21:55Z | 2026-11-13T21:21:55Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
