@@ -47,6 +47,7 @@
 | D68 | 13 Nov | Workflow analyst also reviews relay efficiency (legs, tokens, causes of extra legs) |
 | D69 | 13 Nov | Analyst in its own daily sessions: quick check every day, full review at gates |
 | D70 | 13 Nov | **Phase A go**: chat fold 1, 8 versions, band 0.75–1.5%, viewing after the go, D-AP1 clean |
+| D71 | 13 Nov | Band scaled to each trade-off target confirmed; contract approval fields filled |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -466,3 +467,5 @@ D70 — 2026-11-13 (recorded 2026-11-13T01:38:29Z; 12 Nov 2026, 19:38 CST). **Ph
 - **Result-viewing rule (#13, D-AP6):** a phase's test-day results are first viewed after that phase's go decision (this one); afterwards they may be read as they arrive, and no method, margin, criterion or stop rule changes because of them.
 - **Test-day exposure (#4, D-AP1), David's part:** nothing seen.
 - **Not part of this go:** Phase B (its own decision), option C runs (#25 open), the dials (Block 3).
+
+D71 — 2026-11-13 (recorded 2026-11-13T01:41:25Z; 12 Nov 2026, 19:41 CST). **Calibrated band confirmed** (Reina: "yes"). The AI's reading in D70 is confirmed: for the trade-off curve (D67) the reliability band is scaled to each target, 0.375%–0.75% at 0.5% and 1.5%–3% at 2%, with 0.75%–1.5% at the main 1% target. The contract's freeze record and human authorization are filled from D70 and D71.

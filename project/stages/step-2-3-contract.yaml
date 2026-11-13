@@ -224,9 +224,9 @@ assigned_roles:
   challenger: An AI agent uninvolved in the design at H3, plus the team discussion
   methods_specialist: null
 freeze_record:
-  agreed_by: null
-  date: null
-  contract_revision: null
+  agreed_by: "Team (David, Steven, Reina), reported by Reina; decision D70"
+  date: "2026-11-13"
+  contract_revision: "v0.3 with D61-D67 written in (relay legs 9-11), h1-review at 0757c4a"
 missing_prerequisites:
   - params.yaml with sourced capacity (Steven)
   - notes/energy-accounting.md (Steven)
@@ -239,10 +239,15 @@ usage_record:
   estimated_usage_when_unmeasured: null
   unavailable_telemetry: [AI-assistant tokens of each person]
 human_authorization:
-  decision_record: null
-  approved_scope: []          # the Phase A go decision covers Phase A only; Phase B needs its own entry
-  approved_budget: null
-  expected_outcomes: []
+  decision_record: D70
+  approved_scope:             # the Phase A go decision covers Phase A only; Phase B needs its own entry
+    - "Phase A: chat fold 1 (train 12-13 May, tune 14 May, test 15 May), lead 10 min, capacity x1, shortage target 1%"
+    - "versions naive_yday, control_hod, lgbm, lgbm_q99, nn, nn_q99, chronos2, chronos2_q99; 3 energy repeats; Colab T4 with the R74 setup step"
+    - "trade-off curve at 0.5% and 2% by re-simulation from the saved Phase A forecasts only (R103; no new model runs)"
+  approved_budget: "Colab minutes expected/hard as in this contract: David 300/750, Steven 150/350, Reina 100/250, repair 50/150"
+  expected_outcomes:
+    - "one runs.csv row and per-block rows per version, forecast files with meta records, energy logs, headroom rows"
+    - "reliability band 0.75%-1.5% at the 1% target; scaled band 0.375-0.75% (0.5%) and 1.5-3% (2%) for the curve (D70, D71)"
   next_stage_explicitly_included: false
 shared_control_records:
   authorization_ids: []
