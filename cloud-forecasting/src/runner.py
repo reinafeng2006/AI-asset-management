@@ -14,7 +14,10 @@ version refuses a twin file with no record, a changed CSV, a debug twin in a non
 code, data or params differ from the current commit (only results/ may differ: results are committed between runs).
 New (13 Nov, relay leg 9): `--shortage-target` (default params.yaml `shortage_target`, 0.01) reaches tune_margin and
 simulate, as `--capacity-scale` does (decided, D67; R85); a version not registered in its module's VERSIONS (e.g.
-ets, arima) is refused with a clear message before any version runs or writes files (R81).
+ets, arima) is refused with a clear message before any version runs or writes files (R81). New (13 Nov, relay
+leg 10): `--shortage-target` outside (0, 1) is refused right after argument parsing, before any model runs or
+energy file is written (R96); with --allow-cpu-for-gpu-versions the runner sets CF_ALLOW_CPU_FOR_GPU_VERSIONS=1,
+the only way ml.py and chronos.py accept a non-cuda device for a GPU version (decided, D52; R56).
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -66,6 +69,8 @@ GPU_VERSIONS = {"nn", "nn_q99", "chronos2", "chronos2_q99"}
 SAME_CALL = {"chronos2": "chronos2_q99"}
 # 99% versions that read point_tokens from their exact twin's saved forecast file (D52, R40): twin runs first.
 TWIN_FILE = {"lgbm_q99": "lgbm", "nn_q99": "nn"}
+# R56: the debug flag --allow-cpu-for-gpu-versions sets this; ml.py and chronos.py refuse the CPU without it.
+ALLOW_CPU_ENV = "CF_ALLOW_CPU_FOR_GPU_VERSIONS"
 CUBLAS_WORKSPACE = ":4096:8"                                       # R30/R33: set before torch is imported
 ENERGY_COLUMNS = ["version", "series", "fold", "lead_min", "phase", "repeat", "seconds", "kwh", "method", "tool",
                   "hardware", "component", "timestamp_utc", "note"]
@@ -364,6 +369,8 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
     ap.add_argument("--allow-missing-energy", action="store_true",
                     help="debugging only: write energy files even if NVML or CodeCarbon gave no reading (R27)")
     a = ap.parse_args(argv)
+    if a.shortage_target is not None and not 0 < a.shortage_target < 1:   # R96: before any model run or file
+        raise SystemExit(f"--shortage-target must be in (0, 1), got {a.shortage_target}")
     root = Path(root or ROOT)
     if root.resolve() != Path(simulator.ROOT).resolve():          # R32: margins and runs.csv use simulator.ROOT
         raise SystemExit(f"runner root {root} differs from simulator.ROOT {simulator.ROOT}; "
@@ -392,6 +399,7 @@ def main(argv=None, root: Path | None = None, modules: dict | None = None, meter
             raise SystemExit("GPU versions need a CUDA GPU (interfaces section 5); none found")
         else:
             device, note = "cpu", note + "; DEBUG: GPU version run on CPU, not a result"
+            os.environ[ALLOW_CPU_ENV] = "1"                       # R56: the modules' only CPU path (debug)
     if a.allow_missing_energy:
         note += "; DEBUG: missing energy components allowed, not a result"
     debug = "DEBUG" in note

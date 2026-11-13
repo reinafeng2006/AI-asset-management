@@ -4,7 +4,9 @@ New (review round 2, 12 Nov). Uses a made-up demand series on the chat fold cale
 no model run on real data. Skipped where LightGBM or torch is not installed. New (12 Nov, relay leg 2): NN fit
 and predict restore the process-wide deterministic setting (R29); CUBLAS_WORKSPACE_CONFIG is set (R30).
 New (12 Nov, relay leg 6): a `*_q99` version copies point_tokens from its twin's saved file and fits only the
-99% model; a missing twin file stops it (D52, R40)."""
+99% model; a missing twin file stops it (D52, R40). New (13 Nov, relay leg 10): `nn`/`nn_q99` and Chronos-2
+refuse a non-cuda device unless CF_ALLOW_CPU_FOR_GPU_VERSIONS=1 (the runner's CPU debug path); the NN tests
+below set it, because this check runs on CPU-only machines (D52, R56)."""
 import importlib.util
 import os
 import sys
@@ -168,6 +170,9 @@ class LightGBMTests(unittest.TestCase):
 class NNTests(unittest.TestCase):
     def setUp(self):
         ml.clear()
+        env = patch.dict(os.environ, {ml.ALLOW_CPU_ENV: "1"})      # R56: the debug path, as the runner sets it
+        env.start()
+        self.addCleanup(env.stop)
 
     def test_seeded_cpu_refit_is_identical_and_q99_above_point(self):
         y = synthetic()
@@ -199,6 +204,40 @@ class NNTests(unittest.TestCase):
             self.assertFalse(torch.are_deterministic_algorithms_enabled())          # R29
         finally:
             torch.use_deterministic_algorithms(before)
+
+
+@unittest.skipUnless(HAS_TORCH, "torch not installed")
+class GpuDeviceGuardTests(unittest.TestCase):
+    """R56 (D52): GPU versions never fall back to the CPU silently."""
+
+    def setUp(self):
+        ml.clear()
+        env = patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        os.environ.pop(ml.ALLOW_CPU_ENV, None)
+
+    def test_nn_refuses_cpu_without_debug_switch(self):
+        import torch
+        devices = ["cpu"] + ([] if torch.cuda.is_available() else [None])   # None: the old silent fallback
+        for device in devices:
+            with self.assertRaisesRegex(RuntimeError, "must run on a CUDA GPU"):
+                ml.fit("chat", 1, 10, "exact", "nn", device=device, y=synthetic())
+        self.assertEqual(ml._FITTED, {})
+        os.environ[ml.ALLOW_CPU_ENV] = "1"
+        self.assertEqual(ml.gpu_device("cpu", "nn"), "cpu")
+
+    def test_chronos_refuses_cpu_without_debug_switch(self):
+        from src.models import chronos
+        with self.assertRaisesRegex(RuntimeError, "must run on a CUDA GPU"):
+            chronos.load("cpu")
+        self.assertEqual(chronos._PIPE, {})
+
+    def test_one_switch_name_for_runner_and_modules(self):
+        from src import runner
+        from src.models import chronos
+        self.assertEqual({runner.ALLOW_CPU_ENV, ml.ALLOW_CPU_ENV, chronos.ALLOW_CPU_ENV},
+                         {"CF_ALLOW_CPU_FOR_GPU_VERSIONS"})
 
 
 if __name__ == "__main__":

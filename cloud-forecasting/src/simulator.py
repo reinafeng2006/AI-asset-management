@@ -14,6 +14,8 @@ refused with both values in the error (R69). New (13 Nov, relay leg 9): tune_mar
 shortage_target (default params.yaml shortage_target) for the energy-reliability trade-off curve, and runs.csv
 records it in a shortage_target column, also in run_id (decided, D67; R85); simulate also writes four rows per run
 to results/runs_blocks.csv, one per 6-hour UTC block, whose sums equal the daily totals (D65 item 1; R80).
+New (13 Nov, relay leg 10, R97): simulate writes the runs.csv row first and the block rows second; if the
+block write fails, the runs.csv row just appended is removed again, so neither file keeps a half-written run.
 No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
@@ -364,7 +366,8 @@ def _existing_ids(path, columns):
 def _append_run(path, row, columns=None):
     """Single-writer append with schema/duplicate checks; refuses overlap.
 
-    row may be one dict or a list of dicts sharing one run_id (the per-block file, R80)."""
+    row may be one dict or a list of dicts sharing one run_id (the per-block file, R80).
+    Returns the file size in bytes before and after the append, for _undo_append (R97)."""
     columns = columns or RUN_COLUMNS
     rows = row if isinstance(row, list) else [row]
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -373,7 +376,8 @@ def _append_run(path, row, columns=None):
     lock_stream = lock.open("x", encoding="utf-8")
     try:
         with lock_stream:
-            exists = path.exists() and path.stat().st_size > 0
+            before = path.stat().st_size if path.exists() else 0
+            exists = before > 0
             if {r["run_id"] for r in rows} & _existing_ids(path, columns):
                 raise ValueError(f"Run {rows[0]['run_id']} already exists; append-only output preserved")
             with path.open("a", newline="", encoding="utf-8") as stream:
@@ -381,6 +385,21 @@ def _append_run(path, row, columns=None):
                 if not exists:
                     writer.writeheader()
                 writer.writerows(rows)
+            return before, path.stat().st_size
+    finally:
+        lock.unlink()
+
+
+def _undo_append(path, before, after):
+    """Remove the bytes one _append_run just added (R97), only if nothing was appended since."""
+    lock = path.with_suffix(".csv.lock")
+    lock_stream = lock.open("x", encoding="utf-8")
+    try:
+        with lock_stream:
+            if path.stat().st_size != after:
+                raise RuntimeError(f"{path.name} changed after run row was appended; not rolled back, check it by hand")
+            with path.open("r+b") as stream:
+                stream.truncate(before)
     finally:
         lock.unlink()
 
@@ -458,6 +477,10 @@ def simulate(series, fold, version, lead_min, margin, capacity_scale=1.0, shorta
     for path, columns in ((runs_path, RUN_COLUMNS), (blocks_path, BLOCK_COLUMNS)):
         if row["run_id"] in _existing_ids(path, columns):  # check both files before writing either (R80)
             raise ValueError(f"Run {row['run_id']} already exists in {path.name}; append-only output preserved")
-    _append_run(blocks_path, blocks, BLOCK_COLUMNS)
-    _append_run(runs_path, row)
+    sizes = _append_run(runs_path, row)                   # R97: runs.csv first; undone if the blocks fail
+    try:
+        _append_run(blocks_path, blocks, BLOCK_COLUMNS)
+    except BaseException:
+        _undo_append(runs_path, *sizes)
+        raise
     return row

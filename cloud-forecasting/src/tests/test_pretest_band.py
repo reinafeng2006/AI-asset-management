@@ -1,6 +1,8 @@
 """What this file is for: synthetic checks of the R44 pre-test reliability check (src/trials/pretest_band.py). Owner: David.
 New (12 Nov, relay leg 7): copy-yesterday shift, the 15-May time guard, the tuned margin, the 14 May numbers
 and shift signs, the units field, and the refusals (test day in window, existing output, dirty tree). No real data is read: ROOT points at a temporary folder.
+New (13 Nov, relay leg 10): the test-day guard case now includes test days 9-12 May, where only the 12 May edge
+clashes, so dropping that edge of the guard fails the test (R75).
 """
 import json
 import sys
@@ -164,7 +166,7 @@ class PretestBandTests(unittest.TestCase):
         self.assertEqual(result["measure_14may"]["day"], "2024-05-14")
 
     def test_d_refuses_when_window_day_is_a_test_day(self):
-        for first in ("2024-05-14", "2024-05-13", "2024-05-12"):
+        for first in ("2024-05-14", "2024-05-13", "2024-05-12", "2024-05-09"):   # R75: 9 May -> only 12 May clashes
             self.write_folds(first)
             with self.assertRaisesRegex(ValueError, "inside the pre-test window"):
                 self.run_quiet()

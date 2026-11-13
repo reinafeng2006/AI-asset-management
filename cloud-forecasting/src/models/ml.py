@@ -5,6 +5,10 @@ only; nothing here has been run on Azure data. David's design is approved (decid
 once the first approved run starts (T3). New (12 Nov, relay leg 6): a `*_q99` version takes `point_tokens`
 from its exact twin's saved forecast file instead of refitting the twin (decided, D52; review R40). New (12 Nov,
 relay leg 6, R68): before a `*_q99` call the runner checks the twin file's provenance record (runner.check_twin).
+New (13 Nov, relay leg 10, R56): `nn` and `nn_q99` refuse any device other than cuda (decided, D52: GPU
+versions run on the GPU), instead of silently falling back to the CPU; the CPU is allowed only when the
+environment variable CF_ALLOW_CPU_FOR_GPU_VERSIONS=1 is set, which the runner does for its debug flag
+--allow-cpu-for-gpu-versions (rows then marked not a result) and the unit tests do.
 
 Model (both families, the same inputs):
 - Target interval T, decision time t = T - lead_min. The last complete interval is [t-5, t) and is called
@@ -68,6 +72,7 @@ LGBM_PARAMS = dict(learning_rate=0.05, num_leaves=15, min_data_in_leaf=20, baggi
 NN_HIDDEN, NN_EPOCHS, NN_LR = 64, 500, 1e-3
 FEATURES = [f"lag{k}_minus_last" for k in range(2, N_LAGS + 1)] + ["yesterday_minus_last", "tod_sin", "tod_cos"]
 
+ALLOW_CPU_ENV = "CF_ALLOW_CPU_FOR_GPU_VERSIONS"   # R56: set by runner --allow-cpu-for-gpu-versions (debug)
 _FITTED: dict = {}               # (model, goal, series, fold, lead_min) -> fitted model; never refit (section 4)
 
 
@@ -127,6 +132,16 @@ def _deterministic():
         torch.use_deterministic_algorithms(prev, warn_only=prev_warn)
 
 
+def gpu_device(device: str | None, versions: str) -> str:
+    """The device for a GPU version (D52): cuda, or the CPU only on the debug path (R56); never a silent fallback."""
+    import torch
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    if not str(device).startswith("cuda") and os.environ.get(ALLOW_CPU_ENV) != "1":
+        raise RuntimeError(f"{versions} must run on a CUDA GPU (decided, D52), got device {device!r}; for "
+                           f"debugging use runner --allow-cpu-for-gpu-versions (sets {ALLOW_CPU_ENV}=1)")
+    return device
+
+
 class _MLP:
     """Small fully connected network; scaling constants come from training rows only (T4)."""
 
@@ -136,8 +151,8 @@ class _MLP:
 
     def _fit(self, X, target, goal, device):
         import torch
+        self.device = gpu_device(device, "nn/nn_q99")                    # R56: no silent CPU fallback
         torch.manual_seed(SEED)
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.mu, self.sd = X.mean(axis=0), X.std(axis=0)
         self.sd[self.sd == 0] = 1.0
         self.t_sd = float(target.std()) or 1.0

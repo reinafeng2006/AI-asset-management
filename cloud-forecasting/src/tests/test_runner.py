@@ -8,7 +8,9 @@ twin's forecasts (R40); an energy-check failure lists the files already written 
 leg 6, R68): every forecast gets a provenance record, and a 99% version refuses a twin file with no record, an
 edited CSV, a debug twin in a result run, or a twin from a commit whose code differs (results-only commits pass).
 New (13 Nov, relay leg 9): --shortage-target reaches tune_margin, simulate and runs.csv (D67, R85), and an
-unregistered version (ets) is refused before anything runs or is written (R81).
+unregistered version (ets) is refused before anything runs or is written (R81). New (13 Nov, relay leg 10): a
+--shortage-target outside (0, 1) is refused before anything runs or is written (R96), and
+--allow-cpu-for-gpu-versions sets the environment variable that lets ml.py and chronos.py use the CPU (R56).
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -130,6 +132,32 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(list(runs["shortage_target"]), [0.02])
         self.assertEqual(list(runs["run_id"]), ["naive_yday_chat_f1_L10_c1.0_t0.02"])
         self.assertEqual(len(pd.read_csv(self.root / "results/runs_blocks.csv")), 4)   # R80: four UTC blocks
+
+    def test_bad_shortage_target_refused_before_anything_runs(self):
+        # Review R96: checked right after argument parsing, before any model run or energy file.
+        stat = FakeModule(["naive_yday"])
+        for bad in ("0", "1", "1.5", "-0.01", "nan"):
+            with patch.object(simulator, "code_commit") as commit, \
+                    self.assertRaisesRegex(SystemExit, "shortage-target must be in"):
+                self.run_runner("naive_yday", {"stat": stat}, extra=["--shortage-target", bad])
+            commit.assert_not_called()
+        self.assertEqual(stat.calls, [])
+        self.assertFalse((self.root / "results").exists())
+
+    def test_cpu_debug_flag_sets_the_modules_cpu_switch(self):
+        # Review R56 (D52): ml.py/chronos.py accept a non-cuda device only when the runner's debug flag set this.
+        torch_stub = type(sys)("torch")
+        torch_stub.cuda = type("cuda", (), {"is_available": staticmethod(lambda: False)})
+        env = {k: v for k, v in runner.os.environ.items() if k != runner.ALLOW_CPU_ENV}
+        with patch.dict(runner.os.environ, env, clear=True), patch.dict(sys.modules, {"torch": torch_stub}):
+            with self.assertRaisesRegex(SystemExit, "CUDA"):
+                self.run_runner("nn", {"ml": FakeModule(["nn"])})
+            self.assertNotIn(runner.ALLOW_CPU_ENV, runner.os.environ)
+            self.run_runner("nn", {"ml": FakeModule(["nn"])},
+                            extra=["--allow-cpu-for-gpu-versions", "--allow-missing-energy"])
+            self.assertEqual(runner.os.environ.get(runner.ALLOW_CPU_ENV), "1")
+        e = pd.read_csv(self.root / "results/energy/nn_chat_fold1_lead10.csv")
+        self.assertTrue(e["note"].str.contains("DEBUG: GPU version run on CPU").all())
 
     def test_unregistered_version_refused_before_anything_runs(self):
         # Review R81: ets is in ALL_VERSIONS but not registered in stat.VERSIONS yet.
