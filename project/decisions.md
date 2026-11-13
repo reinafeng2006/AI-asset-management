@@ -44,6 +44,7 @@
 | D65 | 12 Nov | Per-period evaluation (4 × 6 h, secondary); time-aware margin as a Block 3 switch; no hourly carbon weights; day-of-week labels and check |
 | D66 | 12 Nov | Gross forecaster energy decides the winner; net of idle is a check (Steven, #16) |
 | D67 | 13 Nov | Energy–reliability trade-off curve: margins also tuned to 0.5% and 2% (secondary; winners stay at 1%) |
+| D68 | 13 Nov | Workflow analyst also reviews relay efficiency (legs, tokens, causes of extra legs) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -440,3 +441,8 @@ D67 — 2026-11-13 (recorded 2026-11-13T00:19:26Z). **An energy–reliability tr
 - **Cost:** re-simulation only; forecasts are reused (like the capacity grid), so no new model runs or Colab time.
 - **Why:** reliability matters in its own right (Reina); comparing energy at one reliability level only would hide methods that are better when users must be served more reliably.
 - **To do:** protocol §5 and the check registry (R84, Reina's file); the margin search and runner accept a shortage target and `runs.csv` records it (R85, David's file).
+
+D68 — 2026-11-13 (recorded 2026-11-13T00:52:01Z). **The workflow analyst also reviews relay efficiency** (Reina: "add the related issue checks to the analyst's responsibility"). Reina changed the analyst's own definition, a people-only rule (D54 rule 5).
+- **What:** `.claude/agents/workflow-analyst.md` gains item 7, relay efficiency: legs per gate; tokens per leg and per fixed or verified issue; legs that fixed nothing; extra legs counted by cause (decisions made during legs, owner-rule splits, reopens, scope changes, coordination conflicts); start-up overhead; a one-line efficiency summary in every report.
+- **Input for the next review (H2, 14 Nov):** Reina's AI's observations, appended to `workflow-proposals.md` as input to be tested against the data, not as findings.
+- **Archive:** the previous analyst file is in git (the 7-day folder is for the analyst's own changes; this change is a person's).

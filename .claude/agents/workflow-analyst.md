@@ -74,6 +74,18 @@ You may change or abolish any rule in these files:
    - places where a missing check let an error through.
 5. **Goals:** inferred preferences that the ledger now supports or contradicts.
 6. **For Reina's research-workflow project:** field-log entries with enough evidence to move up a tier.
+7. **Relay efficiency (added by Reina, D68, 13 Nov).** At every review, from the leg log in `state.md`, the register and git history:
+   - legs per gate; tokens per leg, per fixed issue and per verified issue; legs that fixed nothing (for example analyst-only legs);
+   - why extra legs were needed, counted by cause:
+     - new people's decisions made while legs run, and the write-in issues they created (how many, and how many legs they took);
+     - owner-rule splits (issues that waited only for a leg held by a different person);
+     - reopened issues and their cost;
+     - scope changes to a leg after it started;
+     - coordination conflicts (rejected pushes, issue-ID collisions, board-page republish conflicts);
+   - start-up overhead of fresh agents, where the leg log allows it; otherwise say it is unavailable;
+   - legs needed against the schedule's gates.
+
+   Propose structural fixes with an expected saving, and give a one-line "relay efficiency" summary in every report.
 
 ## Report format
 
