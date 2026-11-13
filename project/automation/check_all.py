@@ -107,7 +107,10 @@ def register() -> None:
 def summary_lines() -> None:
     """The rule (AGENTS.md, Reina, 6 Nov 2026) covers reference files created from 6 Nov on.
     Agent definition files (*/agents/*.md) are exempt: Claude Code needs them to start with frontmatter."""
-    log = subprocess.run(["git", "log", "--diff-filter=A", "--since=2026-11-06", "--name-only", "--format="],
+    # The rule's date is 6 Nov in the team's local time (UTC-6, as the commits record it): a file added at
+    # 18:44 on 5 Nov local (00:44 UTC on 6 Nov), e.g. proposal.md, predates the rule (13 Nov fix).
+    log = subprocess.run(["git", "log", "--diff-filter=A", "--since=2026-11-06T00:00:00-06:00", "--name-only",
+                          "--format="],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
     added = {l for l in log if l.endswith(".md") and "archive/" not in l and "/README" not in l
              and not l.startswith("README") and "/agents/" not in l}  # agent files start with frontmatter

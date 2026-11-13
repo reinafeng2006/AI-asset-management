@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 12 Nov 2026, 23:52 UTC, by Reina's AI session (D65: time of day and day of week). Before that: 23:39 UTC, David's AI session (relay leg 7).*
+*Last updated: 13 Nov 2026, 00:06 UTC, by Reina's AI session (copy-yesterday verified by a non-author). Before that: D65, same session.*
 
 - **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Six relay legs have run.
 - **Ready:**
@@ -43,7 +43,7 @@
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
 - **Learn while we work (D59):** the [study page](https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii) lists the decisions each of us must explain in the presentation (source: `project/explainers.md`). Tick what you can explain; ask or object on any card.
 - **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov).
-  1. **Done: copy-yesterday in `stat.py` (R43 part 1), 12 Nov.** `naive_yday` = the demand one day earlier, with a no-look-ahead test. A fresh check in leg 6 found no defect, but the rules need David's or Reina's AI to verify Steven's work; that is the first job of the next leg. ETS and ARIMA follow later (Phase A is staged).
+  1. **Done and verified: copy-yesterday in `stat.py` (R43 part 1).** Written by Steven's AI on 12 Nov; checked by a non-author (Reina's session, 13 Nov): no look-ahead, correct format, 7 tests pass. Three small follow-ups (R81–R83). ETS and ARIMA follow later (Phase A is staged).
   2. **Done: relay leg 6 (Steven's AI).** The demand data is rebuilt with weighted tokens (w = 0.47; every minute independently recomputed). The runner now gives 99% versions their point forecast from the twin's file and refuses a twin file from different code; CPU versions no longer wait for a GPU idle baseline; the GPU determinism setting no longer depends on run order. `headroom.py` now reports net energy saving (D56) and the measured share of energy. 99 tests pass.
   3. **Done: Colab T4 package check (R22) and the Chronos-2 trial (D50)**, run by Reina, 12 Nov. All packages work after removing Colab's torchvision (R74, a setup step to add). Chronos-2 forecasts one day in about 1.2 s for about 0.00004 kWh (feasibility output).
   4. **Pre-test reliability check (R44): done (relay leg 7, verified).** Copy-yesterday tuned on Mon 13 May (0.90% short), measured on Tue 14 May: 0% short, a shift of −1.0 point. It is mostly a weekend effect (tuning day follows a Sunday). The team picks the band at H2 (decisions-waiting #19; AI recommends the 0.75–1.5% fallback).
