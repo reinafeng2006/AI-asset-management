@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 9) | 2026-11-13T00:40:51Z | 2026-11-13T00:40:51Z | `h1-review` |
+| Steven's AI (leg 9) | 2026-11-13T00:40:51Z | 2026-11-13T00:44:23Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -39,6 +39,7 @@
 | 6 | Steven's AI | 2 | see this commit | R37 (weighted data rebuilt), R66, R67, R68 (params.yaml, data/processed, data/README.md, models.md, stat.py, runner.py, ml.py, tests); fixer model: opus | R37, R68 (R66, R67 and R43 part 1 checked but not countable: Steven owns them, so another person's AI must verify) | — | R70 (level 3, Reina; digest #15); new level 1: R69 | 93 run, 93 pass; all checks pass | fixer 81,815 + verifier 42,248 = 124,063 | ~15,000 (estimated) |
 | 6 | Steven's AI | 3 | see this commit | R53 (net saving, D56), R16, R17, R69 (headroom.py, simulator.py, protocol §5, interfaces §8, models.md, tests); fixer model: opus | R53, R16, R17, R69 | — | R71, R73 (Reina), R72 (Steven); digest #16–#18 | 99 run, 99 pass; all checks pass | fixer 64,365 + verifier 35,871 = 100,236 | ~15,000 (estimated) |
 | 8 | David's AI | analyst review | see this commit | R59 (workflow analyst, ledger review 1: P02 levels wording; P03 owner order; P04 goals.md inferred items; P05 shallow clones) | R59; P02, P03, P04, P05 (P04, P05 after one repair) | P04, P05 (first check) | #20 notice to Reina; #21 (P06), #22 (P07) for Reina; new level 1: R86 | all checks pass; 107 run, OK (11 skipped here) | analyst 91,078 + verifier 47,485 + verifier 38,687 = 177,250 | ~60,000 (estimated) |
+| 9 | Steven's AI | 1 | see this commit | R71, R72, R73, R62 (D61, D66 written into protocol.md, interfaces.md, energy-accounting.md, contract.yaml); fixer model: opus | R71, R72, R73 | R62 (one added clause; exact fix given) | — (new level 1: R87, R88, R89) | 107 run, 107 pass; all checks pass | fixer 30,623 + verifier 38,527 = 69,150 | ~15,000 (estimated) |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
 
