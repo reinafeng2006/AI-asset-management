@@ -42,6 +42,7 @@
 | D63 | 12 Nov | Results read in three layers: single-switch winners, combination table, dials (Block 3 proposal) |
 | D64 | 12 Nov | Option C counting and one calculation for all three options (five rules) |
 | D65 | 12 Nov | Per-period evaluation (4 × 6 h, secondary); time-aware margin as a Block 3 switch; no hourly carbon weights; day-of-week labels and check |
+| D66 | 12 Nov | Gross forecaster energy decides the winner; net of idle is a check (Steven, #16) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -426,3 +427,8 @@ D65 — 2026-11-12 (recorded 2026-11-12T23:52:33Z). **Time of day and day of wee
 2. **Block 3 proposal: a time-aware margin for every version** (an hour-of-day shape learned from the training days plus one level tuned on the tune day, as `control_hod` does), treated as a fourth switch in the layer-3 framework (D63). Needs its own approval before it runs.
 3. **Not now: hourly carbon-intensity or price weights.** No sourced hourly series for the datacenter's region; the constant grid factor (C4) stays, stated as a limitation.
 4. **Day-of-week check.** Every result table labels each test day with its weekday (12 May 2024 is a Sunday). Copy-yesterday is weakest where its reference day crosses a weekday/weekend boundary: chat 18 May (Saturday, copies Friday) and coding 13 May (Monday, copies Sunday); the pool's 15–16 May (Wed–Thu) are unaffected. A pre-declared robustness check re-applies rules 1–5 without those days (at least 2 of 3 remaining days for a win); if a conclusion changes, both are reported and the main result stays the all-day one.
+
+D66 — 2026-11-12 (recorded 2026-11-13T00:08:29Z). **Which forecaster energy decides the winner** (Steven, decisions-waiting #16, R72; chose option (a), the AI recommendation). Declared before any test-day result is seen.
+1. The winner rule (protocol §5 rule 3) and headroom use **gross** forecaster energy at `ai_efficiency_scale` 1: GPU energy integrated over the run including the GPU's idle floor, plus estimated CPU and RAM. This is the case where a GPU is kept on just to forecast, and it is conservative against GPU forecasters (NN, Chronos-2).
+2. **Net of idle** (GPU energy minus the idle baseline measured before each repeat) and the C3 efficiency scales are reported as checks. If the gross and net conclusions differ, both are reported and the main result stays the gross one.
+3. This confirms Steven's Block 1 proposal P-M2-2 (`notes/block1-steven.md`), which until now was only proposed (interfaces §8 `energy_basis`, `notes/energy-accounting.md` §3).
