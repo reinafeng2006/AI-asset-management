@@ -84,6 +84,11 @@ class NaiveYday(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not a finite number"):
             stat.VERSIONS["naive_yday"]("chat", 1, 10, days=("tune",), y=holed)
 
+    def test_days_only_tune_or_test(self):
+        for bad in (("train",), ("tune", "train"), "test"):
+            with self.subTest(days=bad), self.assertRaisesRegex(ValueError, "days must be"):
+                stat.VERSIONS["naive_yday"]("chat", 1, 10, days=bad, y=self.y)
+
     def test_ets_arima_not_registered_yet(self):
         self.assertNotIn("ets", stat.VERSIONS)
         self.assertNotIn("arima", stat.VERSIONS)

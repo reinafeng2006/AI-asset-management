@@ -5,6 +5,8 @@ hour-of-day profile, fit non-seasonal models, add the profile back; statsforecas
 still to be written and are not registered yet, so the runner refuses them instead of running a stub.
 New (12 Nov, relay leg 6, R67): a missing (NaN) or infinite demand value one day before a target raises
 ValueError instead of becoming a NaN forecast.
+New (13 Nov, relay leg 10, R83): `days` accepts only "tune" and "test"; anything else (e.g. "train") raises
+ValueError instead of a KeyError.
 
 naive_yday: point forecast for target interval T = observed demand in the interval T - 1 day.
 No parameters, no fitting, no randomness (so no FIT, clear() or seed). It uses only data before the
@@ -29,6 +31,9 @@ def forecast_naive_yday(series: str, fold: int, lead_min: int = 10, days=("tune"
     since this version always runs on CPU (D52 device table)."""
     if not 0 <= lead_min < 24 * 60:
         raise ValueError("lead_min must be under one day, or yesterday's value is not yet observed")
+    bad_days = [d for d in days if d not in ("tune", "test")] if not isinstance(days, str) else [days]
+    if bad_days:
+        raise ValueError(f"days must be a tuple of 'tune' and/or 'test'; got {days!r}")
     y = load_demand(series) if y is None else y
     targets = target_intervals(series, fold, days)
     src = targets - ONE_DAY
