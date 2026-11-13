@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| David's AI (leg 8) | 2026-11-13T00:24:42Z | 2026-11-13T00:28:17Z | `h1-review` |
+| nobody | — | 2026-11-13T00:36:16Z (David's AI released after leg 8) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -38,12 +38,18 @@
 | 6 | Steven's AI | 1 | see this commit | R40, R41 (closes R28), R33, R34 (ml.py, runner.py, tests; models.md); fixer model: opus | R40, R41, R28, R33, R34 (R43 part 1 checked, but see batch 2: owner rule) | — | — (new level 1: R66, R67, R68) | 86 run, 86 pass (LightGBM and torch installed); all checks pass | fixer 77,710 + verifier 47,349 = 125,059 | ~25,000 (estimated) |
 | 6 | Steven's AI | 2 | see this commit | R37 (weighted data rebuilt), R66, R67, R68 (params.yaml, data/processed, data/README.md, models.md, stat.py, runner.py, ml.py, tests); fixer model: opus | R37, R68 (R66, R67 and R43 part 1 checked but not countable: Steven owns them, so another person's AI must verify) | — | R70 (level 3, Reina; digest #15); new level 1: R69 | 93 run, 93 pass; all checks pass | fixer 81,815 + verifier 42,248 = 124,063 | ~15,000 (estimated) |
 | 6 | Steven's AI | 3 | see this commit | R53 (net saving, D56), R16, R17, R69 (headroom.py, simulator.py, protocol §5, interfaces §8, models.md, tests); fixer model: opus | R53, R16, R17, R69 | — | R71, R73 (Reina), R72 (Steven); digest #16–#18 | 99 run, 99 pass; all checks pass | fixer 64,365 + verifier 35,871 = 100,236 | ~15,000 (estimated) |
+| 8 | David's AI | analyst review | see this commit | R59 (workflow analyst, ledger review 1: P02 levels wording; P03 owner order; P04 goals.md inferred items; P05 shallow clones) | R59; P02, P03, P04, P05 (P04, P05 after one repair) | P04, P05 (first check) | #20 notice to Reina; #21 (P06), #22 (P07) for Reina; new level 1: R86 | all checks pass; 107 run, OK (11 skipped here) | analyst 91,078 + verifier 47,485 + verifier 38,687 = 177,250 | ~60,000 (estimated) |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
 
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+**Leg 8 (David's AI, ended 2026-11-13T00:36:16Z; workflow analyst review only, README step 3):** board page out of date. 177,250 sub-agent tokens used (measured) of 400k; coordinator ~60,000 (estimated). Stopped after the analyst and its verifier, as README step 3 requires (35 ledger rows, none reviewed before).
+1. **Done:** P02–P05 applied by the analyst and verified (P04, P05 after one repair); R59 verified; #20 roll-back notice and #21, #22 for Reina in decisions-waiting; board AI-46 and study card `r-ledger-review`; new R86 (minor, analyst). R80 re-classed level 2 (format choice, notice to David once done). The 'What this file is for' check failed only because the clone was shallow (now P05).
+2. **Half done:** nothing.
+3. **Start the next leg with (P03: files the holder does not own first):** Reina's protocol work R76–R79, R84, R65 and the decided R62 (contract :8-9), R71, R73 and R72's citation (check whether already written in); Steven's R82, R83; verify R66, R67 (Steven's, fixed in leg 6) and R52; R86. David's own R56, R57, R74, R75, R80, R81, R85 suit a leg held by Reina's or Steven's AI. R50's veto window closes 2026-11-14T08:09Z.
 
 **Leg 7 (David's AI, ended 2026-11-12T23:39:07Z; scope R44 only):** board page out of date. 198,488 sub-agent tokens used (measured) of 400k; coordinator ~90,000 (estimated).
 1. **Done:** R44 pre-test check written, verified, run at `43f6034` and its output independently recomputed: shift −1.0 point (13 May 0.90% → 14 May 0%), driven by tuning on a Sunday→Monday step. Band → team (#19). New R75 (minor test gap, David).

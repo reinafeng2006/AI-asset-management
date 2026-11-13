@@ -1,4 +1,4 @@
-> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D55:** the three roles are active agents in `.claude/agents/`. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch.
+> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D55:** the three roles are active agents in `.claude/agents/`. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch. **13 Nov (first ledger review, P02, P03, P05):** v0.1 terms replaced by levels (R59); batches put issues in files the leg holder does not own first, so verifications count; shallow clones are deepened before `check_all.py`.
 
 # Automated relay (v0.2, adopted 12 Nov 2026, D53; v0.1: D51)
 
@@ -18,7 +18,7 @@ The three sub-agent roles are **active Claude Code agents** in `.claude/agents/`
 | Role | Who | Does | Never |
 | --- | --- | --- | --- |
 | **Coordinator** | The AI session of whoever holds the relay (one at a time) | Runs `check_all.py`, sorts issues by impact, sends batches to a fixer, sends each fix to a fresh verifier, commits after every batch, writes the people's digest, hands over | Fixes research files itself, or verifies its own work |
-| **Fixer** | A sub-agent started by the coordinator for one batch | Fixes the listed level-1 issues (and carries out level-2 decisions) and runs the tests | Touches issues outside its batch, or decides `decide` issues |
+| **Fixer** | A sub-agent started by the coordinator for one batch | Fixes the listed level-1 issues (and carries out level-2 decisions) and runs the tests | Touches issues outside its batch, or decides level-3 issues |
 | **Verifier** | A **fresh** sub-agent with no fixer context | Checks each fix against the issue and the evidence: `verified` or `reopened` | Edits files |
 | **People** | Reina, David, Steven | Decide level-3 issues routed to them; may veto level-2 decisions; decide go/no-go, Phase B, interpretation and final claims; set budgets | Read every consistency fix (they may, but don't have to) |
 | **Workflow analyst** | A fresh sub-agent at each gate, or after every 10 new ledger rows | Reads the ledger and logs; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Changes the rules only people may change (see "Changing the rules") |
@@ -122,13 +122,14 @@ Evidence behind the rule (12 Nov):
    - Pull `h1-review`.
    - Read `state.md`. If another person holds it and their last update is under 2 hours old, stop.
    - Otherwise write your name and the time (from `date -u`, never typed by hand), then commit and push. If the push fails, someone else took it first: stop.
-2. **Free checks.** Run `python project/automation/check_all.py`. Each failure becomes or refreshes a level-1 issue in the register.
+2. **Free checks.** If `git rev-parse --is-shallow-repository` prints true, run `git fetch --unshallow origin`; if that is refused, run `git fetch --depth=1000 origin h1-review`. Then run check_all.py (`python project/automation/check_all.py`). If `git rev-parse --is-shallow-repository` still prints true, all other checks count as usual, but a 'What this file is for' failure is recorded as a clone-depth artefact, not a level-1 issue (on a shallow clone that check sees every file as newly added; leg 8). Each failure becomes or refreshes a level-1 issue in the register.
 3. **Sort.**
    - Class every open issue level 1, 2 or 3 (see "Decision rights"). Level 1: fix in a batch. Level 2: carry it out, then post a one-line veto notice to the one owner in `decisions-waiting.md`. Level 3: write it, routed to its one owner (or the team), into `decisions-waiting.md` with options, evidence and a recommendation.
    - Add a ledger row when people decide a level-3 item or a level-2 veto window closes.
    - If the ledger has 10 new rows since the last analyst review, or a gate is reached, start the `workflow-analyst` agent (~80k tokens), give it today's date from `date -u`, then start a `verifier` on any rules it changed, and stop the leg after that.
 4. **Fix in batches.**
    - Group the open level-1 issues and decided level-2 items by file, at most 5 per batch.
+   - **Owner order (13 Nov, analyst P03).** A fix to a person's file counts as verified only when another person's AI verifies it (AGENTS.md: every deliverable is checked by someone other than its author; applied this way since leg 6). So batch first the issues in files the leg holder does **not** own (owner column of the register). Leave issues in the holder's own files to the next leg held by someone else. Only when nothing else is open, fix them, mark them `fixed` and write "awaiting non-owner verification" in the register's "Verified by" column, for the next leg to verify in its first batch.
    - Start the `fixer` agent once per batch, giving it exact file paths, issue rows, the source of truth and the test command. Pick its model by "Which model the fixer uses".
 5. **Verify.** Start a fresh `verifier` agent for that batch with the diff command and the issue rows only. Mark each issue `verified` or `reopened`.
 6. **Save.**
@@ -149,7 +150,7 @@ A leg that is cut off (quota ends, laptop closes) loses at most one batch. Every
 - **Leg budget:** proposed 400k sub-agent tokens per leg (measured), plus the coordinator's own (estimated). The people set the real figure.
 - **Cheapest first:** `check_all.py` costs no tokens. AI is used only for what it cannot decide.
 - **Small, exact batches:** each sub-agent gets file paths and issue rows, not "read the whole repo". A cold-start review of the whole package cost 182k tokens on 10 Nov (measured), so batches should stay narrow.
-- **Model choice (proposal, people decide):** a cheaper model for mechanical fixes and format checks; the strongest model for verifying `notify` fixes and for writing `decide` options.
+- **Model choice:** the coordinator picks the fixer's model per batch, as in "Which model the fixer uses (D54)"; the verifier runs on the strongest model (`verifier.md`).
 
 ## What the people read
 
@@ -159,6 +160,6 @@ A leg that is cut off (quota ends, laptop closes) loses at most one batch. Every
 
 ## Limits
 
-- **Independence is between agents, not between companies.** The verifier is a separate agent with fresh context, but the same model family as the fixer. People still decide every `decide` item and approve exact versions at gates.
+- **Independence is between agents, not between companies.** The verifier is a separate agent with fresh context, but the same model family as the fixer. People still decide every level-3 item and approve exact versions at gates.
 - **Budgets are self-reported.** An AI cannot see how much of a person's subscription quota is left. The budget is a self-imposed cap, and saving after every batch covers sudden cut-offs.
-- **File ownership (decided in D51).** A fixer may fix level-1 issues in anyone's file, and the owner sees the change in the run log. `decide` issues stay with the owner's say.
+- **File ownership (decided in D51).** A fixer may fix level-1 issues in anyone's file, and the owner sees the change in the run log. Level-3 issues stay with the owner's say; level-2 items go to the one owner with a veto window.

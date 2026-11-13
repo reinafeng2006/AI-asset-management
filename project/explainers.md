@@ -291,3 +291,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** A method can save energy just by letting users wait more (too few servers), or waste energy by being over-cautious (too many). The band rules out both for winner claims; the curve shows the whole trade-off.
 - **Rejected or limit:** Winners are decided at 1% only; the curves are descriptive. Margins are tuned on one day, so test-day reliability drifts.
 - **Likely question:** "Isn't reliability something you care about too?" → Yes. The main comparison holds reliability equal so energy is compared fairly, and the trade-off curves show each method's energy at 0.5%, 1% and 2% shortage.
+
+### Are we just rubber-stamping the AI?
+*Status: rules applied (P02–P05, Reina may roll back); blind check proposed (#21). Source: project/automation/workflow-proposals.md P04, P06; goals.md; decision-ledger.csv.*
+
+- **What we decided:** A separate workflow-analyst agent reviews the decision ledger, a record of every decision taken by people or carried out by the AI under a veto window. Its first review (13 Nov) found all 33 AI recommendations followed and none reversed; since H1, Reina added a condition, question or new idea to 9 of her 13 decisions.
+- **Why:** Agreement alone cannot show whether people judged a choice or accepted the AI's suggestion. A blind check, where the person answers before seeing the recommendation, can tell the two apart.
+- **Rejected or limit:** No blind check has been run yet (0 of 35 decisions), and the analyst is the same model family as the agents it reviews.
+- **Likely question:** "If you always follow the AI's recommendation, who is really deciding?" → We can't tell from agreement alone, so we track it: people often added conditions or new ideas, and we propose blind checks where we answer before seeing the AI's view.

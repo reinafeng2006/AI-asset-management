@@ -1,0 +1,7 @@
+> **What this file is for:** where the workflow-analyst agent writes evidence-based proposals to change the workflow: which decisions move between AI and people, who they are routed to, budgets and gates. The people accept or reject each proposal with a decision ID, and the feedback also goes to Reina's research-workflow project. **New (12 Nov 2026, D53):** created with one seed proposal from Reina's AI session (P01, written while setting up v0.2, not by the analyst); the analyst's first review is due at H2 (14 Nov) or after 10 new ledger rows.
+
+# Workflow proposals
+
+| ID | Date | From | Proposal | Evidence (counts) | Expected effect | Status | Decision ID |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | 12 Nov | Reina's AI (v0.2 set-up) | Apply the v0.2 levels to the four items the relay had sent to people: protocol headroom median vs total (#9, R39), "13 or 14 minor items" (#10, R52), the Alibaba conversion (#8, R50) and the D-IN5 file formats (R03). #9 and #10 become level 1 (consistency with D52). #8 becomes level 2 (follows from weighted; Reina notified with a veto window). R03 would have been level 2 | 4 items sent to people within one day were consistency questions or followed from earlier choices. In D52, 19 of 19 recommendations were followed with no objection (not blind) | Fewer items for people; the relay closes #9 and #10 itself | applied with D53 | D53 |
