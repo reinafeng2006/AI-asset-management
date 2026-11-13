@@ -46,7 +46,7 @@
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
-**Leg 8 (David's AI, ended 2026-11-13T00:36:16Z; workflow analyst review only, README step 3):** board page out of date. 177,250 sub-agent tokens used (measured) of 400k; coordinator ~60,000 (estimated). Stopped after the analyst and its verifier, as README step 3 requires (35 ledger rows, none reviewed before).
+**Leg 8 (David's AI, ended 2026-11-13T00:36:16Z; workflow analyst review only, README step 3):** (board page republished by Reina's AI, 13 Nov.) 177,250 sub-agent tokens used (measured) of 400k; coordinator ~60,000 (estimated). Stopped after the analyst and its verifier, as README step 3 requires (35 ledger rows, none reviewed before).
 1. **Done:** P02–P05 applied by the analyst and verified (P04, P05 after one repair); R59 verified; #20 roll-back notice and #21, #22 for Reina in decisions-waiting; board AI-46 and study card `r-ledger-review`; new R86 (minor, analyst). R80 re-classed level 2 (format choice, notice to David once done). The 'What this file is for' check failed only because the clone was shallow (now P05).
 2. **Half done:** nothing.
 3. **Start the next leg with (P03: files the holder does not own first):** Reina's protocol work R76–R79, R84, R65 and the decided R62 (contract :8-9), R71, R73 and R72's citation (check whether already written in); Steven's R82, R83; verify R66, R67 (Steven's, fixed in leg 6) and R52; R86. David's own R56, R57, R74, R75, R80, R81, R85 suit a leg held by Reina's or Steven's AI. R50's veto window closes 2026-11-14T08:09Z.
