@@ -55,7 +55,7 @@
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
-board page out of date
+(Board page republished from the old account by Reina's AI, 13 Nov; the pages and the daily analyst task stay in the old account until the new organization allows publishing and scheduled tasks.)
 
 **Account move (Reina's AI, ended 2026-11-13T21:22:37Z; not a fixing leg, no experiment, no sub-agents, no energy or savings viewed):** D73, board AI-48.
 1. **Done:** relay taken and released; D73; board row and "Where we are".
