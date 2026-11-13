@@ -299,3 +299,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Agreement alone cannot show whether people judged a choice or accepted the AI's suggestion. A blind check, where the person answers before seeing the recommendation, can tell the two apart.
 - **Rejected or limit:** No blind check has been run yet (0 of 35 decisions), and the analyst is the same model family as the agents it reviews.
 - **Likely question:** "If you always follow the AI's recommendation, who is really deciding?" → We can't tell from agreement alone, so we track it: people often added conditions or new ideas, and we propose blind checks where we answer before seeing the AI's view.
+
+### Comparing at the same achieved reliability
+*Status: decided (D72). Source: D72; protocol §5, §10.*
+
+- **What we decided:** Margins are tuned on the tune day, so on the test day each version's reliability drifts. In Phase A 7 of 8 versions were more reliable than planned. So each version's margin is re-tuned on the tune day to several targets (0.5% to 5% short minutes), the test day is re-simulated, and energy is read at the point where each version actually reached 1% short minutes (0.5% secondary), by interpolation.
+- **Why:** Comparing energy between a version that ran short 0% of the time and one at 0.7% would reward caution, not better forecasting. Matching achieved reliability removes that.
+- **Rejected or limit:** Needs each version's points to bracket 1%; otherwise it is 'not comparable', never extrapolated. Decided before anyone looked at energy, so the choice could not favour a winner.
+- **Likely question:** "Your models all missed the reliability target, so how is the comparison fair?" → We compare each model's energy at the same reliability it actually achieved, read from curves we committed to before looking at any energy result.
