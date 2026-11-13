@@ -46,6 +46,7 @@
 | D67 | 13 Nov | Energy–reliability trade-off curve: margins also tuned to 0.5% and 2% (secondary; winners stay at 1%) |
 | D68 | 13 Nov | Workflow analyst also reviews relay efficiency (legs, tokens, causes of extra legs) |
 | D69 | 13 Nov | Analyst in its own daily sessions: quick check every day, full review at gates |
+| D70 | 13 Nov | **Phase A go**: chat fold 1, 8 versions, band 0.75–1.5%, viewing after the go, D-AP1 clean |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -455,3 +456,13 @@ D69 — 2026-11-13 (recorded 2026-11-13T00:56:33Z). **The workflow analyst runs 
 - **Files changed:** `.claude/agents/workflow-analyst.md` (modes; people-only, D54 rule 5), `project/automation/README.md` and `relay-prompt.md` (when the analyst runs). Earlier versions are in git.
 - **Schedule:** scheduled task `trig_01BBtJeRv7BqEnbGGGDYvJA8`, every day 13–30 Nov at 07:23 Chicago time (first run 13 Nov, 13:23 UTC), a fresh session each time, push notification to Reina. Reina can pause or delete it at any time.
 - **Cost:** about 0.7–1 million tokens over 14–30 Nov (quick checks plus four full reviews, plus a verifier when rules change). Reina may stop or change the schedule at any time.
+
+D70 — 2026-11-13 (recorded 2026-11-13T01:38:29Z; 12 Nov 2026, 19:38 CST). **Phase A go** (team, reported by Reina: "we've confirmed to start phase A right after steven's done his current relay run if there are nothing else in the way"; details confirmed by Reina the same evening).
+- **Scope:** chat fold 1 only (train 12–13 May, tune 14 May, test 15 May), lead 10 min, capacity ×1, shortage target 1%; versions `naive_yday`, `control_hod`, `lgbm`, `lgbm_q99`, `nn`, `nn_q99`, `chronos2`, `chronos2_q99`; 3 energy repeats; on the Colab T4 runtime with the R74 setup step. ETS and ARIMA join later (not written).
+- **Budget:** the contract's Colab minutes (expected / hard): David 300 / 750, Steven 150 / 350, Reina 100 / 250, repair 50 / 150. Phase A is expected to use well under one hour.
+- **Expected outputs:** one runs.csv row (plus per-block rows) per version, forecast files with meta records, energy logs per version; then headroom rows. The run uses approval ID **D70**.
+- **Start condition:** after Steven's relay leg 11 (verify-only) releases the relay, with check_all passing and nothing reopened that touches the Phase A code path (R56 Chronos guard, R94 headroom keys).
+- **Reliability band (#19, D-M4):** 0.75%–1.5% at the 1% target. For the trade-off curve (D67) Reina asked the band to be "calibrated also"; the AI reads this as the same band scaled to each target: 0.375%–0.75% at 0.5% and 1.5%–3% at 2% (**AI's reading, Reina to confirm**). The curve is re-simulated from Phase A's saved forecasts once a re-simulate command exists (R103); no new model runs.
+- **Result-viewing rule (#13, D-AP6):** a phase's test-day results are first viewed after that phase's go decision (this one); afterwards they may be read as they arrive, and no method, margin, criterion or stop rule changes because of them.
+- **Test-day exposure (#4, D-AP1), David's part:** nothing seen.
+- **Not part of this go:** Phase B (its own decision), option C runs (#25 open), the dials (Block 3).
