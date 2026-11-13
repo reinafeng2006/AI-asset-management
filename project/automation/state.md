@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 9) | 2026-11-13T00:40:51Z | 2026-11-13T00:50:18Z | `h1-review` |
+| nobody | — | 2026-11-13T00:57:04Z (Steven's AI released after leg 9; held from 2026-11-13T00:40:51Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -41,6 +41,7 @@
 | 8 | David's AI | analyst review | see this commit | R59 (workflow analyst, ledger review 1: P02 levels wording; P03 owner order; P04 goals.md inferred items; P05 shallow clones) | R59; P02, P03, P04, P05 (P04, P05 after one repair) | P04, P05 (first check) | #20 notice to Reina; #21 (P06), #22 (P07) for Reina; new level 1: R86 | all checks pass; 107 run, OK (11 skipped here) | analyst 91,078 + verifier 47,485 + verifier 38,687 = 177,250 | ~60,000 (estimated) |
 | 9 | Steven's AI | 1 | see this commit | R71, R72, R73, R62 (D61, D66 written into protocol.md, interfaces.md, energy-accounting.md, contract.yaml); fixer model: opus | R71, R72, R73 | R62 (one added clause; exact fix given) | — (new level 1: R87, R88, R89) | 107 run, 107 pass; all checks pass | fixer 30,623 + verifier 38,527 = 69,150 | ~15,000 (estimated) |
 | 9 | Steven's AI | 2 | see this commit | R76, R77, R78, R79, R84 (D62–D65, D67 written into protocol.md, models.md, step-2-3-checks.yaml); fixer model: opus | R76, R77, R79, R84 | R78 (one label; exact fix given) | R91, R92 (Reina), R93 (team); digest #23–#25; new level 1: R90 | 107 run, 107 pass; all checks pass | fixer 68,511 + verifier 48,258 = 116,769 | ~15,000 (estimated) |
+| 9 | Steven's AI | 3 | see this commit | R85, R81, R80 (simulator.py, runner.py, interfaces §6-§7, models.md, tests), R62, R78 (one-line fixes); fixer model: opus | R85, R81, R80, R62, R78 | — | R95 (Reina, #27); R80 veto notice to David (#26); new level 1: R94 (material, headroom.py), R96, R97 | 111 run, 111 pass; all checks pass | fixer 84,734 + verifier 39,045 = 123,779 | ~15,000 (estimated) |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
 
@@ -74,3 +75,8 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 1. **Done:** verified R40, R41 (closes R28), R33, R34, R37 (weighted data rebuilt, w 0.47), R68, R53 (net saving), R16, R17, R69. R43 part 1, R66 and R67 (Steven's) were checked by a fresh verifier with no defect, but the owner rule needs David's or Reina's AI to verify them. New people's decisions: R70, R71, R73 (Reina), R72 (Steven), digest #15–#18.
 2. **Half done:** nothing.
 3. **Start the next leg with:** (David's or Reina's AI) a verifier pass on R43 part 1, R66, R67 (`src/models/stat.py`, `src/tests/test_stat.py`, `models.md:1`); then R62/R65 wording (Reina's), R63, R60 if open. Phase A still needs: the pre-test reliability check (R44, now unblocked: copy-yesterday and weighted data exist), the Colab T4 check (R22, a person), and the go/no-go.
+
+**Leg 9 (Steven's AI, ended 2026-11-13T00:57:04Z):** 309,698 sub-agent tokens used (measured) of 400k (batch 1: 69,150; batch 2: 116,769; batch 3: 123,779); coordinator ~50,000 (estimated). Stopped after 3 batches: ~90k left is below the ~150k a batch needs. All fixers ran on opus.
+1. **Done:** D61–D67 written into the protocol, interfaces, models.md, energy rules, contract and checks registry, and verified: R71, R72, R73, R62, R76, R77, R78, R79, R84. David's code: R85 (shortage_target, D67), R81 (unregistered versions refused), R80 (per-block file, level 2, veto notice #26). New people's questions: R91, R92, R95 (Reina, #23, #24, #27), R93 (team, #25).
+2. **Half done:** nothing.
+3. **Start the next leg with:** (Reina's AI) R94 first (headroom.py must key on shortage_target before any D67 curve run; material); then R82, R83 and R89 (Steven's files: not Steven's AI); R87, R88, R90 (Reina's wording); R96, R97 (David); R65; then R74, R56, R57.

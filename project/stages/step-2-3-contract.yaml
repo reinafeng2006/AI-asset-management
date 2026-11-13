@@ -5,7 +5,7 @@
 # validation batch (chat fold 1) and a formal-execution phase that needs its own recorded team decision;
 # acceptance checks are numeric, follow the cut order, and are listed in step-2-3-checks.yaml; per-person
 # budgets, checkpoints, retry and recovery rules are added. The decisions in it were approved in D52; the document
-# passes on a fresh verifier plus check_all (D53); no approval happened at H1. Still open with the people: the
+# passes on a fresh verifier plus check_all (D53). Still open with the people: the
 # result-viewing rule (D-AP6, decisions-waiting #13), David's part of D-AP1 (#4), the go/no-go for Phase A and the
 # Phase B decision (R62, D61). Relay leg 9 (13 Nov): open items named (R62). Binding once the freeze_record / human_authorization fields are filled.
 status: draft

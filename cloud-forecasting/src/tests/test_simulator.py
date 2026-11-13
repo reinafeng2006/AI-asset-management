@@ -1,5 +1,7 @@
 """What this file is for: hand-checkable synthetic checks of David's simulator.
 New (12 Nov, relay leg 6): a weighted manifest built for another w is refused (R69).
+New (13 Nov, relay leg 9): shortage_target reaches the margin search and runs.csv (D67, R85); the four per-block
+rows in results/runs_blocks.csv sum to the daily totals and are append-only (D65 item 1, R80).
 
 No Azure/BurstGPT/ServeGen data or model runs are used by this test module.
 """
@@ -206,6 +208,65 @@ class FileInterfaceTests(unittest.TestCase):
         row = sim.simulate("chat", 1, "naive_yday", 10, 0, capacity_scale=0.5)
         self.assertEqual(row["short_minute_pct"], 0)
         self.assertEqual(row["params_status"], "estimate")
+
+    def test_shortage_target_reaches_search_and_runs_row(self):
+        # Review R85 (D67): default from params.yaml; 0.005, 0.01, 0.02 rows are distinguishable.
+        with patch.object(sim, "search_margin", wraps=sim.search_margin) as search:
+            sim.tune_margin("chat", 1, "naive_yday", 10, "constant")
+            self.assertEqual(search.call_args.args[3], 0.01)
+            sim.tune_margin("chat", 1, "naive_yday", 10, "constant", 1.0, 0.02)
+            self.assertEqual(search.call_args.args[3], 0.02)
+            self.params["shortage_target"] = 0.005
+            self.write_params()
+            sim.tune_margin("chat", 1, "control_hod", 10, "hour_of_day")
+            self.assertEqual(search.call_args.args[3], 0.005)
+        for bad in (0, 1, -0.01, float("nan")):
+            with self.assertRaisesRegex(ValueError, "shortage_target"):
+                sim.tune_margin("chat", 1, "naive_yday", 10, "constant", 1.0, bad)
+            with self.assertRaisesRegex(ValueError, "shortage_target"):
+                sim.simulate("chat", 1, "naive_yday", 10, 0, 1.0, bad)
+        rows = [sim.simulate("chat", 1, "naive_yday", 10, 0, 1.0, t) for t in (0.01, 0.02)]
+        rows.append(sim.simulate("chat", 1, "naive_yday", 10, 0))       # params.yaml now says 0.005
+        runs = pd.read_csv(self.root / "results/runs.csv")
+        self.assertEqual(list(runs.columns), sim.RUN_COLUMNS)
+        self.assertEqual(list(runs["shortage_target"]), [0.01, 0.02, 0.005])
+        self.assertEqual(runs["run_id"].nunique(), 3)
+        self.assertEqual(rows[0]["run_id"], "naive_yday_chat_f1_L10_c1.0_t0.01")
+
+    def test_per_block_rows_sum_to_daily_totals(self):
+        # Review R80 (D65 item 1). Test day 2024-05-15, plan 300 -> 1 server (60 tokens/min).
+        # 00:00-00:59: no demand -> 12 intervals x 1 spare server = 1 server-hour, 2 kWh (block 00-06).
+        # 12:00-12:59: first minute of each interval is 120 > 60 -> 12 short minutes (block 12-18).
+        minute = pd.read_csv(self.root / "data/processed/chat_1min.csv")
+        t = pd.to_datetime(minute["interval_start_utc"], utc=True)
+        day = t.dt.strftime("%Y-%m-%d") == "2024-05-15"
+        cols = ["input_tokens", "demand_tokens"]
+        minute.loc[day & (t.dt.hour == 0), cols] = 0
+        minute.loc[day & (t.dt.hour == 12) & (t.dt.minute % 5 == 0), cols] = 120
+        minute.to_csv(self.root / "data/processed/chat_1min.csv", index=False)
+        five = pd.read_csv(self.root / "data/processed/chat_5min.csv")
+        sums = minute.groupby(minute.index // 5)[sim.DEMAND_COLUMNS[1:]].sum()
+        five[sim.DEMAND_COLUMNS[1:]] = sums.to_numpy()
+        five.to_csv(self.root / "data/processed/chat_5min.csv", index=False)
+        row = sim.simulate("chat", 1, "naive_yday", 10, 0)
+        blocks = pd.read_csv(self.root / "results/runs_blocks.csv", dtype={"block_utc": str})
+        self.assertEqual(list(blocks.columns), sim.BLOCK_COLUMNS)
+        self.assertEqual(list(blocks["block_utc"]), ["00-06", "06-12", "12-18", "18-24"])
+        self.assertEqual(list(blocks["block_start_utc"]), [f"2024-05-15T{h:02d}:00:00Z" for h in (0, 6, 12, 18)])
+        self.assertTrue((blocks["run_id"] == row["run_id"]).all())
+        self.assertEqual(list(blocks["short_minutes"]), [0, 0, 12, 0])
+        np.testing.assert_allclose(blocks["short_minute_share"], [0, 0, 12 / 360, 0])
+        self.assertEqual(list(blocks["spare_server_hours"]), [1, 0, 0, 0])
+        self.assertEqual(list(blocks["idle_kwh"]), [2, 0, 0, 0])
+        self.assertEqual(blocks["block_minutes"].sum(), 1440)
+        self.assertAlmostEqual(blocks["short_minutes"].sum() / 1440, row["short_minute_pct"])
+        for col in ("spare_server_hours", "fractional_spare_server_hours", "idle_kwh"):
+            self.assertAlmostEqual(blocks[col].sum(), row[col])
+        # Append-only: a repeat run_id is refused and neither file changes.
+        before = [(self.root / f"results/{f}").read_bytes() for f in ("runs.csv", "runs_blocks.csv")]
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            sim.simulate("chat", 1, "naive_yday", 10, 0)
+        self.assertEqual([(self.root / f"results/{f}").read_bytes() for f in ("runs.csv", "runs_blocks.csv")], before)
 
     def test_alignment_and_horizon_errors(self):
         self.forecast.loc[288, "horizon_steps"] = 2
