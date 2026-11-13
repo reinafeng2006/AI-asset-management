@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Steven's AI (leg 12) | 2026-11-13T22:09:14Z | 2026-11-13T22:21:59Z | `h1-review` |
+| nobody | — | 2026-11-13T22:28:20Z (Steven's AI released after leg 12; held from 2026-11-13T22:09:14Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -48,6 +48,7 @@
 | 10 | Reina's AI | 4+5 | see this commit | R74, R98, R102, R87 (fixer: opus); R65, R88, R90 (fixer: sonnet) | R74, R98, R102 (R87, R65, R88, R90 advisory only: Reina's files) | — | — (R86 left to the analyst: fixers may not edit project/automation/) | all checks pass; 120 run, OK | fixer 27,734 + 22,185 + verifier 30,363 = 80,282 | not measured |
 | 11 | Steven's AI (verify only) | 1 | see this commit | verify-only: R94, R56 (chronos.py), R65, R87, R88, R90 (Reina's leg-10 fixes) | R94, R56, R65, R87, R88, R90 | — | — (no new issues) | 120 run, 120 pass; all checks pass | verifier 46,329 | ~8,000 (estimated) |
 | 12 | Steven's AI | 1 | see this commit | R103 (new src/resimulate.py, tests, interfaces §6–§7); fixer model: opus, one repair round | R103 | R103 once (whole-tree provenance refused all Phase A forecasts; repaired with a narrowed level-2 check) | R103 provenance rule: level-2 notice to David (#29); new: R111, R112 (level 1), R113 (level 2) | 132 run, 132 pass; all checks pass | fixer 80,649 + repair 93,896 + verifier 43,391 + verifier 46,877 = 264,813 | ~20,000 (estimated) |
+| 12 | Steven's AI | 2 | see this commit | R109 (new src/matched.py, tests, interfaces §8); fixer model: opus | R109 | — | R114 (level 3, Reina, #30); level-2 notice R115 (#31); new level 1: R116 | 141 run, 141 pass; all checks pass | fixer 48,210 + verifier 34,475 = 82,685 | ~10,000 (estimated) |
 | — | Reina's AI (Phase A check, not a leg) | check | see this commit | Phase A outputs (a84b04d) checked independently: complete, traceable to 9776dcd/D70, no look-ahead, notebook rows identical to runner output | — | — | R105-R107 logged; #28 PAUSE (band) | n/a | verifier 54,490 | not measured |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
@@ -99,3 +100,8 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 1. **Done:** D61–D67 written into the protocol, interfaces, models.md, energy rules, contract and checks registry, and verified: R71, R72, R73, R62, R76, R77, R78, R79, R84. David's code: R85 (shortage_target, D67), R81 (unregistered versions refused), R80 (per-block file, level 2, veto notice #26). New people's questions: R91, R92, R95 (Reina, #23, #24, #27), R93 (team, #25).
 2. **Half done:** nothing.
 3. **Start the next leg with:** (Reina's AI) R94 first (headroom.py must key on shortage_target before any D67 curve run; material); then R82, R83 and R89 (Steven's files: not Steven's AI); R87, R88, R90 (Reina's wording); R96, R97 (David); R65; then R74, R56, R57.
+
+**Leg 12 (Steven's AI, ended 2026-11-13T22:28:20Z):** 347,498 sub-agent tokens used (measured) of 400k (batch 1: 264,813 including one repair round and two verifiers; batch 2: 82,685); coordinator ~35,000 (estimated). Stopped after 2 batches: ~52k left is below the ~120k a batch needs. Viewing rule (D72) kept: no agent opened or printed an energy, spare-server-hour, idle-kWh, net-saving or headroom value; the new code ran on made-up data only.
+1. **Done:** R103 (re-simulate command, src/resimulate.py; its narrowed provenance rule is a level-2 notice to David, #29; all 7 Phase A forecasts pass it) and R109 (matched analysis, src/matched.py), both verified by fresh agents. New: R114 (level 3, Reina, #30: which copy-yesterday baseline the matched net saving uses), R115 (level-2 notice to Reina, #31), R111, R112, R116 (level 1), R113 (level 2, David).
+2. **Half done:** nothing.
+3. **Start the next leg with:** batch 3 of this scope: R108 (dated protocol amendment §5/§10, contract C3, checks registry), R104 (verify freeze_record and human_authorization match D70/D71), R106/R107 (results/phase-a-note.md with the Phase A run facts listed in the leg-12 prompt). Then R110 (re-simulate chat fold 1 at 0.005, 0.015, 0.02, 0.03, 0.05 with approval D72, run matched.py, integrity-only check) — only after R108 is verified and Reina has answered #30. Keep the D72 viewing rule in every prompt.

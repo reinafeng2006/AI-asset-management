@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 13 Nov 2026, 15:22 CST (Chicago), by Reina's AI session (account move). Earlier states are in git and `project/automation/state.md`.*
+*Last updated: 13 Nov 2026, by Steven's AI session (relay leg 12). Before that: 15:22 CST (Chicago), Reina's AI session (account move). Earlier states are in git and `project/automation/state.md`.*
 
 - **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It is **paused for one fix in how results are compared**, decided before anyone looked at energy or savings (D72). No result has been read.
 - **Ready:**
@@ -38,14 +38,15 @@
   - the study page for the presentation (D59).
 - **Missing:**
   - the account move: new board and study page links, then link updates in the repo; the daily analyst task (needs an admin to enable scheduled tasks, D73); the old task keeps running meanwhile;
-  - the matched-reliability comparison (D72): a re-simulate command (R103), the analysis code (R109) and the protocol amendment (R108);
+  - the protocol amendment for the matched comparison (R108); the re-simulate command (R103) and the matched analysis code (R109) are now written and verified (leg 12, made-up data only);
+  - Reina's answer on which copy-yesterday baseline the matched net saving uses (#30), needed before any matched value is viewed;
   - the re-simulation of Phase A at 0.5%–5% targets (R110);
   - ETS and ARIMA (Steven, R43 part 2), which join later.
 - **Next three steps:**
-  1. **Steven's AI runs the next relay leg** (R103, R109, R108, R104, R106, R107; R110 if budget allows). No one views energy or savings before R108 is verified.
+  1. **Next relay leg (any non-Steven-owned items first): the protocol amendment R108, plus R104, R106, R107.** Leg 12 (Steven's AI) built and verified the re-simulate command (R103) and the matched analysis (R109); all 7 Phase A forecasts pass the re-simulation check. No one has viewed energy or savings. Reina answers #30 (baseline) and may veto two format choices (#31); David may veto the re-simulation provenance rule (#29).
   2. **Re-simulate Phase A** at the extra targets and run the matched analysis (R110), with an independent integrity check.
   3. **Read Phase A together** under the agreed rules, then decide Phase B (folds 2–4) at H2 (14 Nov).
-- **Open people's items:** Reina #21, #22, #23, #24, #27; team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26 (veto window).
+- **Open people's items:** Reina #21, #22, #23, #24, #27, **#30 (matched baseline; before any matched value is viewed)**, #31 (veto window); team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29 (veto windows).
 - **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below). Results are not required.
 - **Biggest risk.** Time: Phase B (folds 2–4) has not started and H3 is 18 Nov. And if most versions still cannot be matched at 1% achieved reliability (contract C3), we pause again.
 
