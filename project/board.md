@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 13 Nov 2026, 01:24 UTC, by Reina's AI session (relay leg 10). Before that: relay leg 9 (Steven's AI).*
+*Last updated: 12 Nov 2026, 19:42 CST (Chicago), by Reina's AI session (Phase A go, D70, D71). Before that: relay leg 11 (Steven's AI, verify only).*
 
 - **Stage.** End of Step 2, the experiment rulebook. Block 2 has not started and no experiment has run. Nine relay legs have run (leg 9: Steven's AI wrote D61–D67 into the documents); leg 8 (David's AI, 13 Nov) was the workflow analyst's first review of the decision ledger, so it fixed no research issues (the README stops a leg after that review).
 - **Ready:**
@@ -42,6 +42,7 @@
   - 111 tests pass where LightGBM and torch are installed.
 - **Repo tidied (D57, confirmed by Reina in D58).** `AGENTS.md` is now shorter (stage rules point to `docs/step-N.md`); the workflow calibration history and the old multi-agent proposal are archived. Finished material moved to `archive/` with an index, and the decision log has a one-line index. The issue register keeps only the 32 live rows; the 27 closed rows are archived with the commit that closed each. Start from the root README.
 - **Learn while we work (D59):** the [study page](https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii) lists the decisions each of us must explain in the presentation (source: `project/explainers.md`). Tick what you can explain; ask or object on any card.
+- **Phase A: GO (D70, D71, 13 Nov).** The team approved running chat fold 1 with 8 versions (copy-yesterday, the control, LightGBM, NN, Chronos-2 and the 99% versions of the last three), 3 energy repeats, on the Colab T4, under approval ID D70. Reliability band 0.75%–1.5% at the 1% target (scaled for the 0.5% and 2% trade-off targets); results are viewed after this go and change nothing in the method; David saw no test-day numbers before. All fixes on Phase A's code path are verified (legs 10–11). Reina runs it on Colab; results come back to `h1-review`, then an independent check maps them to the protocol before we read them together.
 - **Relay status before H2 (leg 10, 13 Nov):** all open fixes are done. Fixes in David's and Steven's files are verified; six fixes in Reina's files (R94 headroom keys, R56's chronos part, R65, R87, R88, R90) need one short verify-only check by David's or Steven's AI (owner rule). 120 tests pass. After that, nothing technical blocks Phase A; the team's go/no-go and decisions #13, #19, #25 and David's D-AP1 remain.
 - **Path to the first experiment (Phase A: chat fold 1), in order.** Earliest start: right after a go decision at H2 (14 Nov).
   1. **Done and verified: copy-yesterday in `stat.py` (R43 part 1).** Written by Steven's AI on 12 Nov; checked by a non-author (Reina's session, 13 Nov): no look-ahead, correct format, 7 tests pass. Three small follow-ups (R81–R83). ETS and ARIMA follow later (Phase A is staged).
