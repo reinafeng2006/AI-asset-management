@@ -1,0 +1,6 @@
+{
+  "at": "2026-11-10T15:52:35.180Z",
+  "by": null,
+  "note": "Source check (Reina, 10 Nov): Latif et al. 2024 Table 1 opened by a person: 'Idle Node', median 1.86 kW, matches params.yaml. Still an idle training node, not a serving node.",
+  "status": "open"
+}

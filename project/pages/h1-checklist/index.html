@@ -1,0 +1,459 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>H1 Decision Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; each decision is a card: why / limits / options table / recommendation / choice. */
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --line: #dfe3ea; --fg: #18202c; --muted: #5b6676;
+  --accent: #2647b8; --accent-bg: #e7ecfa;
+  --ok: #1d7a46; --ok-bg: #e2f3e9; --warn: #9a5b00; --warn-bg: #fbf0dc; --bad: #b3261e; --bad-bg: #fbe5e3;
+  --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151c; --card: #181e27; --line: #2a3340; --fg: #e6eaf0; --muted: #9aa5b5;
+  --accent: #8ea6ff; --accent-bg: #222c4a;
+  --ok: #6fd39a; --ok-bg: #173326; --warn: #f0b45a; --warn-bg: #3a2c14; --bad: #ff8f86; --bad-bg: #3d1e1c; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11151c; --card: #181e27; --line: #2a3340; --fg: #e6eaf0; --muted: #9aa5b5;
+  --accent: #8ea6ff; --accent-bg: #222c4a;
+  --ok: #6fd39a; --ok-bg: #173326; --warn: #f0b45a; --warn-bg: #3a2c14; --bad: #ff8f86; --bad-bg: #3d1e1c; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+main { max-width: 920px; margin: 0 auto; padding-block: 24px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1 { font-size: 26px; margin: 0; text-wrap: balance; } h2 { font-size: 19px; margin: 0; }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 70ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; font: 500 13px/1 var(--mono); }
+.tally span { padding: 7px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.banner { font-size: 13px; padding: 9px 12px; border-radius: 6px; background: var(--accent-bg); }
+.howto { font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.howto ul { margin: 6px 0 0; padding-left: 18px; }
+section { display: grid; gap: 12px; }
+.bh { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.bh .t { font: 500 13px var(--mono); color: var(--accent); }
+.bh p { margin: 0; flex-basis: 100%; color: var(--muted); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.card[data-s="approved"] { border-left-color: var(--ok); }
+.card[data-s="amended"], .card[data-s="discuss"] { border-left-color: var(--warn); }
+.card[data-s="deferred"] { border-left-color: var(--muted); }
+.card[data-s="rejected"] { border-left-color: var(--bad); }
+.top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.id { font: 500 13px var(--mono); color: var(--accent); }
+.ttl { font-weight: 600; }
+.tag { font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); }
+.ex { display: grid; grid-template-columns: 96px 1fr; gap: 4px 12px; font-size: 14px; margin: 0; }
+.ex dt { color: var(--muted); font-weight: 600; } .ex dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { .ex { grid-template-columns: 1fr; } .ex dd { margin-bottom: 6px; } }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--bg); }
+td:first-child { font-weight: 600; min-width: 140px; }
+tr.rec td:first-child::after { content: " ★ recommended"; font: 500 11px var(--mono); color: var(--ok); }
+.recline { font-size: 14px; background: var(--ok-bg); border-radius: 6px; padding: 8px 12px; }
+.recline b { color: var(--ok); }
+.ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ctl .lab { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.chip { font: 13px/1 var(--body); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.chip:hover:not(:disabled) { border-color: var(--accent); }
+.chip:focus-visible, textarea:focus-visible, .big:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip:disabled { cursor: default; opacity: .55; }
+.chip[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent); }
+.chip[aria-pressed="true"][data-v="approved"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.chip[aria-pressed="true"][data-v="amended"], .chip[aria-pressed="true"][data-v="discuss"] { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.chip[aria-pressed="true"][data-v="rejected"] { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+textarea { width: 100%; box-sizing: border-box; font: 14px/1.45 var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; resize: vertical; min-height: 38px; }
+.meta { font: 12px var(--mono); color: var(--muted); }
+.minor { display: grid; gap: 6px; }
+.mrow { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 12px; align-items: start; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.mrow[data-s="approved"] { border-left-color: var(--ok); } .mrow[data-s="discuss"] { border-left-color: var(--warn); }
+.mrow .why { font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) { .mrow { grid-template-columns: 1fr; } }
+.big { font: 600 14px var(--body); padding: 10px 16px; border-radius: 8px; border: 1px solid var(--ok); background: var(--ok-bg); color: var(--ok); cursor: pointer; justify-self: start; }
+.big:disabled { opacity: .55; cursor: default; }
+.warn { font-size: 13px; background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 6px 10px; }
+.okdep { font-size: 12px; color: var(--ok); }
+details.hbox { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; font-size: 13px; }
+details.hbox summary { cursor: pointer; font-weight: 600; }
+.hist { margin: 8px 0 0; padding-left: 18px; font: 12.5px/1.6 var(--mono); color: var(--muted); max-height: 320px; overflow-y: auto; }
+a { color: var(--accent); }
+footer { font-size: 13px; color: var(--muted); }
+</style>
+
+<main>
+  <header>
+    <div class="meta">Cloud forecasting · H1 · 10 Nov 2026 · about 90 min</div>
+    <h1>H1 meeting: decisions to make</h1>
+    <p class="sub">Every open decision with why it matters, its limits and the alternatives. The essential method choices are multiple choice with a comparison table and a recommendation; the minor ones pass in one click. Choices save for everyone, and Reina copies them into <code>project/decisions.md</code>.</p>
+  </header>
+  <div class="tally" id="tally" aria-live="polite"></div>
+  <div class="banner" id="banner">Connecting to the shared record…</div>
+  <div class="howto"><strong>How to use</strong>
+    <ul>
+      <li><strong>Multiple-choice items:</strong> pick an option (★ marks the recommendation), or choose <em>Defer</em> and write the owner and date in the note.</li>
+      <li><strong>Other items:</strong> Approve, Amend (write how), Defer or Reject.</li>
+      <li><strong>Minor items:</strong> mark any you want to talk about as <em>Discuss</em>, then press <em>Pass all</em> for the rest.</li>
+      <li>Undecided means open, never approved by silence. Disagreement goes in the note.</li>
+      <li><strong>Order matters:</strong> some items depend on others. They show “Decide first: …”. Approvals, minor items and go / no-go stay locked until their prerequisites are dealt with.</li>
+      <li><strong>One note-taker</strong> clicks; everyone else reads. Every change is kept in the change history at the bottom.</li>
+    </ul>
+  </div>
+  <section id="summary" aria-labelledby="sumh"></section>
+  <div id="root"></div>
+  <details class="hbox" id="history"></details>
+  <footer>Agenda order: 1 status check (15 min) · 2 which tokens (5) · 3 inputs (10) · 4 other method choices (30) · 5 minor items (5) · 6 how we work (10) · 7 approvals (10) · 8 go / no-go (5). Pre-read: protocol v0.2, interfaces v0.3, contract v0.2 and the walkthrough, on branch <code>block1-reina</code>. Board: <a href="https://claude.ai/artifact/WoXhAJ4m3YKEX7CnjrXHnH">project board</a>.</footer>
+</main>
+
+<script>
+const S = [["approved","Approve"],["amended","Amend"],["deferred","Defer"],["rejected","Reject"]];
+const B = [
+{ n:1, t:"Status check", time:"0:00–0:15", intro:"Before deciding anything, confirm everyone’s pieces fit. Each owner says what is done, pushed and missing. Missing inputs change the go / no-go at the end.", items:[
+ {id:"CHK-a", kind:"check", title:"Same units and definitions", why:"If two modules count “short” or “spare” differently, results cannot be compared.", how:"Read interfaces §0 and §6 aloud together: tokens, 5-min decisions, 1-min shortage, UTC days, kWh."},
+ {id:"CHK-b", kind:"check", title:"Same file formats", why:"Modules only plug together if files match interfaces.md.", how:"Open one sample file per module: chat_5min.csv, one forecast file, one energy file."},
+ {id:"CHK-c", kind:"check", title:"Same level of finish", why:"One module far behind the others becomes the bottleneck in Block 2.", how:"Each module shows chat fold 1 end to end: data → forecast → simulator → result row."},
+ {id:"CHK-d", kind:"check", title:"Same simulator result", why:"This is the H1 goal in the schedule: proof the simulator is deterministic and shared.", how:"Everyone runs copy-yesterday on the same fold and gets the identical row."}]},
+{ n:2, t:"Inputs", time:"0:15–0:25", intro:"Numbers and rules every experiment depends on. Pushed on 10 Nov: David’s data, folds and simulator (already merged into main) and Steven’s parameters and energy rules (branch block1-steven, not merged).", items:[
+ {id:"D-IN1", kind:"std", title:"Capacity: tokens per second one server handles", why:"It converts forecast tokens into a number of servers, so it sets the scale of every result.", limits:"<b>The fleet is small:</b> at this capacity chat needs 4–8 servers (mean 4.4, max 7.6), coding 1–14, the shared pool 4–20. Rounding up to whole servers alone adds about 12% of chat’s average need, which can hide forecaster differences (decided in D-M10). Capacity is an estimate: a fit to NVIDIA benchmark rows that individually deviate by up to 35%. The sources were read by Steven’s AI; no person has opened them yet.", alt:"Have a person open the NVIDIA TensorRT-LLM table once before freezing. The planned ×½ and ×2 capacity variations cover the uncertainty.", proposal:"Steven’s params.yaml: 16,800 input tokens/s per 8×H100 node (estimate, range 8,400–33,600), derived from NVIDIA TensorRT-LLM benchmarks for Llama 3.1 70B with a latency factor of 0.65 from ML.ENERGY data. Also 1,090 output tokens/s and 9,000 weighted tokens/s; w = 0.47."},
+ {id:"D-IN2", kind:"std", title:"Idle power of one server", why:"Electricity saved = spare server-hours × idle power. It directly sets whether a bigger forecaster pays for itself (RQ2).", limits:"1.86 kW was measured on a training node, not a serving node. Headroom scales one-to-one with this number.", alt:"Use a sourced serving-node value if one exists; otherwise keep 1.86 kW and report a range (e.g. ±30%) in the sensitivity analysis.", proposal:"1.86 kW, verified: Latif et al. 2024, Table 1, idle 8×H100 node measured at the rack. Range 1.86–2.7 kW; 2.7 kW is a Microsoft modelling assumption for an inference node."},
+ {id:"D-IN3", kind:"std", title:"Energy accounting rules", why:"Defines what “the forecaster’s electricity” includes. Without it, Chronos-2 (GPU measured) and CPU models (estimated) would be compared on different bases.", limits:"GPU energy is measured; CPU and RAM energy can only be estimated. Colab may assign a different GPU between sessions.", alt:"Spread training energy over the days a model serves instead of charging it to one day (the file keeps both inputs).", proposal:"Steven’s notes/energy-accounting.md, confirmed on a Colab T4 on 10 Nov. Counted: training once per fold plus the test-day forecasts; tune-day forecasts are logged but kept out of the main headroom. GPU measured with NVML; CPU and RAM estimated by CodeCarbon, one log row per component. Gross energy is the main figure, net of the GPU’s idle draw a check. 3 repeats, median. Needs the interface changes in D-IN5."},
+ {id:"D-IN4", kind:"std", title:"Data, folds, simulator, package versions", why:"Nothing can run without them, and their exact versions must be frozen so results are reproducible.", limits:"With weighted demand the simulator still reads the input capacity, not Steven’s new weighted capacity (D-IN5). The shared pool’s fold 1 trains on 12–13 May while coding’s matching fold trains from 10 May, which tilts the sharing comparison (review finding M1). Installation on Colab is not yet verified. David merged into main before this meeting.", alt:"—", proposal:"David’s commit 0723488, merged into main as 04a41ed: 6 demand files, folds.csv, the simulator, requirements.txt and 25 tests. Re-run here on 10 Nov: all 25 pass (on pandas 3.0.5 rather than the pinned 2.2.3). The margin search and hour-of-day shape follow interfaces v0.3. The copy-yesterday baseline has not been run yet, awaiting approval."}, 
+ {id:"D-IN5", kind:"std", title:"Three interface changes Steven requests", why:"His energy rules and capacity numbers do not fit interfaces v0.3 in three places. They must be settled before the interfaces are frozen (D-AP4).", limits:"Each change means a small code update: (3) in David’s simulator, (1) and (2) in every energy logger.", alt:"Freeze v0.3 unchanged and work around it (component stored in the hardware field, as Steven’s fallback): workable but error-prone.", proposal:"(1) Add a component column (gpu, cpu, ram) to energy logs, so measured and estimated numbers are never added together. (2) Add a tune phase: tune-day forecast energy is logged separately and kept out of the main headroom. (3) Weighted demand uses capacity_tps_weighted, and the simulator reads it (only needed if D-M1 chooses weighted). Already drafted in interfaces v0.4 on 10 Nov, each change marked “pending D-IN5”; reject and those parts revert to v0.3. David updates the simulator for (3); the energy logger in the Chronos-2 trial already follows (1) and (2)."}]},
+{ n:3, t:"Essential method choices", time:"0:25–1:00", intro:"These decide what the study measures and how a winner is called. Each is fixed now, before any result is seen, so results cannot steer the method.", items:[
+ {id:"D-M1", kind:"mc", defaultChoice:"a", title:"Which tokens measure demand (A1)", why:"Servers are sized by token throughput. Which token count we call “demand” changes every number in the study.", limits:"Real servers are limited by both reading input (prefill) and writing output (decode); any single measure simplifies this. We have one capacity value per measure.",
+  options:[
+   {k:"a", label:"Input tokens main, output as a check", pro:"Matches Microsoft’s SageServe; simplest to explain", con:"The input capacity assumes chat’s output mix: about 11% off for coding, and the shared pool mixes both services"},
+   {k:"b", label:"Output tokens main", pro:"Decoding is often the GPU bottleneck in LLM serving", con:"Coding demand almost disappears; coding’s input and output peaks disagree"},
+   {k:"c", label:"Weighted: 0.47 × input + output (Steven’s proposal)", pro:"Matches how capacity was derived; one capacity fits chat, coding and the pool despite their different mixes", con:"w and capacity are estimates; needs D-IN5 change (3) in the simulator"},
+   {k:"d", label:"Per service, whichever binds", pro:"Most realistic", con:"Complicates the shared-server comparison; needs throughput evidence for both phases"}],
+  rec:"c", recText:"Option c. This changes my earlier recommendation (a) now that Steven’s numbers are in. The sharing comparison mixes chat and coding, and only the weighted measure uses one consistent capacity for both. Input dominates the weighted sum anyway (about 88% for chat), so results stay close to option a. Input-only and output-only become checks."},
+ {id:"D-M2", kind:"mc", defaultChoice:"a", title:"What “options add up” means (C1)", why:"The research question asks whether combining options (e.g. a smarter goal plus shared servers) saves more than each alone. We need to state how that is measured.", limits:"Sharing is only measured on 2 test days (15–16 May), and options reach slightly different reliability.",
+  options:[
+   {k:"a", label:"Interaction number: saving(A+B) − saving(A) − saving(B)", pro:"One headline number; standard way to define interaction", con:"Needs a stated baseline and sign; noisy with 2 days"},
+   {k:"b", label:"2×2 table per pair, no single number", pro:"Fully transparent; nothing hidden in a summary", con:"Harder to state one conclusion"},
+   {k:"c", label:"Ratio: saving(A+B) ÷ (saving(A) + saving(B))", pro:"Scale-free", con:"Unstable when savings are small"},
+   {k:"d", label:"a and b together", pro:"Headline number plus the table behind it", con:"Slightly more to present"}],
+  rec:"d", recText:"Option d. Baseline: copy-yesterday on separate servers. Positive means more than additive. Use 15–16 May only, and call it inconclusive if the two days disagree in sign."},
+ {id:"D-M3", kind:"mc", defaultChoice:"b", title:"What “AI becomes more efficient” changes (C3)", why:"RQ2 asks when a bigger forecaster is worth its own electricity, including as AI hardware gets more efficient. We must say what the efficiency gain divides.", limits:"<b>Key fact:</b> if forecaster energy and idle power both fall by the same factor, headroom (saved ÷ used) does not change at all, so that variant shows nothing.",
+  options:[
+   {k:"a", label:"Only the forecaster’s energy ÷2 / ÷10", pro:"Simple; isolates the forecaster’s cost", con:"Only the cost side falls, which favours bigger models"},
+   {k:"b", label:"Forecaster energy and idle power both ÷2 / ÷10 (current proposal)", pro:"Treats all hardware alike", con:"Headroom unchanged by construction; adds no information"},
+   {k:"c", label:"Forecaster energy ÷k and server throughput ×k", pro:"Efficiency usually means more tokens per server; fewer servers needed", con:"Needs evidence; changes server counts, so the simulator reruns"},
+   {k:"d", label:"a, plus a one-line note that b cancels out", pro:"Honest and cheap", con:"Leaves the throughput effect unexplored"}],
+  rec:"d", recText:"Option d now. Steven reached the same answer independently (params.yaml: efficiency scales forecaster energy only; serving-side efficiency is covered by the capacity ×½ and ×2 variation). Option c is only worth adding in Block 3 if the team wants it, with a separately approved budget."},
+ {id:"D-M4", kind:"mc", defaultChoice:"a", title:"When two runs count as equally reliable", why:"Each model ends the test day at a slightly different shortage rate. Fewer spare servers only counts as a win if reliability is about the same.", limits:"With 1,440 minutes per day, one or two short minutes move the rate a lot. Too wide a band lets a less reliable model “win”; too narrow excludes many runs.",
+  options:[
+   {k:"a", label:"0.5%–2% (current proposal)", pro:"Few runs excluded", con:"4× range; a run at 2% can win only by being less reliable"},
+   {k:"b", label:"0.75%–1.5%", pro:"Tighter, fairer comparison", con:"More runs flagged; more inconclusive results"},
+   {k:"c", label:"Set from a pre-test check", pro:"Grounded in data: tune on 13 May, measure on 14 May (both before any test day), set the band from the shift seen", con:"Needs a small extra check (about 1 hour) approved today"},
+   {k:"d", label:"No band; compare at matched shortage on a curve", pro:"Most rigorous", con:"Much more work; best as a diagnostic"}],
+  rec:"c", recText:"Option c, done by 11 Nov noon using only pre-test days. If it isn’t done in time, fall back to b. This changes the earlier AI proposal of 0.5–2%."},
+ {id:"D-M5", kind:"mc", title:"Rule for “which option wins”", why:"Results can be read as they arrive after today. Fixing the rule first stops anyone (or any AI) from choosing the reading that looks best.", limits:"Only 4 test days (2 for sharing), so no statistical significance claims are possible. All conclusions are descriptive.",
+  options:[
+   {k:"a", label:"Lower total AND lower on ≥3 of 4 days, else inconclusive", pro:"Needs a consistent win; one lucky day is not enough", con:"Strict: many comparisons may be inconclusive"},
+   {k:"b", label:"Lower total only; per-day values shown", pro:"Simple and decisive", con:"One extreme day can decide"},
+   {k:"c", label:"Wins on ≥3 of 4 days only", pro:"Robust to one outlier day", con:"Ignores how big the difference is"}],
+  rec:"a", recText:"Option a. With 4 days, “inconclusive” is an honest result, and the drop-fold-1 check shows how stable each conclusion is."},
+ {id:"D-M6", kind:"mc", title:"May trained models use the newest data? (T2, T4)", why:"In real operation a forecaster always sees the latest demand. Chronos-2 does this naturally. The old wording was unclear for ETS, ARIMA, LightGBM and the neural network.", limits:"ETS/ARIMA need state updating with fixed parameters (a few lines of code); Steven and David must confirm it is feasible.",
+  options:[
+   {k:"a", label:"Fit once, then filter forward", pro:"Fair and realistic: every model forecasts 10 min ahead of its newest data; nothing is re-learned", con:"Slightly more code for ETS/ARIMA"},
+   {k:"b", label:"Trained models see no new data", pro:"Simplest code", con:"They would forecast up to 2 days ahead while Chronos-2 forecasts 10 min ahead: unfair and unrealistic"},
+   {k:"c", label:"Refit every day", pro:"Closest to production", con:"Margins no longer match the model; more compute and energy to account"}],
+  rec:"a", recText:"Option a, provided Steven (ETS/ARIMA) and David (LightGBM/NN) confirm it in the room."},
+ {id:"D-M7", kind:"mc", defaultChoice:"a", title:"How the safety margin is set, and the no-AI control", why:"Every model needs extra capacity on top of its forecast. A fair, fully specified rule makes models comparable and the control meaningful.", limits:"The control’s hourly shape in fold 1 rests on only 12 errors per hour.",
+  options:[
+   {k:"a", label:"Proposed: one number tuned on the tune day; control = hourly shape from training days + tuned level", pro:"Fully specified; same 1% target for all; control differs from copy-yesterday", con:"Thin data for the control in fold 1"},
+   {k:"b", label:"Control with a flat margin", pro:"Simplest", con:"Then the control is identical to copy-yesterday, so there is no separate no-AI control"},
+   {k:"c", label:"Control margin = percentage of recent load", pro:"Common industry rule (SageServe)", con:"A new design; this was option A4, set aside earlier"}],
+  rec:"a", recText:"Option a. Option b would remove the control altogether."},
+ {id:"D-M8", kind:"mc", title:"Test batch before the full runs", why:"The workflow requires a small end-to-end run before formal execution, so bugs cost one fold rather than the whole budget.", limits:"Adds one team decision on 12 Nov, 2 days before H2.",
+  options:[
+   {k:"a", label:"Chat fold 1 by 12 Nov, then decide on folds 2–4 in the team chat", pro:"Cheapest fold; catches pipeline bugs; meets the Step 3 rules", con:"One extra decision point"},
+   {k:"b", label:"Run all folds at once", pro:"Fastest if nothing breaks", con:"Breaks the Step 3 rules; a bug wastes the whole budget"},
+   {k:"c", label:"Test batch on fold 4 instead", pro:"Longest context, so the most realistic run time", con:"Costs more compute"}],
+  rec:"a", recText:"Option a."},
+ {id:"D-M10", kind:"mc", defaultChoice:"a", title:"Counting waste when the fleet is only 4–8 servers", why:"At Steven’s capacity chat needs 4–8 servers, so each server is a step of about 15–25% of the fleet. Within one 5-minute interval, two forecasts a few percent apart often get the same server count; over a day’s 288 intervals the totals still differ, but more jumpily. (Corrected 11 Nov: an earlier version said rounding hides differences, which overstated it.)", limits:"Rounding adds about 12% of chat’s average need even for a perfect forecast. This floor is the same for every model, so it doesn’t favour any, but it makes differences noisier. The fleet size follows from the assumed model (Llama 3.1 70B per 8×H100 node); a larger model or the full Azure fleet would mean more servers. A training-days-only check of whether the two counts rank forecasters the same way would settle it (needs approval).",
+  options:[
+   {k:"a", label:"Whole spare servers only", pro:"Realistic: a 70B model needs a whole 8-GPU node", con:"Forecaster differences can disappear in the rounding"},
+   {k:"b", label:"Whole servers main; unused capacity (fractional) as a check", pro:"Keeps the realistic headline and shows whether rounding hides differences", con:"Two numbers to explain"},
+   {k:"c", label:"Unused capacity (fractional) main; whole servers as a check", pro:"Most sensitive to forecast quality", con:"Less realistic: you cannot switch off part of a node"},
+   {k:"d", label:"Larger fleet: report at fleet ×5 or ×10 by scaling demand", pro:"Rounding matters less, as in a real data centre", con:"Scaled demand is smoother than real larger fleets (C2); new design work"}],
+  rec:"b", recText:"Option b. Whole nodes are realistic for a 70B model; the fractional check shows how much of each difference is rounding. State in the report that the fleet size comes from the assumed model and that rounding adds about 12% for chat, and use the capacity ×½ variation (about 9–15 servers) as a sensitivity check."},
+ {id:"D-M9", kind:"std", title:"Development uses no test days", why:"While writing and debugging code in Block 2, looking at test-day accuracy would quietly steer design choices toward the test data.", limits:"Slightly less convenient for debugging ML models.", alt:"Allow test-day debugging but forbid any metric: harder to police.", proposal:"Until hyperparameters are committed, develop and debug on training and tune days only; no test-day metric is computed."}]},
+{ n:4, t:"Minor items", time:"1:00–1:05", intro:"Low-impact or already in use. Mark any you want to discuss, then pass the rest at once.", minor:[
+ ["D-m1","Lead time 10 min main; 5 and 15 min as variations","Matches the ~10 min SageServe reports for redeploying a model."],
+ ["D-m2","No reactive (threshold) baseline; stated as a limitation","Out of scope for the time left."],
+ ["D-m3","No second no-AI control unless time allows","The hour-of-day control already covers it."],
+ ["D-m4","≤1% short minutes; margins tuned on the tune day only","Already used throughout the protocol."],
+ ["D-m5","Training data = earlier Azure days","BurstGPT was rejected in D29 as a different service."],
+ ["D-m7","Off servers use 0 W; switching costs excluded; sharing uses the same model","Standard simplifications, stated in the report."],
+ ["D-m8","No data-centre overhead (PUE) multiplier","If the same factor applies to saved and used electricity, it cancels in headroom; stated as a limitation."],
+ ["D-m9","Energy scope and headroom window follow the energy-accounting file","Decided with D-IN3."],
+ ["D-m10","Spare server-hours first; electricity only if spare servers are switched off","Avoids claiming savings that may be reused capacity (D31)."],
+ ["D-m11","Fleet size varied by subsampling with fixed seeds","Can only make the fleet smaller; stated."],
+ ["D-m12","One CO₂ line with a stated grid factor","Report only; no analysis."],
+ ["D-m13","Chronos-2 point forecast = median","It outputs quantiles; margins are tuned anyway."],
+ ["D-m14","Alibaba demand = rate × mean input tokens per request","Extension only."]]},
+{ n:5, t:"Approvals", time:"1:05–1:15", intro:"Formal approvals of exact versions. Approving the contract authorises only the test batch (Phase A), not the full runs.", items:[
+ {id:"D-AP1", kind:"std", title:"Record what test-day output was seen before today", why:"Two early trial runs forecast test days (15 and 18 May). If anyone saw accuracy numbers, that must be on record to keep the comparison clean.", limits:"Only wall-clock time was reported for the Chronos-2 runs. David’s copy-yesterday run is unknown.", alt:"—", proposal:"Reina and David state what was run and seen; it is recorded as fact."},
+ {id:"D-AP2", kind:"std", title:"Approve the two Block 1 trial runs after the fact", why:"Their kickoff approval was never written down.", limits:"Their outputs are feasibility checks, not results.", alt:"Declare them out of bounds and rerun later.", proposal:"Approve as feasibility checks only."},
+ {id:"D-AP3", kind:"std", title:"Approve the protocol (v0.2 plus today’s decisions)", why:"The rulebook every experiment follows. After approval, changes need a versioned amendment.", limits:"Six of its fixes were written by AI and are not yet re-checked by a non-author (D-P3).", alt:"Approve conditionally on D-P3 by 11 Nov.", proposal:"Approve as amended; Reina publishes v1.0 with its commit hash today."},
+ {id:"D-AP4", kind:"std", title:"Freeze the file formats (interfaces v0.4, with D-IN5 applied or reverted)", why:"Lets everyone build independently and still plug together.", limits:"Later changes need all three to agree.", alt:"—", proposal:"Freeze."},
+ {id:"D-AP5", kind:"std", title:"Approve the contract for the test batch only", why:"Authorises Phase A with its budget (600 expected / 1,500 hard Colab minutes, split per person) and checks.", limits:"Token and people-hour budgets are estimates; nobody can measure teammates’ AI use.", alt:"Approve Phase A and B together (breaks the Step 3 rules).", proposal:"Approve Phase A only."},
+ {id:"D-AP6", kind:"std", title:"Result-viewing rule", why:"Results may be read as they arrive, but nothing in the method changes because of them.", limits:"Relies on discipline; any change is a logged amendment.", alt:"Blind results until all folds finish (slower feedback).", proposal:"Approve."}]},
+{ n:6, t:"How we work", time:"1:15–1:25", intro:"Owners and process. None of these changes the science.", items:[
+ {id:"D-P1", kind:"std", title:"Owners for the open review findings", why:"Five material findings still need an owner and a deadline.", limits:"—", alt:"—", proposal:"Pool training window: David, before H3. Weighted-token unit: Steven, before Block 3. Variation keys in result rows: Reina and David, before Block 3. Shortage definition for separate servers: David, before H3. “Preserve originals” wording: Reina, today."},
+ {id:"D-P2", kind:"std", title:"Who checks whose code", why:"Every deliverable is checked by someone other than its author.", limits:"—", alt:"Rotate per block.", proposal:"stat.py by David; ml.py by Reina; simulator by Steven; chronos.py by Steven; headroom by David."},
+ {id:"D-P3", kind:"std", title:"Re-check today’s AI-written fixes", why:"The AI that wrote the fixes cannot verify them itself.", limits:"—", alt:"A fresh AI reviewer, then a human glance.", proposal:"David or Steven checks only the changed sections before protocol v1.0."},
+ {id:"D-P4", kind:"std", title:"AI working method (proposal §6)", why:"Makes AI work traceable and cuts manual checking.", limits:"Untested here; some setup time for David (automatic checks).", alt:"Decide part by part, or defer all to H2.", proposal:"(a) sync workflow to upstream 91949f4; (b) A/B/C authority levels; (c) AI verifier on every merge from 11 Nov; (d) David owns automatic checks; (e) rotating coordinator plus the board. Write which parts in the note."},
+ {id:"D-P5", kind:"std", title:"Consent for the workflow field log", why:"Recording teammates’ time and AI use is data about them.", limits:"—", alt:"Record artifacts only, never effort.", proposal:"David and Steven each say yes or no; write both answers in the note."},
+ {id:"D-P6", kind:"std", title:"Who owns src/common.py", why:"Avoid two copies of shared helper code.", limits:"—", alt:"Move it to David now.", proposal:"Stays with Reina for Block 2; merge at H2 if the simulator duplicates it."},
+ {id:"D-P7", kind:"std", title:"Merge Block 1 branches into main", why:"Block 2 starts from one shared version.", limits:"—", alt:"—", proposal:"All three Block 1 branches into main after this meeting."}]}
+];
+const GO = {id:"GO", options:[["go","Go"],["placeholder","Go with placeholder"],["conditional","Conditional"],["nogo","No-go on a part"]],
+ help:[["Go","Inputs ready, method choices decided, protocol and contract approved: test batch starts 11 Nov."],
+  ["Go with placeholder","Only capacity missing: test batch runs with a placeholder value and is re-simulated later."],
+  ["Conditional","Energy rules or simulator/data missing: approve the rules now, start the test batch once they are pushed and checked. If not by 11 Nov 18:00 UTC, decide in chat whether to apply the cut order."],
+  ["No-go on a part","An essential choice not reached: record both positions, the evidence that would settle it, an owner and a date (by 11 Nov). Other work continues."]]};
+
+// ---- Layout: agenda order (fixed 10 Nov: tokens first, approvals last) ----
+const ALL = {}; for (const b of B) for (const it of (b.items || [])) ALL[it.id] = it;
+const MINOR = B.find(b => b.minor).minor;
+const LAYOUT = [
+ {n:1, t:"Status check", time:"0:00–0:15", intro:B[0].intro, ids:["CHK-a","CHK-b","CHK-c","CHK-d"]},
+ {n:2, t:"Which tokens measure demand", time:"0:15–0:20", intro:"Decided first: the capacity value in block 3 depends on which token count is chosen.", ids:["D-M1"]},
+ {n:3, t:"Inputs", time:"0:20–0:30", intro:B[1].intro, ids:["D-IN1","D-IN2","D-IN3","D-IN4","D-IN5"]},
+ {n:4, t:"Other essential method choices", time:"0:30–1:00", intro:"Fixed now, before any result is seen, so results cannot steer the method.", ids:["D-M2","D-M3","D-M4","D-M5","D-M6","D-M7","D-M8","D-M9","D-M10"]},
+ {n:5, t:"Minor items", time:"1:00–1:05", intro:"Low-impact or already in use. Mark any you want to discuss, then pass the rest. Items whose prerequisites are still open are skipped.", minor:true},
+ {n:6, t:"How we work", time:"1:05–1:15", intro:B[5].intro, ids:["D-P1","D-P2","D-P3","D-P4","D-P5","D-P6","D-P7"]},
+ {n:7, t:"Approvals", time:"1:15–1:25", intro:"Last, because each approves documents that the decisions above change. Approve stays locked until its prerequisites are dealt with.", ids:["D-AP1","D-AP2","D-AP3","D-AP4","D-AP5","D-AP6"]},
+];
+// prerequisites: an item's Approve/Pass is locked (approvals, minor items, go/no-go) or flagged (others) until these are no longer open
+const DEPS = {
+ "D-IN1":["D-M1"], "D-M3":["D-IN2"], "D-M10":["D-IN1"], "D-IN5":["D-IN3"], "D-M5":["D-M4"], "D-M7":["D-M6"],
+ "D-m9":["D-IN3"],
+ "D-AP3":["D-M1","D-M2","D-M3","D-M4","D-M5","D-M6","D-M7","D-M8","D-M9","D-M10","D-P3"],
+ "D-AP4":["D-M1","D-M6","D-M7","D-IN5"],
+ "D-AP5":["D-M8","D-IN3","D-IN4","D-P2"],
+ "D-AP6":["D-M5"],
+ "GO":["D-IN1","D-IN2","D-IN3","D-IN4","D-IN5","D-AP3","D-AP4","D-AP5"]
+};
+const LOCKED = id => id.startsWith("D-AP") || id.startsWith("D-m") || id === "GO";
+// cross-item conflicts: return a warning string or ""
+function conflicts(id) {
+  const ch = x => st[x] && st[x].choice;
+  const s = x => st[x] && st[x].status;
+  if (id === "D-m3" && ch("D-M7") === "c") return "D-M7 chose option c (percentage-of-load control), which contradicts passing this item.";
+  if (id === "D-AP5" && ch("D-M8") === "b") return "D-M8 chose to run all folds at once, so this proposal (Phase A only) no longer matches.";
+  if (id === "D-M4" && ch("D-M4") === "c" && s("D-IN4") !== "approved" && s("D-IN4") !== "amended") return "Option c needs the data and simulator (D-IN4) to run the pre-test check, plus a small approved budget.";
+  if (id === "D-M3" && ch("D-M3") === "c") return "Option c changes server counts: it needs Steven’s throughput evidence and a separately approved Block 3 budget.";
+  if (id === "D-AP3") { const chg = ["D-M1","D-M2","D-M3","D-M4","D-M7","D-M10"].filter(x => ch(x) && ALL[x] && ch(x) !== ALL[x].defaultChoice); if (chg.length) return "Choices differ from protocol v0.2 for " + chg.join(", ") + ": write them into the protocol before it becomes v1.0."; }
+  return "";
+}
+const OPENISH = v => !v || v === "open" || v === "discuss";
+function depState(id) {
+  const deps = DEPS[id] || [];
+  const open = deps.filter(d => OPENISH(st[d] && st[d].status));
+  const weak = deps.filter(d => { const v = st[d] && st[d].status; return v === "deferred" || v === "rejected" || v === "nogo"; });
+  return {deps, open, weak};
+}
+
+let db = null, me = null, canWrite = false, st = {}, hist = [], names = {}, userNs = null;
+const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const html = (t, c, h) => { const e = mk(t, c); e.innerHTML = h; return e; }; // only used with static strings written in this file
+
+function chips(id, list, cur, onPick, lockedVals) {
+  const g = mk("div", "ctl"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Decision for " + id);
+  for (const [v, label] of list) {
+    const b = mk("button", "chip", label); b.type = "button"; b.dataset.v = v;
+    b.setAttribute("aria-pressed", String(cur === v));
+    b.disabled = !canWrite || (lockedVals && lockedVals.includes(v));
+    if (lockedVals && lockedVals.includes(v)) b.title = "Locked until the prerequisites above are dealt with";
+    b.addEventListener("click", () => onPick(v)); g.append(b);
+  }
+  return g;
+}
+function note(id, val) {
+  const ta = mk("textarea"); ta.id = "note-" + id; ta.rows = 1; ta.value = val || ""; ta.disabled = !canWrite;
+  ta.placeholder = canWrite ? "Note: how amended, dissent, owner and date for a deferral" : "Notes appear here";
+  ta.setAttribute("aria-label", "Note for " + id);
+  ta.addEventListener("change", () => save(id, {note: ta.value.slice(0, 2000)}));
+  return ta;
+}
+function stamp(c, cur) { if (cur.at) c.append(mk("div", "meta", "Last change " + new Date(cur.at).toLocaleString() + (cur.by && names[cur.by] ? " by " + names[cur.by] : ""))); }
+function warnings(id, c) {
+  const {deps, open, weak} = depState(id);
+  if (open.length) c.append(mk("div", "warn", (LOCKED(id) ? "Locked: decide first: " : "Decide first: ") + open.join(", ")));
+  else if (deps.length) c.append(mk("div", "okdep", "Prerequisites dealt with: " + deps.join(", ")));
+  if (weak.length) c.append(mk("div", "warn", "Conditional: " + weak.join(", ") + " was deferred or rejected. Say in the note what this decision assumes."));
+  const cf = conflicts(id); if (cf) c.append(mk("div", "warn", cf));
+}
+function lockFor(id) { return (LOCKED(id) && depState(id).open.length) ? ["approved","amended","go","placeholder","conditional"] : null; }
+
+function card(it) {
+  const cur = st[it.id] || {};
+  const c = mk("article", "card"); c.dataset.s = cur.status || "open";
+  const top = mk("div", "top"); top.append(mk("span", "id", it.id), mk("span", "ttl", it.title));
+  if (it.kind === "mc") top.append(mk("span", "tag", "multiple choice"));
+  c.append(top);
+  warnings(it.id, c);
+  const dl = mk("dl", "ex");
+  const add = (k, v, rich) => { if (!v || v === "—") return; dl.append(mk("dt", null, k)); dl.append(rich ? html("dd", null, v) : mk("dd", null, v)); };
+  add("Why", it.why);
+  if (it.kind === "check") add("How", it.how);
+  if (it.proposal) add("Proposal", it.proposal);
+  add("Limits", it.limits, true);
+  if (it.alt) add("Alternative", it.alt);
+  c.append(dl);
+  if (it.kind === "mc") {
+    const w = mk("div", "tbl"); const t = mk("table");
+    t.innerHTML = "<thead><tr><th>Option</th><th>For</th><th>Against</th></tr></thead>";
+    const tb = mk("tbody");
+    for (const o of it.options) { const r = mk("tr"); if (o.k === it.rec) r.className = "rec"; r.append(mk("td", null, o.k + ") " + o.label), mk("td", null, o.pro), mk("td", null, o.con)); tb.append(r); }
+    t.append(tb); w.append(t); c.append(w);
+    const rl = mk("div", "recline"); rl.append(mk("b", null, "Recommendation (AI): "), document.createTextNode(it.recText + " Read the “Against” column before choosing.")); c.append(rl);
+    const list = it.options.map(o => [o.k, o.k + (o.k === it.rec ? " ★" : "")]).concat([["deferred", "Defer"], ["rejected", "None of these"]]);
+    const curv = cur.status === "approved" || cur.status === "amended" ? cur.choice : cur.status;
+    c.append(chips(it.id, list, curv, v => (v === "deferred" || v === "rejected") ? save(it.id, {status: v, choice: null}) : save(it.id, {status: "approved", choice: v})));
+  } else if (it.kind === "check") {
+    c.append(mk("div", "meta", "Mark Pass only after the check was actually done in the meeting."));
+    c.append(chips(it.id, [["approved","Pass"],["rejected","Fail"]], cur.status, v => save(it.id, {status: v})));
+  } else {
+    c.append(chips(it.id, S, cur.status, v => save(it.id, {status: v}), lockFor(it.id)));
+  }
+  c.append(note(it.id, cur.note)); stamp(c, cur);
+  return c;
+}
+
+function minorBlock() {
+  const wrap = mk("div", "minor");
+  for (const [id, text, why] of MINOR) {
+    const cur = st[id] || {};
+    const r = mk("div", "mrow"); r.dataset.s = cur.status || "open";
+    const body = mk("div"); body.append(mk("div", null, text), mk("div", "why", why));
+    const holder = mk("div"); warnings(id, holder); if (holder.childNodes.length) body.append(holder);
+    r.append(mk("span", "id", id), body, chips(id, [["approved","Pass"],["discuss","Discuss"]], cur.status, v => save(id, {status: v}), lockFor(id) && ["approved"]));
+    wrap.append(r);
+  }
+  const pending = MINOR.map(r => r[0]).filter(id => (!st[id] || !st[id].status || st[id].status === "open"));
+  const ready = pending.filter(id => !depState(id).open.length && !conflicts(id));
+  const skipped = pending.filter(id => !ready.includes(id));
+  const b = mk("button", "big", ready.length ? `Pass all ${ready.length} ready minor items` : "No minor items ready to pass");
+  b.type = "button"; b.disabled = !canWrite || !ready.length;
+  b.addEventListener("click", () => passAll(ready));
+  wrap.append(b);
+  if (skipped.length) wrap.append(mk("div", "meta", "Skipped until prerequisites are decided or a conflict is resolved: " + skipped.join(", ")));
+  return wrap;
+}
+
+function section(n, title, time, intro) {
+  const s = mk("section"); const h = mk("div", "bh"); const t = mk("h2", null, n + ". " + title); t.id = "b" + n;
+  s.setAttribute("aria-labelledby", t.id); h.append(t, mk("span", "t", time)); if (intro) h.append(mk("p", null, intro)); s.append(h); return s;
+}
+
+function render() {
+  const root = document.getElementById("root"); root.replaceChildren();
+  for (const L of LAYOUT) {
+    const s = section(L.n, L.t, L.time, L.intro);
+    if (L.minor) s.append(minorBlock()); else for (const id of L.ids) s.append(card(ALL[id]));
+    root.append(s);
+  }
+  const s = section(8, "Go / no-go", "1:25–1:30", "");
+  const cur = st.GO || {}; const c = mk("article", "card"); c.dataset.s = cur.status ? "approved" : "open";
+  warnings("GO", c);
+  const dl = mk("dl", "ex"); for (const [k, v] of GO.help) { dl.append(mk("dt", null, k), mk("dd", null, v)); }
+  c.append(dl, chips("GO", GO.options, cur.status, v => save("GO", {status: v}), lockFor("GO")), note("GO", cur.note)); stamp(c, cur);
+  s.append(c); root.append(s);
+  renderHistory(); renderSummary(); tally();
+}
+
+function renderSummary() {
+  const box = document.getElementById("summary"); box.replaceChildren();
+  const h = mk("h2", null, "Decided so far"); h.id = "sumh"; box.append(h);
+  const order = [...LAYOUT.flatMap(L => L.minor ? MINOR.map(r => r[0]) : L.ids), "GO"];
+  const rows = order.filter(id => { const v = st[id] && st[id].status; return v && v !== "open"; });
+  if (!rows.length) { box.append(mk("p", "meta", "Nothing decided yet. Each decision appears here, in plain words, the moment it is made.")); return; }
+  const w = mk("div", "tbl"); const t = mk("table"); t.innerHTML = "<thead><tr><th>Item</th><th>Outcome</th><th>Note</th></tr></thead>"; const tb = mk("tbody");
+  const label = {approved:"approved", amended:"amended", deferred:"deferred", rejected:"rejected", discuss:"to discuss", go:"Go", placeholder:"Go with placeholder", conditional:"Conditional", nogo:"No-go on a part"};
+  for (const id of rows) {
+    const cur = st[id]; const it = ALL[id]; const m = MINOR.find(r => r[0] === id);
+    const title = id === "GO" ? "Go / no-go" : it ? it.title : m ? m[1] : id;
+    let out = label[cur.status] || cur.status;
+    if (it && it.kind === "mc" && cur.choice) { const o = it.options.find(x => x.k === cur.choice); out = "chose " + cur.choice + ") " + (o ? o.label : ""); }
+    if (it && it.kind === "check") out = cur.status === "approved" ? "pass" : "fail";
+    const r = mk("tr"); r.append(mk("td", null, id + " · " + title), mk("td", null, out), mk("td", null, (cur.note || "").slice(0, 160))); tb.append(r);
+  }
+  t.append(tb); w.append(t); box.append(w);
+}
+
+function renderHistory() {
+  const box = document.getElementById("history"); box.replaceChildren();
+  const sum = mk("summary", null, `Change history (${hist.length})`); box.append(sum);
+  if (!hist.length) { box.append(mk("p", "meta", "No changes yet. Every change made on this page is added here and never edited.")); return; }
+  const ul = mk("ul", "hist");
+  for (const h of hist.slice(0, 200)) {
+    const what = [h.status && ("status → " + h.status), h.choice && ("option " + h.choice), h.note != null && "note edited"].filter(Boolean).join(", ");
+    ul.append(mk("li", null, `${new Date(h.at).toLocaleString()} · ${h.item} · ${what || "change"}${h.by && names[h.by] ? " · " + names[h.by] : ""}`));
+  }
+  box.append(ul);
+}
+
+function tally() {
+  const ids = [...LAYOUT.flatMap(L => L.minor ? MINOR.map(r => r[0]) : L.ids.filter(i => !i.startsWith("CHK")))];
+  let done = 0, disc = 0; for (const i of ids) { const v = st[i] && st[i].status; if (v && v !== "open" && v !== "discuss") done++; if (v === "discuss") disc++; }
+  const go = st.GO && st.GO.status; const gl = go ? GO.options.find(o => o[0] === go)[1] : "not decided";
+  const el = document.getElementById("tally"); el.replaceChildren();
+  for (const x of [`${done} / ${ids.length} decided`, `${disc} to discuss`, `Go / no-go: ${gl}`]) el.append(mk("span", null, x));
+}
+
+let q = Promise.resolve();
+function write(id, next, patch) {
+  q = q.then(() => db.doc("decisions/" + id).set(next))
+       .then(() => db.collection("history").doc().set({item: id, ...patch, at: next.at, by: me || null}))
+       .catch(e => banner("Could not save " + id + " (" + (e && e.code ? e.code : "error") + "). The change shows here but is not stored."));
+}
+function save(id, patch) {
+  if (!db) return;
+  const next = {...(st[id] || {}), ...patch, at: new Date().toISOString(), by: me || null};
+  st[id] = next; render(); write(id, next, patch);
+}
+function passAll(ids) {
+  if (!db) return;
+  const at = new Date().toISOString();
+  for (const id of ids) st[id] = {...(st[id] || {}), status: "approved", at, by: me || null};
+  render();
+  for (const id of ids) write(id, st[id], {status: "approved", via: "pass all"});
+}
+function banner(t) { document.getElementById("banner").textContent = t; }
+async function resolveNames(ids) {
+  if (!userNs) return; const want = [...new Set(ids.filter(Boolean))].filter(i => !(i in names)); if (!want.length) return;
+  try { const ps = await userNs.profiles(want); for (const i of want) names[i] = (ps[i] && ps[i].name) || "Someone"; render(); } catch (_) {}
+}
+
+render();
+(async () => {
+  const timer = setTimeout(() => banner("The shared record is not answering. You can read everything; choices cannot be saved from this view."), 10000);
+  try {
+    if (!window.claude) throw 0;
+    db = await claude.use("db"); userNs = await claude.use("user");
+    if (!db) { clearTimeout(timer); banner("Read-only view: sign in with access to this page to record decisions."); return; }
+    try { me = userNs ? await userNs.id() : null; } catch (_) {}
+    canWrite = (userNs ? userNs.can("data.write") : null) !== false;
+    db.collection("decisions").onSnapshot(snap => {
+      clearTimeout(timer);
+      const s = {}; for (const d of snap.docs) s[d.id] = d.data() || {};
+      const a = document.activeElement && document.activeElement.tagName === "TEXTAREA" ? document.activeElement : null;
+      const keep = a ? [a.id, a.value] : null;
+      st = s; render(); resolveNames(Object.values(s).map(x => x.by));
+      if (keep) { const e = document.getElementById(keep[0]); if (e) { e.value = keep[1]; e.focus(); } }
+      banner(canWrite ? "Shared record connected. Best practice: one note-taker clicks, everyone else reads." : "Read-only view: you can see decisions but not change them.");
+    }, e => { clearTimeout(timer); banner("The shared record stopped updating. Reload the page to reconnect."); });
+    db.collection("history").orderBy("at", "desc").limit(200).onSnapshot(snap => {
+      hist = snap.docs.map(d => d.data() || {}); renderHistory(); resolveNames(hist.map(h => h.by));
+    }, () => {});
+  } catch (_) { clearTimeout(timer); banner("Read-only view: the shared record is not available here."); }
+})();
+</script>
+
+</body></html>

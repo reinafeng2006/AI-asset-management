@@ -1,0 +1,227 @@
+<title>Cloud Forecasting Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single narrow column; three sections in reading order (status, AI decisions, tasks). */
+:root {
+  --bg: #f7f8fa; --card: #ffffff; --line: #e0e4ea; --fg: #1a2230; --muted: #5d6878; --accent: #2b4bb5;
+  --warn: #9a5800; --warn-bg: #fcf1df; --ok: #1d7646; --ok-bg: #e3f3ea; --bad: #b0281f; --bad-bg: #fbe6e4;
+  --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --card: #1a2029; --line: #2b3441; --fg: #e5e9ef; --muted: #9ba6b5; --accent: #93a9ff;
+  --warn: #f1b75e; --warn-bg: #392b15; --ok: #72d39c; --ok-bg: #173226; --bad: #ff9088; --bad-bg: #3c1f1c; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --card: #1a2029; --line: #2b3441; --fg: #e5e9ef; --muted: #9ba6b5; --accent: #93a9ff;
+  --warn: #f1b75e; --warn-bg: #392b15; --ok: #72d39c; --ok-bg: #173226; --bad: #ff9088; --bad-bg: #3c1f1c; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+main { max-width: 860px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 32px; }
+h1 { font-size: 24px; margin: 0; } h2 { font-size: 18px; margin: 0 0 4px; }
+.sub, .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+section { display: grid; gap: 10px; }
+.status { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.status dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 0; }
+.status dt { font-weight: 600; } .status dd { margin: 0; min-width: 0; }
+.status ol, .status ul { margin: 0; padding-left: 18px; }
+@media (max-width: 560px) { .status dl { grid-template-columns: 1fr; gap: 2px; } .status dd { margin-bottom: 8px; } }
+.dec { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: grid; gap: 4px; }
+.dec .h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.id { font: 500 13px var(--mono); color: var(--accent); }
+.date, .where { font-size: 12px; color: var(--muted); }
+.q { font-size: 14px; color: var(--muted); }
+.q b { color: var(--fg); font-weight: 600; }
+.pill { font: 500 12px/1 var(--mono); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.p-proposed { background: var(--warn-bg); color: var(--warn); }
+.p-confirmed, .p-done { background: var(--ok-bg); color: var(--ok); }
+.p-missing { background: var(--bad-bg); color: var(--bad); }
+.p-todo, .p-submitted { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; }
+td:first-child { font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+td.due { white-space: nowrap; }
+tr.grp td { background: var(--bg); font: 600 13px var(--body); color: var(--muted); }
+.relay { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; display: grid; gap: 10px; }
+.relay ol { margin: 0; padding-left: 18px; }
+.relay pre { margin: 0; white-space: pre-wrap; font: 12.5px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; max-height: 260px; overflow: auto; }
+.copy { justify-self: start; font: 600 13px var(--body); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+</style>
+
+<main>
+  <header>
+    <h1>Cloud forecasting: project board</h1>
+    <p class="sub">Snapshot of <code>project/board.md</code>, 10 Nov 2026 (H1 day, after David and Steven pushed; check-in plan added; life-cycle assessment question added; 11 Nov: trial approved; 12 Nov: relay legs 1–4; workflow v0.2, D53). Source of truth is the file in the repo; this page is republished when it changes.</p>
+  </header>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Where we are</h2>
+    <div class="status"><dl>
+      <dt>Stage</dt><dd>Step 3, the small-scale end-to-end check (Phase A). Phase A has <strong>run</strong> (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It is <strong>paused for one fix in how results are compared</strong> (D72), decided before anyone looked at energy or savings. No result has been read.</dd>
+      <dt>Ready</dt><dd>Phase A outputs (a84b04d): forecasts, energy logs and result rows for all 8 versions; complete, traceable to code 9776dcd and approval D70, no look-ahead; the one Colab disconnect was resumed and recorded. All rules D52–D72 written in or recorded; 120 tests pass; the daily workflow-analyst check is scheduled (D69).</dd>
+      <dt>Missing</dt><dd>The matched-reliability comparison (D72): a re-simulate command (R103), the analysis code (R109) and the protocol amendment (R108); then the re-simulation of Phase A at 0.5%–5% targets (R110). ETS and ARIMA (Steven) join later.</dd>
+      <dt>Next</dt><dd><ol>
+        <li><strong>Steven’s AI runs the next relay leg</strong> (R103, R109, R108, plus small records). No one views energy or savings before the protocol amendment is verified.</li>
+        <li><strong>Re-simulate Phase A</strong> at the extra targets and run the matched analysis, with an independent integrity check.</li>
+        <li><strong>Read Phase A together</strong> under the agreed rules, then decide Phase B (folds 2–4) at H2 (14 Nov).</li></ol></dd>
+      <dt>Why paused</dt><dd>Margins tuned on 14 May left 7 of 8 versions more reliable than planned on 15 May (0%–0.69% short minutes against a 0.75%–1.5% band), so their energy cannot be compared directly. Each version will be compared at the same <em>achieved</em> reliability (1%, by interpolation), never extrapolated.</dd>
+      <dt>Open</dt><dd>Reina: #21, #22, #23, #24, #27. Team: #25 (option C band). Steven: R105 (GPU idle-baseline flag; the main gross figure is unaffected). David: #26 (veto window).</dd>
+      <dt>Learn</dt><dd>The <a href="https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii">study page</a> lists the decisions each of us must explain in the presentation.</dd>
+      <dt>Check-in</dt><dd><strong>19 Nov:</strong> a 10-minute talk; own slides due 16 Nov (tasks below). Results are not required.</dd>
+      <dt>Risk</dt><dd><strong>Time:</strong> Phase B (folds 2–4) has not started and H3 is 18 Nov. And if most versions still cannot be matched at 1% achieved reliability (contract C3), we pause again.</dd>
+    </dl></div>
+  </section>
+
+  <section aria-labelledby="relay">
+    <h2 id="relay">Run a relay leg</h2>
+    <div class="relay">
+      <ol>
+        <li>Open Claude Code in your clone of the repo.</li>
+        <li>Copy the prompt below, replace <code>&lt;NAME&gt;</code> with your name, and send it. Your AI fetches the branch <code>h1-review</code> and the latest state itself.</li>
+        <li>When it finishes, read only <code>project/automation/decisions-waiting.md</code> (or this board).</li>
+      </ol>
+      <pre id="relay-prompt">You are &lt;NAME&gt;&#x27;s AI and the coordinator for one relay leg of the cloud-forecasting project.
+
+Setup
+1. git fetch origin &amp;&amp; git checkout h1-review &amp;&amp; git pull origin h1-review
+2. Read AGENTS.md, project/automation/README.md, project/automation/state.md,
+   project/automation/decisions-waiting.md and cloud-forecasting/meetings/pre-block2-review.md.
+   Follow README.md exactly; it overrides anything in this prompt that conflicts with it.
+3. Take the relay as README step 1 says (time from `date -u`; stop if someone else holds it).
+
+Work loop (README steps 2-7)
+4. Run: python project/automation/check_all.py
+5. Class every open issue level 1 / 2 / 3 (README &quot;Decision rights&quot;, v0.2). Level 1: fix it. Level 2: carry it out
+   and post a one-line veto notice to its one owner in decisions-waiting.md. Level 3: never decide it; write it,
+   routed to its one owner (or the team), into decisions-waiting.md with options, evidence and a recommendation.
+   Add a decision-ledger.csv row when people decide or a veto window closes. If the ledger has 10 new rows since
+   the last review, or a gate is reached, start the workflow-analyst agent as the README says.
+6. For level-1 issues and decided level-2 items: batches of at most 5, grouped by file. Per batch, start the
+   `fixer` agent with exact paths, the issue rows, the source of truth and the test command (model: README
+   &quot;Which model the fixer uses&quot;). Then start a fresh `verifier` agent with only the diff command and the issue
+   rows. You do not edit research files yourself. If the `fixer`/`verifier` agents are not offered in your
+   session, start a new Claude Code session after pulling h1-review (agents load at session start).
+7. After each batch: run check_all.py, update the register, commit &quot;Relay leg N, batch M (&lt;NAME&gt;&#x27;s AI)&quot;,
+   push, and add the batch&#x27;s tokens to state.md (sub-agent tokens measured, your own estimated).
+8. Stop when there are no open level-1 or level-2 items, when this leg&#x27;s budget in state.md is used, or when
+   a stop rule fires.
+
+Hand-over (README step 8)
+9. Update decisions-waiting.md and the &quot;Where we are&quot; section of project/board.md in plain language.
+   Write a three-line hand-off in state.md, release the relay, commit and push.
+10. Reply to &lt;NAME&gt; with: decisions waiting for the people (one line each), notify fixes (one line
+    each), tokens used, and what the next leg should start with.
+
+Never merge to main, never decide a level-3 issue, never mark your own fix verified.</pre>
+      <button class="copy" type="button" id="copy-btn">Copy prompt</button>
+      <p class="hint">Source: <a href="https://github.com/reinafeng2006/AI-asset-management/blob/h1-review/project/automation/relay-prompt.md">project/automation/relay-prompt.md on h1-review</a>. Everything the relay writes is on <code>h1-review</code> until the team approves and merges it into <code>main</code>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ai">
+    <h2 id="ai">AI decisions you need to know</h2>
+    <p class="hint">Every choice an AI made or proposed that affects progress, direction or method, or could come up at the presentation. <strong>Rows marked “confirmed” or “settled” were decided in D52 or D53</strong>; the rest are still proposed: the team confirms or reverses each, with a decision ID.</p>
+    <div id="decisions" style="display:grid;gap:8px"></div>
+  </section>
+
+  <section aria-labelledby="tasks">
+    <h2 id="tasks">Tasks</h2>
+    <p class="hint">A task is done only when someone other than its author has checked it. Tasks T01–T46 are archived (D57); open work is in the issue register and decisions-waiting.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Task</th><th>Owner</th><th>Status</th><th>Due</th></tr></thead>
+      <tbody id="taskrows"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+const D = [
+ ["AI-01","7 Nov","Forecast 3 steps ahead, not 2. The newest complete 5-minute interval ends at decision time, so a target 10 minutes later is the 3rd interval ahead. Every model and the simulator use this.","How far ahead do you forecast?","10 minutes of lead time, which is 3 five-minute steps after the last observed interval.","interfaces §4"],
+ ["AI-02","7 Nov","Chronos-2 setup: model revision pinned. Its exact forecast is the median and its 99% forecast the 0.99 quantile, from one call, so both share one energy log.","Why the median when other models predict the mean?","Chronos-2 outputs quantiles; margins are tuned afterwards anyway, so the difference is small and stated.","protocol"],
+ ["AI-03","7 Nov","Proposed answers to the open method choices. Input tokens measure demand (output as a check); “add up” = saving(A+B) − saving(A) − saving(B); “AI more efficient” reported two ways; runs comparable at a 0.5–2% shortage rate. Partly superseded by AI-15 (band, C1, C3) and AI-16 (tokens).","Why input tokens?","In the coding service output is tiny (median 8 tokens), and Microsoft’s SageServe forecasts input tokens.","protocol, outstanding choices"],
+ ["AI-04","10 Nov","Commissioned an independent AI review of the rulebook. It found 8 blocking and 9 material gaps; 3 of the 8 were re-checked and held.","How did you check your design?","An independent reviewer walked through it before freezing, and a non-author re-checked the fixes.","notes/h1-protocol-walkthrough.md"],
+ ["AI-05","10 Nov","Rule for which option wins, fixed before any results. Sum spare server-hours over the 4 test days, compare only versions at similar reliability, and call it a win only if A is lower in total and on at least 3 of 4 days; otherwise “inconclusive”. The same rule applies to “is a bigger forecaster worth its electricity”.","With 4 test days, how do you know a difference is real?","No significance claims; a win needs consistency across days, and mixed results are reported as inconclusive.","protocol §5"],
+ ["AI-06","10 Nov","Chronos-2 named in advance as “the bigger forecaster” in the headline. Picking the best model after seeing results would bias the answer.","Why Chronos-2 and not your best model?","Choosing after seeing results would bias the comparison; every model is still reported.","protocol §5"],
+ ["AI-07","10 Nov","“Fit once, then filter forward.” Parameters are learned from training days only, but at forecast time a model may use all data observed up to that moment, as a real system would. Otherwise trained models would forecast up to 2 days ahead while Chronos-2 forecasts 10 minutes ahead.","Do your models see the test day?","Only data before each decision time, as in real operation; nothing is re-learned on the tune or test day.","protocol T2/T4"],
+ ["AI-08","10 Nov","Safety margin: on a separate tuning day, find the smallest extra capacity that keeps short minutes at or below 1% (14 of 1,440). It may be negative if a model over-forecasts. The no-AI control uses an hour-of-day shape from training days, with only its level tuned.","How do you make models comparable?","Each gets its own margin tuned to the same 1% shortage target on a day never used for testing.","interfaces §6"],
+ ["AI-09","10 Nov","Test batch first: everything on chat fold 1 by 12 Nov, then the team decides whether to run folds 2–4. This catches bugs before most of the compute is spent.","How did you avoid wasted runs?","A small end-to-end batch first, then a recorded go decision.","contract v0.2"],
+ ["AI-10","10 Nov","Compute budget, Colab minutes expected / hard: David 300/750, Steven 150/350, Reina 100/250, repair 50/150. AI tokens and people-hours are estimates only.","How much compute did this take?","Reported from logs against this budget, labelled measured or estimated.","contract v0.2"],
+ ["AI-11","10 Nov","Valid results: sourced estimates count, placeholders do not. At least 80% of versions must reach the agreed reliability band, or work pauses. Reruns must match exactly (neural network within 1%).","Are your results reproducible?","Yes. Each row records its code version, and a non-author reruns one fold per model.","contract C1–C7"],
+ ["AI-12","10 Nov","Who checks whose work: stat.py by David, ml.py by Reina, simulator by Steven, chronos.py by Steven, headroom by David.","Who verified the code?","Every module was checked by someone other than its author.","contract"],
+ ["AI-13","10 Nov","Proposed way of working with AI: humans decide scope, methods, budgets and merges; AI coordinators and verifiers do routine checks; AI producers code alone but log it. Includes automatic checks and an AI verifier on every merge.","How did you use AI?","AI wrote and checked code under rules; every method decision was taken by the team and logged.","notes/multi-agent-workflow.md"],
+ ["AI-47","13 Nov","Phase A versions will be compared at the same achieved reliability (D72; the team chose this option, the AI proposed the details). Phase A’s margins, tuned on 14 May, left 7 of 8 versions more reliable than planned on 15 May (0%–0.69% short minutes against a 0.75%–1.5% band), so comparing their energy directly would be unfair. Each version’s margin is re-tuned on the tune day to 0.5%, 1%, 1.5%, 2%, 3% and 5%, the test day is re-simulated from saved forecasts, and energy is read at 1% achieved short minutes (0.5% secondary) by interpolation, never extrapolated. Decided before anyone looked at energy or savings.","Your models all missed the reliability target, so how is the comparison fair?","We compare each model’s energy at the same reliability it actually achieved, read from curves we committed to before looking at any energy result.","protocol §5, §10 (R108); D72"],
+ ["AI-46","13 Nov","The workflow analyst’s first review of how the people decide (relay leg 8, David’s AI ran it because the decision ledger had more than 10 unreviewed rows). Findings: all 33 AI recommendations so far were followed and none reversed; since the H1 meeting, Reina added a condition, question or new idea to 9 of her 13 decisions. Four workflow rules changed: plain levels 1/2/3 in the relay files; a leg fixes other people’s files first so they can be independently checked; inferred preferences now cite the ledger; shallow clones are deepened before the free checks. Two questions go to Reina: a first blind check at H2, and whether to relax the owner-verification rule (AI: keep it).","Isn’t the team just rubber-stamping the AI?","We can’t tell yet from agreement alone, so we propose a blind check: the person answers before seeing the AI’s recommendation.","workflow-proposals.md P02–P09; decisions-waiting #20–#22"],
+ ["AI-45","13 Nov","Energy is also compared at three reliability levels, not only one (D67, decided by Reina after asking why the band has a lower bound). Besides the main 1% short-minute target, every method’s margin is re-tuned to 0.5% and 2%, giving each method an energy–reliability curve. Winners are still decided at 1% inside the band; the curves show whether a method is better at every level or whether rankings cross. Cheap: forecasts are reused, only the simulation is repeated.","Isn’t reliability something you care about too?","Yes: the main comparison holds reliability equal so energy can be compared fairly, and the trade-off curves show each method’s energy at 0.5%, 1% and 2% shortage.","protocol §5 (R84); simulator (R85)"],
+ ["AI-44","12 Nov","Results by time of day and by weekday (D65, decided by Reina). Each test day is also split into four 6-hour blocks to see whether the best method changes by time of day; a block winner is claimed only when both methods are equally reliable within that block, and never overrides the whole-day winner. A time-aware margin for every method is a Block 3 proposal; hourly carbon weights are not used (no source). Copy-yesterday is weakest when Monday copies Sunday, so test days are labelled by weekday and a check reruns the rules without chat 18 May and coding 13 May.","Does the best method depend on the time of day or the weekday?","We test it: results per 6-hour block, compared only where reliability is equal, and a check without the weekend-crossing days.","protocol §5 (R78, R79); simulator (R80)"],
+ ["AI-43","12 Nov","Results are read in three layers, and all three options come from one calculation (D62–D64, decided by Reina). Layer 1: each option is one switch changed alone against copy-yesterday on separate fleets; the winner rule (net saving) says which single switch saves most, which does not mean using only that option. Layer 2: a 2×2×2 table of switches combined. Layer 3 (Block 3 proposal): how far to turn each switch, chosen on the tune day. Option C is compared on 15–16 May with coding re-run on the pool’s calendar; the separate arm pays for two forecasters, the pool for one. A descriptive check reports whether ranking by headroom would change any option-A winner.","If one option wins, why not use only that one?","The options are separate switches that can be combined; the winner shows which single switch matters most, and the combination table shows whether they add up.","protocol §5 (R76, R77); D62–D64"],
+ ["AI-42","12 Nov","Pre-test check done; the AI recommends the fallback reliability band (0.75%–1.5%) (relay leg 7, R44). Copy-yesterday’s margin tuned on Monday 13 May left 0.90% short; applied to Tuesday 14 May it left none, because Monday was forecast from a quieter Sunday. A band built from this shift would let a version win by being less reliable. Only chat could be used.","How did you set the reliability band?","From a check on days before any test day; it was dominated by the weekend, so we use the pre-declared fallback 0.75%–1.5% (team decides).","decisions-waiting #19"],
+ ["AI-41","12 Nov","The forecaster’s own electricity looks tiny next to idle servers (Chronos-2 trial on a T4, feasibility output, not a result). One day of forecasts used about 0.00004 kWh; one spare server-hour at 1.86 kW is 1.86 kWh, about 50,000 times more. So a bigger forecaster almost certainly pays for its electricity if it saves any server time; the real question is whether it saves server-hours. This is why headroom was kept beside net saving (D56).","Isn’t the forecaster’s energy negligible anyway?","Our trial suggests so; the useful question is whether bigger forecasters save server-hours at equal reliability, which is what we test.","results/trials/"],
+ ["AI-40","12 Nov","Proposed: test-day results of each phase are first viewed only after that phase’s go decision (D-AP6, open for the team, decisions-waiting #13). A batch wrongly wrote this as settled; the verifier caught it, and it is now marked proposed. Slightly stricter than the H1 text (“after H1”).","When did you first see results, and could that have shaped your choices?","Only after the go decision for that phase, and no method, margin or criterion may change because of what we see.","protocol §5; decisions-waiting #13"],
+ ["AI-39","12 Nov","The simulator now re-tunes the safety margin at each capacity scale and reports a fractional spare-capacity check (leg 5, implementing D52). Whole spare servers stay the headline; the new column shows how much of a difference comes from rounding in a small fleet (chat needs 4–8 servers).","Isn’t your saving just a rounding effect in a tiny fleet?","We report the unrounded figure alongside; if the two disagree, the result is flagged.","simulator.py; interfaces §6–§7"],
+ ["AI-38","12 Nov","“Headroom > 1” is read as a ratio of totals, only for versions in the reliability band (leg 5). Total headroom = all idle kWh saved over the test days ÷ all extra forecaster kWh, plus above 1 on at least 3 of 4 days (2 of 2 for the pool), the same rule as the winner rule (D52, D53). Averaging daily ratios was rejected: one day with tiny extra energy would dominate.","How do you aggregate headroom across days?","We divide total savings by total extra energy, then require it to hold on at least 3 of 4 days.","protocol §5 rule 5"],
+ ["AI-37","12 Nov","AGENTS.md is shorter; every agent still carries the same responsibilities (D58; Reina approved the shortening on condition nothing is lost). The six stage sections became one list of duties that hold in every stage and a table pointing to each stage’s full rules. A fresh verifier compared the texts rule by rule: nothing lost, four looser phrasings restored. The workflow calibration history and the old multi-agent proposal moved to the archive (all three agents agreed; T12 closed).","Did shortening the instructions weaken the controls?","No: every removed rule is still in the stage documents, an independent check confirmed it line by line, and agents read those documents at each stage.","AGENTS.md; D58"],
+ ["AI-36","12 Nov","The repo was reorganised so people and agents read less (D57; Reina asked, the AI chose what moves). The analyst, the verifier and the fixer were consulted separately. Finished material went to archive/ with an index: the brainstorm, Block 1 start-up docs, decisions D01–D24 (verbatim, summary kept), the 27 closed register rows (with the commit that closed each), old relay notes and stale task tables. Files that live documents or code still cite stayed live even when old. A new free check fails on any broken link.","How did you keep the record traceable after cleaning up?","Nothing was deleted: files moved with their history, IDs never change, every archived item is indexed, and an automatic check confirms every link works.","archive/README.md; D57"],
+ ["AI-35","12 Nov","One model specification, checked against the code (cloud-forecasting/models.md): all 10 versions by option (A bigger forecaster, B 99% goal, C sharing), with inputs, architecture, training and outputs. Its key settings are compared with the code on every free check. Results are read as net saving first, then headroom (D56). An independent check corrected 10 statements in the first draft. Open for Reina: how option C is counted (AI recommendation: sum the two separate fleets and charge them two forecasters’ energy against the pool’s one).","How do we know the document describes the code that ran?","Its settings are compared with the code automatically, and the code version is recorded in every result row.","models.md; R54–R57"],
+ ["AI-34","12 Nov","The three relay roles are now active Claude Code agents (D55). Every team member’s Claude Code loads the same fixer, verifier and workflow analyst with the same rules and tool limits: the verifier cannot edit files, the fixer edits only what it is given, and the analyst stays within D54. The relay prompt starts them by name; there is one copy, in .claude/agents/.","Did every machine use the same AI roles?","Yes: the roles are files in the repo that every session loads, so the rules and limits were the same for all three of us.",".claude/agents/"],
+ ["AI-33","12 Nov","The workflow analyst may change workflow rules directly, and the fixer’s model is chosen per batch (D54). It may abolish rules that no longer help; every old version is archived for 7 days and can be rolled back, and git keeps all versions after that. Five rules stay with people: the level-3 list, independence, research integrity, the change procedure, and the analyst’s own authority. The fixer uses the cheaper model for mechanical fixes and the strongest for code, repairs and text about what the code does; the model is logged so the rule can be tuned.","Could the AI loosen its own safeguards?","No: the rules protecting independence, data integrity and people’s decisions can only be changed by people; every other change is archived, checked by a separate agent and reversible.","automation README; agents/workflow-analyst.md"],
+ ["AI-32","12 Nov","Draft agent definition files for the three relay roles: the fixer (cheaper model; edits only the files it is given), the verifier (strongest model; no edit tools at all) and the workflow analyst (strongest model; may edit only its proposals file). Every team member’s AI then starts the roles with the same rules. Not active: Claude Code loads them automatically only from .claude/agents/, so activating them is a people’s decision.","How did you stop an AI from approving its own work?","The verifier is a separate agent with no editing tools, defined in a shared file, so on every machine it can only read and report.","project/automation/agents/"],
+ ["AI-31","12 Nov","Relay v0.2 (D53): decisions go to whoever can answer for them. Three levels: the AI decides and fixes; the AI decides and one owner may veto; people decide. People’s decisions go to the one person whose expertise covers them; documents that only write down approved decisions pass on an independent check. A decision ledger records where people follow the AI, object or bring new ideas; a separate workflow-analyst agent reviews it at each gate and proposes moving the boundary. First data: 19 of 19 recommendations followed, none tested blind.","How did you decide what the AI could decide alone?","By who could answer for it, then adjusted by evidence: a ledger of where we followed the AI or objected, reviewed at each gate by a separate agent.","automation README v0.2; decision-ledger.csv"],
+ ["AI-30","12 Nov","Headroom across folds: read it with totals, like the winner rule (relay leg 4). The protocol said “median headroom across folds above 1”, but D52 says the winner rule (total, at least 3 of 4 folds; 2 of 2 for the pool) applies. Recommended: total idle kWh saved ÷ total extra forecaster kWh above 1, plus at least 3 of 4 folds, with the median as a check. The relay does not choose: the issue was reopened twice, so it went to the people.","Why a total and not a median?","A ratio of totals weights each fold by the energy actually used and matches the winner rule D52 set; one fold with a tiny denominator cannot swing it.","decisions-waiting #9; R39"],
+ ["AI-29","12 Nov","Two readings of D52 written into the protocol and contract (relay leg 3), for the people to confirm: Phase A’s first batch includes the 99% versions of LightGBM, the NN and Chronos-2 (same models, no extra fit), and the no-AI control runs with copy-yesterday (it needs only copy-yesterday’s forecasts). Also found: the Alibaba conversion passed as a minor item conflicts with weighted tokens (R50, a people’s decision).","Which models were in the first test batch?","Copy-yesterday, the control, LightGBM, the neural network and Chronos-2, each also in its 99% version; ETS and ARIMA joined once written.","protocol v0.3; contract v0.3; R50"],
+ ["AI-28","12 Nov","Comparing companies’ traces (Block 3): one serving setup for all, not a guessed one per company. The same w/capacity scenarios (low, main, high from the NVIDIA table) apply to Azure and Alibaba, so a changed ranking can only come from the demand pattern and no company’s costs are invented. Alibaba’s ServeGen data includes output-token distributions, so weighted demand works there too (one client file checked).","Why not model each company’s own hardware?","No company publishes its costs, and changing hardware and demand together would hide which one changed the result; every trace is tested under the same three plausible setups instead.","decisions-waiting #7; R35, R36"],
+ ["AI-27","12 Nov","Automated relay adopted (D51). One person’s AI at a time coordinates a fixer agent and a fresh verifier agent, saves after every batch and hands over when its token budget is used. A free script runs tests and format checks first. Every issue is sorted: the AI fixes and verifies consistency issues itself; fixes that move numbers are listed for the people; anything about how models are built, parameters, data or measurement is decided by the people only.","How did you keep AI changes under control?","Every fix was verified by a separate agent and logged; anything that could change results was decided by the team.","project/automation/"],
+ ["AI-26","12 Nov","(David’s AI, round 2) First LightGBM and neural-network forecasters and the runner, with a proposed design for the people to approve. Inputs: the last hour of demand and the same interval yesterday, each relative to the latest value, plus time of day; they predict the change from the latest value, so they can follow levels never seen in 2 training days. Settings fixed in code, seed 0. The runner runs only with a recorded approval and from committed code.","Why predict the change instead of the level?","With only 2 training days, the test-day level can be outside anything seen in training; trees cannot extrapolate a level, but they can predict a change.","src/models/ml.py; register R23"],
+ ["AI-25","12 Nov","(Steven’s AI, round 1) Two new blockers and three energy-rule changes. The ETS/ARIMA code was not written yet, and their season length is undecided: 2 training days are too few to learn a 288-step daily cycle. CPU energy is a load-scaled estimate, not measured; every version runs on the same Colab T4 runtime; the GPU idle baseline waits until the GPU is cool.","Are ETS and ARIMA really not re-fitted on test data?","Yes: checked in the library source and by a run; parameters stay fixed and only the state is updated.","register R05, R13–R22"],
+ ["AI-24","12 Nov","Rules for the meeting’s round-robin review, where the three AIs take turns checking and fixing until nothing blocks Block 2. The AI that fixes an issue never verifies it; AIs fix only implementation and wording, and anything that changes method or meaning goes to the people; each AI changes only its own person’s files; one AI at a time on block1-reina; stop when every blocking issue is verified by a non-fixer and every decision is made, at most 3 rounds each; AI verification is not approval.","How did you make sure the AIs’ checks were independent?","No AI verified a fix it made, every round was one logged commit, and the people approved the final versions.","meetings/pre-block2-review.md"],
+ ["AI-23","12 Nov","Interfaces v0.6 drafted for a third check by Steven’s AI. New rules: each model runs on one fixed device (statistical models and LightGBM on CPU; neural network and Chronos-2 on GPU), because energy depends heavily on it, and CPU figures are time-based estimates (team decides). ETS and ARIMA use statsforecast’s forward(), which keeps fitted parameters and only filters new data. Fixed random seeds. Headroom carries both shortage rates, so out-of-band results are never read as valid, and negative headroom means “no saving”. The demand measure is decided, and the data rebuilt, before any forecast.","Did CPU and GPU models get a fair energy comparison?","Each runs on a fixed, plausible device; GPU energy is measured and CPU energy estimated, and every result says which.","interfaces v0.6; src/headroom.py"],
+ ["AI-22","12 Nov","Re-tune the safety margin at every capacity setting. Margins are tuned at full capacity today and reused at ×½ and ×2, so shortage drifts from 1% and spare servers mix two effects (fleet size and reliability). Re-tuning keeps every comparison at the 1% target and lets a wider capacity grid be read as one curve; it costs one extra re-tune per setting, with no new forecasts.","Did the capacity variation change reliability too?","No: the margin is re-tuned at each capacity to the same 1% target, so only the fleet size changes.","board T40; interfaces v0.5 §6"],
+ ["AI-21","11 Nov","(David’s AI session) Energy logs are kept per lead time, and one demand measure per results folder. Runs at 5, 10 and 15 minutes wrote to one energy file, and headroom would have added them together; file names now include the lead and headroom matches on it.","Is the energy you compare from the same setting as the savings?","Yes: headroom matches energy and savings on series, fold and lead time.","interfaces §1, §5"],
+ ["AI-20","11 Nov","(David’s AI session) The margin search can no longer fail on valid data. Its old upper limit could leave a one-minute burst short; the new limit (5 × the busiest minute, plus any negative forecast) guarantees no short minute at the top, and the grid now starts at 0. Checked independently on 3,000 random cases.","Could the margin search fail?","No: the top of the range always has enough capacity, and the search returns the smallest margin that meets the 1% target.","interfaces §6, src/simulator.py"],
+ ["AI-19","10 Nov","No full life-cycle assessment (LCA); manufacturing (embodied) emissions stay outside the boundary, with at most one optional bound. A full LCA needs manufacturing emissions of the H100 serving nodes and the forecaster’s GPU, their lifetimes and utilisation, and grid carbon intensity; none is sourced yet. It also answers a different question: switching a spare server off saves electricity, but avoids manufacturing emissions only if fewer servers are bought over the years, which our day-level simulation does not model. One constant grid factor (C4) cancels in headroom (saved ÷ used). Proposed: keep the energy-only boundary, state the direction of each omission (leaving out serving-side embodied emissions is conservative against forecasting; leaving out the forecaster’s favours it), and optionally add one “if the fleet shrinks” bound in the Block 3 variations. Nothing due at H1 changes.","Why no LCA or embodied carbon?","Our savings are server-hours switched off, which avoid electricity, not manufacturing; manufacturing emissions are avoided only if fewer servers are bought, which we show at most as a labelled bound.","definitions B2, C4; energy-accounting §6"],
+ ["AI-18","10 Nov","Check-in talk built not to depend on results. The course asks for team, idea, plan, status and contributions, so the 19 Nov talk runs vision → method → plan and status → contributions → questions for the class, with each person presenting what they built. Only approved numbers checked by a non-author appear, labelled preliminary; feedback that would change the method goes through a recorded team decision. D26’s “check-in shows Stages 1–2” becomes a bonus, not a requirement.","Why no results yet?","We froze the rules before running anything; the first approved runs are on chat fold 1, and the full Stage 1–2 comparison is due 18 Nov.","cloud-forecasting/checkin-2026-11-19.md"],
+ ["AI-17","10 Nov","How headroom is computed, written into code before any result exists. Forecaster electricity per test day = one training run + the test day’s forecasts, all components (GPU, CPU, RAM) added, median of 3 repeats; tune-day energy left out; gross GPU energy main, net of idle a check; “AI more efficient” divides only forecaster energy. The Chronos-2 trial now forecasts only 14 May, because every later tune day is an earlier fold’s test day.","Is training energy charged fairly?","Training counts in full against every test day, which is conservative against bigger models; spreading it is a stated alternative.","src/headroom.py, interfaces §8"],
+ ["AI-16","10 Nov","After David’s and Steven’s work arrived: (1) the AI now recommends Steven’s weighted tokens (0.47 × input + output) instead of input tokens, because only the weighted measure has one consistent capacity for chat, coding and the shared pool; results stay close since input is about 88% of chat’s weighted demand. (2) New decision D-M10 on counting waste with a 4–8 server fleet: whole servers as the headline, fractional as a check. (3) New decision D-IN5: Steven’s three file-format changes.","Why weighted tokens?","A server spends time reading input and writing output; weighting by the measured cost ratio gives one capacity that works for every service.","H1 checklist page"],
+ ["AI-15","10 Nov","Recommendations for the H1 choices; three change earlier AI proposals. Reliability band: set from a check on pre-test days only (tune 13 May, measure 14 May), fallback 0.75–1.5%, instead of 0.5–2%. AI efficiency: scale only the forecaster’s energy and note that scaling idle power too cancels out. Options adding up: interaction number plus the 2×2 table behind it.","Why not scale idle power too?","If both fall by the same factor, saved ÷ used electricity does not change, so that variant shows nothing.","H1 checklist page"],
+ ["AI-14","10 Nov","Created the task board, the field log and this decision list. The field log records teammates’ effort only with their consent.","","","project/board.md"]
+];
+const T = [
+ ["g","19 Nov check-in"],
+ ["T24","Agree outline, speakers, deck format and location","Team","todo","","12 Nov"],
+ ["T25","Own slides and contribution line (David 3, Steven 4, Reina 1, 2, 5)","Each","todo","needs T24","16 Nov"],
+ ["T26","Assemble deck, fill status slide, timed rehearsal (target 9:30)","Reina; all rehearse","todo","cross-checked: David→Steven, Steven→Reina, Reina→David","18 Nov"],
+ ["T27","Write down class feedback; decide which suggestions to take up","Reina","todo","after check-in","20 Nov"]
+];
+const CONFIRMED = new Set(["AI-05","AI-07","AI-08","AI-15","AI-16","AI-22","AI-23","AI-26","AI-28"]);
+const LABEL = {"AI-17": "gross as main confirmed (D66)", "AI-30": "settled by AI (D53)", "AI-31": "confirmed (D53)", "AI-33": "confirmed (D54)", "AI-34": "confirmed (D55)", "AI-36": "confirmed (D58)", "AI-37": "shortening confirmed (D58)", "AI-43": "confirmed (D62–D64)", "AI-44": "confirmed (D65)", "AI-45": "confirmed (D67)", "AI-46": "rules applied; #21, #22 open", "AI-47": "confirmed (D72)"};
+const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const box = document.getElementById("decisions");
+for (const [id, date, text, q, a, where] of D) {
+  const d = mk("article", "dec");
+  const h = mk("div", "h");
+  const ok = CONFIRMED.has(id) || id in LABEL; h.append(mk("span", "id", id), mk("span", "pill " + (ok ? "p-confirmed" : "p-proposed"), LABEL[id] || (ok ? "confirmed (D52)" : "proposed")), mk("span", "date", date), mk("span", "where", where));
+  d.append(h, mk("div", null, text));
+  if (q) { const p = mk("div", "q"); p.append(mk("b", null, "Q: "), document.createTextNode(q + " "), mk("b", null, "A: "), document.createTextNode(a)); d.append(p); }
+  box.append(d);
+}
+const tb = document.getElementById("taskrows");
+for (const r of T) {
+  const tr = document.createElement("tr");
+  if (r[0] === "g") { tr.className = "grp"; const td = mk("td", null, r[1]); td.colSpan = 5; tr.append(td); tb.append(tr); continue; }
+  const [id, task, owner, st, note, due] = r;
+  const s = mk("td"); s.append(mk("span", "pill p-" + st, st)); if (note) s.append(document.createTextNode(" " + note));
+  tr.append(mk("td", null, id), mk("td", null, task), mk("td", null, owner), s, mk("td", "due", due));
+  tb.append(tr);
+}
+const cb = document.getElementById("copy-btn");
+cb.addEventListener("click", () => {
+  const text = document.getElementById("relay-prompt").textContent;
+  const done = () => { cb.textContent = "Copied"; setTimeout(() => cb.textContent = "Copy prompt", 1500); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("relay-prompt")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cb.textContent = "Selected: press Ctrl/Cmd+C"; };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
+});
+</script>

@@ -1,0 +1,6 @@
+{
+  "at": "2026-11-10T15:52:35.180Z",
+  "by": null,
+  "note": "Source check (Reina, 10 Nov): NVIDIA TensorRT-LLM v0.19 table opened by a person (Llama 3.1 70B FP8, H100 80GB, TP8). Steven's fit reproduced from it by Claude: a=3.39e-5, b=7.24e-5, w=0.468, weighted capacity ~8,970, input capacity ~16,830 (params: 9,000 / 16,800). Latency factor 0.65 (ML.ENERGY) not yet opened by a person.",
+  "status": "open"
+}
