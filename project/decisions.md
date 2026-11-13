@@ -48,6 +48,7 @@
 | D69 | 13 Nov | Analyst in its own daily sessions: quick check every day, full review at gates |
 | D70 | 13 Nov | **Phase A go**: chat fold 1, 8 versions, band 0.75–1.5%, viewing after the go, D-AP1 clean |
 | D71 | 13 Nov | Band scaled to each trade-off target confirmed; contract approval fields filled |
+| D72 | 13 Nov | **Phase A pause resolved:** compare at equal achieved reliability (interpolated at 1% achieved; targets 0.5–5%); declared before viewing savings |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -469,3 +470,15 @@ D70 — 2026-11-13 (recorded 2026-11-13T01:38:29Z; 12 Nov 2026, 19:38 CST). **Ph
 - **Not part of this go:** Phase B (its own decision), option C runs (#25 open), the dials (Block 3).
 
 D71 — 2026-11-13 (recorded 2026-11-13T01:41:25Z; 12 Nov 2026, 19:41 CST). **Calibrated band confirmed** (Reina: "yes"). The AI's reading in D70 is confirmed: for the trade-off curve (D67) the reliability band is scaled to each target, 0.375%–0.75% at 0.5% and 1.5%–3% at 2%, with 0.75%–1.5% at the main 1% target. The contract's freeze record and human authorization are filled from D70 and D71.
+
+D72 — 2026-11-13 (recorded 2026-11-13T03:01:55Z; 12 Nov 2026, 21:01 CST). **Phase A pause resolved: compare versions at equal achieved reliability** (team, via Reina: "b"; decisions-waiting #28). Declared **before anyone has looked at energy, spare server-hours or savings**; only the test-day short-minute shares were seen (needed to apply the pause rule).
+- **Why:** on 15 May only 1 of 8 versions reached the band (0.75%–1.5%); most were more reliable than targeted (0%–0.69%). Comparing energy across versions at different reliability is unfair, and widening the band would leave copy-yesterday (0%) unequal to everyone.
+- **Method (protocol amendment, §10):**
+  1. For every version, the margin is re-tuned on the **tune day** to each of the targets **0.5%, 1%, 1.5%, 2%, 3% and 5%** short minutes (the D67 curve, extended so the achieved test-day levels can bracket 1%), and the test day is re-simulated with the saved forecasts. No refit, no new forecasts, no new Colab runs.
+  2. Each version then has points (achieved test-day short-minute share; spare server-hours, idle kWh, net saving). Energy at a common achieved level s* is read by **linear interpolation between the two bracketing points**, after sorting by achieved share.
+  3. **Main comparison level s* = 1%** achieved short minutes (the original target); **0.5% is a secondary level.** A version whose points do not bracket s* is "not comparable at s*" and is reported, never extrapolated. If energy is not monotone in achieved shortage between the bracketing points, the comparison is flagged.
+  4. The winner rule (rule 3: total over the test days and at least 3 of 4 days, 2 of 2 for the pool; gross energy at scale 1, D66) and the headroom rule (rule 5) are applied to these matched values. Phase A has one test day, so it shows the pipeline, not a winner claim.
+  5. The fixed-target results (1% target with the band) are still reported unchanged, as the pre-registered view.
+  6. Contract C3 becomes: at least 80% of versions bracket s* = 1%; otherwise pause.
+- **Specifics** (target grid, s* levels, interpolation) are the AI's proposal under the team's choice (b); Reina may change them, but only before any energy or savings figure is viewed.
+- **To do (relay):** the re-simulate command (R103, David's file); the analysis code for matched comparison (new); the protocol §5/§10 amendment and contract C3 (Reina's files); then re-simulate Phase A. All by an AI that does not own the files it verifies.
