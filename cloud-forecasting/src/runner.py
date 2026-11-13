@@ -17,7 +17,9 @@ simulate, as `--capacity-scale` does (decided, D67; R85); a version not register
 ets, arima) is refused with a clear message before any version runs or writes files (R81). New (13 Nov, relay
 leg 10): `--shortage-target` outside (0, 1) is refused right after argument parsing, before any model runs or
 energy file is written (R96); with --allow-cpu-for-gpu-versions the runner sets CF_ALLOW_CPU_FOR_GPU_VERSIONS=1,
-the only way ml.py and chronos.py accept a non-cuda device for a GPU version (decided, D52; R56).
+the only way ml.py and chronos.py accept a non-cuda device for a GPU version (decided, D52; R56). New (13 Nov,
+relay leg 10, R100): when main() exits, normally or by an error, that variable gets its earlier value back (unset
+if it was unset), so a later direct ml/chronos call in the same Colab kernel does not fall back to CPU silently.
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -352,6 +354,18 @@ def plan(versions: list[str]) -> list[tuple[str, list[str]]]:
 
 
 def main(argv=None, root: Path | None = None, modules: dict | None = None, meter=Meter, idle=idle_baseline):
+    """Run the plan; on any exit, restore CF_ALLOW_CPU_FOR_GPU_VERSIONS to its earlier value (R100)."""
+    previous = os.environ.get(ALLOW_CPU_ENV)
+    try:
+        return _main(argv, root, modules, meter, idle)
+    finally:
+        if previous is None:
+            os.environ.pop(ALLOW_CPU_ENV, None)
+        else:
+            os.environ[ALLOW_CPU_ENV] = previous
+
+
+def _main(argv, root, modules, meter, idle):
     ap = argparse.ArgumentParser(description="Run approved versions end to end (interfaces sections 4-7).")
     ap.add_argument("--series", default="chat")
     ap.add_argument("--fold", type=int, required=True)

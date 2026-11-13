@@ -2,7 +2,8 @@
 New (12 Nov, relay leg 6): a weighted manifest built for another w is refused (R69).
 New (13 Nov, relay leg 9): shortage_target reaches the margin search and runs.csv (D67, R85); the four per-block
 rows in results/runs_blocks.csv sum to the daily totals and are append-only (D65 item 1, R80).
-New (13 Nov, relay leg 10): a failed block write leaves neither a runs.csv row nor block rows behind (R97).
+New (13 Nov, relay leg 10): a block write that fails before writing leaves neither a runs.csv row nor block rows
+behind (R97); if the lock is held during that undo, the error says the row was not rolled back (R101).
 
 No Azure/BurstGPT/ServeGen data or model runs are used by this test module.
 """
@@ -288,6 +289,22 @@ class FileInterfaceTests(unittest.TestCase):
         self.assertEqual([(results / f).read_bytes() for f in ("runs.csv", "runs_blocks.csv")], before)
         self.assertEqual(sorted(p.name for p in results.glob("*.lock")), [])
         self.assertEqual(list(pd.read_csv(results / "runs.csv")["run_id"]), [first["run_id"]])
+
+    def test_undo_with_lock_held_says_not_rolled_back(self):
+        # R101: another writer holds runs.csv's lock when the undo starts; its lock stays and the error says so.
+        real = sim._append_run
+        results = self.root / "results"
+        lock = results / "runs.csv.lock"
+        def fail_blocks(path, row, columns=None):
+            if path.name == "runs_blocks.csv":
+                lock.write_text("other writer", encoding="utf-8")
+                raise OSError("disk full (simulated)")
+            return real(path, row, columns)
+        with patch.object(sim, "_append_run", fail_blocks), \
+                self.assertRaisesRegex(RuntimeError, "not rolled back, check it by hand"):
+            sim.simulate("chat", 1, "naive_yday", 10, 0)
+        self.assertEqual(lock.read_text(encoding="utf-8"), "other writer")   # somebody else's lock is kept
+        self.assertEqual(len(pd.read_csv(results / "runs.csv")), 1)          # the orphan row is still there
 
     def test_alignment_and_horizon_errors(self):
         self.forecast.loc[288, "horizon_steps"] = 2

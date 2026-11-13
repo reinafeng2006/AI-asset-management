@@ -15,7 +15,10 @@ shortage_target (default params.yaml shortage_target) for the energy-reliability
 records it in a shortage_target column, also in run_id (decided, D67; R85); simulate also writes four rows per run
 to results/runs_blocks.csv, one per 6-hour UTC block, whose sums equal the daily totals (D65 item 1; R80).
 New (13 Nov, relay leg 10, R97): simulate writes the runs.csv row first and the block rows second; if the
-block write fails, the runs.csv row just appended is removed again, so neither file keeps a half-written run.
+block write fails, the runs.csv row just appended is removed again. A block write that fails part-way can still
+leave some block rows in runs_blocks.csv; a rerun with the same run_id is then refused until they are removed by
+hand (R99). New (13 Nov, relay leg 10, R101): if another writer holds the lock during that undo, the error says
+the runs.csv row was not rolled back and must be checked by hand.
 No model is trained here: callers supply saved forecasts. Real runs still
 require approval. HOD quantiles use linear interpolation. Neither convention is a
 research result.
@@ -393,7 +396,10 @@ def _append_run(path, row, columns=None):
 def _undo_append(path, before, after):
     """Remove the bytes one _append_run just added (R97), only if nothing was appended since."""
     lock = path.with_suffix(".csv.lock")
-    lock_stream = lock.open("x", encoding="utf-8")
+    try:
+        lock_stream = lock.open("x", encoding="utf-8")
+    except FileExistsError:  # R101: another writer holds the lock; never remove it, say what is left behind
+        raise RuntimeError(f"{path.name} is locked by another writer; run row not rolled back, check it by hand") from None
     try:
         with lock_stream:
             if path.stat().st_size != after:

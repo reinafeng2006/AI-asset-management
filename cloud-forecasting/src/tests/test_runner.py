@@ -10,7 +10,8 @@ edited CSV, a debug twin in a result run, or a twin from a commit whose code dif
 New (13 Nov, relay leg 9): --shortage-target reaches tune_margin, simulate and runs.csv (D67, R85), and an
 unregistered version (ets) is refused before anything runs or is written (R81). New (13 Nov, relay leg 10): a
 --shortage-target outside (0, 1) is refused before anything runs or is written (R96), and
---allow-cpu-for-gpu-versions sets the environment variable that lets ml.py and chronos.py use the CPU (R56).
+--allow-cpu-for-gpu-versions sets the environment variable that lets ml.py and chronos.py use the CPU (R56),
+and main() restores its earlier value (unset, or the old value) when it exits, also after an error (R100).
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -146,16 +147,25 @@ class RunnerTests(unittest.TestCase):
 
     def test_cpu_debug_flag_sets_the_modules_cpu_switch(self):
         # Review R56 (D52): ml.py/chronos.py accept a non-cuda device only when the runner's debug flag set this.
+        # Review R100: the switch is set only while main() runs; afterwards it has its earlier value again.
         torch_stub = type(sys)("torch")
         torch_stub.cuda = type("cuda", (), {"is_available": staticmethod(lambda: False)})
         env = {k: v for k, v in runner.os.environ.items() if k != runner.ALLOW_CPU_ENV}
+        debug = ["--allow-cpu-for-gpu-versions", "--allow-missing-energy"]
+        seen = []
+        ml_fake = FakeModule(["nn"])
+        ml_fake.FIT["nn"] = lambda *a, **k: seen.append(runner.os.environ.get(runner.ALLOW_CPU_ENV))
         with patch.dict(runner.os.environ, env, clear=True), patch.dict(sys.modules, {"torch": torch_stub}):
             with self.assertRaisesRegex(SystemExit, "CUDA"):
                 self.run_runner("nn", {"ml": FakeModule(["nn"])})
             self.assertNotIn(runner.ALLOW_CPU_ENV, runner.os.environ)
-            self.run_runner("nn", {"ml": FakeModule(["nn"])},
-                            extra=["--allow-cpu-for-gpu-versions", "--allow-missing-energy"])
-            self.assertEqual(runner.os.environ.get(runner.ALLOW_CPU_ENV), "1")
+            self.run_runner("nn", {"ml": ml_fake}, extra=debug)
+            self.assertEqual(set(seen), {"1"})                                   # set during the run
+            self.assertNotIn(runner.ALLOW_CPU_ENV, runner.os.environ)             # unset again afterwards
+            runner.os.environ[runner.ALLOW_CPU_ENV] = "0"                         # an earlier value is restored,
+            with self.assertRaisesRegex(SystemExit, "Refusing to overwrite"):    # also when main() stops early
+                self.run_runner("nn", {"ml": FakeModule(["nn"])}, extra=debug)
+            self.assertEqual(runner.os.environ.get(runner.ALLOW_CPU_ENV), "0")
         e = pd.read_csv(self.root / "results/energy/nn_chat_fold1_lead10.csv")
         self.assertTrue(e["note"].str.contains("DEBUG: GPU version run on CPU").all())
 

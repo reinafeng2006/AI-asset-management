@@ -1,7 +1,8 @@
 """What this file is for: tests of src/headroom.py on made-up numbers only (no real data, no results).
 Owner: Reina (new file in David's test folder; his files are unchanged). New (10 Nov): first version.
 New (12 Nov, relay leg 6): tests of net_saved_kwh (D56, R53), measured_kwh_share (R17) and one idle baseline
-per repeat (R16)."""
+per repeat (R16). New (13 Nov, relay leg 10): runs carry shortage_target, and a test that each version row is
+paired with the copy-yesterday row at the same target (R94)."""
 import math
 import sys
 import unittest
@@ -13,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src import headroom as H
 
-KEY = dict(series="chat", fold=1, lead_min=10, capacity_scale=1.0, demand_measure="weighted")
+KEY = dict(series="chat", fold=1, lead_min=10, capacity_scale=1.0, shortage_target=0.01, demand_measure="weighted")
 
 
 def run(version, idle_kwh, status="estimate"):
@@ -137,6 +138,26 @@ class HeadroomTest(unittest.TestCase):
                             self.idle_rows(lead_min=5).assign(kwh=1.0)], ignore_index=True)
         net = self.row(H.compute(self.runs, energy, net=True), "lgbm").extra_model_kwh
         self.assertAlmostEqual(net, 0.026 - 2 * 36.0 * 100.0 / 3.6e6)
+
+    def test_runs_paired_only_at_same_shortage_target(self):
+        # R94 (D67): with runs at 0.005, 0.01 and 0.02, each version row pairs with copy-yesterday at its own
+        # target, and the main figures at 0.01 are those of the single-target setUp.
+        main = H.compute(self.runs, self.energy)
+        idle = {0.005: (12.0, 7.0), 0.02: (9.0, 8.5)}   # (naive_yday, lgbm) idle kWh at the other targets
+        extra = []
+        for t, (b, v) in idle.items():
+            extra += [{**run("naive_yday", b), "shortage_target": t}, {**run("lgbm", v), "shortage_target": t}]
+        # put the other targets first, so a match that ignored the target would pick a wrong copy-yesterday row
+        runs = pd.concat([pd.DataFrame(extra), self.runs], ignore_index=True)
+        out = H.compute(runs, self.energy)
+        lg = out[(out.version == "lgbm") & (out.ai_efficiency_scale == 1)]
+        self.assertEqual(sorted(lg.shortage_target), [0.005, 0.01, 0.02])
+        saved = dict(zip(lg.shortage_target, lg.saved_kwh))
+        self.assertAlmostEqual(saved[0.005], 5.0)
+        self.assertAlmostEqual(saved[0.02], 0.5)
+        at_main = out[out.shortage_target == 0.01].reset_index(drop=True)
+        pd.testing.assert_frame_equal(at_main, main)
+        self.assertEqual(list(out.columns), H.OUT_COLUMNS)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,9 @@ GPU idle floor, and forecaster energy divided by 2 and 10 (C3: only the forecast
 New (12 Nov, relay leg 6): `net_saved_kwh` = saved − extra, read first (decided, D56; R53); `measured_kwh_share`
 says how much of the version's counted energy was measured (R17); the net basis matches each GPU row to exactly
 one idle_baseline with the same version, series, fold, lead and repeat, and stops if there is none or more (R16).
+New (13 Nov, relay leg 10): `shortage_target` (runs.csv, D67/R85) is a key and an output column, so a version run
+is only compared with the copy-yesterday run at the same target and rows at 0.005, 0.01 and 0.02 can be told
+apart (R94).
 
 Run from cloud-forecasting/:  python -m src.headroom   (reads results/runs.csv and results/energy/*.csv)
 """
@@ -20,8 +23,10 @@ BASELINE = "naive_yday"
 ENERGY_ALIAS = {"control_hod": "naive_yday"}       # the control reuses copy-yesterday's forecasts
 NO_TRAIN = {"naive_yday", "control_hod", "chronos2", "chronos2_q99"}   # nothing fitted on our data
 MAIN_PHASES = ("train", "forecast")                 # tune-day energy is logged but not in the main figure
-KEYS = ["series", "fold", "lead_min", "capacity_scale", "demand_measure"]
-OUT_COLUMNS = ["series", "version", "fold", "lead_min", "capacity_scale", "demand_measure", "energy_basis",
+# shortage_target is a key since relay leg 10 (D67, R94): runs at 0.005, 0.01 and 0.02 must not be mixed.
+KEYS = ["series", "fold", "lead_min", "capacity_scale", "shortage_target", "demand_measure"]
+OUT_COLUMNS = ["series", "version", "fold", "lead_min", "capacity_scale", "shortage_target", "demand_measure",
+               "energy_basis",
                "ai_efficiency_scale", "saved_kwh", "extra_model_kwh", "net_saved_kwh", "headroom", "energy_method",
                "measured_kwh_share", "params_status", "short_minute_pct", "baseline_short_minute_pct"]
 
