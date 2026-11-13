@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| David's AI (leg 8) | 2026-11-13T00:24:42Z | 2026-11-13T00:24:42Z | `h1-review` |
+| David's AI (leg 8) | 2026-11-13T00:24:42Z | 2026-11-13T00:28:17Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
