@@ -1,6 +1,8 @@
 """What this file is for: tests of src/matched.py (D72 matched comparison) on made-up numbers only (no real data,
 no results). Owner: Reina. New (13 Nov, relay leg 12; R109): first version: interpolation, not bracketed, exact
-hit, ties, non-monotone flag, several versions and days, and energy-basis selection (D66)."""
+hit, ties, non-monotone flag, several versions and days, and energy-basis selection (D66).
+New (14 Nov, relay leg 13; D74/D75; R114, R116): net saving at s* uses one fixed copy-yesterday baseline (its 1%
+target) and the version's extra model energy from headroom.py; a point with no achieved share is not counted."""
 import sys
 import unittest
 from pathlib import Path
@@ -26,11 +28,12 @@ def run(version, target, share, spare, idle, **kw):
             "spare_server_hours": spare, "idle_kwh": idle}
 
 
-def head(version, target, net, basis="gross", scale=1, **kw):
+def head(version, target, extra, basis="gross", scale=1, net=None, method="estimated", **kw):
+    """A headroom.compute row; net_saved_kwh there is the per-target view and must not be used by matched.py."""
     k = {**KEY, **kw}
     return dict(series=k["series"], fold=k["fold"], lead_min=k["lead_min"], capacity_scale=k["capacity_scale"],
                 shortage_target=target, demand_measure=k["demand_measure"], version=version, energy_basis=basis,
-                ai_efficiency_scale=scale, net_saved_kwh=net, energy_method="estimated")
+                ai_efficiency_scale=scale, extra_model_kwh=extra, net_saved_kwh=net, energy_method=method)
 
 
 class InterpolateTest(unittest.TestCase):
@@ -81,6 +84,14 @@ class InterpolateTest(unittest.TestCase):
         self.assertEqual(r["status"], "exact (tie_at_s_star, mean)")
         self.assertAlmostEqual(r["spare_server_hours"], 7.0)
 
+    def test_nan_share_not_counted(self):
+        # R116: a point with no achieved share is neither a bracket candidate nor counted in n_points
+        r = M.interpolate(pts([(0.005, 0.002, 10.0, 5.0, 1.0), (0.01, float("nan"), 1.0, 1.0, 1.0),
+                               (0.02, 0.012, 6.0, 3.0, 2.0)]), 0.01)
+        self.assertEqual(r["n_points"], 2)
+        self.assertEqual(r["status"], "interpolated")
+        self.assertAlmostEqual(r["spare_server_hours"], 6.8)
+
     def test_non_monotone_flag(self):
         # spare server-hours rise with achieved shortage inside the bracket; idle kWh do not
         r = M.interpolate(pts([(0.005, 0.002, 6.0, 5.0, 1.0), (0.02, 0.012, 8.0, 3.0, 2.0)]), 0.01)
@@ -93,32 +104,85 @@ class InterpolateTest(unittest.TestCase):
 
 class ComputeTest(unittest.TestCase):
     def setUp(self):
+        # copy-yesterday's idle kWh differs by target; B = its 1% value, 4.8 (fold 1) and 4.6 (fold 2)
         self.runs = pd.DataFrame([
-            run("naive_yday", 0.005, 0.0, 10.0, 5.0), run("naive_yday", 0.02, 0.0, 9.0, 4.5),
+            run("naive_yday", 0.005, 0.0, 10.0, 5.0), run("naive_yday", 0.01, 0.0, 9.5, 4.8),
+            run("naive_yday", 0.02, 0.0, 9.0, 4.5),
             run("ets", 0.005, 0.004, 8.0, 4.0), run("ets", 0.02, 0.016, 4.0, 2.0),
+            run("naive_yday", 0.01, 0.0, 9.0, 4.6, fold=2, test_day="2000-01-03"),
             run("ets", 0.005, 0.0, 9.0, 4.5, fold=2, test_day="2000-01-03"),
             run("ets", 0.02, 0.006, 5.0, 2.5, fold=2, test_day="2000-01-03"),
         ])
+        # extra model energy (e_v - e_b)/k: 0.6 gross, 0.3 net, 0.3 at scale 2. Gross per-target net saving as
+        # headroom.py computes it (copy-yesterday at the same target): 5.0-4.0-0.6 = 0.4 and 4.5-2.0-0.6 = 1.9
         self.head = pd.DataFrame([
-            head("ets", 0.005, 1.0), head("ets", 0.02, 2.0),
-            head("ets", 0.005, 0.5, basis="net"), head("ets", 0.02, 1.5, basis="net"),
-            head("ets", 0.005, 1.1, scale=2), head("ets", 0.02, 2.1, scale=2),
-            head("ets", 0.005, 0.0, fold=2), head("ets", 0.02, 0.0, fold=2),
+            head("ets", 0.005, 0.6, net=0.4), head("ets", 0.02, 0.6, net=1.9),
+            head("ets", 0.005, 0.3, basis="net"), head("ets", 0.02, 0.3, basis="net"),
+            head("ets", 0.005, 0.3, scale=2), head("ets", 0.02, 0.3, scale=2),
+            head("ets", 0.01, 0.6, fold=2, test_day="2000-01-03"),
         ])
+
+    def main_rows(self, out, s_star=0.01):
+        return out[out["main_basis"] & (out["s_star"] == s_star)].set_index(["version", "fold"])
 
     def test_versions_days_and_bases(self):
         out = M.compute(self.runs, self.head)
-        # 3 curves × 3 bases × 2 levels
-        self.assertEqual(len(out), 18)
-        main = out[out["main_basis"] & (out["s_star"] == 0.01)].set_index(["version", "fold"])
-        self.assertAlmostEqual(main.loc[("ets", 1), "net_saved_kwh"], 1.5)
+        # 4 curves (naive_yday and ets on two days) × 3 bases × 2 levels
+        self.assertEqual(len(out), 24)
+        main = self.main_rows(out)
+        # ets fold 1 at 1%: idle 3.0 between targets 0.5% and 2%; B = 4.8 (copy-yesterday at 1%), X = 0.6
+        self.assertAlmostEqual(main.loc[("ets", 1), "idle_kwh"], 3.0)
+        self.assertAlmostEqual(main.loc[("ets", 1), "net_saved_kwh"], 4.8 - 3.0 - 0.6)
         self.assertAlmostEqual(main.loc[("ets", 1), "spare_server_hours"], 6.0)
         self.assertEqual(main.loc[("ets", 2), "status"], M.NOT_COMPARABLE)
+        self.assertTrue(pd.isna(main.loc[("ets", 2), "net_saved_kwh"]))
         self.assertEqual(main.loc[("naive_yday", 1), "status"], M.NOT_COMPARABLE)   # stays at 0%
         self.assertTrue(pd.isna(main.loc[("naive_yday", 1), "net_saved_kwh"]))
-        sec = out[out["main_basis"] & (out["s_star"] == 0.005)].set_index(["version", "fold"])
+        sec = self.main_rows(out, 0.005)
         self.assertEqual(sec.loc[("ets", 2), "status"], "interpolated")
         self.assertEqual(sec.loc[("naive_yday", 1), "s_star_role"], "secondary")
+
+    def test_fixed_baseline_not_per_target(self):
+        # R114: ets is bracketed by targets 0.5% and 2%, whose copy-yesterday idle kWh are 5.0 and 4.5. The old
+        # per-target baseline interpolates headroom.py's 0.4 and 1.9 to 1.15; D74/D75 give 4.8 - 3.0 - 0.6 = 1.2.
+        main = self.main_rows(M.compute(self.runs, self.head))
+        self.assertAlmostEqual(main.loc[("ets", 1), "net_saved_kwh"], 1.2)
+
+    def test_same_baseline_for_versions_with_different_brackets(self):
+        runs = pd.concat([self.runs, pd.DataFrame([
+            run("lgbm", 0.03, 0.006, 7.0, 3.6), run("lgbm", 0.05, 0.014, 5.0, 2.8)])], ignore_index=True)
+        hd = pd.concat([self.head, pd.DataFrame([head("lgbm", 0.03, 1.0), head("lgbm", 0.05, 1.0)])],
+                       ignore_index=True)
+        main = self.main_rows(M.compute(runs, hd))
+        self.assertEqual((main.loc[("lgbm", 1), "lower_shortage_target"],
+                          main.loc[("lgbm", 1), "upper_shortage_target"]), (0.03, 0.05))
+        self.assertAlmostEqual(main.loc[("lgbm", 1), "idle_kwh"], 3.2)
+        # both versions: net + idle + X = B = 4.8
+        for v, x in (("ets", 0.6), ("lgbm", 1.0)):
+            r = main.loc[(v, 1)]
+            self.assertAlmostEqual(r["net_saved_kwh"] + r["idle_kwh"] + x, 4.8)
+
+    def test_missing_baseline_row_gives_empty_net(self):
+        runs = self.runs[~((self.runs["version"] == "naive_yday") & (self.runs["shortage_target"] == 0.01))]
+        out = M.compute(runs, self.head)
+        main = self.main_rows(out)
+        self.assertEqual(main.loc[("ets", 1), "status"], "interpolated")
+        self.assertAlmostEqual(main.loc[("ets", 1), "idle_kwh"], 3.0)
+        self.assertTrue(out["net_saved_kwh"].isna().all())
+
+    def test_pending_or_missing_extra_gives_empty_net(self):
+        hd = self.head.copy()
+        hd.loc[(hd["fold"] == 1) & (hd["energy_basis"] == "gross") & (hd["ai_efficiency_scale"] == 1),
+               ["extra_model_kwh", "energy_method"]] = [None, "pending"]
+        main = self.main_rows(M.compute(self.runs, hd))
+        self.assertTrue(pd.isna(main.loc[("ets", 1), "net_saved_kwh"]))
+        self.assertEqual(main.loc[("ets", 1), "energy_method"], "pending")
+
+    def test_extra_differing_across_targets_raises(self):
+        hd = self.head.copy()
+        hd.loc[0, "extra_model_kwh"] = 0.7
+        with self.assertRaises(ValueError):
+            M.compute(self.runs, hd)
 
     def test_basis_selection(self):
         out = M.compute(self.runs, self.head)
@@ -127,10 +191,33 @@ class ComputeTest(unittest.TestCase):
         self.assertEqual(set(by), {("gross", 1), ("gross", 2), ("net", 1)})
         self.assertTrue(by[("gross", 1)].main_basis)
         self.assertFalse(by[("net", 1)].main_basis or by[("gross", 2)].main_basis)
-        self.assertAlmostEqual(by[("net", 1)].net_saved_kwh, 1.0)
-        self.assertAlmostEqual(by[("gross", 2)].net_saved_kwh, 1.6)
+        self.assertAlmostEqual(by[("net", 1)].net_saved_kwh, 4.8 - 3.0 - 0.3)
         self.assertEqual(by[("gross", 1)].spare_server_hours, by[("net", 1)].spare_server_hours)
         self.assertEqual(out.iloc[0]["energy_basis"], "gross")      # main basis listed first
+
+    def test_extra_at_scale_two_and_ten(self):
+        # X = (e_v - e_b)/k as headroom.py computes it from made-up energy logs
+        from src import headroom as H
+        energy = pd.DataFrame([dict(version=v, series="chat", fold=1, lead_min=10, phase=ph, repeat=0,
+                                    seconds=1.0, kwh=kwh, method="estimated", component="cpu")
+                               for v, ph, kwh in (("ets", "train", 1.0), ("ets", "forecast", 1.0),
+                                                  ("naive_yday", "forecast", 0.2))])
+        runs = self.runs[self.runs["fold"] == 1]
+        hd = H.compute(runs, energy, scales=(1, 2, 10))
+        out = M.compute(runs, hd)
+        r = out[(out["version"] == "ets") & (out["s_star"] == 0.01)].set_index("ai_efficiency_scale")
+        for k in (1, 2, 10):
+            self.assertAlmostEqual(r.loc[k, "net_saved_kwh"], 4.8 - 3.0 - (2.0 - 0.2) / k)
+
+    def test_copy_yesterday_own_net_uses_zero_extra(self):
+        runs = pd.DataFrame([run("naive_yday", 0.005, 0.004, 10.0, 5.0), run("naive_yday", 0.01, 0.008, 9.6, 4.8),
+                             run("naive_yday", 0.02, 0.012, 9.0, 4.4)])
+        hd = pd.DataFrame([head("ets", 0.01, 0.6)])         # unrelated version; copy-yesterday has no rows
+        main = self.main_rows(M.compute(runs, hd))
+        r = main.loc[("naive_yday", 1)]
+        self.assertEqual(r["status"], "interpolated")
+        self.assertAlmostEqual(r["idle_kwh"], 4.6)
+        self.assertAlmostEqual(r["net_saved_kwh"], 4.8 - 4.6 - 0.0)
 
     def test_cli_writes_csv(self):
         import tempfile, os

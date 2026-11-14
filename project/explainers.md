@@ -307,3 +307,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Comparing energy between a version that ran short 0% of the time and one at 0.7% would reward caution, not better forecasting. Matching achieved reliability removes that.
 - **Rejected or limit:** Needs each version's points to bracket 1%; otherwise it is 'not comparable', never extrapolated. Decided before anyone looked at energy, so the choice could not favour a winner.
 - **Likely question:** "Your models all missed the reliability target, so how is the comparison fair?" → We compare each model's energy at the same reliability it actually achieved, read from curves we committed to before looking at any energy result.
+
+### Net saving charges only the extra forecaster energy
+*Status: proposed (#32, Reina to confirm before any matched value is viewed). Source: D56; D74; D75; protocol §5 item 4 (v0.4); decisions-waiting #32.*
+
+- **What we decided:** In the matched comparison, net saving at 1% achieved reliability = copy-yesterday's idle kWh at its own 1% target − the version's interpolated idle kWh − the version's forecaster energy beyond copy-yesterday's (divided by the efficiency scale for scales 2 and 10).
+- **Why:** Copy-yesterday also runs a forecaster, so charging each version only its extra energy keeps 'net saving' the same quantity as in the fixed-target view (D56).
+- **Rejected or limit:** D74's words say 'the version's own model energy'; the other reading lowers every version by the same amount, so rankings do not change, but levels, signs and the break-even do.
+- **Likely question:** "Does your net saving count copy-yesterday's own forecaster?" → Yes. Each version is charged only the forecaster energy it uses beyond copy-yesterday's, the same rule as in our main comparison.

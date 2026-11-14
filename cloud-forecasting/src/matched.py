@@ -1,12 +1,20 @@
 """What this file is for: the matched comparison of D72: each version's energy figures read at the same
 achieved test-day reliability s* (1% main, 0.5% secondary) by linear interpolation along its shortage-target
-points, so versions are not compared at different reliability (interfaces.md §8, "Matched comparison"). Owner: Reina.
+points, so versions are not compared at different reliability; net saving at s* uses one fixed copy-yesterday
+baseline for every version (D74, D75) (interfaces.md §8, "Matched comparison"). Owner: Reina.
 New (13 Nov, relay leg 12; R109): first version, written before any matched result exists and tested on made-up
 data only. Rules (D72 item 2-3): points are sorted by achieved short_minute_pct; values at s* are interpolated
 between the two bracketing points; a version whose points do not bracket s* is "not comparable at s*" (never
-extrapolated); a bracket in which spare server-hours or idle kWh rise with achieved shortage is flagged. Net
-saving comes from src/headroom.py (same code, not duplicated); gross at ai_efficiency_scale 1 is the main basis,
-net and scales 2 and 10 are checks (D66).
+extrapolated); a bracket in which spare server-hours or idle kWh rise with achieved shortage is flagged. Gross at
+ai_efficiency_scale 1 is the main basis, net and scales 2 and 10 are checks (D66).
+New (14 Nov, relay leg 13; D74/D75; R114): net saving at s* = B - idle_v(s*) - X_v. B = copy-yesterday's idle kWh
+at its own 1% target (BASELINE_TARGET), same series, fold, test day, lead, capacity scale and demand measure: one
+B for every version and both s*. idle_v(s*) = the version's interpolated idle kWh. X_v = the version's extra model
+energy over copy-yesterday's, extra_model_kwh from src/headroom.py for that basis and scale (same code, not
+duplicated); 0 for copy-yesterday itself. Net saving is no longer interpolated from headroom.py's per-target
+saving, whose baseline changes with the target; headroom.py keeps that per-target view for the fixed-target
+results. B missing, or X pending or missing: net saving empty. R116: a point with no achieved share is left out
+of the bracket search and of n_points.
 
 Run from cloud-forecasting/:  python -m src.matched   (reads results/runs.csv and results/energy/*.csv,
 writes results/matched.csv; prints only the row count)
@@ -28,6 +36,10 @@ CURVE_KEYS = ["series", "version", "fold", "test_day", "lead_min", "capacity_sca
 VALUES = ("spare_server_hours", "idle_kwh", "net_saved_kwh")
 CHECKED = ("spare_server_hours", "idle_kwh")          # must not rise with achieved shortage (D72 item 3)
 NOT_COMPARABLE = "not comparable at s*"
+# D75: the one fixed baseline is copy-yesterday's idle kWh at its own 1% target. It may be changed only before any
+# matched value is viewed; after that a change is a post-hoc sensitivity check with its own decision (D75, D72/D70).
+BASELINE_TARGET = 0.01
+BASE_KEYS = ["series", "fold", "test_day", "lead_min", "capacity_scale", "demand_measure"]   # curve keys but version
 TOL = 1e-12
 OUT_COLUMNS = CURVE_KEYS + [
     "energy_basis", "ai_efficiency_scale", "main_basis", "s_star", "s_star_role", "status", "n_points",
@@ -54,6 +66,7 @@ def interpolate(points: pd.DataFrame, s_star: float) -> dict:
     empty. non_monotone lists the CHECKED values that rise anywhere from the lower to the upper bracket point."""
     p = points.assign(short_minute_pct=points["short_minute_pct"].astype(float),
                       shortage_target=points["shortage_target"].astype(float))
+    p = p[p["short_minute_pct"].notna()]          # R116: no achieved share, not a point (nor in n_points)
     p = p.sort_values(["short_minute_pct", "shortage_target"], kind="mergesort").reset_index(drop=True)
     s = p["short_minute_pct"].to_numpy()
     out = {"n_points": len(p), "lower_short_minute_pct": None, "lower_shortage_target": None,
@@ -90,13 +103,48 @@ def interpolate(points: pd.DataFrame, s_star: float) -> dict:
     return out
 
 
+def baseline_idle(runs: pd.DataFrame, curve_key: dict):
+    """B (D74, D75): copy-yesterday's idle_kwh at BASELINE_TARGET with the curve's BASE_KEYS; None if there is no
+    such row or its value is empty. Several rows with different values raise."""
+    b = runs[(runs["version"] == H.BASELINE)
+             & np.isclose(runs["shortage_target"].astype(float), BASELINE_TARGET, rtol=0, atol=TOL)]
+    for k in BASE_KEYS:
+        b = b[b[k] == curve_key[k]]
+    vals = {float(v) for v in b["idle_kwh"].astype(float) if not math.isnan(v)}
+    if len(vals) > 1:
+        raise ValueError(f"{len(vals)} different copy-yesterday idle_kwh at target {BASELINE_TARGET} for {curve_key}")
+    return vals.pop() if vals else None
+
+
+def extra_energy(h: pd.DataFrame, curve_key: dict):
+    """X_v: the version's extra_model_kwh = (e_v - e_b)/k from headroom.compute (D56; protocol §5 item 4), for the
+    basis and scale already selected in h. It does not depend on shortage_target, so differing values across the
+    version's targets raise. None if there is no row or any is pending. Copy-yesterday itself: 0 (its extra over
+    itself). Reading D74's "the version's own model energy" as this extra energy is pending Reina's confirmation
+    (decisions-waiting #32)."""
+    if curve_key["version"] == H.BASELINE:
+        return 0.0
+    if not len(h) or "extra_model_kwh" not in h.columns:
+        return None
+    sel = h[h["version"] == curve_key["version"]]
+    for k in [k for k in H.KEYS if k != "shortage_target"]:
+        sel = sel[sel[k] == curve_key[k]]
+    x = sel["extra_model_kwh"].astype(float)
+    if sel.empty or x.isna().any():
+        return None
+    if x.max() - x.min() > 1e-9:
+        raise ValueError(f"extra_model_kwh differs across shortage targets for {curve_key}")
+    return float(x.iloc[0])
+
+
 def compute(runs: pd.DataFrame, headroom: pd.DataFrame, s_stars=S_STARS) -> pd.DataFrame:
     """One output row per curve × energy basis × efficiency scale × s*.
 
-    runs: runs.csv rows; headroom: output of headroom.compute (gross and net). Net saving per point is the
-    headroom row with the same keys, version, shortage_target, basis and scale; spare server-hours and idle kWh
-    come from runs.csv and do not depend on the basis. Versions without headroom rows (copy-yesterday itself)
-    get an empty net saving."""
+    runs: runs.csv rows; headroom: output of headroom.compute (gross and net). Spare server-hours and idle kWh are
+    interpolated from runs.csv and do not depend on the basis. Net saving at s* = B - idle_kwh(s*) - X (D74, D75):
+    B from baseline_idle (one value per curve keys, the same for every version and s*), X from extra_energy for the
+    basis and scale. Empty if not comparable at s*, B is missing, or X is pending or missing. energy_method is over
+    the version's headroom rows, as before (empty for copy-yesterday, which has none)."""
     bases = sorted({(b, int(k)) for b, k in zip(headroom["energy_basis"], headroom["ai_efficiency_scale"])}) \
         if len(headroom) else []
     if MAIN_BASIS not in bases:
@@ -106,23 +154,27 @@ def compute(runs: pd.DataFrame, headroom: pd.DataFrame, s_stars=S_STARS) -> pd.D
     rows = []
     for key, curve in runs.groupby(CURVE_KEYS, sort=True, dropna=False):
         base_vals = dict(zip(CURVE_KEYS, key))
+        b_idle = baseline_idle(runs, base_vals)
         for basis, scale in bases:
             h = headroom[(headroom["energy_basis"] == basis) & (headroom["ai_efficiency_scale"] == scale)] \
                 if len(headroom) else headroom
             pts = curve.drop(columns=[c for c in ("net_saved_kwh", "energy_method") if c in curve.columns])
             if len(h):
-                pts = pts.merge(h[hkeys + ["net_saved_kwh", "energy_method"]], on=hkeys, how="left",
-                                validate="many_to_one")
+                pts = pts.merge(h[hkeys + ["energy_method"]], on=hkeys, how="left", validate="many_to_one")
             else:
-                pts = pts.assign(net_saved_kwh=None, energy_method=None)
+                pts = pts.assign(energy_method=None)
+            pts = pts.assign(net_saved_kwh=math.nan)      # net saving is not interpolated (D74); set below
             methods = set(pts["energy_method"].dropna())
             method = ("pending" if "pending" in methods else
                       next(iter(methods)) if len(methods) == 1 else "mixed" if methods else None)
             status = max(pts["params_status"], key=lambda s: {"verified": 0, "estimate": 1,
                                                                "placeholder": 2}.get(s, 3)) \
                 if "params_status" in pts.columns else None
+            x = extra_energy(h, base_vals)
             for s_star, role in s_stars:
                 r = interpolate(pts, s_star)
+                if r["idle_kwh"] is not None and b_idle is not None and x is not None:
+                    r["net_saved_kwh"] = b_idle - r["idle_kwh"] - x
                 rows.append({**base_vals, "energy_basis": basis, "ai_efficiency_scale": scale,
                              "main_basis": (basis, scale) == MAIN_BASIS, "s_star": s_star, "s_star_role": role,
                              **r, "energy_method": method, "params_status": status})
