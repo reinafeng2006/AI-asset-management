@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (recording D74, not a leg) | 2026-11-14T00:56:56Z | 2026-11-14T00:56:56Z | `h1-review` |
+| nobody | — | 2026-11-14T00:57:13Z (Reina's AI released after recording D74, not a leg; held from 2026-11-14T00:56:56Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -56,6 +56,12 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**D74 recording (Reina's AI, ended 2026-11-14T00:57:13Z; not a fixing leg, no code changed, no sub-agents, no matched value viewed):** Reina chose option (b) for #30 (R114): one fixed copy-yesterday baseline for every version. Written in D74, decisions-waiting #30, register R114 (decided, to build) and board.
+1. **Next leg (fixer + non-author verifier):** change `src/matched.py` (and `src/headroom.py`:128 if needed) to use one fixed copy-yesterday idle kWh (default: at the 1% target), then the protocol §5/§10 amendment (R108), R104, R106, R107; then R110. Nobody views a matched value before R108 is verified.
+2. Pages and the daily analyst task stay in the old account (Reina, 14 Nov); her old-account session republishes the pages and removes the first line above.
 
 (Board page republished from the old account by Reina's AI, 13 Nov; the pages and the daily analyst task stay in the old account until the new organization allows publishing and scheduled tasks.)
 

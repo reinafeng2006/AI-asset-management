@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 13 Nov 2026, by Steven's AI session (relay leg 12). Before that: 15:22 CST (Chicago), Reina's AI session (account move). Earlier states are in git and `project/automation/state.md`.*
+*Last updated: 13 Nov 2026, 18:57 CST (Chicago), by Reina's AI session (recording D74). Earlier states are in git and `project/automation/state.md`.*
 
 - **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It is **paused for one fix in how results are compared**, decided before anyone looked at energy or savings (D72). No result has been read.
 - **Ready:**
@@ -39,14 +39,14 @@
 - **Missing:**
   - the account move: new board and study page links, then link updates in the repo; the daily analyst task (needs an admin to enable scheduled tasks, D73); the old task keeps running meanwhile;
   - the protocol amendment for the matched comparison (R108); the re-simulate command (R103) and the matched analysis code (R109) are now written and verified (leg 12, made-up data only);
-  - Reina's answer on which copy-yesterday baseline the matched net saving uses (#30), needed before any matched value is viewed;
+  - the code and protocol change for the one fixed copy-yesterday baseline (D74, R114), before any matched value is viewed;
   - the re-simulation of Phase A at 0.5%–5% targets (R110);
   - ETS and ARIMA (Steven, R43 part 2), which join later.
 - **Next three steps:**
-  1. **Next relay leg (any non-Steven-owned items first): the protocol amendment R108, plus R104, R106, R107.** Leg 12 (Steven's AI) built and verified the re-simulate command (R103) and the matched analysis (R109); all 7 Phase A forecasts pass the re-simulation check. No one has viewed energy or savings. Reina answers #30 (baseline) and may veto two format choices (#31); David may veto the re-simulation provenance rule (#29).
+  1. **Next relay leg (any non-Steven-owned items first): the protocol amendment R108, plus R104, R106, R107.** Leg 12 (Steven's AI) built and verified the re-simulate command (R103) and the matched analysis (R109); all 7 Phase A forecasts pass the re-simulation check. No one has viewed energy or savings. Reina answered #30 (one fixed baseline, D74); she may still veto two format choices (#31); David may veto the re-simulation provenance rule (#29).
   2. **Re-simulate Phase A** at the extra targets and run the matched analysis (R110), with an independent integrity check.
   3. **Read Phase A together** under the agreed rules, then decide Phase B (folds 2–4) at H2 (14 Nov).
-- **Open people's items:** Reina #21, #22, #23, #24, #27, **#30 (matched baseline; before any matched value is viewed)**, #31 (veto window); team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29 (veto windows).
+- **Open people's items:** Reina #21, #22, #23, #24, #27, #31 (veto window); team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29 (veto windows).
 - **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below). Results are not required.
 - **Biggest risk.** Time: Phase B (folds 2–4) has not started and H3 is 18 Nov. And if most versions still cannot be matched at 1% achieved reliability (contract C3), we pause again.
 
@@ -122,6 +122,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-46 | 13 Nov | **The workflow analyst's first review of how the people decide** (relay leg 8, David's AI ran it because the decision ledger had more than 10 unreviewed rows). Findings: all 33 AI recommendations so far were followed and none reversed; since the H1 meeting, Reina added a condition, question or new idea to 9 of her 13 decisions. Four workflow rules changed: plain levels 1/2/3 in the relay files; a leg fixes other people's files first so they can be independently checked; inferred preferences now cite the ledger; shallow clones are deepened before the free checks. Two questions go to Reina: a first blind check at H2, and whether to relax the owner-verification rule (AI: keep it) | "Isn't the team just rubber-stamping the AI?" → we can't tell yet from agreement alone, so we propose a blind check: the person answers before seeing the AI's recommendation | applied (rules P02–P05, Reina may roll back, decisions-waiting #20); proposed (P06, P07: #21, #22) | `project/automation/workflow-proposals.md` P02–P09; `goals.md` |
 | AI-47 | 13 Nov | **Phase A versions will be compared at the same achieved reliability** (D72; the team chose this option, the AI proposed the details). Phase A's margins, tuned on 14 May, left 7 of 8 versions more reliable than planned on 15 May (0%–0.69% short minutes against a 0.75%–1.5% band), so comparing their energy directly would be unfair. Each version's margin is re-tuned on the tune day to 0.5%, 1%, 1.5%, 2%, 3% and 5%, the test day is re-simulated from saved forecasts, and energy is read at 1% achieved short minutes (0.5% secondary) by interpolation, never extrapolated. Decided before anyone looked at energy or savings | "Your models all missed the reliability target, so how is the comparison fair?" → we compare each model's energy at the same reliability it actually achieved, read from curves we committed to before looking at any energy result | confirmed (team, D72; details proposed by the AI) | protocol §5, §10 (R108); decisions D72 |
 | AI-48 | 13 Nov | **Account move done only in part.** The repo and relay moved to the new Claude account; the board page, study page and daily analyst task did not, because this session cannot publish pages and the organization has scheduled tasks switched off. Nothing about the research changed and no result was viewed (D72 rule) | "Did the move change any result?" → no; no experiment or re-simulation was run, only records were changed | proposed | decisions D73, pages/MIGRATION.md |
+| AI-49 | 14 Nov | **Matched net saving uses one fixed copy-yesterday baseline for every version** (D74; Reina chose option b, the AI's recommendation). Copy-yesterday cannot be matched at 1% reliability, and versions bracketed by different targets would otherwise be judged against different baselines. Net saving = copy-yesterday's idle kWh at one fixed point (default its 1% target) − the version's interpolated idle kWh − its model energy. Decided before anyone viewed a matched value | "Why compare everyone against the same copy-yesterday number?" → so net saving ranks the versions on one yardstick; otherwise the baseline would change from version to version | confirmed (Reina, D74) | decisions D74, register R114 |
 
 ## Tasks
 
