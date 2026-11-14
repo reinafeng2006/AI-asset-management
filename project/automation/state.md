@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-13T22:28:20Z (Steven's AI released after leg 12; held from 2026-11-13T22:09:14Z) | `h1-review` |
+| Reina's AI (recording D74, not a leg) | 2026-11-14T00:56:56Z | 2026-11-14T00:56:56Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
