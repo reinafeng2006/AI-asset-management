@@ -51,6 +51,7 @@
 | D72 | 13 Nov | **Phase A pause resolved:** compare at equal achieved reliability (interpolated at 1% achieved; targets 0.5–5%); declared before viewing savings |
 | D73 | 13 Nov | Project moved to a new Claude account: relay and records only; pages and the daily analyst task not yet migrated (publishing tool absent, scheduled tasks off) |
 | D74 | 14 Nov | Matched net saving uses one fixed copy-yesterday baseline for every version (Reina, #30 / R114, option b) |
+| D75 | 14 Nov | The fixed copy-yesterday baseline point in D74 is its 1% target (Reina confirmed the default) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -494,3 +495,5 @@ D74 — 2026-11-14 (recorded 2026-11-14T00:57:13Z; 13 Nov 2026, 18:57 CST). **Ma
 - **Rule:** net saving at s* = copy-yesterday's idle kWh at one fixed reference point (the AI's proposed default: its 1% target; the exact point is a detail Reina may still change before any matched value is viewed) − the version's idle kWh interpolated at s* − the version's own model energy. The same baseline is used for every version, so net-saving rankings are on one yardstick. Rejected: (a) per-target baselines with a footnote; (c) ranking only on idle kWh and spare server-hours (it would drop model energy from the headline, against D61 and D66).
 - **Why:** versions bracketed by different targets would otherwise get different baselines; copy-yesterday stays near 0% achieved, so its own curve cannot be matched at s*.
 - **To do (relay):** change `src/matched.py` (and `src/headroom.py`:128 if the baseline is read there) and the protocol §5/§10 wording (R108); a fresh verifier from a different person's AI checks it. No code or document was changed in this session. Reina's instruction (14 Nov): pages and the analyst task stay in the old account; after each relay leg the hand-off note starts with "board page out of date".
+
+D75 — 2026-11-14 (recorded 2026-11-14T01:02:40Z; 13 Nov 2026, 19:02 CST). **Baseline point confirmed:** Reina confirmed the default in D74: the one fixed copy-yesterday baseline for the matched net saving is copy-yesterday's idle kWh at its 1% target. Reina added that it may be adjusted later according to the actual results. **Boundary recorded by the AI (to be confirmed by Reina):** under D72 and D70, a change made *after* anyone has viewed a matched value would be a method change based on results; it would need its own decision, with the original rule and results kept and the change labelled as a post-hoc sensitivity check, not a replacement. Before any matched value is viewed, the point may still be changed freely.

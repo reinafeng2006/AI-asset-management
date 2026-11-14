@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (recording D75, not a leg) | 2026-11-14T01:02:31Z | 2026-11-14T01:02:31Z | `h1-review` |
+| nobody | — | 2026-11-14T01:02:40Z (Reina's AI released after recording D75, not a leg; held from 2026-11-14T01:02:31Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -56,6 +56,10 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**D75 recording (Reina's AI, ended 2026-11-14T01:02:40Z; not a leg, no code changed, nothing viewed):** the D74 baseline point is confirmed as copy-yesterday at its 1% target. The next leg (David's AI, leg 13) must put D74 and D75 into R108's protocol wording and into `src/matched.py`; #30 is answered.
 
 board page out of date
 
