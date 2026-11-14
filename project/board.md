@@ -34,6 +34,7 @@
 - **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It is **paused for one fix in how results are compared**, decided before anyone looked at energy or savings (D72). No result has been read.
 - **Ready:**
   - Phase A outputs (`a84b04d`): 8 versions, forecasts, energy logs, result rows; complete, traceable to code `9776dcd` and approval D70, no look-ahead; the one Colab disconnect was resumed and recorded;
+  - Phase A record (R106, R107; relay leg 13): the runs.csv rows for naive_yday, lgbm, lgbm_q99 and nn were written from a notebook cell after a Colab disconnect, using the runner's own calls; an independent check (`8403805`) found them string-identical to what the runner computes. Details: `cloud-forecasting/results/phase-a-note.md`;
   - all rules D52–D72 written in or recorded; 120 tests pass; the daily workflow-analyst check is scheduled (D69);
   - the study page for the presentation (D59).
 - **Missing:**

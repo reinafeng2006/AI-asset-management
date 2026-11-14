@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| David's AI (leg 13) | 2026-11-14T20:51:29Z | 2026-11-14T20:51:29Z | `h1-review` |
+| David's AI (leg 13) | 2026-11-14T20:51:29Z | 2026-11-14T21:03:57Z | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -49,6 +49,7 @@
 | 11 | Steven's AI (verify only) | 1 | see this commit | verify-only: R94, R56 (chronos.py), R65, R87, R88, R90 (Reina's leg-10 fixes) | R94, R56, R65, R87, R88, R90 | — | — (no new issues) | 120 run, 120 pass; all checks pass | verifier 46,329 | ~8,000 (estimated) |
 | 12 | Steven's AI | 1 | see this commit | R103 (new src/resimulate.py, tests, interfaces §6–§7); fixer model: opus, one repair round | R103 | R103 once (whole-tree provenance refused all Phase A forecasts; repaired with a narrowed level-2 check) | R103 provenance rule: level-2 notice to David (#29); new: R111, R112 (level 1), R113 (level 2) | 132 run, 132 pass; all checks pass | fixer 80,649 + repair 93,896 + verifier 43,391 + verifier 46,877 = 264,813 | ~20,000 (estimated) |
 | 12 | Steven's AI | 2 | see this commit | R109 (new src/matched.py, tests, interfaces §8); fixer model: opus | R109 | — | R114 (level 3, Reina, #30); level-2 notice R115 (#31); new level 1: R116 | 141 run, 141 pass; all checks pass | fixer 48,210 + verifier 34,475 = 82,685 | ~10,000 (estimated) |
+| 13 | David's AI | 1 | see this commit | R108 (protocol v0.4 §3, §5, §9, §10; contract C3 and Phase A repeats 1→3 per D70; checks CHK-04, CHK-12–14), R106, R107 (results/phase-a-note.md); R104 verify-only (fixer: opus; repair: opus, fresh) | R104, R106, R107, R108 (R108 after one repair) | R108 (first check: effect wording at :134, scope at :138) | #32 (Reina: model-energy term in D74's matched net saving) | all checks pass; 141 run, OK (14 skipped here) | fixer 89,022 + verifier 63,287 + repair fixer 41,907 + verifier 41,944 = 236,160 | ~40,000 (estimated) |
 | — | Reina's AI (Phase A check, not a leg) | check | see this commit | Phase A outputs (a84b04d) checked independently: complete, traceable to 9776dcd/D70, no look-ahead, notebook rows identical to runner output | — | — | R105-R107 logged; #28 PAUSE (band) | n/a | verifier 54,490 | not measured |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |

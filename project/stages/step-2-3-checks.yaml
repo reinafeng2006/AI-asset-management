@@ -4,6 +4,9 @@
 # verdict is pending; nothing here has been run. Format: templates/check-registry.yaml.
 # New (13 Nov, relay leg 9): CHK-09 (headroom-ranking check, D62, R76), CHK-10 (per-period results, D65, R78) and
 # CHK-11 (energy-reliability trade-off curve, D67, R84) added; all pending.
+# New (14 Nov, relay leg 13): CHK-04 now checks contract C3 as amended by D72 item 6 (at least 80% of versions
+# bracket s* = 1% achieved short minutes); CHK-12 (no extrapolation), CHK-13 (non-monotone flag) and CHK-14 (one
+# fixed copy-yesterday baseline at its 1% target, D74, D75) added for the matched comparison (R108); all pending.
 checks:
   - id: CHK-01
     artifact_version_and_portion: results/runs.csv (chat rows)
@@ -33,9 +36,13 @@ checks:
     verifier: the assigned non-author pair (contract assigned_roles)
     validity: undetermined
   - id: CHK-04
-    artifact_version_and_portion: results/runs.csv
+    artifact_version_and_portion: results/runs.csv (rows at every shortage target); results/matched.csv
     criterion_id: C3
-    method: Pooled short-minute share per version vs the approved band; at least 80% of kept versions in band
+    method: >
+      Bracketing coverage (D72 items 1-3 and 6; R108): per version, points sorted by achieved test-day short-minute
+      share; count the versions whose points bracket s* = 1% achieved short minutes; pass if at least 80% of kept
+      versions do, otherwise pause. The fixed-target view (pooled short-minute share vs the approved band at the 1%
+      target) is still computed and reported unchanged (D72 item 5).
     applicability: applicable
     verdict: pending
     authors_and_material_contributors: [David]
@@ -112,6 +119,50 @@ checks:
       re-simulated with forecasts reused, shortage target recorded per run; three points per version (net saving,
       spare server-hours against test-day short-minute share); crossings reported; winners decided only at 1% with the
       reliability band.
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [to be assigned]
+    verifier: to be assigned (a non-author)
+    validity: undetermined
+  # CHK-12 to CHK-14 (14 Nov, relay leg 13) check the matched-reliability comparison (protocol section 5; D72, D74,
+  # D75; R108); its code is src/matched.py (R109; the fixed baseline is R114). Authors and verifier not assigned yet.
+  - id: CHK-12
+    artifact_version_and_portion: results/matched.csv (protocol section 5, matched-reliability comparison)
+    criterion_id: C3
+    method: >
+      No extrapolation (D72 items 2-3): every value at s* (1% main, 0.5% secondary) is a linear interpolation between
+      the two points that bracket s* after sorting by achieved short-minute share; a version not bracketed is reported
+      as "not comparable at s*" with empty values. Pass if no value lies outside its version's bracketing points and
+      every unbracketed version is reported.
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [to be assigned]
+    verifier: to be assigned (a non-author)
+    validity: undetermined
+  - id: CHK-13
+    artifact_version_and_portion: results/matched.csv (protocol section 5, matched-reliability comparison)
+    criterion_id: C3
+    method: >
+      Monotonicity flag (D72 item 3): for each version and s*, if energy is not monotone in achieved shortage between
+      the two bracketing points, the comparison is flagged. Pass if every such case carries the flag and no flagged
+      comparison is reported without it.
+    applicability: applicable
+    verdict: pending
+    authors_and_material_contributors: [to be assigned]
+    verifier: to be assigned (a non-author)
+    validity: undetermined
+  - id: CHK-14
+    artifact_version_and_portion: net saving at s* in results/matched.csv (protocol section 5, matched-reliability comparison; code change R114)
+    criterion_id: C3
+    method: >
+      One fixed baseline (D74, D75): net saving at s* = copy-yesterday's idle kWh at its own 1% target - the version's
+      idle kWh interpolated at s* - the version's extra model energy over copy-yesterday's (D56; divided by the
+      efficiency scale for scales 2 and 10), with gross energy at ai_efficiency_scale 1 for the winner rule (D66).
+      Reading D74's "own model energy" as D56's extra model energy is for Reina to confirm before any matched value
+      is viewed (decisions-waiting #32).
+      Pass if every version uses the same copy-yesterday value, and the baseline point was not changed after any
+      matched value was viewed (a later change is a separate, labelled post-hoc sensitivity check with the original
+      kept; D75, boundary to be confirmed by Reina).
     applicability: applicable
     verdict: pending
     authors_and_material_contributors: [to be assigned]

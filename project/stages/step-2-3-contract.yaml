@@ -7,7 +7,7 @@
 # budgets, checkpoints, retry and recovery rules are added. The decisions in it were approved in D52; the document
 # passes on a fresh verifier plus check_all (D53). Still open with the people: the
 # result-viewing rule (D-AP6, decisions-waiting #13), David's part of D-AP1 (#4), the go/no-go for Phase A and the
-# Phase B decision (R62, D61). Relay leg 9 (13 Nov): open items named (R62). Binding once the freeze_record / human_authorization fields are filled.
+# Phase B decision (R62, D61). Relay leg 9 (13 Nov): open items named (R62). Relay leg 13 (14 Nov): C3 = at least 80% of versions bracket s* = 1% achieved short minutes, otherwise pause (D72 item 6; R108); Phase A energy repeats 1 -> 3 as approved in D70; the protocol input stays v0.3, with v0.4 noted as the D72/D74/D75 amendment, and C3's check_method says why CHK-14 is listed under C3 (R108 repair). Binding once the freeze_record / human_authorization fields are filled.
 status: draft
 id: STEP-2-3-CLOUD
 version: 0.3
@@ -17,7 +17,7 @@ objective: >
   Freeze the protocol (cloud-forecasting/protocol.md v0.3) and, in two phases, run the core experiments on the
   Azure chat series (Stages 1-2). Phase A (Step 3 validation, starts only on the people's go decision): chat fold 1, with a staged start (D52):
   copy-yesterday, lgbm, nn, chronos2 first (the _q99 versions in the first batch: interpretation of D52, proposed); ets and arima once written in stat.py; control_hod together with copy-yesterday because it needs only naive_yday forecasts (interpretation of D52, proposed) --
-  forecast, margin, simulator, runs.csv row, energy log (1 repeat) and headroom. The pre-test reliability check (D-M4)
+  forecast, margin, simulator, runs.csv row, energy log (3 repeats, D70) and headroom. The pre-test reliability check (D-M4)
   runs before any test-day result is read.
   Phase B (formal execution, NOT covered by the Phase A go decision): chat folds 2-4 plus 3 energy repeats for all folds,
   started only after the team records a formal-execution decision on the Phase A results. Block 3 (full grid,
@@ -26,7 +26,7 @@ entry_route: C   # Step 1 entry type C = candidate research questions (docs/step
 phases:
   - id: A
     name: Step 3 validation batch
-    scope: "chat, fold 1, lead 10, capacity scale 1.0, 1 energy repeat; staged start (D52) -- first copy-yesterday (naive_yday) with control_hod (needs only naive_yday forecasts; interpretation of D52, proposed), lgbm, nn, chronos2, and the _q99 versions in the first batch (interpretation of D52, proposed); then ets and arima once written in stat.py"
+    scope: "chat, fold 1, lead 10, capacity scale 1.0, 3 energy repeats (D70); staged start (D52) -- first copy-yesterday (naive_yday) with control_hod (needs only naive_yday forecasts; interpretation of D52, proposed), lgbm, nn, chronos2, and the _q99 versions in the first batch (interpretation of D52, proposed); then ets and arima once written in stat.py"
     pre_test_check: "The pre-test reliability check (D-M4: tune 13 May, measure 14 May, copy-yesterday; fallback band 0.75-1.5%) runs before any test-day result is read"
     reason_for_choice: Fold 1 is the cheapest fold and exercises every module; the result is a pipeline check, its ranking is not read as a finding
     deadline: 12 Nov 2026 18:00 UTC
@@ -41,12 +41,12 @@ phases:
 scope_and_exclusions:
   - "In scope: chat series, folds 1-4, lead 10 min, capacity scale 1.0, demand_measure weighted, 0.47 × input + output (decided, D52, A1)."
   - "In scope: versions naive_yday, ets, arima, lgbm, nn, chronos2, lgbm_q99, nn_q99, chronos2_q99, control_hod."
-  - "In scope: energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (1 repeat in Phase A, 3 repeats and the median in Phase B); headroom per interfaces.md section 8."
+  - "In scope: energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (3 repeats in Phase A, D70; 3 repeats and the median in Phase B); headroom per interfaces.md section 8."
   - "Excluded until separately approved: coding and pool series, variations, Alibaba/BurstGPT extensions."
   - "Excluded: hyperparameter search, re-estimating parameters between tune and test day, paid compute, any change of method after seeing test results (protocol section 5)."
 input_artifact_versions:
   - proposal: cloud-forecasting/proposal.md v1.3 (commit b2b48e5)
-  - protocol: cloud-forecasting/protocol.md v0.3 draft (commit hash recorded at freeze)
+  - protocol: cloud-forecasting/protocol.md v0.3 draft (commit hash recorded at freeze); the contract was frozen against v0.3 (D70), and protocol v0.4 (14 Nov 2026) is the D72/D74/D75 matched-reliability amendment (R108)
   - interfaces: cloud-forecasting/interfaces.md v0.7 draft (commit hash recorded at freeze)
   - data: Azure LLM Inference Trace 2024, sha256 a0cc9b96...3941 (conv), 71de5c55...448f (code)
   - params: cloud-forecasting/params.yaml (Steven; commit hash recorded at freeze)
@@ -95,18 +95,28 @@ acceptance_criteria_and_check_methods:
     threshold: Every module passes CHK-02; every T2-T9 item marked pass in the CHK-03 note
     required_evidence: test output; one review note per module
   - id: C3
-    requirement: Comparable reliability.
+    requirement: >
+      Comparable reliability, read at equal achieved reliability (amended 14 Nov 2026; decided, D72 item 6; protocol
+      section 5, matched-reliability comparison, and section 10 log; R108).
     mandatory: true
     applicability: applicable
     applicability_condition: null
     applicability_basis_and_approval: null
     verification_verdict: pending
-    check_ids: [CHK-04]
-    check_method: Compute each version's pooled short-minute share over all test-day minutes from runs.csv.
+    check_ids: [CHK-04, CHK-12, CHK-13, CHK-14]
+    check_method: >
+      For each version, sort its points (runs.csv rows at shortage targets 0.5%, 1%, 1.5%, 2%, 3% and 5%, margins
+      re-tuned on the tune day, test day re-simulated from the saved forecasts) by achieved test-day short-minute share,
+      and record whether they bracket s* = 1% achieved short minutes (D72 items 1-3). CHK-12 and CHK-13 check the
+      interpolation at s* (no extrapolation; non-monotone flag). CHK-14 (one fixed copy-yesterday baseline for net
+      saving at s*, D74, D75) is listed here because no criterion in this contract covers net saving or headroom
+      (C7 covers only recomputing headroom) and the fixed baseline is part of the matched comparison that C3 now reads.
     threshold: >
-      At least 8 of the 10 versions (or of the versions kept after cuts, rounded down to 80%) inside the band (set by the pre-test check, D-M4, D52; fallback 0.75%-1.5%). Versions outside the band are reported and flagged, never dropped. Fewer than 80% in band
-      is a pause trigger (protocol section 9), not a silent pass.
-    required_evidence: runs.csv; reliability table in stage2-summary.md
+      At least 80% of the versions (or of those kept after cuts, rounded down as before) bracket s* = 1% achieved short minutes;
+      otherwise pause (D72 item 6; protocol section 9), not a silent pass. Versions that do not bracket s* are reported
+      as "not comparable at s*", never extrapolated and never dropped. Before D72 (13 Nov) the threshold was at least 80%
+      of versions inside the reliability band at the fixed 1% target; that view is still reported unchanged (D72 item 5).
+    required_evidence: runs.csv; results/matched.csv; reliability table in stage2-summary.md
   - id: C4
     requirement: Energy logged for every kept version and fold with method, tool and hardware labelled.
     mandatory: true
@@ -116,7 +126,7 @@ acceptance_criteria_and_check_methods:
     verification_verdict: pending
     check_ids: [CHK-05]
     check_method: Check results/energy/ files against interfaces.md section 5 and notes/energy-accounting.md.
-    threshold: "Phase A 1 repeat, Phase B 3 repeats per kept version and fold, energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (a type change is logged and reported)"
+    threshold: "Phase A 3 repeats (D70), Phase B 3 repeats per kept version and fold, energy logged on each version's device per interfaces §5 (D52): CPU versions estimated, GPU versions measured on one T4 type (a type change is logged and reported)"
     required_evidence: energy logs
   - id: C5
     requirement: Simulator and margin search compute what interfaces.md section 6 specifies.
