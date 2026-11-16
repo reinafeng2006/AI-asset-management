@@ -3,7 +3,10 @@ at another shortage target (or capacity scale) and re-simulates the test day fro
 saved, with no refit and no new model run, for the energy-reliability trade-off curve (decided, D67) and the
 comparison at equal achieved reliability (decided, D72: targets 0.5%, 1%, 1.5%, 2%, 3%, 5%). New (13 Nov,
 relay leg 12, R103): first version; in the leg's repair round the forecast-commit check is narrowed to the
-simulation inputs (GUARDED below) and the log gets a changed_paths column. Tested on made-up data only; it has not been run on Azure data.
+simulation inputs (GUARDED below) and the log gets a changed_paths column. Relay leg 14: changed paths are read
+NUL-separated with rename detection off (R111), a test keeps src/simulator.py free of local imports so GUARDED
+stays complete (R112), and --approval must be a decision recorded in project/decisions.md (R113). Tested on
+made-up data only; it has not been run on Azure data.
 
 Guarantees (interfaces sections 6-7), all checked before anything is written:
 - never refits or forecasts: this module imports no model module and no energy meter; it only reads
@@ -15,6 +18,8 @@ Guarantees (interfaces sections 6-7), all checked before anything is written:
   meta.json record, an unchanged SHA-256 and no debug flag, and nothing in GUARDED (data/processed/,
   params.yaml, src/simulator.py) may differ between its recorded commit and the current commit; other paths
   may differ and are listed in the log's changed_paths column; the tree must be clean outside results/ (R07);
+  GUARDED is complete only while src/simulator.py imports no local module (a test enforces this, R112);
+- --approval must be a decision ID (D<number>) recorded in project/decisions.md at the repository root (R113);
 - a run_id (version, series, fold, lead, capacity scale, target) already in runs.csv, runs_blocks.csv or
   resimulations.csv is refused for every requested version before any row is written.
 Versions are written one at a time. If a later version fails, the earlier versions' rows stay written and
@@ -30,6 +35,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -39,15 +45,37 @@ LOG_FILE = "results/resimulations.csv"
 LOG_COLUMNS = ["run_id", "approval", "forecast_file", "forecast_sha256", "forecast_commit", "forecast_approval",
                "simulate_commit", "changed_paths", "timestamp_utc"]
 # Paths (relative to cloud-forecasting/) that must be identical at the forecast's commit and now (R103 repair).
+# Complete only while src/simulator.py imports no local module (test_simulator_imports_no_local_module, R112).
 GUARDED = ("data/processed", "params.yaml", "src/simulator.py")
+# The decision log, found from this file's location (repository root), not from the working directory (R113).
+DECISIONS = Path(__file__).resolve().parents[2] / "project" / "decisions.md"
 
 
 def _diff(root: Path, old: str, new: str, spec: list[str]) -> list[str]:
-    out = subprocess.run(["git", "diff", "--name-only", old, new, "--", *spec], cwd=root, text=True,
-                         capture_output=True)
+    # -z: NUL-separated, so paths with spaces or quotes survive; --no-renames: both names of a rename (R111).
+    out = subprocess.run(["git", "diff", "-z", "--no-renames", "--name-only", old, new, "--", *spec], cwd=root,
+                         text=True, capture_output=True)
     if out.returncode != 0:
         raise SystemExit(f"cannot compare commits {old[:12] or '?'} and {new[:12]}: {out.stderr.strip()}")
-    return out.stdout.split()
+    return [p for p in out.stdout.split("\0") if p]
+
+
+def recorded_decisions(path: Path | None = None) -> set[str]:
+    """Decision IDs in the log: entries starting a line with 'D72 — ' and index rows '| D72 |' (R113)."""
+    p = DECISIONS if path is None else path
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise SystemExit(f"cannot read the decision log {p}: {exc}") from exc
+    return set(re.findall(r"^(D\d+) —", text, re.M)) | set(re.findall(r"^\|\s*(D\d+)\s*\|", text, re.M))
+
+
+def check_approval(approval: str, path: Path | None = None) -> str:
+    """Refuse (SystemExit) an --approval that is not a decision recorded in project/decisions.md (R113)."""
+    if not re.fullmatch(r"D\d+", approval) or approval not in recorded_decisions(path):
+        raise SystemExit(f"--approval {approval!r} is not a decision recorded in {DECISIONS if path is None else path}"
+                         " (R113); nothing written")
+    return approval
 
 
 def check_forecast(root: Path, version: str, series: str, fold: int, lead: int, commit: str) -> tuple[dict, list]:
@@ -98,8 +126,10 @@ def main(argv=None):
     ap.add_argument("--shortage-target", type=float, required=True,
                     help="margin-search target in (0, 1), e.g. 0.005 or 0.02 (D67, D72)")
     ap.add_argument("--capacity-scale", type=float, default=1.0)
-    ap.add_argument("--approval", required=True, help="decision ID that approves this re-simulation, e.g. D72")
+    ap.add_argument("--approval", required=True, help="decision ID recorded in project/decisions.md that approves "
+                                                      "this re-simulation, e.g. D72 (R113)")
     a = ap.parse_args(argv)
+    check_approval(a.approval)
     if not 0 < a.shortage_target < 1:
         raise SystemExit(f"--shortage-target must be in (0, 1), got {a.shortage_target}")
     if not math.isfinite(a.capacity_scale) or a.capacity_scale <= 0:

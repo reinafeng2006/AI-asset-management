@@ -5,9 +5,15 @@ written or changed, nothing is refit, and a forecast file failing the provenance
 New (13 Nov, relay leg 12). Repair round: a change in data/processed, params.yaml or src/simulator.py since the
 forecast's commit is refused and a change elsewhere is accepted and logged in changed_paths (the runner's twin
 rule is unchanged); a failed simulate removes its log row; a duplicate only in runs_blocks.csv or only in
-resimulations.csv is refused. Uses the runner tests' fake module and made-up demand in a temporary git
-repository; no Azure data, no model run."""
+resimulations.csv is refused. Relay leg 14: changed paths with spaces, quotes or renames are logged whole and
+under both names (R111); src/simulator.py must import no local module, so the guarded set stays complete (R112);
+an --approval that is not a decision in project/decisions.md is refused, D72 is accepted, from any working
+directory (R113). Uses the runner tests' fake module and made-up demand in a temporary git repository; no Azure
+data, no model run."""
+import ast
 import hashlib
+import os
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -32,7 +38,7 @@ class ResimulateTests(unittest.TestCase):
 
     def resim(self, target, versions="naive_yday,control_hod,lgbm", extra=()):
         resimulate.main(["--series", "chat", "--fold", "1", "--lead", "10", "--versions", versions,
-                         "--shortage-target", str(target), "--approval", "D-TEST", *extra])
+                         "--shortage-target", str(target), "--approval", "D72", *extra])
 
     def snapshot(self):
         """SHA-256 of every file under results/ (forecasts, energy, runs, blocks, log)."""
@@ -54,7 +60,7 @@ class ResimulateTests(unittest.TestCase):
         log = pd.read_csv(self.root / resimulate.LOG_FILE)
         head = self.git("rev-parse", "HEAD").stdout.strip()
         self.assertEqual(list(log["run_id"]), expected)
-        self.assertTrue((log["approval"] == "D-TEST").all())
+        self.assertTrue((log["approval"] == "D72").all())
         self.assertTrue((log["simulate_commit"] == head).all() and log["forecast_commit"].notna().all())
         self.assertEqual(log["forecast_file"].iloc[1], "results/forecasts/naive_yday_chat_fold1_lead10.csv")
 
@@ -138,6 +144,67 @@ class ResimulateTests(unittest.TestCase):
         log = pd.read_csv(self.root / resimulate.LOG_FILE)
         self.assertEqual(log["changed_paths"].iloc[0], "notes.md;src/resimulate.py")
         self.assertNotEqual(log["forecast_commit"].iloc[0], log["simulate_commit"].iloc[0])
+
+    def test_changed_paths_with_spaces_quotes_and_renames_are_logged_whole(self):
+        # R111: NUL-separated diff with rename detection off, so each path is whole and a rename gives both names.
+        (self.root / "old name.md").write_text("a fairly long document line\n" * 20, encoding="utf-8")
+        self.commit_results()
+        self.phase()
+        self.git("mv", "old name.md", "new name.md")
+        (self.root / 'say "hi".md').write_text("doc\n", encoding="utf-8")
+        self.commit_results()
+        self.resim(0.02, versions="lgbm")
+        log = pd.read_csv(self.root / resimulate.LOG_FILE)
+        self.assertEqual(sorted(log["changed_paths"].iloc[0].split(";")),
+                         sorted(["new name.md", "old name.md", 'say "hi".md']))
+
+    def test_simulator_imports_no_local_module(self):
+        # R112: GUARDED lists src/simulator.py alone; a local import would be a simulation input it does not guard.
+        src = Path(resimulate.__file__).resolve().parent
+        local = {p.stem for p in src.glob("*.py")} | {p.name for p in src.iterdir() if p.is_dir()} | {"src"}
+        found = []
+        for node in ast.walk(ast.parse((src / "simulator.py").read_text(encoding="utf-8"))):
+            if isinstance(node, ast.ImportFrom) and (node.level or (node.module or "").split(".")[0] in local):
+                found.append(ast.unparse(node))
+            elif isinstance(node, ast.Import):
+                found += [f"import {n.name}" for n in node.names if n.name.split(".")[0] in local]
+        self.assertEqual(found, [], "src/simulator.py imports a local module: add it to resimulate.GUARDED")
+
+    def test_unrecorded_approval_is_refused_before_anything(self):
+        # R113 (level 2): --approval must be a decision recorded in project/decisions.md.
+        self.phase()
+        before = self.snapshot()
+        for bad in ("D-TEST", "D99999", "approved by David", "d72", "D72 "):
+            with self.subTest(bad), patch.object(simulator, "code_commit") as commit, \
+                    self.assertRaisesRegex(SystemExit, "not a decision recorded"):
+                resimulate.main(["--series", "chat", "--fold", "1", "--versions", "lgbm",
+                                 "--shortage-target", "0.02", "--approval", bad])
+            commit.assert_not_called()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_decision_log_is_found_from_the_repository_root(self):
+        # R113: the path does not depend on the working directory; D72 is in the real log.
+        self.assertEqual(resimulate.DECISIONS, Path(__file__).resolve().parents[3] / "project" / "decisions.md")
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as other:
+            os.chdir(other)
+            try:
+                self.assertEqual(resimulate.check_approval("D72"), "D72")
+                self.assertIn("D70", resimulate.recorded_decisions())
+            finally:
+                os.chdir(here)
+
+    def test_recorded_decisions_reads_entries_and_index_rows(self):
+        # R113, made-up log: 'D5 — ' entries and '| D6 |' index rows count; mentions inside text do not.
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "decisions.md"
+            log.write_text("| D6 | 1 Nov | index row |\nD5 — 2026-11-01. text that mentions D7.\n", encoding="utf-8")
+            self.assertEqual(resimulate.recorded_decisions(log), {"D5", "D6"})
+            self.assertEqual(resimulate.check_approval("D6", log), "D6")
+            with self.assertRaisesRegex(SystemExit, "not a decision recorded"):
+                resimulate.check_approval("D7", log)
+            with self.assertRaisesRegex(SystemExit, "cannot read the decision log"):
+                resimulate.check_approval("D5", Path(d) / "missing.md")
 
     def test_runner_twin_rule_unchanged(self):
         # The narrowed check is for re-simulation only: the runner's q99 twin still needs the same code tree.
