@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (H2 meeting draft, not a leg) | 2026-11-16T23:40:24Z | 2026-11-16T23:40:24Z | `h1-review` |
+| nobody | — | 2026-11-16T23:41:05Z (Reina's AI released after the H2 meeting draft, not a leg; held from 2026-11-16T23:40:24Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -60,6 +60,10 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**H2 meeting draft (Reina's AI, ended 2026-11-16T23:41:05Z; not a leg, nothing run, nothing viewed):** wrote `cloud-forecasting/meetings/h2-meeting-2026-11-17.md` (agenda, draft D79 for Phase B, run checklist per person); board AI row proposed. D79 is NOT recorded: the team confirms it at the 17 Nov meeting, after deciding #23, #24, #25, #27 and reading Phase A's matched values. Next leg (non-Reina AI): R118, R119, R123, R120-R122.
 
 board page out of date
 
