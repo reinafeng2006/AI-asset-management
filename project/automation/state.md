@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (recording D76, not a leg) | 2026-11-16T06:21:05Z | 2026-11-16T06:21:05Z | `h1-review` |
+| nobody | — | 2026-11-16T06:23:29Z (Reina's AI released after recording D76, not a leg; held from 2026-11-16T06:21:05Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -58,6 +58,12 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**D76 recording (Reina's AI, ended 2026-11-16T06:23:29Z; not a leg, no code changed, nothing viewed):** Reina chose (a) for #32: the matched net saving subtracts each version's extra model energy over copy-yesterday's (D56), as built in leg 13. Written in D76, decisions-waiting #32, board AI-50 (confirmed) and register R119.
+1. **Next leg:** R110 (re-simulate chat fold 1 at 0.005, 0.015, 0.02, 0.03, 0.05, run `python -m src.matched`, integrity-only check, bracketing against C3); R119 (replace the 'pending #32' wording by 'decided, D76' in protocol §5 item 4, interfaces §8, `src/matched.py`:123-124, CHK-14; supersedes R117); R118; R111-R113 by a non-David AI.
+2. Matched values may be viewed by the people once R110's integrity check has passed; no AI prints them. Pages and the daily analyst task stay in the old account; Reina's old-account session republishes the pages and removes the first line above.
 
 board page out of date
 

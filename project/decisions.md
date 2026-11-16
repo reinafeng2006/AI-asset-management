@@ -52,6 +52,7 @@
 | D73 | 13 Nov | Project moved to a new Claude account: relay and records only; pages and the daily analyst task not yet migrated (publishing tool absent, scheduled tasks off) |
 | D74 | 14 Nov | Matched net saving uses one fixed copy-yesterday baseline for every version (Reina, #30 / R114, option b) |
 | D75 | 14 Nov | The fixed copy-yesterday baseline point in D74 is its 1% target (Reina confirmed the default) |
+| D76 | 16 Nov | Matched net saving subtracts each version's extra model energy over copy-yesterday's (D56 reading), not the whole model energy (Reina, #32, option a) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -497,3 +498,7 @@ D74 — 2026-11-14 (recorded 2026-11-14T00:57:13Z; 13 Nov 2026, 18:57 CST). **Ma
 - **To do (relay):** change `src/matched.py` (and `src/headroom.py`:128 if the baseline is read there) and the protocol §5/§10 wording (R108); a fresh verifier from a different person's AI checks it. No code or document was changed in this session. Reina's instruction (14 Nov): pages and the analyst task stay in the old account; after each relay leg the hand-off note starts with "board page out of date".
 
 D75 — 2026-11-14 (recorded 2026-11-14T01:02:40Z; 13 Nov 2026, 19:02 CST). **Baseline point confirmed:** Reina confirmed the default in D74: the one fixed copy-yesterday baseline for the matched net saving is copy-yesterday's idle kWh at its 1% target. Reina added that it may be adjusted later according to the actual results. **Boundary recorded by the AI (to be confirmed by Reina):** under D72 and D70, a change made *after* anyone has viewed a matched value would be a method change based on results; it would need its own decision, with the original rule and results kept and the change labelled as a post-hoc sensitivity check, not a replacement. Before any matched value is viewed, the point may still be changed freely.
+
+D76 — 2026-11-16 (recorded 2026-11-16T06:23:18Z; 16 Nov 2026, 00:23 CST). **Model-energy term of the matched net saving: D56's extra energy** (Reina: "a"; decisions-waiting #32). Decided before any matched value was viewed. D74's words "the version's own model energy" are read as D56's *extra* model energy, i.e. the version's model energy minus copy-yesterday's own forecaster energy (divided by the efficiency scale for scales 2 and 10; gross energy at scale 1 decides the winner, D66).
+- **Rule:** net saving at s* = copy-yesterday's idle kWh at its 1% target (D74, D75) − the version's idle kWh interpolated at s* − the version's extra model energy (D56). One definition of net saving in the fixed-target and the matched views. Rejected: (b) the whole model energy (every version would shift by the same amount; rankings and rule-3 wins unchanged, only level, sign and break-even change).
+- **Already built this way** (leg 13, labelled "pending Reina"). To do (relay, level 1, R119): replace the "pending" wording by "decided, D76" in `protocol.md` §5 item 4, `interfaces.md` §8, the `src/matched.py` docstring and CHK-14; no calculation changes. A fresh verifier from a person other than the author checks it.
