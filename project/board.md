@@ -29,7 +29,7 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 16 Nov 2026, 11:36 CST (Chicago), by Reina's AI session (relay leg 14). Earlier states are in git and `project/automation/state.md`.*
+*Last updated: 16 Nov 2026, 12:12 CST (Chicago), by Reina's AI session (recording D78). Earlier states are in git and `project/automation/state.md`.*
 
 - **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It was paused for one fix in how results are compared, decided before anyone looked at energy or savings (D72). The matched comparison is now built, run on all 8 versions (leg 14) and integrity-checked; **contract C3 is met** (7 of 8 versions bracket 1%, so no pause). Nobody has read the energy or savings values yet; the people read them together next.
 - **Ready:**
@@ -45,10 +45,10 @@
   - small wording and file fixes for the next leg: R118, R119 (Reina's files), R120–R122 (David's);
   - ETS and ARIMA (Steven, R43 part 2), which join later.
 - **Next three steps:**
-  1. **Read Phase A's matched values together** under the agreed rules (nobody has viewed them yet; D72, D70). Decide #33 (how to report wide brackets) before reading.
-  2. **Decide Phase B** (folds 2–4, the go/no-go) and #35 (who may run approved re-simulations).
+  1. **Read Phase A's matched values together** under the agreed rules (nobody has viewed them yet; D72, D70). #33 is decided (D78): values are shown with their bracket and width.
+  2. **Decide Phase B** (folds 2–4, the go/no-go). #35 is decided (D78): the coordinator may run already-approved commands.
   3. **A relay leg held by a non-Reina AI** does R118, R119 and David's R120–R122.
-- **Open people's items:** Reina #21, #22, #23, #24, #27, #31 (veto window), (#32 decided, D76); #33 (wide brackets), #35 (who runs approved re-simulations); team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29, #34 (veto windows).
+- **Open people's items:** Reina #21, #22, #23, #24, #27, #31 (veto window), (#32 decided, D76);  team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29, #34 (veto windows).
 - **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below). Results are not required.
 - **Biggest risk.** Time: Phase B (folds 2–4) has not started and H3 is 18 Nov. And if most versions still cannot be matched at 1% achieved reliability (contract C3), we pause again.
 
@@ -127,6 +127,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-49 | 14 Nov | **Matched net saving uses one fixed copy-yesterday baseline for every version** (D74; Reina chose option b, the AI's recommendation). Copy-yesterday cannot be matched at 1% reliability, and versions bracketed by different targets would otherwise be judged against different baselines. Net saving = copy-yesterday's idle kWh at one fixed point (default its 1% target) − the version's interpolated idle kWh − its model energy. Decided before anyone viewed a matched value | "Why compare everyone against the same copy-yesterday number?" → so net saving ranks the versions on one yardstick; otherwise the baseline would change from version to version | confirmed (Reina, D74) | decisions D74, register R114 |
 | AI-50 | 14 Nov | **The matched net saving subtracts each version's *extra* forecaster energy over copy-yesterday's, as the fixed-target net saving already does (D56)** (relay leg 13, David's AI; decisions-waiting #32). D74's words say 'the version's own model energy'; the relay read it as D56's extra energy so that 'net saving' means the same thing in both views, and built `src/matched.py` and protocol v0.4 that way, labelled as pending. The other reading would lower every version's net saving by copy-yesterday's own forecaster energy: rankings and wins unchanged, but each version's level, sign and break-even change | "Does your net saving count copy-yesterday's own forecaster?" → yes: copy-yesterday also runs a (tiny) forecaster, so each version is charged only the energy it uses beyond that, the same rule as in the main comparison | confirmed (Reina, D76; before any matched value was viewed) | protocol §5 item 4 (v0.4); `src/matched.py`; CHK-14 |
 | AI-51 | 16 Nov | **The coordinator ran the Phase A re-simulation itself (exception), and the contract's 80% test passed** (D77; Reina chose this). The fixer agent is not allowed to run experiments, so Reina's AI ran the approved commands, with every energy value kept out of view; a separate agent then checked only row counts, provenance and short-minute shares. 7 of 8 versions' short-minute shares straddle the 1% target (copy-yesterday does not, as expected, since its shortage stays at 0%), so no pause under C3. Decided before any matched value was viewed | "Did anyone see the results before the rules were fixed?" → no: the AIs that ran and checked it never read energy or savings values, and the checker looked only at the share of short minutes | confirmed (Reina, D77); who runs such runs in future is proposed (#35) | decisions D77; register R110; `results/matched.csv` |
+| AI-52 | 16 Nov | **Two rules for reading and running Phase A results** (D78, Reina chose both AI recommendations). (1) Each matched value is shown with the two achieved reliability levels it was interpolated between and the gap, with a note that wide gaps are less reliable. (2) The AI coordinator may run commands the team has already approved (like the re-simulation) with energy numbers kept out of view, and a separate agent checks it; agents that fix code still never run experiments | "How do you know an interpolated number is trustworthy?" → each one is shown with the two measured points around it, so a wide gap is visible instead of hidden | confirmed (Reina, D78) | decisions D78; register R123 |
 
 ## Tasks
 

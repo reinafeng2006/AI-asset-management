@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (recording D78, not a leg) | 2026-11-16T18:11:57Z | 2026-11-16T18:11:57Z | `h1-review` |
+| nobody | — | 2026-11-16T18:12:00Z (Reina's AI released after recording D78, not a leg; held from 2026-11-16T18:11:57Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -60,6 +60,10 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**D78 recording (Reina's AI, ended 2026-11-16T18:12:00Z; not a leg, nothing run, nothing viewed):** Reina chose (a) for #33 and #35. Next leg (non-Reina AI): R123 (write D78 into README, fixer.md, protocol §5, interfaces §8), R118, R119, David's R120-R122.
 
 board page out of date
 
