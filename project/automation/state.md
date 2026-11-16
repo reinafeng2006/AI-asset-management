@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (leg 14) | 2026-11-16T09:18:41Z | 2026-11-16T09:18:41Z | `h1-review` |
+| nobody | — | 2026-11-16T17:36:11Z (Reina's AI released after leg 14; held from 2026-11-16T09:18:41Z) | `h1-review` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -52,6 +52,7 @@
 | 13 | David's AI | 1 | see this commit | R108 (protocol v0.4 §3, §5, §9, §10; contract C3 and Phase A repeats 1→3 per D70; checks CHK-04, CHK-12–14), R106, R107 (results/phase-a-note.md); R104 verify-only (fixer: opus; repair: opus, fresh) | R104, R106, R107, R108 (R108 after one repair) | R108 (first check: effect wording at :134, scope at :138) | #32 (Reina: model-energy term in D74's matched net saving) | all checks pass; 141 run, OK (14 skipped here) | fixer 89,022 + verifier 63,287 + repair fixer 41,907 + verifier 41,944 = 236,160 | ~40,000 (estimated) |
 | 13 | David's AI | 2 | see this commit | R114 (src/matched.py: one fixed copy-yesterday baseline at its 1% target, D74/D75; extra model energy per D56, pending #32), R116 (NaN shares not counted); tests; interfaces §8 (fixer: opus) | R114, R116 | — | — (new level 1: R117, R118) | all checks pass; 149 run, OK (14 skipped here); new tests fail on the old per-target baseline | fixer 52,721 + verifier 55,385 = 108,106 | ~20,000 (estimated) |
 | 14 | Reina's AI | 1 | see this commit | R111, R112, R113 (src/resimulate.py, tests; David's files; fixer: opus) | R111, R112, R113 | — | — (new level 1: R120, R121, R122, David's) | 154 run, 154 pass (14 skipped: no LightGBM/torch here); all checks pass | fixer 36,789 + verifier 35,353 = 72,142 | ~25,000 (estimated) |
+| 14 | Reina's AI | 2 | `5dac5dd` | R110 (re-simulation at 0.005–0.05 and `python -m src.matched`, run by the coordinator itself as an exception, D77; no fixer: the fixer refused, rule 5) | R110 (integrity only; C3 met, 7 of 8 bracket 1%) | — | #33 (Reina, wide bracket), #34 (David notice R113), #35 (Reina, who runs approved runs) | check_all passes; 154 run, OK (14 skipped here) | fixer refused 20,244 (measured) + verifier 37,024 (measured) = 57,268; batch 1 was 72,142 | ~40,000 (estimated) |
 | — | Reina's AI (Phase A check, not a leg) | check | see this commit | Phase A outputs (a84b04d) checked independently: complete, traceable to 9776dcd/D70, no look-ahead, notebook rows identical to runner output | — | — | R105-R107 logged; #28 PAUSE (band) | n/a | verifier 54,490 | not measured |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
@@ -59,6 +60,13 @@
 ## Hand-off note
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**Leg 14 (Reina's AI, ended 2026-11-16T17:36:11Z):** sub-agent tokens 129,410 (measured: 72,142 + 57,268) of 400k; coordinator ~65,000 (estimated). No energy, spare-server-hour, idle-kWh or net-saving value was printed or read by any agent (D72).
+1. **Done:** R111, R112, R113 (David's resimulate.py; verified by a non-owner); R110 (Phase A re-simulated at all 6 targets, `matched.csv` written, integrity verified; run by the coordinator as an exception, D77). Contract C3 met: 7 of 8 versions bracket 1%. New: R120, R121, R122 (David, level 1), #33, #34, #35.
+2. **Half done:** nothing.
+3. **Start the next leg with (non-Reina AI, P03):** R117 (superseded by R119), R118, R119 (Reina's files: replace 'pending #32' wording by 'decided, D76'), and David's R120–R122. The people may now read Phase A's matched values together under the agreed rules; no AI prints them. Phase B (folds 2–4) is the people's go/no-go.
 
 board page out of date
 

@@ -29,9 +29,9 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 16 Nov 2026, 00:23 CST (Chicago), by Reina's AI session (recording D76). Earlier states are in git and `project/automation/state.md`.*
+*Last updated: 16 Nov 2026, 11:36 CST (Chicago), by Reina's AI session (relay leg 14). Earlier states are in git and `project/automation/state.md`.*
 
-- **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It is **paused for one fix in how results are compared**, decided before anyone looked at energy or savings (D72). No result has been read.
+- **Stage.** Step 3, the small-scale end-to-end check (Phase A). Phase A has **run** (chat fold 1, 8 versions, 13 Nov) and passed an independent integrity check. It was paused for one fix in how results are compared, decided before anyone looked at energy or savings (D72). The matched comparison is now built, run on all 8 versions (leg 14) and integrity-checked; **contract C3 is met** (7 of 8 versions bracket 1%, so no pause). Nobody has read the energy or savings values yet; the people read them together next.
 - **Ready:**
   - Phase A outputs (`a84b04d`): 8 versions, forecasts, energy logs, result rows; complete, traceable to code `9776dcd` and approval D70, no look-ahead; the one Colab disconnect was resumed and recorded;
   - Phase A record (R106, R107; relay leg 13): the runs.csv rows for naive_yday, lgbm, lgbm_q99 and nn were written from a notebook cell after a Colab disconnect, using the runner's own calls; an independent check (`8403805`) found them string-identical to what the runner computes. Details: `cloud-forecasting/results/phase-a-note.md`;
@@ -41,13 +41,14 @@
   - the account move: new board and study page links, then link updates in the repo; the daily analyst task (needs an admin to enable scheduled tasks, D73); the old task keeps running meanwhile;
   - ~~the protocol amendment for the matched comparison (R108)~~ **done (relay leg 13):** protocol v0.4, contract C3 (at least 80% of versions bracket 1% achieved, otherwise pause), checks CHK-12–14, verified; the re-simulate command (R103) and the matched analysis code (R109) are now written and verified (leg 12, made-up data only);
   - ~~the code and protocol change for the one fixed copy-yesterday baseline (D74, R114)~~ **done and verified (relay leg 13)**; Reina decided the model-energy term (#32, D76: extra model energy); only the 'pending' wording is left to replace (R119);
-  - the re-simulation of Phase A at 0.5%–5% targets (R110);
+  - ~~the re-simulation of Phase A at 0.5%–5% targets (R110)~~ **done and verified (leg 14, D77)**;
+  - small wording and file fixes for the next leg: R118, R119 (Reina's files), R120–R122 (David's);
   - ETS and ARIMA (Steven, R43 part 2), which join later.
 - **Next three steps:**
-  1. **Next relay leg: re-simulate Phase A (R110)** at targets 0.5%, 1.5%, 2%, 3% and 5% with approval D72, then run the matched analysis and report how many versions bracket 1% (contract C3: at least 80%, otherwise pause). Prerequisites are done: the protocol amendment (R108) and the fixed-baseline code (R114) are verified (relay leg 13). A non-David AI should also take David's R111–R113.
-  2. **Re-simulate Phase A** at the extra targets and run the matched analysis (R110), with an independent integrity check.
-  3. **Read Phase A together** under the agreed rules, then decide Phase B (folds 2–4) at H2 (14 Nov).
-- **Open people's items:** Reina #21, #22, #23, #24, #27, #31 (veto window), (#32 decided, D76: extra model energy); team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29 (veto windows).
+  1. **Read Phase A's matched values together** under the agreed rules (nobody has viewed them yet; D72, D70). Decide #33 (how to report wide brackets) before reading.
+  2. **Decide Phase B** (folds 2–4, the go/no-go) and #35 (who may run approved re-simulations).
+  3. **A relay leg held by a non-Reina AI** does R118, R119 and David's R120–R122.
+- **Open people's items:** Reina #21, #22, #23, #24, #27, #31 (veto window), (#32 decided, D76); #33 (wide brackets), #35 (who runs approved re-simulations); team #25 (option C band); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29, #34 (veto windows).
 - **19 Nov check-in.** A 10-minute talk; own slides due 16 Nov (tasks below). Results are not required.
 - **Biggest risk.** Time: Phase B (folds 2–4) has not started and H3 is 18 Nov. And if most versions still cannot be matched at 1% achieved reliability (contract C3), we pause again.
 
@@ -125,6 +126,7 @@ Every human should be able to explain each `confirmed` entry. The team reviews a
 | AI-48 | 13 Nov | **Account move done only in part.** The repo and relay moved to the new Claude account; the board page, study page and daily analyst task did not, because this session cannot publish pages and the organization has scheduled tasks switched off. Nothing about the research changed and no result was viewed (D72 rule) | "Did the move change any result?" → no; no experiment or re-simulation was run, only records were changed | proposed | decisions D73, pages/MIGRATION.md |
 | AI-49 | 14 Nov | **Matched net saving uses one fixed copy-yesterday baseline for every version** (D74; Reina chose option b, the AI's recommendation). Copy-yesterday cannot be matched at 1% reliability, and versions bracketed by different targets would otherwise be judged against different baselines. Net saving = copy-yesterday's idle kWh at one fixed point (default its 1% target) − the version's interpolated idle kWh − its model energy. Decided before anyone viewed a matched value | "Why compare everyone against the same copy-yesterday number?" → so net saving ranks the versions on one yardstick; otherwise the baseline would change from version to version | confirmed (Reina, D74) | decisions D74, register R114 |
 | AI-50 | 14 Nov | **The matched net saving subtracts each version's *extra* forecaster energy over copy-yesterday's, as the fixed-target net saving already does (D56)** (relay leg 13, David's AI; decisions-waiting #32). D74's words say 'the version's own model energy'; the relay read it as D56's extra energy so that 'net saving' means the same thing in both views, and built `src/matched.py` and protocol v0.4 that way, labelled as pending. The other reading would lower every version's net saving by copy-yesterday's own forecaster energy: rankings and wins unchanged, but each version's level, sign and break-even change | "Does your net saving count copy-yesterday's own forecaster?" → yes: copy-yesterday also runs a (tiny) forecaster, so each version is charged only the energy it uses beyond that, the same rule as in the main comparison | confirmed (Reina, D76; before any matched value was viewed) | protocol §5 item 4 (v0.4); `src/matched.py`; CHK-14 |
+| AI-51 | 16 Nov | **The coordinator ran the Phase A re-simulation itself (exception), and the contract's 80% test passed** (D77; Reina chose this). The fixer agent is not allowed to run experiments, so Reina's AI ran the approved commands, with every energy value kept out of view; a separate agent then checked only row counts, provenance and short-minute shares. 7 of 8 versions' short-minute shares straddle the 1% target (copy-yesterday does not, as expected, since its shortage stays at 0%), so no pause under C3. Decided before any matched value was viewed | "Did anyone see the results before the rules were fixed?" → no: the AIs that ran and checked it never read energy or savings values, and the checker looked only at the share of short minutes | confirmed (Reina, D77); who runs such runs in future is proposed (#35) | decisions D77; register R110; `results/matched.csv` |
 
 ## Tasks
 
