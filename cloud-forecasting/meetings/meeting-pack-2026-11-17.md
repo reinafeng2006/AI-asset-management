@@ -10,7 +10,7 @@ Fill in the three placeholders before sending: **[MEETING TIME]**, **[DECK LINK]
 | --- | --- | --- |
 | **Mon 16 Nov, tonight** | Pre-work, 30–45 minutes each: own slides, own answers, Colab minutes. Reina sends the team message and each person's own message | David, Steven, Reina |
 | **Tue 17 Nov, morning** | Short reminder message. Everyone has pulled the repository and has a Colab T4 runtime ready | Reina sends |
-| **Tue 17 Nov, meeting** (about 2.5 hours, section 5) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
+| **Tue 17 Nov, meeting** (about 45 minutes, section 5; most items are done individually in the chat first) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
 | **Tue evening** | Each person posts the minutes their first job took; Reina sets the new H3 date (she has little time on Wed) | each, Reina |
 | **Wed 18 Nov** (the original H3 date) | Each person writes speaker notes and does a timed run alone (section 7). Nothing needs Reina; a second all-three rehearsal only if everyone can | each |
 | **Thu 19 Nov, morning** | Deck loaded, PDF on two laptops, last read-through | Reina, backup person |
@@ -120,20 +120,36 @@ Canva pages (<NAME>). Paste the common setup first, then:
 7. Give me the page link and a one-line summary of what you changed.
 ```
 
-## 5. The meeting: agenda and how to run it
+## 5. The meeting: short version (17 Nov, after Reina's instruction: do individually whatever can be done individually)
 
-**Roles.** Chair and timekeeper: Reina. Scribe: Reina's AI writes D79 in `project/decisions.md` afterwards; David or Steven checks the wording against what was said. **Rule for everyone:** nobody changes a method, margin, criterion or stopping rule because of a value read in the meeting (D70, D72, D78). All three have a Colab T4 runtime open, but **no job starts before D79 is recorded.**
+**Rule of thumb:** the meeting is only for what needs three voices at once. Everything else is done on your own, in the team chat, before the meeting. Target: **about 45 minutes**.
 
-| Time | Item | What to do | Who |
-| --- | --- | --- | --- |
-| 0:00–0:15 | **Four questions before any result is opened** | Decide #23, #24, #25, #27 one at a time (cards below). Write each answer in one line | team; Reina decides #23, #24, #27; team #25 |
-| 0:15–0:45 | **Read Phase A together** | Reina opens `results/matched.csv`. Read each value with its bracket and width (D78). Questions about meaning only; no change of method. Nothing goes on a slide (D80) | team |
-| 0:45–1:15 | **Phase B decision (D79)** | Read the draft in the meeting sheet. Confirm, change or reject. Fill [FILL]: names of those who confirm, Phase A Colab minutes, remaining budget, and the H2/H3 line. Also decide: **if ETS and ARIMA are not ready, Phase B runs without them** | team |
-| 1:15–1:30 | **Start the jobs** | As soon as D79 is recorded: pull, then each person starts their first job (section 6 prompt). GPU versions first | David, Reina (GPU); Steven (CPU) |
-| 1:30–1:40 | **Review time for the new H3 date** | Agree when to set the date: for example the evening after the first folds finish. Each person posts their first job's minutes in [TEAM CHAT] | team |
-| 1:40–2:25 | **Deck** | The shared Canva design is on screen; fix what the cross-check finds. Cross-check: **David checks Steven's slides, Steven checks Reina's, Reina checks David's.** The checker opens the file behind each number. Choose the status-slide wording (below), pick 2–3 class questions (one each), settle who covers whom if someone is absent | team |
-| 2:25–2:35 | **Timed rehearsal** | Run once, target 9:30. Note where time is lost | all |
-| after | Speeches | Each person prepares their own part (section 7) | each |
+### Done individually, before the meeting (post a one-line result in [TEAM CHAT] when done)
+
+| Item | Who | How |
+| --- | --- | --- |
+| Slides: fill your own Canva page and your own column on page 6 | David: page 3; Steven: page 4; Reina: done | Your AI, the "Canva pages" prompt below |
+| **Cross-check** your assigned pages in Canva, with the file behind each number: David checks Steven's page 4 and Steven's column; Steven checks Reina's pages 1, 2, 5 and her column; Reina checks David's page 3 and his column | each checker | Post "OK" or a list of fixes in the chat; the author fixes. No meeting time |
+| D52: confirm or object (#3); field-log consent (#5); vetoes #26, #29, #34 | David, Steven (vetoes: David) | One-line chat reply each |
+| ETS and ARIMA: yes, no, or "yes if X" (R43 part 2) | Steven | One-line chat reply |
+| Colab environment check passed (`data/colab_env_check.py`) | David, Steven | One-line chat reply |
+| Phase A Colab minutes | Reina (David and Steven: 0) | From the Colab log |
+| **#23, #24, #27** decided | Reina | Tell Reina's AI the three picks; it records them (decision cards below) |
+| **#25** (option C band check) | team | David and Steven each reply (a) or (b); Reina's pick counts too; majority wins |
+| One class question for page 7 | each | Pick one from `checkin-2026-11-19.md` (five candidates), post the number; Reina puts it on page 7 |
+| Read Phase A's matched values (`results/matched.csv`), **only after #23, #24, #25, #27 are recorded**, each person on their own; no method, margin or criterion changes because of what you read (D70, D72, D78) | each | Note questions for the meeting |
+| **D79 (Phase B go) by chat** | all three | Reina's AI posts the D79 text; David and Steven reply "confirm" or "change: ..." (the contract allows the Phase B decision in the team chat, no meeting needed). Once both have replied, Reina's AI records D79 |
+
+### In the meeting (about 45 minutes)
+
+| Time | Item | Who |
+| --- | --- | --- |
+| 0:00–0:10 | Questions about the matched values (only what is unclear); confirm nothing changes in method | team |
+| 0:10–0:20 | D79: any open [FILL] or objection; if D79 is already recorded, start the jobs now; set the time of the H3 review (Tuesday evening) | team |
+| 0:20–0:30 | Start the jobs: each person in their own Colab (section 6 prompt), GPU first. Jobs run while you continue | David, Reina (GPU); Steven (CPU) |
+| 0:30–0:45 | One timed run of the whole talk (target 9:30), all three, from the Canva deck; note where time is lost; fix the status wording on page 5 | all |
+
+If D79 is recorded before the meeting, start the jobs then and use the meeting only for the matched values and the rehearsal.
 
 ### Decision cards for the four questions
 
