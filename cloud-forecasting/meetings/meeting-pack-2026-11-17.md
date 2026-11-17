@@ -138,14 +138,14 @@ Canva pages (<NAME>). Paste the common setup first, then:
 | **#25** (option C band check) | team | David and Steven each reply (a) or (b); Reina's pick counts too; majority wins |
 | One class question for page 7 | each | Pick one from `checkin-2026-11-19.md` (five candidates), post the number; Reina puts it on page 7 |
 | Read Phase A's matched values (`results/matched.csv`), **only after #23, #24, #25, #27 are recorded**, each person on their own; no method, margin or criterion changes because of what you read (D70, D72, D78) | each | Note questions for the meeting |
-| **D79 (Phase B go) by chat** | all three | Reina's AI posts the D79 text; David and Steven reply "confirm" or "change: ..." (the contract allows the Phase B decision in the team chat, no meeting needed). Once both have replied, Reina's AI records D79 |
+| **D79 (Phase B go)**: recorded by Reina on 17 Nov evening (decisions.md). **No chat message is sent first (Reina, 17 Nov): David and Steven confirm or object, and the first jobs are started, in the meeting** | all three | Meeting, 0:10–0:30 |
 
 ### In the meeting (about 45 minutes)
 
 | Time | Item | Who |
 | --- | --- | --- |
 | 0:00–0:10 | Questions about the matched values (only what is unclear); confirm nothing changes in method | team |
-| 0:10–0:20 | D79: any open [FILL] or objection; if D79 is already recorded, start the jobs now; set the time of the H3 review (Tuesday evening) | team |
+| 0:10–0:20 | D79 (already recorded by Reina): David and Steven confirm or object; the open items (Phase A minutes, ETS/ARIMA, C7 left out); set the time of the H3 review | team |
 | 0:20–0:30 | Start the jobs: each person in their own Colab (section 6 prompt), GPU first. Jobs run while you continue | David, Reina (GPU); Steven (CPU) |
 | 0:30–0:45 | One timed run of the whole talk (target 9:30), all three, from the Canva deck; note where time is lost; fix the status wording on page 5 | all |
 
