@@ -1,6 +1,6 @@
-> **What this file is for:** one readable pack for the 18 Nov meeting and the 19 Nov check-in talk: the timeline, what each person does before, during and after the meeting, and copy-paste prompts for each person's own AI. **New (17 Nov 2026, Reina's AI):** it applies Reina's two choices (D80: H3 moved after the first fold timings; no result numbers on the status slide) and puts the message and prompts in one place; the decision texts and the run rules stay in [h2-meeting-2026-11-18.md](h2-meeting-2026-11-18.md).
+> **What this file is for:** one readable pack for the 17 Nov meeting and the 19 Nov check-in talk: the timeline, what each person does before, during and after the meeting, and copy-paste prompts for each person's own AI. **New (17 Nov 2026, Reina's AI):** it applies Reina's two choices (D80: H3 moved after the first fold timings; no result numbers on the status slide) and puts the message and prompts in one place; the decision texts and the run rules stay in [h2-meeting-2026-11-17.md](h2-meeting-2026-11-17.md).
 
-# Meeting pack: Wednesday 18 Nov meeting → Thursday 19 Nov talk
+# Meeting pack: Tuesday 17 Nov meeting → Thursday 19 Nov talk
 
 Fill in the three placeholders before sending: **[MEETING TIME]**, **[DECK LINK]**, **[TEAM CHAT]** (where you post updates).
 
@@ -8,20 +8,20 @@ Fill in the three placeholders before sending: **[MEETING TIME]**, **[DECK LINK]
 
 | When | What | Who |
 | --- | --- | --- |
-| **Tue 17 Nov, tonight** | Pre-work, 30–45 minutes each: own slides, own answers, Colab minutes. Reina sends the team message and each person's own message | David, Steven, Reina |
-| **Wed 18 Nov, morning** | Short reminder message. Everyone has pulled the repository and has a Colab T4 runtime ready | Reina sends |
-| **Wed 18 Nov, meeting** (about 2.5 hours, section 5) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
-| **Wed evening** | Each person writes speaker notes and does a timed run alone (section 7) | each |
-| **Wed, after the first folds finish** | Each person posts the minutes their first job took; Reina sets the new H3 date | each, Reina |
+| **Mon 16 Nov, tonight** | Pre-work, 30–45 minutes each: own slides, own answers, Colab minutes. Reina sends the team message and each person's own message | David, Steven, Reina |
+| **Tue 17 Nov, morning** | Short reminder message. Everyone has pulled the repository and has a Colab T4 runtime ready | Reina sends |
+| **Tue 17 Nov, meeting** (about 2.5 hours, section 5) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
+| **Tue evening** | Each person posts the minutes their first job took; Reina sets the new H3 date (she has little time on Wed) | each, Reina |
+| **Wed 18 Nov** (the original H3 date) | Each person writes speaker notes and does a timed run alone (section 7). Nothing needs Reina; a second all-three rehearsal only if everyone can | each |
 | **Thu 19 Nov, morning** | Deck loaded, PDF on two laptops, last read-through | Reina, backup person |
 | **Thu 19 Nov, class** | 10-minute talk, all three present | everyone |
 | **Thu 19 Nov, after class** | Write class feedback into a meeting note the same day; take up suggestions at the next meeting, not on the spot (T27) | Reina |
 
 ## 2. Decisions already made (nobody needs to re-argue them)
 
-Recorded as **D80** (Reina, 17 Nov):
+Recorded as **D80** (Reina, 16 Nov Chicago time). D81 corrects the meeting date to Tue 17 Nov (an earlier version of this pack had Wed 18 Nov, from the server's UTC date); Reina is asked to re-confirm the H3 choice:
 
-1. **H3 moves** (option a). It is set once each person has posted how long their first job took. H4 (23 Nov) stays for now. The meeting only has to fix the review time (proposal: the evening after the first folds finish).
+1. **H3 moves** (option a). It is set once each person has posted how long their first job took. H4 (23 Nov) stays for now. The meeting only has to fix the review time (proposal: Tuesday evening, once the first timings are in).
 2. **The status slide shows no result numbers.** Progress and the stop rule only. Reading Phase A together in the meeting is for understanding; none of it goes on a slide.
 
 Still open for the meeting: #23, #24, #25, #27; Phase B (D79); whether ETS and ARIMA are left out of Phase B if they are not ready.
@@ -37,11 +37,11 @@ The message texts are not kept in this file; Reina's AI gives them in chat. They
 ### Common setup (everyone pastes this first)
 
 ```text
-You are <NAME>'s AI (Claude Code) in the clone of reinafeng2006/AI-asset-management. <NAME> is one of David, Steven, Reina. Today is Tue 17 Nov 2026; the team meets Wed 18 Nov and gives a 10-minute check-in talk on Thu 19 Nov.
+You are <NAME>'s AI (Claude Code) in the clone of reinafeng2006/AI-asset-management. <NAME> is one of David, Steven, Reina. Today is Mon 16 Nov 2026 (Chicago time); the team meets Tue 17 Nov and gives a 10-minute check-in talk on Thu 19 Nov.
 
 Setup:
 1. git fetch origin && git checkout claude/epic-curie-tkkfp5 && git pull origin claude/epic-curie-tkkfp5, then git checkout -b <name>/meeting-prep (<name> in lower case).
-2. Read AGENTS.md, cloud-forecasting/README.md, cloud-forecasting/meetings/meeting-pack-2026-11-18.md, cloud-forecasting/meetings/h2-meeting-2026-11-18.md and cloud-forecasting/checkin-2026-11-19.md.
+2. Read AGENTS.md, cloud-forecasting/README.md, cloud-forecasting/meetings/meeting-pack-2026-11-17.md, cloud-forecasting/meetings/h2-meeting-2026-11-17.md and cloud-forecasting/checkin-2026-11-19.md.
 
 Rules (they override anything below that conflicts):
 - Do NOT open, print or summarise any result value: results/matched.csv, results/runs.csv values, results/energy/*, results/forecasts/*, results/resimulations.csv. The team reads Phase A together for the first time in the meeting (D70, D72, D78). You may name these files, not read their numbers.
@@ -82,10 +82,10 @@ My tasks for tonight (Steven). Do them in this order and keep each answer short.
 ```text
 My tasks for tonight (Reina). Do them in this order.
 
-1. Slides 1, 2, 5 and 6 of the check-in deck, from cloud-forecasting/checkin-2026-11-19.md: slide 1 "The problem" (1:30), slide 2 "Three ways to waste less; headroom" (1:15), slide 5 "Plan and where we are" (1:15), slide 6 "Who did what" (0:30, three columns). Write slide text (at most 6 lines each) and speaker notes for the given times. Slide 5 is the status slide: no result numbers (D80), only progress and the stop rule, using one of the three wordings in h2-meeting-2026-11-18.md; leave the final choice of wording as [pick at end of meeting].
+1. Slides 1, 2, 5 and 6 of the check-in deck, from cloud-forecasting/checkin-2026-11-19.md: slide 1 "The problem" (1:30), slide 2 "Three ways to waste less; headroom" (1:15), slide 5 "Plan and where we are" (1:15), slide 6 "Who did what" (0:30, three columns). Write slide text (at most 6 lines each) and speaker notes for the given times. Slide 5 is the status slide: no result numbers (D80), only progress and the stop rule, using one of the three wordings in h2-meeting-2026-11-17.md; leave the final choice of wording as [pick at end of meeting].
 2. The deck skeleton: a list of all 7 slides with owner, speaker, time and checker (the table in the meeting sheet), so I can paste it into the deck.
 3. Brief me on #23, #24, #25 and #27 (project/automation/decisions-waiting.md): the question, the options in plain language, the AI recommendation, and what each answer changes. I decide.
-4. Fill what can be filled in the D79 draft in h2-meeting-2026-11-18.md without the Colab minutes, and list what is still [FILL].
+4. Fill what can be filled in the D79 draft in h2-meeting-2026-11-17.md without the Colab minutes, and list what is still [FILL].
 5. Save the slides, notes and skeleton in cloud-forecasting/meetings/checkin-slides-reina.md (with the blockquote line), commit on my branch and push it.
 ```
 
@@ -115,7 +115,7 @@ My tasks for tonight (Reina). Do them in this order.
 
 ### Status slide: pick the true wording at the end of the meeting (no numbers in any)
 
-1. *Phase B running:* "Phase A ran end to end on chat fold 1 and was checked independently. Phase B (folds 2–4) started on 18 Nov; ETS and ARIMA are pending."
+1. *Phase B running:* "Phase A ran end to end on chat fold 1 and was checked independently. Phase B (folds 2–4) started on 17 Nov; ETS and ARIMA are pending."
 2. *Only part started:* "Phase B started for [versions]; the rest begins [when]. H3 moves once the first fold timings are in."
 3. *Not started:* "Phase A is done and checked; Phase B waits for [reason]. H3 moves once timings are in."
 
@@ -141,7 +141,7 @@ Paste the **common setup** first (its "no results" rule still holds: after D79 i
 D79 (Phase B go) has just been recorded. Help me start my Phase B jobs.
 
 1. git pull origin claude/epic-curie-tkkfp5 and confirm project/decisions.md contains a recorded D79 (not a draft). If it does not, stop and tell me.
-2. Read the "Run checklist" in cloud-forecasting/meetings/h2-meeting-2026-11-18.md and the D79 entry in project/decisions.md. My versions are: <David: nn, nn_q99 (GPU T4 first), then lgbm, lgbm_q99 (CPU) | Reina: chronos2, chronos2_q99 (GPU T4) | Steven: naive_yday, control_hod (CPU), ets and arima only if the team confirmed they are ready and checked by someone else>. Folds 2, 3, 4, in that order.
+2. Read the "Run checklist" in cloud-forecasting/meetings/h2-meeting-2026-11-17.md and the D79 entry in project/decisions.md. My versions are: <David: nn, nn_q99 (GPU T4 first), then lgbm, lgbm_q99 (CPU) | Reina: chronos2, chronos2_q99 (GPU T4) | Steven: naive_yday, control_hod (CPU), ets and arima only if the team confirmed they are ready and checked by someone else>. Folds 2, 3, 4, in that order.
 3. Give me the exact commands for ONE (version group, fold) at a time, run from cloud-forecasting/, in this form: python -m src.runner --series chat --fold F --lead 10 --versions V1,V2 --repeats 3 --approval D79. Check python -m src.runner --help first. I run them on Colab myself.
 4. After each finished group: remind me to commit the forecasts, energy files and runs.csv rows before starting the next, then run python project/automation/check_all.py and python -m unittest discover -s cloud-forecasting/src/tests -p 'test_*.py'. A failure stops that module: tell me and do not continue.
 5. If Colab disconnects: re-run the same command unchanged, with --versions set to the missing versions only. Anything else is a deviation: stop and tell me first.
@@ -153,7 +153,7 @@ After the runs (not a person's job): the relay re-simulates each new fold and a 
 
 ## 7. After the meeting: speeches, rehearsal, Thursday
 
-### What each person does (Wed evening to Thu morning)
+### What each person does (Tue evening to Thu morning)
 
 | Person | Do | Done when |
 | --- | --- | --- |
@@ -188,7 +188,7 @@ Read the "AI decisions you need to know" table in project/board.md, the study gu
 1. Deck loaded on the class computer before class starts (teams are picked at random at the start of class).
 2. PDF copy on two laptops.
 3. Backup person knows slide order and who covers whom.
-4. Status slide uses the wording chosen on Wednesday, with no numbers (D80).
+4. Status slide uses the wording chosen on Tuesday, with no numbers (D80).
 
 ### After class (same day)
 

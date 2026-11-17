@@ -39,8 +39,8 @@ For where the project stands, see the [board](../project/board.md). The question
 | File | Open it to… |
 | --- | --- |
 | [schedule.md](schedule.md) | See hard deadlines H1–H5 and what each block delivers |
-| [meetings/h2-meeting-2026-11-18.md](meetings/h2-meeting-2026-11-18.md) | Run the 18 Nov meeting: pre-work per person, agenda, draft Phase B decision (D79), H3 decision, deck and speech split |
-| [meetings/meeting-pack-2026-11-18.md](meetings/meeting-pack-2026-11-18.md) | Send the pre-meeting messages, give each person's AI its prompts, run the 18 Nov agenda, prepare speeches for 19 Nov |
+| [meetings/h2-meeting-2026-11-17.md](meetings/h2-meeting-2026-11-17.md) | Run the 17 Nov meeting: pre-work per person, agenda, draft Phase B decision (D79), H3 decision, deck and speech split |
+| [meetings/meeting-pack-2026-11-17.md](meetings/meeting-pack-2026-11-17.md) | Send the pre-meeting messages, give each person's AI its prompts, run the 17 Nov agenda, prepare speeches for 19 Nov |
 | [checkin-2026-11-19.md](checkin-2026-11-19.md) | Prepare the 19 Nov check-in |
 | [proposal.md](proposal.md), [submission/](submission/README.md) | Read the final proposal (v1.3) and its submitted formats |
 
