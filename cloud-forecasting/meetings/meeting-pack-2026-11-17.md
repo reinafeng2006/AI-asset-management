@@ -21,7 +21,7 @@ Fill in the three placeholders before sending: **[MEETING TIME]**, **[DECK LINK]
 
 Recorded as **D80** (Reina, 16 Nov Chicago time). D81 corrects the meeting date to Tue 17 Nov (an earlier version of this pack had Wed 18 Nov, from the server's UTC date); Reina is asked to re-confirm the H3 choice:
 
-1. **H3 moves** (option a). It is set once each person has posted how long their first job took. H4 (23 Nov) stays for now. The meeting only has to fix the review time (proposal: Tuesday evening, once the first timings are in).
+1. **H3 moves** (option a, re-confirmed in D82). H4 and H5 may also slip a few days and be caught up later; the 19 Nov talk, the 3 Dec presentation and the 10 Dec report do not move. It is set once each person has posted how long their first job took. H4 (23 Nov) stays for now. The meeting only has to fix the review time (proposal: Tuesday evening, once the first timings are in).
 2. **The status slide shows no result numbers.** Progress and the stop rule only. Reading Phase A together in the meeting is for understanding; none of it goes on a slide.
 
 Still open for the meeting: #23, #24, #25, #27; Phase B (D79); whether ETS and ARIMA are left out of Phase B if they are not ready.
@@ -89,6 +89,27 @@ My tasks for tonight (Reina). Do them in this order.
 5. Save the slides, notes and skeleton in cloud-forecasting/meetings/checkin-slides-reina.md (with the blockquote line), commit on my branch and push it.
 ```
 
+### Deck tool and assembly (D82: Claude drives Canva through the connector)
+
+- **Each person's AI writes only slide text**, saved in `cloud-forecasting/meetings/checkin-slides-<name>.md`, in one fixed format so Reina's AI can assemble it without guessing. For every slide: `## Slide N: title`, then at most 6 short lines, then `Speaker notes:` (spoken sentences), then `Sources:` (each factual number and the file it comes from).
+- **Reina's AI builds the deck in Canva** through the Canva connector. Claude writes all the text and decides the layout; Canva's own AI generation is not used. Only Reina's Claude needs the connector connected (claude.ai, Settings, Connectors, Canva). One owner of the design means no three-way edit conflicts; share the finished Canva design with David and Steven for the cross-check.
+- **Timing.** Run it **Tuesday morning from the files pushed on Monday night**, so the meeting only has to correct and cross-check it.
+- **Fallback** if the connector fails or the result looks poor: Claude builds the same 7 slides as a slides artifact (downloadable as PDF or PowerPoint) or a .pptx file.
+- **Cross-check is on the built slides**, not on the text files: the checker opens the deck and the file behind each number.
+
+### Prompt: Reina's AI assembles the deck in Canva
+
+```text
+Deck assembly (Reina). Paste the common setup first, then:
+
+1. git pull, then read cloud-forecasting/meetings/checkin-slides-david.md, checkin-slides-steven.md and checkin-slides-reina.md, and the table "The deck: who builds, who checks, who speaks" in cloud-forecasting/meetings/meeting-pack-2026-11-17.md. If a file is missing, build that slide from the repository files named in checkin-2026-11-19.md and mark it "DRAFT: owner to correct".
+2. Use the Canva connector (check which Canva tools you have first). You write every word and choose the layout; do NOT use Canva's own AI design or image generation, and do not let it rewrite my text. Build one 16:9 design of 7 slides in this order: 1 problem, 2 three ways to waste less and headroom, 3 how we test it, 4 making the comparison fair, 5 plan and where we are, 6 who did what, 7 questions for the class. Plain readable layout, one idea per slide, at most 6 lines, one simple diagram on slide 3 (from workflow.md), consistent fonts and colours.
+3. Speaker notes go in each slide's notes if Canva allows it; otherwise give them to me as a separate text file. Put speaker, time and slide number in a small footer.
+4. Slide 5 (status) shows no result numbers (D80): progress and the stop rule only; leave the wording as [pick at the meeting].
+5. Check every number on every slide against its Sources line; list any number without a file, and any number from Phase A results (there must be none).
+6. Export a PDF. Give me the Canva link, the PDF and a list of slides that are DRAFT. If the connector fails twice, stop and offer the fallback (a Claude slides artifact or a .pptx) instead of retrying again.
+```
+
 ## 5. The meeting: agenda and how to run it
 
 **Roles.** Chair and timekeeper: Reina. Scribe: Reina's AI writes D79 in `project/decisions.md` afterwards; David or Steven checks the wording against what was said. **Rule for everyone:** nobody changes a method, margin, criterion or stopping rule because of a value read in the meeting (D70, D72, D78). All three have a Colab T4 runtime open, but **no job starts before D79 is recorded.**
@@ -100,7 +121,7 @@ My tasks for tonight (Reina). Do them in this order.
 | 0:45–1:15 | **Phase B decision (D79)** | Read the draft in the meeting sheet. Confirm, change or reject. Fill [FILL]: names of those who confirm, Phase A Colab minutes, remaining budget, and the H2/H3 line. Also decide: **if ETS and ARIMA are not ready, Phase B runs without them** | team |
 | 1:15–1:30 | **Start the jobs** | As soon as D79 is recorded: pull, then each person starts their first job (section 6 prompt). GPU versions first | David, Reina (GPU); Steven (CPU) |
 | 1:30–1:40 | **Review time for the new H3 date** | Agree when to set the date: for example the evening after the first folds finish. Each person posts their first job's minutes in [TEAM CHAT] | team |
-| 1:40–2:25 | **Deck** | Everyone's slides in. Cross-check: **David checks Steven's slides, Steven checks Reina's, Reina checks David's.** The checker opens the file behind each number. Choose the status-slide wording (below), pick 2–3 class questions (one each), settle who covers whom if someone is absent | team |
+| 1:40–2:25 | **Deck** | Reina's AI's built deck (section 4) is on screen. Cross-check: **David checks Steven's slides, Steven checks Reina's, Reina checks David's.** The checker opens the file behind each number. Choose the status-slide wording (below), pick 2–3 class questions (one each), settle who covers whom if someone is absent | team |
 | 2:25–2:35 | **Timed rehearsal** | Run once, target 9:30. Note where time is lost | all |
 | after | Speeches | Each person prepares their own part (section 7) | each |
 
