@@ -94,19 +94,15 @@ My tasks for tonight (Reina). Do them in this order.
 - **One shared Canva design** ([DECK LINK], shared with edit access; the link is kept out of the repository). Everyone connects the Canva connector to their own Claude (claude.ai, Settings, Connectors, Canva) and builds **only their own pages** with it.
 - **Claude writes all the text and chooses the layout; Canva's own AI generation is not used** (Reina's preference, D82/D83).
 - **Page ownership:** David page 3; Steven page 4; Reina pages 1, 2, 5 and the skeleton; page 6 ("Who did what") has one line per person, each in their own column; page 7 has one question per person. Nobody edits, moves or deletes another person's page.
-- **Order of work tonight:** Reina's Claude first adds 7 titled, empty pages (about 10 minutes, prompt below). Then David and Steven fill pages 3 and 4. If page 3 or 4 does not exist yet when you start, add it in the right position.
+- **Order of work tonight:** the 7 titled pages already exist (below). David and Steven fill pages 3 and 4; Reina fills pages 1, 2, 5 and her part of 6 and 7.
 - **Text first, then Canva.** Each person's AI still saves the slide text in `cloud-forecasting/meetings/checkin-slides-<name>.md` (fixed format: `## Slide N: title`, at most 6 short lines, `Speaker notes:`, `Sources:` with each number and its file). It is the backup if Canva fails, and the source the checker uses.
 - **Cross-check is on the Canva pages**: the checker opens the page and the file behind each number.
 - **Fallback** if the connector fails twice: Claude builds the same page as a slides artifact or .pptx; Reina pastes it into the design. Do not retry a failing connector call more than twice.
 - **Thursday:** Reina exports the PDF from Canva.
 
-### Prompt: Reina's Claude creates the skeleton (first, tonight)
+### Skeleton: done (16 Nov, Chicago)
 
-```text
-Skeleton (Reina). Paste the common setup first, then:
-
-Open the shared Canva design with the Canva connector (my link: [DECK LINK]; first expand it with the shortlink tool if it is a canva.link). Check which Canva tools you have. Make sure it is a 16:9 design with exactly 7 pages, in this order, each with only its title, the owner and speaker, and the time: 1 The problem (Reina, 1:30); 2 Three ways to waste less, and headroom (Reina, 1:15); 3 How we test it (David, 2:00); 4 Making the comparison fair, and counting the forecaster's energy (Steven, 2:00); 5 Plan and where we are (Reina, 1:15); 6 Who did what (each person one line, 0:30); 7 Questions for the class (one each, 1:30). Do not use Canva's AI design generation. Keep fonts and colours plain and consistent so three people's pages look like one deck. Tell me when the skeleton is ready. Never delete anything that is already in the design without asking me.
-```
+Reina's Claude built the 7-page skeleton in the shared Canva design "AI Check-In" and it is saved: 16:9, one page per slide, each with a title, an "owner · time · page" line and a speaker note, plain shared fonts and colours. All elements are normal editable Canva text boxes and shapes. The original blank page was kept as page 1; nothing was deleted. **David and Steven can start on pages 3 and 4 now.** Do not re-run a skeleton prompt; it would add pages. Reina's own slide text for pages 1, 2, 5 and 6 is in `checkin-slides-reina.md`.
 
 ### Prompt: build your own pages in the shared Canva design (after your slide text is written)
 
