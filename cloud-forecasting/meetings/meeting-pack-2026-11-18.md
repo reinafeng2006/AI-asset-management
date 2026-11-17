@@ -1,4 +1,4 @@
-> **What this file is for:** one readable pack for the 18 Nov meeting and the 19 Nov check-in talk: the timeline, the messages Reina sends to David and Steven, what each person does before, during and after the meeting, and copy-paste prompts for each person's own AI. **New (17 Nov 2026, Reina's AI):** it applies Reina's two choices (D80: H3 moved after the first fold timings; no result numbers on the status slide) and puts the message and prompts in one place; the decision texts and the run rules stay in [h2-meeting-2026-11-18.md](h2-meeting-2026-11-18.md).
+> **What this file is for:** one readable pack for the 18 Nov meeting and the 19 Nov check-in talk: the timeline, what each person does before, during and after the meeting, and copy-paste prompts for each person's own AI. **New (17 Nov 2026, Reina's AI):** it applies Reina's two choices (D80: H3 moved after the first fold timings; no result numbers on the status slide) and puts the message and prompts in one place; the decision texts and the run rules stay in [h2-meeting-2026-11-18.md](h2-meeting-2026-11-18.md).
 
 # Meeting pack: Wednesday 18 Nov meeting → Thursday 19 Nov talk
 
@@ -8,8 +8,8 @@ Fill in the three placeholders before sending: **[MEETING TIME]**, **[DECK LINK]
 
 | When | What | Who |
 | --- | --- | --- |
-| **Tue 17 Nov, tonight** | Pre-work, 30–45 minutes each: own slides, own answers, Colab minutes. Reina sends message 1 and 2 or 3 below | David, Steven, Reina |
-| **Wed 18 Nov, morning** | Short reminder (message 4). Everyone has pulled the repository and has a Colab T4 runtime ready | Reina sends |
+| **Tue 17 Nov, tonight** | Pre-work, 30–45 minutes each: own slides, own answers, Colab minutes. Reina sends the team message and each person's own message | David, Steven, Reina |
+| **Wed 18 Nov, morning** | Short reminder message. Everyone has pulled the repository and has a Colab T4 runtime ready | Reina sends |
 | **Wed 18 Nov, meeting** (about 2.5 hours, section 5) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
 | **Wed evening** | Each person writes speaker notes and does a timed run alone (section 7) | each |
 | **Wed, after the first folds finish** | Each person posts the minutes their first job took; Reina sets the new H3 date | each, Reina |
@@ -26,53 +26,9 @@ Recorded as **D80** (Reina, 17 Nov):
 
 Still open for the meeting: #23, #24, #25, #27; Phase B (D79); whether ETS and ARIMA are left out of Phase B if they are not ready.
 
-## 3. Messages to send
+## 3. Messages
 
-Written in English because the repository is English-only; ask for a Chinese version if the team chat is in Chinese.
-
-### Message 1: to David and Steven (team chat), tonight
-
-> Hi both. The meeting for Thursday's check-in is **tomorrow, Wed 18 Nov, [MEETING TIME]**. The plan is to settle everything for Phase B (folds 2–4) and finish the deck in that one sitting, so tonight's prep matters. About 30–45 minutes each, and you can use your own AI for it (prompts in the pack: `cloud-forecasting/meetings/meeting-pack-2026-11-18.md`, section 4).
->
-> **Two things are already decided (D80):** H3 is moved until we know how long the first fold takes, and the status slide shows no result numbers.
->
-> **Please do tonight, and post in [TEAM CHAT] when done:**
-> 1. Put your slide in the deck ([DECK LINK]) and write your own line for the "Who did what" slide.
-> 2. Tell me your Colab minutes used in Phase A (from your Colab logs).
-> 3. Answer the questions that are yours alone (your own message follows).
-> 4. Check your Colab T4 runtime starts and `python -m src.runner --help` works at the latest commit.
->
-> **Please do not open any result file** (`results/matched.csv`, energy logs, `runs.csv` values) before the meeting. We read Phase A together tomorrow for the first time.
->
-> Tomorrow's agenda is in `cloud-forecasting/meetings/h2-meeting-2026-11-18.md`. Thanks!
-
-### Message 2: to David (only his items)
-
-> David, your items for tonight:
-> - **Slide 3** ("How we test it", 2:00): data, simulator, and where your part stands, no result numbers.
-> - **Your contribution line** for slide 6.
-> - **D52 (#3):** confirm or object. Reina made those 20 choices at the H1 meeting; you and Steven are asked to confirm.
-> - **Field-log consent (#5):** yes or no.
-> - **Your three veto windows #26, #29, #34:** keep the AI's choice or veto. Each is a short entry in `project/automation/decisions-waiting.md`.
-> - **Phase A Colab minutes** for the D79 budget.
->
-> Your AI can brief you on the decision items, but the answers are yours. Phase B GPU jobs for you tomorrow: `nn` and `nn_q99`, then `lgbm` and `lgbm_q99`.
-
-### Message 3: to Steven (only his items)
-
-> Steven, your items for tonight:
-> - **Slide 4** ("Making the comparison fair", 2:00): outside numbers, energy measurement (GPU measured, CPU estimated), model ladder; no result numbers.
-> - **Your contribution line** for slide 6.
-> - **D52 (#3)** and **field-log consent (#5):** as for David.
-> - **ETS and ARIMA (R43 part 2):** can they be written and checked by someone else this week? A plain yes, no, or "yes if X" is enough. If no, Phase B runs without them and the status slide says "pending".
-> - **Phase A Colab minutes** for the D79 budget.
-> - **R105:** check whether the GPU idle-baseline flag needs anything from you before Phase B.
->
-> Your Phase B jobs tomorrow are on CPU: `naive_yday`, `control_hod`, and `ets`/`arima` if ready.
-
-### Message 4: morning of the meeting (everyone)
-
-> Reminder: meeting at [MEETING TIME]. Please have: your slide in the deck, `git pull` done, a Colab T4 runtime ready (connect it once so it isn't cold), your Phase A Colab minutes, and your answers to the items in my message. Do not open result files before we read them together.
+The message texts are not kept in this file; Reina's AI gives them in chat. They cover: one team message tonight, one short message each for David and Steven with their own items, and a reminder on the morning of the meeting.
 
 ## 4. Before the meeting: tasks and prompts for each person's AI
 
