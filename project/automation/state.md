@@ -61,6 +61,8 @@
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
+**D80 and meeting pack (Reina's AI, 2026-11-17; not a leg, nothing run, no result value viewed):** Reina chose H3 option (a) and no numbers on the status slide (D80, ledger D80-01/02). New `cloud-forecasting/meetings/meeting-pack-2026-11-18.md` (messages, AI prompts, agenda, after-meeting). Board page republished again. D79 (Phase B) is still a draft.
+
 **Meeting plan update (Reina's AI, 2026-11-17; not a leg, nothing run, no result value viewed):** the team meeting moved from 17 to 18 Nov, so the sheet was renamed to `cloud-forecasting/meetings/h2-meeting-2026-11-18.md` and rewritten: pre-work per person for 17 Nov, an H3 decision (the meeting is on the H3 date), per-person split of the deck, speeches and checkers, three status-slide wordings, post-meeting speech prep. D79 is still a draft and NOT recorded. Board: "Where we are" and AI-54 (proposed). Board page republished at the same link (version 48), also saved as `project/pages/board.html`; the 'board page out of date' lines are cleared. Next leg (non-Reina AI): R118, R119, R123, R120-R122.
 
 **H2 meeting draft (Reina's AI, ended 2026-11-16T23:41:05Z; not a leg, nothing run, nothing viewed):** wrote `cloud-forecasting/meetings/h2-meeting-2026-11-18.md` (first written as 11-17, renamed 17 Nov) (agenda, draft D79 for Phase B, run checklist per person); board AI row proposed. D79 is NOT recorded: the team confirms it at the 17 Nov meeting, after deciding #23, #24, #25, #27 and reading Phase A's matched values. Next leg (non-Reina AI): R118, R119, R123, R120-R122.

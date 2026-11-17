@@ -55,6 +55,7 @@
 | D76 | 16 Nov | Matched net saving subtracts each version's extra model energy over copy-yesterday's (D56 reading), not the whole model energy (Reina, #32, option a) |
 | D77 | 16 Nov | Reina's AI ran R110 (Phase A re-simulation, approved by D72) itself, as an exception to the fixer rule; C3 met (7 of 8 versions bracket 1%) |
 | D78 | 16 Nov | #33: matched values reported with bracket width and a wide-bracket note; #35: the relay coordinator may run commands already approved and verified (Reina, both option a) |
+| D80 | 17 Nov | H3 moved (option a: new date set after the first fold timings; H4 unchanged); check-in status slide shows no result numbers (Reina). D79 stays reserved for the Phase B decision, not yet recorded |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -513,3 +514,9 @@ D78 — 2026-11-16 (recorded 2026-11-16T18:12:00Z; 16 Nov 2026, 12:12 CST). **Tw
 - **#33, wide brackets:** every matched value is reported with its bracket (the two achieved short-minute shares it interpolates between) and its width; a note says that wide brackets are less reliable (example: control_hod, about 0.07% to 2.0%). No threshold rule and no change to D72's linear interpolation.
 - **#35, who runs approved re-simulations:** the relay coordinator may run commands that a recorded decision and a verified protocol already approve (as R110 did under D72 and D77), with all output kept out of view; a fresh agent then checks integrity only. Fixers still never run experiments, and the viewing rules (D70, D72) still hold. Anything not already approved still needs a person (go/no-go, Phase B, new trials).
 - **To do (relay, level 1, R123):** write #35's rule into `project/automation/README.md` (decision rights) and `.claude/agents/fixer.md` cross-reference, and #33's reporting note into protocol §5 and interfaces §8. Nothing was changed in this session beyond records.
+
+D80 — 2026-11-17 (recorded 2026-11-17; Reina, in chat with Reina's AI). **Two choices by Reina for the 18 Nov meeting.** ID D79 stays reserved for the Phase B decision (draft in `cloud-forecasting/meetings/h2-meeting-2026-11-18.md`), which the team records after the meeting.
+- **H3 moved, option (a).** The team meeting is on 18 Nov, the original H3 date, and Phase B has not started, so H3 (Stages 1–2 complete) moves. The new H3 date is set once each person has posted the wall-clock minutes of their first (module, fold) job; H4 (23 Nov) is unchanged for now. The AI proposed, and Reina has not yet confirmed, a fixed review time: the evening after the first folds finish [FILL: date and time]. No result value may drive the date (D70). If the timings show H4 is at risk, the cut order in protocol §8 and a new decision apply.
+- **Status slide without numbers.** The 19 Nov check-in status slide shows progress and the stop rule only: no energy, spare-server-hour, saving or headroom number, even labelled preliminary. This is stricter than `checkin-2026-11-19.md` rule 1, which allows labelled numbers from checked runs; the check-in plan is updated to say so.
+- **Not decided here:** Phase B (D79), ETS/ARIMA being left out of Phase B, and #23, #24, #25, #27.
+- **Supersedes:** nothing; it applies option (a) of the H3 item in the meeting sheet and sets the status-slide option the sheet recommended.

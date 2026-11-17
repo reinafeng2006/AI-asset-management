@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | **H1** | **10 Nov** | No run can start before inputs and rules are fixed; changing them later invalidates every result | Data archived (sha256), ServeGen commit and Chronos-2 revision pinned, library versions pinned; every external parameter sourced; protocol and Step 2–3 contract approved; interfaces frozen; simulator runs copy-yesterday end to end on chat |
 | **H2** | **14 Nov** | Chronos-2 and the neural network are the slowest jobs, and their energy has to be measured over repeated runs; starting later leaves no time before H3 | Statistical and ML models done on chat (all 4 folds, both goals, no-AI control); all long jobs **started** |
-| **H3** | **18 Nov** | The check-in is on 19 Nov, and the stop rule needs Stage 2 finished to decide on Stage 3 | Stages 1–2 complete: full ladder on chat, energy for every model, headroom; check-in slides |
+| **H3** | **18 Nov (moved, D80: new date set after the first Phase B fold timings)** | The check-in is on 19 Nov, and the stop rule needs Stage 2 finished to decide on Stage 3 | Stages 1–2 complete: full ladder on chat, energy for every model, headroom; check-in slides |
 | — | 19 Nov | Course check-in: 10-min talk plus feedback, all three present; results not required ([checkin-2026-11-19.md](checkin-2026-11-19.md)) | Team, idea, plan, status, each person's contribution |
 | **H4** | **23 Nov** | Stop rule: extensions start only if Stage 3 is done, and they need a week of runs | All 30 core configurations, including sharing on 15–16 May |
 | **H5** | **30 Nov** | Results must be frozen before slides and report are written, or numbers will drift | Tag `results-frozen`; anything unfinished is dropped and reported |
