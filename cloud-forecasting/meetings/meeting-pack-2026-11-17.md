@@ -89,25 +89,37 @@ My tasks for tonight (Reina). Do them in this order.
 5. Save the slides, notes and skeleton in cloud-forecasting/meetings/checkin-slides-reina.md (with the blockquote line), commit on my branch and push it.
 ```
 
-### Deck tool and assembly (D82: Claude drives Canva through the connector)
+### Deck tool: one shared Canva design, each person's Claude builds their own pages (D83)
 
-- **Each person's AI writes only slide text**, saved in `cloud-forecasting/meetings/checkin-slides-<name>.md`, in one fixed format so Reina's AI can assemble it without guessing. For every slide: `## Slide N: title`, then at most 6 short lines, then `Speaker notes:` (spoken sentences), then `Sources:` (each factual number and the file it comes from).
-- **Reina's AI builds the deck in Canva** through the Canva connector. Claude writes all the text and decides the layout; Canva's own AI generation is not used. Only Reina's Claude needs the connector connected (claude.ai, Settings, Connectors, Canva). One owner of the design means no three-way edit conflicts; share the finished Canva design with David and Steven for the cross-check.
-- **Timing.** Run it **Tuesday morning from the files pushed on Monday night**, so the meeting only has to correct and cross-check it.
-- **Fallback** if the connector fails or the result looks poor: Claude builds the same 7 slides as a slides artifact (downloadable as PDF or PowerPoint) or a .pptx file.
-- **Cross-check is on the built slides**, not on the text files: the checker opens the deck and the file behind each number.
+- **One shared Canva design** ([DECK LINK], shared with edit access; the link is kept out of the repository). Everyone connects the Canva connector to their own Claude (claude.ai, Settings, Connectors, Canva) and builds **only their own pages** with it.
+- **Claude writes all the text and chooses the layout; Canva's own AI generation is not used** (Reina's preference, D82/D83).
+- **Page ownership:** David page 3; Steven page 4; Reina pages 1, 2, 5 and the skeleton; page 6 ("Who did what") has one line per person, each in their own column; page 7 has one question per person. Nobody edits, moves or deletes another person's page.
+- **Order of work tonight:** Reina's Claude first adds 7 titled, empty pages (about 10 minutes, prompt below). Then David and Steven fill pages 3 and 4. If page 3 or 4 does not exist yet when you start, add it in the right position.
+- **Text first, then Canva.** Each person's AI still saves the slide text in `cloud-forecasting/meetings/checkin-slides-<name>.md` (fixed format: `## Slide N: title`, at most 6 short lines, `Speaker notes:`, `Sources:` with each number and its file). It is the backup if Canva fails, and the source the checker uses.
+- **Cross-check is on the Canva pages**: the checker opens the page and the file behind each number.
+- **Fallback** if the connector fails twice: Claude builds the same page as a slides artifact or .pptx; Reina pastes it into the design. Do not retry a failing connector call more than twice.
+- **Thursday:** Reina exports the PDF from Canva.
 
-### Prompt: Reina's AI assembles the deck in Canva
+### Prompt: Reina's Claude creates the skeleton (first, tonight)
 
 ```text
-Deck assembly (Reina). Paste the common setup first, then:
+Skeleton (Reina). Paste the common setup first, then:
 
-1. git pull, then read cloud-forecasting/meetings/checkin-slides-david.md, checkin-slides-steven.md and checkin-slides-reina.md, and the table "The deck: who builds, who checks, who speaks" in cloud-forecasting/meetings/meeting-pack-2026-11-17.md. If a file is missing, build that slide from the repository files named in checkin-2026-11-19.md and mark it "DRAFT: owner to correct".
-2. Use the Canva connector (check which Canva tools you have first). You write every word and choose the layout; do NOT use Canva's own AI design or image generation, and do not let it rewrite my text. Build one 16:9 design of 7 slides in this order: 1 problem, 2 three ways to waste less and headroom, 3 how we test it, 4 making the comparison fair, 5 plan and where we are, 6 who did what, 7 questions for the class. Plain readable layout, one idea per slide, at most 6 lines, one simple diagram on slide 3 (from workflow.md), consistent fonts and colours.
-3. Speaker notes go in each slide's notes if Canva allows it; otherwise give them to me as a separate text file. Put speaker, time and slide number in a small footer.
-4. Slide 5 (status) shows no result numbers (D80): progress and the stop rule only; leave the wording as [pick at the meeting].
-5. Check every number on every slide against its Sources line; list any number without a file, and any number from Phase A results (there must be none).
-6. Export a PDF. Give me the Canva link, the PDF and a list of slides that are DRAFT. If the connector fails twice, stop and offer the fallback (a Claude slides artifact or a .pptx) instead of retrying again.
+Open the shared Canva design with the Canva connector (my link: [DECK LINK]; first expand it with the shortlink tool if it is a canva.link). Check which Canva tools you have. Make sure it is a 16:9 design with exactly 7 pages, in this order, each with only its title, the owner and speaker, and the time: 1 The problem (Reina, 1:30); 2 Three ways to waste less, and headroom (Reina, 1:15); 3 How we test it (David, 2:00); 4 Making the comparison fair, and counting the forecaster's energy (Steven, 2:00); 5 Plan and where we are (Reina, 1:15); 6 Who did what (each person one line, 0:30); 7 Questions for the class (one each, 1:30). Do not use Canva's AI design generation. Keep fonts and colours plain and consistent so three people's pages look like one deck. Tell me when the skeleton is ready. Never delete anything that is already in the design without asking me.
+```
+
+### Prompt: build your own pages in the shared Canva design (after your slide text is written)
+
+```text
+Canva pages (<NAME>). Paste the common setup first, then:
+
+1. Read my slide text in cloud-forecasting/meetings/checkin-slides-<name>.md.
+2. Open the shared Canva design with the Canva connector (link: [DECK LINK]; expand it first if it is a canva.link). Check which Canva tools you have.
+3. Fill ONLY my pages: <David: page 3 | Steven: page 4 | Reina: pages 1, 2, 5, and the Reina column of page 6 and her question on page 7>. Page 6 and 7: only my own line or question. Never edit, move or delete another person's page or text. If my page is missing, add it at the right position (the 7-page order is in the meeting pack).
+4. You write all the text and choose the layout; do NOT use Canva's own AI design or image generation. Keep my page to at most 6 short lines, one idea, readable from the back of a room, and match the fonts and colours of the skeleton. Put speaker, time and page number in a small footer.
+5. Check every number on my page against the Sources lines; list any number without a file, and any number from Phase A results (there must be none: no result numbers on any page, D80).
+6. If a Canva call fails twice, stop and give me the fallback instead (the page as a slides artifact or a .pptx, plus the text), and tell me what failed.
+7. Give me the page link and a one-line summary of what you changed.
 ```
 
 ## 5. The meeting: agenda and how to run it
@@ -121,7 +133,7 @@ Deck assembly (Reina). Paste the common setup first, then:
 | 0:45–1:15 | **Phase B decision (D79)** | Read the draft in the meeting sheet. Confirm, change or reject. Fill [FILL]: names of those who confirm, Phase A Colab minutes, remaining budget, and the H2/H3 line. Also decide: **if ETS and ARIMA are not ready, Phase B runs without them** | team |
 | 1:15–1:30 | **Start the jobs** | As soon as D79 is recorded: pull, then each person starts their first job (section 6 prompt). GPU versions first | David, Reina (GPU); Steven (CPU) |
 | 1:30–1:40 | **Review time for the new H3 date** | Agree when to set the date: for example the evening after the first folds finish. Each person posts their first job's minutes in [TEAM CHAT] | team |
-| 1:40–2:25 | **Deck** | Reina's AI's built deck (section 4) is on screen. Cross-check: **David checks Steven's slides, Steven checks Reina's, Reina checks David's.** The checker opens the file behind each number. Choose the status-slide wording (below), pick 2–3 class questions (one each), settle who covers whom if someone is absent | team |
+| 1:40–2:25 | **Deck** | The shared Canva design is on screen; fix what the cross-check finds. Cross-check: **David checks Steven's slides, Steven checks Reina's, Reina checks David's.** The checker opens the file behind each number. Choose the status-slide wording (below), pick 2–3 class questions (one each), settle who covers whom if someone is absent | team |
 | 2:25–2:35 | **Timed rehearsal** | Run once, target 9:30. Note where time is lost | all |
 | after | Speeches | Each person prepares their own part (section 7) | each |
 

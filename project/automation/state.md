@@ -61,6 +61,8 @@
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
+**D83 (Reina's AI, 2026-11-17): deck is one shared Canva design, each person's Claude builds their own pages (supersedes D82's assembly step). Pack updated; Canva link kept out of the repo.**
+
 **D82 (Reina's AI, 2026-11-17): Reina re-confirmed H3 option a, allowed H3–H5 to slip a few days (course dates fixed), and chose Claude driving the Canva connector for the deck (not Canva's own AI). Meeting pack updated; board page republished.**
 
 **Date correction D81 (Reina's AI, 2026-11-17T03:30Z): the meeting is Tue 17 Nov, not Wed 18 Nov (AI used the UTC date). Sheet and pack renamed to 11-17, board and decisions corrected; Reina to re-confirm D80's H3 choice. Board page republished.**
