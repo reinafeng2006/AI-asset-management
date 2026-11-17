@@ -61,32 +61,22 @@
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
-board page out of date
+**Meeting plan update (Reina's AI, 2026-11-17; not a leg, nothing run, no result value viewed):** the team meeting moved from 17 to 18 Nov, so the sheet was renamed to `cloud-forecasting/meetings/h2-meeting-2026-11-18.md` and rewritten: pre-work per person for 17 Nov, an H3 decision (the meeting is on the H3 date), per-person split of the deck, speeches and checkers, three status-slide wordings, post-meeting speech prep. D79 is still a draft and NOT recorded. Board: "Where we are" and AI-54 (proposed). Board page republished at the same link (version 48), also saved as `project/pages/board.html`; the 'board page out of date' lines are cleared. Next leg (non-Reina AI): R118, R119, R123, R120-R122.
 
-**H2 meeting draft (Reina's AI, ended 2026-11-16T23:41:05Z; not a leg, nothing run, nothing viewed):** wrote `cloud-forecasting/meetings/h2-meeting-2026-11-17.md` (agenda, draft D79 for Phase B, run checklist per person); board AI row proposed. D79 is NOT recorded: the team confirms it at the 17 Nov meeting, after deciding #23, #24, #25, #27 and reading Phase A's matched values. Next leg (non-Reina AI): R118, R119, R123, R120-R122.
-
-board page out of date
+**H2 meeting draft (Reina's AI, ended 2026-11-16T23:41:05Z; not a leg, nothing run, nothing viewed):** wrote `cloud-forecasting/meetings/h2-meeting-2026-11-18.md` (first written as 11-17, renamed 17 Nov) (agenda, draft D79 for Phase B, run checklist per person); board AI row proposed. D79 is NOT recorded: the team confirms it at the 17 Nov meeting, after deciding #23, #24, #25, #27 and reading Phase A's matched values. Next leg (non-Reina AI): R118, R119, R123, R120-R122.
 
 **D78 recording (Reina's AI, ended 2026-11-16T18:12:00Z; not a leg, nothing run, nothing viewed):** Reina chose (a) for #33 and #35. Next leg (non-Reina AI): R123 (write D78 into README, fixer.md, protocol §5, interfaces §8), R118, R119, David's R120-R122.
-
-board page out of date
 
 **Leg 14 (Reina's AI, ended 2026-11-16T17:36:11Z):** sub-agent tokens 129,410 (measured: 72,142 + 57,268) of 400k; coordinator ~65,000 (estimated). No energy, spare-server-hour, idle-kWh or net-saving value was printed or read by any agent (D72).
 1. **Done:** R111, R112, R113 (David's resimulate.py; verified by a non-owner); R110 (Phase A re-simulated at all 6 targets, `matched.csv` written, integrity verified; run by the coordinator as an exception, D77). Contract C3 met: 7 of 8 versions bracket 1%. New: R120, R121, R122 (David, level 1), #33, #34, #35.
 2. **Half done:** nothing.
 3. **Start the next leg with (non-Reina AI, P03):** R117 (superseded by R119), R118, R119 (Reina's files: replace 'pending #32' wording by 'decided, D76'), and David's R120–R122. The people may now read Phase A's matched values together under the agreed rules; no AI prints them. Phase B (folds 2–4) is the people's go/no-go.
 
-board page out of date
-
 **D76 recording (Reina's AI, ended 2026-11-16T06:23:29Z; not a leg, no code changed, nothing viewed):** Reina chose (a) for #32: the matched net saving subtracts each version's extra model energy over copy-yesterday's (D56), as built in leg 13. Written in D76, decisions-waiting #32, board AI-50 (confirmed) and register R119.
 1. **Next leg:** R110 (re-simulate chat fold 1 at 0.005, 0.015, 0.02, 0.03, 0.05, run `python -m src.matched`, integrity-only check, bracketing against C3); R119 (replace the 'pending #32' wording by 'decided, D76' in protocol §5 item 4, interfaces §8, `src/matched.py`:123-124, CHK-14; supersedes R117); R118; R111-R113 by a non-David AI.
 2. Matched values may be viewed by the people once R110's integrity check has passed; no AI prints them. Pages and the daily analyst task stay in the old account; Reina's old-account session republishes the pages and removes the first line above.
 
-board page out of date
-
 **D75 recording (Reina's AI, ended 2026-11-14T01:02:40Z; not a leg, no code changed, nothing viewed):** the D74 baseline point is confirmed as copy-yesterday at its 1% target. The next leg (David's AI, leg 13) must put D74 and D75 into R108's protocol wording and into `src/matched.py`; #30 is answered.
-
-board page out of date
 
 **D74 recording (Reina's AI, ended 2026-11-14T00:57:13Z; not a fixing leg, no code changed, no sub-agents, no matched value viewed):** Reina chose option (b) for #30 (R114): one fixed copy-yesterday baseline for every version. Written in D74, decisions-waiting #30, register R114 (decided, to build) and board.
 1. **Next leg (fixer + non-author verifier):** change `src/matched.py` (and `src/headroom.py`:128 if needed) to use one fixed copy-yesterday idle kWh (default: at the 1% target), then the protocol §5/§10 amendment (R108), R104, R106, R107; then R110. Nobody views a matched value before R108 is verified.
