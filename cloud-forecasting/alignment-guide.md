@@ -139,7 +139,7 @@ Time: 1.5 min
 - A forecaster can look cheap just because it risks more minutes with too few servers.
 - So we only compare at the **same reliability**: our aim is 1% of minutes with too few servers, with a tolerance of 0.75% to 1.5%.
 - In the first small test run, most forecasters ended up **more reliable than aimed**, so their energy could not be compared directly.
-- Our fix: read each forecaster **at exactly 1%** by drawing a line between two nearby test points, and never go beyond the points we have.
+- Our fix: for each forecaster we have several measured points. We read its value **at exactly 1%** from the straight line between the two points on either side of 1% (like reading the temperature at 10:30 from the 10:00 and 11:00 readings), and never go beyond the points we have.
 - We decided this **before anyone looked** at electricity or savings.
 
 > In one sentence: we only compare forecasters at the same reliability, so a saving is never bought by making users wait.
@@ -149,7 +149,11 @@ Time: 1.5 min
 
 Deeper:
 
-- **Why the tolerance is two-sided (0.75% to 1.5%):** a forecaster far below the aim buys reliability with spare servers; one far above it saves by risking users. Both distort the comparison.
+- **Why the tolerance has a lower bound (0.75%) and not 0%:** we compare electricity at the same service level, like comparing two cars' fuel use at the same speed. More reliability costs more idle servers, so a forecaster at 0% short minutes has bought its reliability with extra spare servers. Put next to one at 1%, it would be punished for being more careful than we asked, not for forecasting worse. A one-sided band (0% to 1.5%) would let forecasters of very different reliability be compared again, which is the unfairness we set out to remove.
+- **Why the upper bound (1.5%):** a forecaster far above the aim looks cheap only because it risks making users wait.
+- **Why a range at all, not exactly 1%:** the buffer is set on a practice day, so the exam-day result never lands exactly on 1%; a day has 1,440 minutes, so 1% is about 14 minutes and the count has random noise.
+- **The band is narrower than first proposed:** the original 0.5% to 2% would have let a clearly less reliable version "win", so it was tightened to 0.75% to 1.5% (75% to 150% of the aim).
+- **Why we did not simply widen the band to include 0%:** we considered it and turned it down: copy-yesterday stays near 0% short minutes at every setting, so a wider band would still leave it at a different level from everyone else. Reading each forecaster at exactly 1% fixes the problem for all of them.
 - **How the reading works** (invented numbers, see screen 18): if one forecaster's re-tuned test points are (0.6% short, 100 spare server-hours) and (1.4%, 90), we read it at 1% as 95, halfway along the line. We never extend beyond the points we have: such a forecaster is reported as "not comparable at 1%".
 - **We kept the original view too:** the results at the plain 1% target, with the tolerance, are still reported unchanged as the pre-agreed view.
 - **Declared before looking:** the rule, the target grid and the interpolation were written down before anyone looked at electricity or savings.
@@ -512,19 +516,21 @@ Time: reference
 ## Appendix C. Questions you may get
 Time: reference
 
-1. **Why division instead of subtraction for headroom?** We use both. Subtraction (net saving) says how much we save and decides the winner; division (headroom) says how many times over the forecaster pays for itself, i.e. how much more electricity it could use before it stops being worth it, which is our second research question. It also exposes fragile winners and does not grow with fleet size.
-2. **Why does forecasting matter for energy at all?** Servers must start before demand arrives; a better forecast lets us keep fewer idle servers as a buffer, which saves their electricity.
-3. **Why no results yet?** We froze the rules and ran a small first test before the full run; the full comparison needs all four rounds.
-4. **How do you know a difference is real with four exam days?** We do not claim statistical significance; a win must hold in total and on at least 3 of 4 days.
-5. **Why Chronos-2 and not your best model?** We named it in advance so the choice cannot depend on results; every model is still reported.
-6. **Do your models see the exam day?** No; only data before each decision, as in real operation.
-7. **How do you make models comparable?** Each gets its own safety buffer tuned to the same 1% aim on a practice day, and we read each at the same achieved reliability.
-8. **Is CPU electricity measured?** No, estimated; GPU electricity is measured.
-9. **Is a free-tier GPU credible for a data-center world?** It is a stated limit: we do not claim other hardware; the forecaster's electricity is also small next to idle servers.
-10. **Is training charged fairly?** Yes: in full against every exam day, which is conservative against bigger models.
-11. **Why no life-cycle or manufacturing emissions?** Our saving is electricity from switching servers off; manufacturing emissions are avoided only if fewer servers are bought, which a day-level simulation does not model.
-12. **How did you use AI?** AI wrote and checked code under rules; a separate checker cannot edit files; every method decision was taken by the team and written down.
-13. **Why is the comparison not finished?** We chose to freeze and check the rules first; the stop order says what is cut if time runs short.
+1. **What does "read each forecaster at exactly 1%" mean?** Each forecaster's safety buffer is tuned on a practice day, so on the exam day it never lands exactly on 1%. We measure several points, then read its value at 1% from the straight line between the two points on either side, like reading 10:30's temperature from the 10:00 and 11:00 readings. If all its points are on one side of 1%, we do not extend the line: we report it as not comparable at 1%.
+2. **Why is the tolerance 0.75% to 1.5% and not 0% to 1.5%?** We compare electricity at the same service level, like two cars' fuel use at the same speed. A forecaster at 0% short minutes has bought its reliability with extra idle servers, so comparing it with one at 1% would punish it for being more careful, not for forecasting worse. A band starting at 0% would let very different reliability levels be compared again.
+3. **Why division instead of subtraction for headroom?** We use both. Subtraction (net saving) says how much we save and decides the winner; division (headroom) says how many times over the forecaster pays for itself, i.e. how much more electricity it could use before it stops being worth it, which is our second research question. It also exposes fragile winners and does not grow with fleet size.
+4. **Why does forecasting matter for energy at all?** Servers must start before demand arrives; a better forecast lets us keep fewer idle servers as a buffer, which saves their electricity.
+5. **Why no results yet?** We froze the rules and ran a small first test before the full run; the full comparison needs all four rounds.
+6. **How do you know a difference is real with four exam days?** We do not claim statistical significance; a win must hold in total and on at least 3 of 4 days.
+7. **Why Chronos-2 and not your best model?** We named it in advance so the choice cannot depend on results; every model is still reported.
+8. **Do your models see the exam day?** No; only data before each decision, as in real operation.
+9. **How do you make models comparable?** Each gets its own safety buffer tuned to the same 1% aim on a practice day, and we read each at the same achieved reliability.
+10. **Is CPU electricity measured?** No, estimated; GPU electricity is measured.
+11. **Is a free-tier GPU credible for a data-center world?** It is a stated limit: we do not claim other hardware; the forecaster's electricity is also small next to idle servers.
+12. **Is training charged fairly?** Yes: in full against every exam day, which is conservative against bigger models.
+13. **Why no life-cycle or manufacturing emissions?** Our saving is electricity from switching servers off; manufacturing emissions are avoided only if fewer servers are bought, which a day-level simulation does not model.
+14. **How did you use AI?** AI wrote and checked code under rules; a separate checker cannot edit files; every method decision was taken by the team and written down.
+15. **Why is the comparison not finished?** We chose to freeze and check the rules first; the stop order says what is cut if time runs short.
 
 ## Appendix D. Where to look next
 Time: reference
