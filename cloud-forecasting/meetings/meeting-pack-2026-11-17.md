@@ -104,6 +104,7 @@ My tasks for tonight (Reina). Do them in this order.
 
 - **Skeleton: done.** Reina's Claude built the 7-page skeleton in the shared Canva design "AI Check-In" and it is saved: 16:9, one page per slide, each with a title, an "owner · time · page" line and a speaker note, plain shared fonts and colours. All elements are normal editable Canva text boxes and shapes. The original blank page was kept as page 1; nothing was deleted. Do not re-run a skeleton prompt; it would add pages.
 - **Reina's pages: done and saved.** Pages 1, 2 and 5 hold the final slide text and spoken notes; page 5's Phase B line is left as `[pick at end of meeting: running / partly started / waiting]`, with the three wording options in the page's speaker notes. Page 6 has three columns (David, Steven, Reina): Reina's line is filled, David's and Steven's are grey placeholders for them to overwrite. The text source is `checkin-slides-reina.md`.
+- **Cover and thank-you pages: done** (17 Nov): the deck now has 9 pages (cover, the 7 slides, thank-you); the team name THE CHILI 🌶️ is on the cover. Footers show only speaker and time.
 - **Still to do:** David fills page 3 and his column of page 6; Steven fills page 4 and his column of page 6; page 7 is **done**: it lists all five class questions, no names (D86). Then the cross-check (David checks Steven's, Steven checks Reina's, Reina checks David's) and the PDF export on Thursday morning.
 
 ### Prompt: build your own pages in the shared Canva design (after your slide text is written)

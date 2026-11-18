@@ -4,6 +4,12 @@
 
 **Rules followed:** no result number on any slide (D80); every setup number has a source file in the Sources table of its slide; timings are for the 10-minute talk (Reina about 4:30 in total). Items in [square brackets] need a person.
 
+## Cover and closing pages (added 17 Nov; saved in Canva)
+
+- **Cover (page 1, about 10 seconds, Reina):** team name THE CHILI 🌶️, "Cutting the electricity AI servers waste while they wait", David · Steven · Reina, Check-in · 19 Nov 2026. The team name lives here, not as a bullet on the problem slide.
+- **Thank-you (page 9, about 10 seconds):** "Thank you", "Questions and feedback are welcome".
+- The deck is now 9 pages: cover, 1 problem, 2 three ways, 3 how we test, 4 fair comparison, 5 plan, 6 who did what, 7 class questions, thank-you. Footers show only speaker and time (the old "page N of 7" numbers were dropped).
+
 ## Slide 1: The problem: servers waiting for nobody (1:30)
 
 On the slide:
@@ -11,9 +17,8 @@ On the slide:
 - So providers switch servers on in advance, plus a safety margin
 - An idle eight-GPU H100 server still draws about 1.86 kW
 - Servers that are on but not needed waste electricity; too few make users wait
-- Our team: David, Steven, Reina [FILL: team name]
 
-Speaker notes (about 190 words, 1:30):
+Speaker notes (about 190 words, 1:30; the team name is introduced on the cover):
 "Think about a chatbot. Behind it are GPU servers, and a server takes minutes to start. So providers cannot wait until users arrive. They forecast demand and switch servers on in advance, with a safety margin on top. That margin is the problem. A server that is on but not needed still draws power: an idle eight-GPU H100 server draws about 1.86 kilowatts. Multiply that by many servers and many hours and you get electricity spent on servers waiting for nobody. The other side matters too: if you switch on too few, users wait. So the question is not how to use fewer servers at any cost, it is how to waste less electricity at the same reliability. We are three people: David, Steven and me, and each of us will present the part we built. I will start with the question, then David shows how we test it, Steven shows how we keep the comparison fair, and I come back with the plan and where we are."
 
 | Number or claim | Source file |
