@@ -63,6 +63,7 @@ Deeper:
 - **Break-even:** headroom of exactly 1 means the forecaster uses as much electricity as it saves. We also show where headroom crosses 1 as the fleet grows or as AI hardware gets more efficient.
 - **"AI more efficient"** means we divide only the forecaster's own electricity by 2 or 10. If we also divided the idle servers' power, both sides would shrink together and headroom would not change, so that variant shows nothing.
 - **Why net saving first?** It puts everything in one unit, electricity: saved minus used. Headroom shows the ratio. Wasted server-hours do not need the assumption that a spare server is switched off, so we report them third.
+- **Why a ratio (division) and not only a difference (subtraction)?** We use both. The difference, net saving, says how much we save in total and decides the winner. The ratio, headroom, says how many times over the forecaster pays for itself, which is also how much more electricity it could use before it stops being worth it: that is exactly our second research question. A difference can hide a fragile winner: saving 60 kWh at a cost of 540 kWh looks slightly better than saving 57 at a cost of 3, but its headroom is only about 1.1, so a 10% error in the forecaster's electricity would wipe it out, while the other has a twenty-fold margin. A ratio also has no units and does not grow with fleet size, so it can be compared across 1 to 1,000 servers, and dividing the forecaster's electricity by 10 simply multiplies headroom by 10. Its weakness is a tiny denominator, which is why we read net saving first and use the ratio of totals.
 - **A hint from our small trial:** a forecaster's electricity looked small next to an idle server's. If that holds, the real question is whether a forecaster saves server-hours at equal reliability.
 
 ## 4. The forecasters we compare
@@ -508,18 +509,19 @@ Time: reference
 ## Appendix C. Questions you may get
 Time: reference
 
-1. **Why does forecasting matter for energy at all?** Servers must start before demand arrives; a better forecast lets us keep fewer idle servers as a buffer, which saves their electricity.
-2. **Why no results yet?** We froze the rules and ran a small first test before the full run; the full comparison needs all four rounds.
-3. **How do you know a difference is real with four exam days?** We do not claim statistical significance; a win must hold in total and on at least 3 of 4 days.
-4. **Why Chronos-2 and not your best model?** We named it in advance so the choice cannot depend on results; every model is still reported.
-5. **Do your models see the exam day?** No; only data before each decision, as in real operation.
-6. **How do you make models comparable?** Each gets its own safety buffer tuned to the same 1% aim on a practice day, and we read each at the same achieved reliability.
-7. **Is CPU electricity measured?** No, estimated; GPU electricity is measured.
-8. **Is a free-tier GPU credible for a data-center world?** It is a stated limit: we do not claim other hardware; the forecaster's electricity is also small next to idle servers.
-9. **Is training charged fairly?** Yes: in full against every exam day, which is conservative against bigger models.
-10. **Why no life-cycle or manufacturing emissions?** Our saving is electricity from switching servers off; manufacturing emissions are avoided only if fewer servers are bought, which a day-level simulation does not model.
-11. **How did you use AI?** AI wrote and checked code under rules; a separate checker cannot edit files; every method decision was taken by the team and written down.
-12. **Why is the comparison not finished?** We chose to freeze and check the rules first; the stop order says what is cut if time runs short.
+1. **Why division instead of subtraction for headroom?** We use both. Subtraction (net saving) says how much we save and decides the winner; division (headroom) says how many times over the forecaster pays for itself, i.e. how much more electricity it could use before it stops being worth it, which is our second research question. It also exposes fragile winners and does not grow with fleet size.
+2. **Why does forecasting matter for energy at all?** Servers must start before demand arrives; a better forecast lets us keep fewer idle servers as a buffer, which saves their electricity.
+3. **Why no results yet?** We froze the rules and ran a small first test before the full run; the full comparison needs all four rounds.
+4. **How do you know a difference is real with four exam days?** We do not claim statistical significance; a win must hold in total and on at least 3 of 4 days.
+5. **Why Chronos-2 and not your best model?** We named it in advance so the choice cannot depend on results; every model is still reported.
+6. **Do your models see the exam day?** No; only data before each decision, as in real operation.
+7. **How do you make models comparable?** Each gets its own safety buffer tuned to the same 1% aim on a practice day, and we read each at the same achieved reliability.
+8. **Is CPU electricity measured?** No, estimated; GPU electricity is measured.
+9. **Is a free-tier GPU credible for a data-center world?** It is a stated limit: we do not claim other hardware; the forecaster's electricity is also small next to idle servers.
+10. **Is training charged fairly?** Yes: in full against every exam day, which is conservative against bigger models.
+11. **Why no life-cycle or manufacturing emissions?** Our saving is electricity from switching servers off; manufacturing emissions are avoided only if fewer servers are bought, which a day-level simulation does not model.
+12. **How did you use AI?** AI wrote and checked code under rules; a separate checker cannot edit files; every method decision was taken by the team and written down.
+13. **Why is the comparison not finished?** We chose to freeze and check the rules first; the stop order says what is cut if time runs short.
 
 ## Appendix D. Where to look next
 Time: reference
