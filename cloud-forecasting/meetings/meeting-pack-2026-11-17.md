@@ -184,6 +184,8 @@ Reina speaks about 4:30, David and Steven about 2:30 each. Move slide 5 to David
 
 ## 6. In the meeting: prompt for starting Phase B jobs (only after D79 is recorded)
 
+The step-by-step instructions for the three people are in [phase-b-colab-instructions.md](phase-b-colab-instructions.md); the prompt below helps your AI prepare the cells.
+
 Paste the **common setup** first (its "no results" rule still holds: after D79 is recorded, results may be read as they arrive, but only for the jobs you run and only to check they ran; no method change from them). Then:
 
 ```text

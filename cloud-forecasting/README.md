@@ -42,6 +42,7 @@ For where the project stands, see the [board](../project/board.md). The question
 | [meetings/h2-meeting-2026-11-17.md](meetings/h2-meeting-2026-11-17.md) | Run the 17 Nov meeting: pre-work per person, agenda, draft Phase B decision (D79), H3 decision, deck and speech split |
 | [meetings/meeting-pack-2026-11-17.md](meetings/meeting-pack-2026-11-17.md) | Send the pre-meeting messages, give each person's AI its prompts, run the 17 Nov agenda, prepare speeches for 19 Nov |
 | [alignment-guide.md](alignment-guide.md) | Go through together on screen in the meeting (about 16 minutes plus a 5-minute check): 14 short screens in plain words, with appendices for numbers, a plain-words-to-project-terms table and likely questions |
+| [meetings/phase-b-colab-instructions.md](meetings/phase-b-colab-instructions.md) | Run Phase B on Colab: who runs what, setup, exact commands, checkpoint after every group, disconnects, what to report |
 | [checkin-2026-11-19.md](checkin-2026-11-19.md) | Prepare the 19 Nov check-in |
 | [proposal.md](proposal.md), [submission/](submission/README.md) | Read the final proposal (v1.3) and its submitted formats |
 
