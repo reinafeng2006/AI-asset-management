@@ -163,17 +163,18 @@ Time: 1 min
 
 - The GPU's power is **measured** with its own sensor; CPU and memory are **estimated** (our cloud notebook has no sensor for them). Every result says which.
 - We measure on a free-tier cloud GPU (Google Colab T4), **not** on the data-center GPUs, and we say so.
-- Training counts **in full** against every exam day, which is conservative against bigger models.
+- Training energy is spread over a **28-day retraining interval** (monthly retraining is what a retail-forecasting study recommends): each exam day carries 1/28 of the training energy plus its own forecasting energy. Chronos-2 arrives pre-trained by someone else, so that pre-training is not counted; we say so.
 - Each measurement is repeated 3 times; we keep the middle value.
 
-> In one sentence: GPU electricity is measured, the rest is estimated, and training is charged in full.
+> In one sentence: GPU electricity is measured, the rest is estimated, and training is spread over a 28-day retraining interval.
 
 **Check:** Is the CPU's electricity measured?
 **Answer:** No. It is a load-based estimate, and the results say so.
 
 Deeper:
 
-- **Why counting "in full" is conservative:** the forecaster's training is charged to every exam day, not spread across many days. That works against bigger models, so a win is a harder win.
+- **Why 28 days:** in practice a forecaster is retrained about monthly, not daily. A study of retraining frequency (Zanotti, 2025: [arXiv 2505.00356](https://arxiv.org/abs/2505.00356)) found that retraining every 2 to 4 weeks keeps accuracy and recommends monthly. It is about retail demand and measures compute time, so 28 days is an anchor, not a proof. We first charged training in full to every day; that overcharged our trained models next to Chronos-2 (which has no training cost to us), so we replaced it (D87).
+- **Why Chronos-2's pre-training is left out:** it was done once by Amazon for every user; it is not a cost of our study.
 - **The GPU's idle floor is included.** A GPU draws power even when idle; we count it, because a real deployment would pay it. A "net of idle" figure is shown as a check.
 - **Why an estimate for the CPU:** Colab gives no CPU power sensor, so a standard tool estimates it from the load; every result says "measured" or "estimated".
 - **Why a free-tier GPU:** it is what we can afford and repeat. We say plainly that a T4 is not an H100 and claim nothing about other hardware.
@@ -527,7 +528,7 @@ Time: reference
 9. **How do you make models comparable?** Each gets its own safety buffer tuned to the same 1% aim on a practice day, and we read each at the same achieved reliability.
 10. **Is CPU electricity measured?** No, estimated; GPU electricity is measured.
 11. **Is a free-tier GPU credible for a data-center world?** It is a stated limit: we do not claim other hardware; the forecaster's electricity is also small next to idle servers.
-12. **Is training charged fairly?** Yes: in full against every exam day, which is conservative against bigger models.
+12. **Is training charged fairly?** We spread each trained model's training energy over a 28-day retraining interval, because forecasters are retrained about monthly, not daily (a retail-forecasting study found 2 to 4 weeks keeps accuracy). Chronos-2 comes pre-trained and shared, so its pre-training is left out and stated as a boundary. We first charged training in full to every day; that was unfair to trained models and we replaced it.
 13. **Why no life-cycle or manufacturing emissions?** Our saving is electricity from switching servers off; manufacturing emissions are avoided only if fewer servers are bought, which a day-level simulation does not model.
 14. **How did you use AI?** AI wrote and checked code under rules; a separate checker cannot edit files; every method decision was taken by the team and written down.
 15. **Why is the comparison not finished?** We chose to freeze and check the rules first; the stop order says what is cut if time runs short.

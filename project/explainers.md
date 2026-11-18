@@ -104,6 +104,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Colab's hardware can differ between sessions; energy numbers are repeated 3 times for that reason.
 - **Likely question:** "Are your results reproducible?" → Yes. Each row records its code version, rows are only written from committed code, and a non-author reruns one fold per model.
 
+### BurstGPT is a second, separate test case
+*Status: proposed (D88, Reina confirmed; David and Steven may object; design and budget still open). Source: D88; data-review-checklist.md item 6; protocol.md §3 item 10.*
+
+- **What we decided:** BurstGPT (about 121 days of another service's traffic) becomes a formal test case with its own table. It is never pooled with Azure, and Azure stays as is.
+- **Why:** Azure gives only four test days per service, because each trace is one week. BurstGPT is long enough for many more, and it shows whether our conclusions hold on a very different service.
+- **Rejected or limit:** BurstGPT is about 170 times smaller than Azure chat, much burstier, mostly API traffic and has no calendar weekdays. The fleet size, test days, energy budget and winner rule for it are not decided yet, and nothing runs before they are.
+- **Likely question:** "Why only four test days, and what will you do about it?" → Each Azure trace is a single week, so four test days is what the data allow. We are adding BurstGPT, which has about 121 days, as a separate test case after this phase, to see whether the conclusions hold on very different traffic.
+
 ## Steven: outside numbers, energy, statistical models (slide 4)
 
 ### The outside numbers: capacity and idle power
@@ -193,6 +201,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Almost any forecaster pays for its own electricity if it saves server time, so the deciding question is whether it saves server-hours at equal reliability.
 - **Rejected or limit:** One tune day on a T4, model load not counted, Chronos-2 needs no training. A provider would run forecasting on different hardware.
 - **Likely question:** "Isn't the forecaster's energy negligible anyway?" → Our trial suggests so. That shifts the useful question to whether bigger forecasters save server-hours at the same reliability, which is what we test.
+
+### Training energy is spread over 28 days, not charged in full to every test day
+*Status: proposed (D87, Reina confirmed; David and Steven may object). Source: D87; Zanotti, arXiv:2505.00356 v3; notes/energy-accounting.md §1; D52.*
+
+- **What we decided:** Each test day is charged training kWh ÷ 28 plus that day's forecasting kWh, for every forecaster we train. Chronos-2's pre-training is still not counted.
+- **Why:** Retraining every day is not realistic. A retail-forecasting study found that retraining every 3 weeks or longer keeps accuracy and recommends monthly, so 28 days is a monthly rhythm. The old rule also overcharged our trained models next to Chronos-2, which has no training cost to us.
+- **Rejected or limit:** The study is about retail demand, two datasets, stable demand and measures compute time, not energy, so 28 days is an anchor, not a proof. Chronos-2's pre-training is left out because it is shared by every user.
+- **Likely question:** "Why do you charge training over 28 days?" → Because in practice a forecaster is retrained about monthly, not daily. A study of retraining frequency found 2 to 4 weeks keeps accuracy and recommends monthly, so we spread each model's training energy over 28 days. Chronos-2 comes pre-trained and shared, so its pre-training is left out and we say so.
 
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
