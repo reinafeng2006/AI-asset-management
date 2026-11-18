@@ -71,10 +71,10 @@ Time: 1 min
 
 - **Copy-yesterday:** predict that today looks like yesterday. This is our simple baseline.
 - **A simple rule of thumb:** copy-yesterday plus a safety buffer that depends on the hour of the day (a "no AI" comparison).
-- **Classical statistics** (two standard methods; added once ready).
+- **Two classic textbook recipes, ETS and ARIMA:** ETS is a weighted average of the past where recent days count more; ARIMA predicts the next value from the last few values and the last few mistakes. Added once written and checked.
 - **Machine learning:** a gradient-boosted tree model and a small neural network.
 - **Chronos-2:** a large pretrained forecasting model, our "bigger forecaster".
-- Each exists in two versions: the normal goal, and the 99% goal (except the baselines).
+- The machine-learning models and Chronos-2 also come in a 99% version; the simple baselines and the classic recipes do not.
 
 > In one sentence: a ladder from the simplest guess to a big pretrained model.
 
@@ -83,7 +83,10 @@ Time: 1 min
 
 Deeper:
 
-- **Why a ladder?** Each rung adds one idea: no model (copy yesterday), the shape of the day (hour-of-day rule), trend and season (classical statistics), patterns learned from recent demand (machine learning), knowledge from many other series (a pretrained model).
+- **Why a ladder?** Each rung adds one idea: no model (copy yesterday), the shape of the day (hour-of-day rule), trend and rhythm (the classic recipes ETS and ARIMA), patterns learned from recent demand (machine learning), knowledge from many other series (a pretrained model).
+- **ETS and ARIMA in plain words.** Think of predicting tomorrow's traffic on a road. ETS says: take the recent days, give the newest the most weight, and carry on at that level and rhythm. ARIMA says: look at the last few readings and how far off your last few guesses were, and correct the next guess accordingly. Both are fixed mathematical recipes that have been used for decades; neither "learns patterns" the way a machine-learning model does. Industry uses them (ARIMA is named in Microsoft's SageServe).
+- **How we use them:** with only one or two training days, they cannot learn a full day's rhythm, so we first take out the average shape of each hour of the day, apply the recipe to what is left, and put the shape back.
+- **Why they are not in the run yet:** their code is not written. They join once Steven's code is written and checked by someone else; until then the full run goes ahead without them, and we report them as pending.
 - **Settings are fixed in advance.** We do not tune them on the practice or exam days; tuning on those days would quietly leak the answer.
 - **Why the learned models predict a change, not a level:** with only two training days for the first round, tomorrow's level can be outside anything seen; a change from the latest value is easier to learn than an absolute level.
 - **Why the 99% versions reuse the exact version's forecast:** nothing is fitted twice, so the electricity is not double-counted.
@@ -500,7 +503,7 @@ Time: reference
 | copy-yesterday | `naive_yday` | `models.md` |
 | simple rule of thumb | no-AI control (`control_hod`) | `models.md` |
 | the 99% target | `*_q99` versions, 99th-percentile goal | `models.md` |
-| classical statistics | ETS and ARIMA (`ets`, `arima`) | `models.md` |
+| classic textbook recipes | ETS (exponential smoothing) and ARIMA (`ets`, `arima`) | `models.md` |
 | a separate checker | independent verifier (a second person or an AI agent) | `project/automation/README.md` |
 | chat, coding, shared pool | the three series | `protocol.md` §3 |
 | option A / B / C | bigger forecaster / smarter goal / sharing | `models.md` |
@@ -548,7 +551,7 @@ If someone asks "where does your data come from?": the demand is **Microsoft Azu
 | Extension only: other companies' demand | Alibaba ServeGen (Xiang et al., arXiv 2505.09999); BurstGPT; Mooncake | [ServeGen](https://github.com/alibaba/ServeGen); [arXiv:2505.09999](https://arxiv.org/abs/2505.09999); [BurstGPT](https://github.com/HPMLL/BurstGPT); [Mooncake](https://github.com/kvcache-ai/Mooncake) | `data/README.md`; `background/other-traces.md` |
 | Background cited in the proposal | Elsworth et al. arXiv 2508.15734 (energy of an AI request at Google scale); Epoch AI data insight 2024; Chung et al., ML.ENERGY, NeurIPS 2025; Wang et al. arXiv 2401.17644 | [arXiv:2508.15734](https://arxiv.org/abs/2508.15734); [arXiv:2401.17644](https://arxiv.org/abs/2401.17644) | `proposal.md` References |
 
-**The software we use** (exact versions pinned in `cloud-forecasting/requirements.txt`): statsforecast 2.0.3 (classical statistics), LightGBM 4.6.0, PyTorch 2.8.0 (the neural network and Chronos-2), chronos-forecasting 2.3.2, CodeCarbon 3.0.7 (estimating CPU and memory energy), transformers 4.57.1. The simulator and the runner are our own code in `cloud-forecasting/src/`.
+**The software we use** (exact versions pinned in `cloud-forecasting/requirements.txt`): statsforecast 2.0.3 (the library that provides ETS and ARIMA), LightGBM 4.6.0, PyTorch 2.8.0 (the neural network and Chronos-2), chronos-forecasting 2.3.2, CodeCarbon 3.0.7 (estimating CPU and memory energy), transformers 4.57.1. The simulator and the runner are our own code in `cloud-forecasting/src/`.
 
 **If asked:**
 - *Is the data real?* Yes: Microsoft's public release, real requests from Azure, 2024, with timestamps and token counts but no request text.
