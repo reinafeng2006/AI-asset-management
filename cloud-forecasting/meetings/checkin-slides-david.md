@@ -57,5 +57,5 @@ Sources: `cloud-forecasting/schedule.md`:24 ("David (CS) builds the shared code 
 | #25 option C band check | (a) combined short-minute share, each fleet's share also reported |
 | Class question (page 7) | Candidate 4: "We have four test days per service and make no significance claims; a version wins only if it is better in total and on at least 3 of 4 days. Is that convincing enough?" (`data/README.md`:97; protocol §5 rule 3) |
 | Colab env check | pending: David runs `data/colab_env_check.py` on a Colab T4 |
-| Canva page 3 | not edited: Canva refused edit access (view only) three times; fallback `checkin-david-page3.pptx` on this branch |
+| Canva page 3 | done 18 Nov: page 3 (six lines, diagram, timeline, speaker notes) and David's column on page 6 filled in the shared design; title shrunk to 64 px and footer moved to the bottom to fit, matching page 6's footer style; no other page touched. The .pptx stays as a backup |
 | Cross-check of Steven's page 4 | pending: page 4 and Steven's column are still empty (checked 18 Nov) |
