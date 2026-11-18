@@ -2,7 +2,8 @@
 Owner: Reina (new file in David's test folder; his files are unchanged). New (10 Nov): first version.
 New (12 Nov, relay leg 6): tests of net_saved_kwh (D56, R53), measured_kwh_share (R17) and one idle baseline
 per repeat (R16). New (13 Nov, relay leg 10): runs carry shortage_target, and a test that each version row is
-paired with the copy-yesterday row at the same target (R94)."""
+paired with the copy-yesterday row at the same target (R94). New (18 Nov, relay leg 15): expected values charge
+training kWh / 28 per test day (D87; R124), so they fail under D52's old "in full" rule."""
 import math
 import sys
 import unittest
@@ -14,6 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src import headroom as H
 
+# D87: lgbm's charged extra energy = median train 0.022 / 28 + forecast 0.005 - naive 0.001 (old rule: 0.026)
+EXTRA = 0.022 / 28 + 0.005 - 0.001
+FLOOR = 36.0 * 100.0 / 3.6e6   # 36 W idle floor for each 100 s GPU row
 KEY = dict(series="chat", fold=1, lead_min=10, capacity_scale=1.0, shortage_target=0.01, demand_measure="weighted")
 
 
@@ -45,10 +49,10 @@ class HeadroomTest(unittest.TestCase):
     def test_formula_gross(self):
         out = H.compute(self.runs, self.energy)
         r = self.row(out, "lgbm")
-        # extra = (median train 0.022 + forecast 0.005) - naive 0.001 = 0.026; saved = 10 - 8 = 2
-        self.assertAlmostEqual(r.extra_model_kwh, 0.026)
+        # D87: extra = (median train 0.022 / 28 + forecast 0.005) - naive 0.001; saved = 10 - 8 = 2
+        self.assertAlmostEqual(r.extra_model_kwh, EXTRA, places=12)
         self.assertAlmostEqual(r.saved_kwh, 2.0)
-        self.assertAlmostEqual(r.headroom, 2.0 / 0.026)
+        self.assertAlmostEqual(r.headroom, 2.0 / EXTRA)
         self.assertEqual(r.energy_method, "mixed")
 
     def test_efficiency_scale_divides_forecaster_energy_only(self):
@@ -72,8 +76,8 @@ class HeadroomTest(unittest.TestCase):
             ignore_index=True)   # 36 W idle floor
         gross = self.row(H.compute(self.runs, energy), "lgbm").extra_model_kwh
         net = self.row(H.compute(self.runs, energy, net=True), "lgbm").extra_model_kwh
-        floor = 36.0 * 100.0 / 3.6e6   # 36 W for each 100 s GPU row
-        self.assertAlmostEqual(gross - net, 2 * floor)  # one train + one forecast GPU row per repeat
+        # one train GPU row (charged / 28, D87) + one forecast GPU row per repeat
+        self.assertAlmostEqual(gross - net, FLOOR / 28 + FLOOR, places=12)
 
     def test_reliability_is_carried_through(self):
         runs = self.runs.copy()
@@ -92,7 +96,7 @@ class HeadroomTest(unittest.TestCase):
         energy = pd.concat([self.energy.assign(lead_min=10),
                             self.energy.assign(lead_min=5, kwh=self.energy["kwh"] * 100)], ignore_index=True)
         r = self.row(H.compute(self.runs, energy), "lgbm")
-        self.assertAlmostEqual(r.extra_model_kwh, 0.026)
+        self.assertAlmostEqual(r.extra_model_kwh, EXTRA, places=12)
 
     def idle_rows(self, reps=(1, 2, 3), **extra):
         return pd.DataFrame([{**e("lgbm", "idle_baseline", rep, 36.0 / 3.6e6 * 60, "measured", "gpu", 60.0),
@@ -107,8 +111,8 @@ class HeadroomTest(unittest.TestCase):
         self.assertEqual(len(lg), 4)
         for _, r in lg.iterrows():
             self.assertAlmostEqual(r.net_saved_kwh, r.saved_kwh - r.extra_model_kwh)
-        self.assertAlmostEqual(self.row(out, "lgbm", 1).net_saved_kwh, 2.0 - 0.026)
-        self.assertAlmostEqual(self.row(out, "lgbm", 10).net_saved_kwh, 2.0 - 0.0026)
+        self.assertAlmostEqual(self.row(out, "lgbm", 1).net_saved_kwh, 2.0 - EXTRA, places=12)
+        self.assertAlmostEqual(self.row(out, "lgbm", 10).net_saved_kwh, 2.0 - EXTRA / 10, places=12)
         self.assertEqual(self.row(out, "control_hod").net_saved_kwh, 1.0)   # extra 0: net = saved
 
     def test_net_saving_empty_when_energy_pending(self):
@@ -118,8 +122,10 @@ class HeadroomTest(unittest.TestCase):
 
     def test_measured_kwh_share(self):
         # R17: lgbm rows over 3 repeats: measured gpu train 0.06 + forecast 0.012; estimated 0.006 + 0.003.
+        # Train rows are weighted by 1/28 as in the charged energy (D87).
         out = H.compute(self.runs, self.energy)
-        self.assertAlmostEqual(self.row(out, "lgbm").measured_kwh_share, 0.072 / 0.081)
+        self.assertAlmostEqual(self.row(out, "lgbm").measured_kwh_share,
+                               (0.06 / 28 + 0.012) / (0.066 / 28 + 0.015), places=12)
         self.assertAlmostEqual(self.row(out, "control_hod").measured_kwh_share, 0.0)
         self.assertEqual(list(out.columns), H.OUT_COLUMNS)
 
@@ -137,7 +143,7 @@ class HeadroomTest(unittest.TestCase):
         energy = pd.concat([self.energy.assign(lead_min=10), self.idle_rows(lead_min=10),
                             self.idle_rows(lead_min=5).assign(kwh=1.0)], ignore_index=True)
         net = self.row(H.compute(self.runs, energy, net=True), "lgbm").extra_model_kwh
-        self.assertAlmostEqual(net, 0.026 - 2 * 36.0 * 100.0 / 3.6e6)
+        self.assertAlmostEqual(net, EXTRA - FLOOR / 28 - FLOOR, places=12)
 
     def test_runs_paired_only_at_same_shortage_target(self):
         # R94 (D67): with runs at 0.005, 0.01 and 0.02, each version row pairs with copy-yesterday at its own
@@ -158,6 +164,25 @@ class HeadroomTest(unittest.TestCase):
         at_main = out[out.shortage_target == 0.01].reset_index(drop=True)
         pd.testing.assert_frame_equal(at_main, main)
         self.assertEqual(list(out.columns), H.OUT_COLUMNS)
+
+    def test_training_spread_over_28_days(self):
+        # D87 (R124): each test day is charged training kWh / 28 + that day's forecasting kWh, for every
+        # trained version (nn, lgbm, ets, ...); untrained versions (Chronos-2) have no train rows and no share.
+        self.assertEqual(H.RETRAIN_INTERVAL_DAYS, 28)
+        runs = pd.DataFrame([run("naive_yday", 10.0), run("nn", 8.0), run("ets", 8.0), run("chronos2", 8.0)])
+        rows = [e("naive_yday", "forecast", 1, 0.0)]
+        for v in ("nn", "ets"):
+            rows += [e(v, "train", 1, 2.8, "measured", "gpu"), e(v, "forecast", 1, 0.5, "measured", "gpu")]
+        rows.append(e("chronos2", "forecast", 1, 0.5, "measured", "gpu"))
+        out = H.compute(runs, pd.DataFrame(rows), scales=(1, 2))
+        for v in ("nn", "ets"):
+            self.assertAlmostEqual(self.row(out, v).extra_model_kwh, 2.8 / 28 + 0.5)       # old rule: 3.3
+            self.assertAlmostEqual(self.row(out, v).net_saved_kwh, 2.0 - 0.6)
+            self.assertAlmostEqual(self.row(out, v, 2).extra_model_kwh, 0.6 / 2)           # scale after / 28
+        self.assertAlmostEqual(self.row(out, "chronos2").extra_model_kwh, 0.5)
+        e_v, method, share = H.model_energy(pd.DataFrame(rows), "nn", "chat", 1)
+        self.assertAlmostEqual(e_v, 0.6)
+        self.assertEqual((method, share), ("measured", 1.0))
 
 
 if __name__ == "__main__":

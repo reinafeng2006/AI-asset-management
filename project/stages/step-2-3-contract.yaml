@@ -7,7 +7,7 @@
 # budgets, checkpoints, retry and recovery rules are added. The decisions in it were approved in D52; the document
 # passes on a fresh verifier plus check_all (D53). Still open with the people: the
 # result-viewing rule (D-AP6, decisions-waiting #13), David's part of D-AP1 (#4), the go/no-go for Phase A and the
-# Phase B decision (R62, D61). Relay leg 9 (13 Nov): open items named (R62). Relay leg 13 (14 Nov): C3 = at least 80% of versions bracket s* = 1% achieved short minutes, otherwise pause (D72 item 6; R108); Phase A energy repeats 1 -> 3 as approved in D70; the protocol input stays v0.3, with v0.4 noted as the D72/D74/D75 amendment, and C3's check_method says why CHK-14 is listed under C3 (R108 repair). Binding once the freeze_record / human_authorization fields are filled.
+# Phase B decision (R62, D61). Relay leg 9 (13 Nov): open items named (R62). Relay leg 13 (14 Nov): C3 = at least 80% of versions bracket s* = 1% achieved short minutes, otherwise pause (D72 item 6; R108); Phase A energy repeats 1 -> 3 as approved in D70; the protocol input stays v0.3, with v0.4 noted as the D72/D74/D75 amendment, and C3's check_method says why CHK-14 is listed under C3 (R108 repair). Relay leg 15 (18 Nov): protocol v0.5 noted as the D87 training-energy amendment; the protocol input stays v0.3 (R124). Binding once the freeze_record / human_authorization fields are filled.
 status: draft
 id: STEP-2-3-CLOUD
 version: 0.3
@@ -46,7 +46,7 @@ scope_and_exclusions:
   - "Excluded: hyperparameter search, re-estimating parameters between tune and test day, paid compute, any change of method after seeing test results (protocol section 5)."
 input_artifact_versions:
   - proposal: cloud-forecasting/proposal.md v1.3 (commit b2b48e5)
-  - protocol: cloud-forecasting/protocol.md v0.3 draft (commit hash recorded at freeze); the contract was frozen against v0.3 (D70), and protocol v0.4 (14 Nov 2026) is the D72/D74/D75 matched-reliability amendment (R108)
+  - protocol: cloud-forecasting/protocol.md v0.3 draft (commit hash recorded at freeze); the contract was frozen against v0.3 (D70), and protocol v0.4 (14 Nov 2026) is the D72/D74/D75 matched-reliability amendment (R108); protocol v0.5 (18 Nov 2026) is the D87 training-energy amendment (R124)
   - interfaces: cloud-forecasting/interfaces.md v0.7 draft (commit hash recorded at freeze)
   - data: Azure LLM Inference Trace 2024, sha256 a0cc9b96...3941 (conv), 71de5c55...448f (code)
   - params: cloud-forecasting/params.yaml (Steven; commit hash recorded at freeze)
@@ -236,7 +236,7 @@ assigned_roles:
 freeze_record:
   agreed_by: "Team (David, Steven, Reina), reported by Reina; decision D70"
   date: "2026-11-13"
-  contract_revision: "v0.3 with D61-D67 written in (relay legs 9-11), h1-review at 0757c4a"
+  contract_revision: "v0.3 with D61-D67 written in (relay legs 9-11), h1-review at 0757c4a; protocol v0.5 noted as the D87 training-energy amendment (R124), 18 Nov 2026, contract unchanged"
 missing_prerequisites:
   - params.yaml with sourced capacity (Steven)
   - notes/energy-accounting.md (Steven)

@@ -1,8 +1,11 @@
 """What this file is for: headroom = idle electricity a model saves ÷ the extra electricity it uses to forecast,
 both against copy-yesterday on the same test day (interfaces.md §8, notes/energy-accounting.md). Owner: Reina.
 New (12 Nov): output also carries the version's and copy-yesterday's test-day shortage rates (interfaces v0.6 §8), so the reliability band can be applied when results are read; David added lead-time matching (v0.5). Written before any result exists and tested on made-up data only. Main figure:
-training once per fold + test-day forecasting, gross GPU energy, all components summed; checks: net of the
+training once per fold, charged ÷ 28 per test day (D87), + test-day forecasting, gross GPU energy, all components summed; checks: net of the
 GPU idle floor, and forecaster energy divided by 2 and 10 (C3: only the forecaster becomes more efficient).
+New (18 Nov, relay leg 15): each test day is charged training kWh ÷ 28 (RETRAIN_INTERVAL_DAYS) + that day's
+forecasting kWh, replacing D52's "in full" (decided, D87; R124);
+measured_kwh_share weights train rows the same way (level-2 choice following D87, R124).
 New (12 Nov, relay leg 6): `net_saved_kwh` = saved − extra, read first (decided, D56; R53); `measured_kwh_share`
 says how much of the version's counted energy was measured (R17); the net basis matches each GPU row to exactly
 one idle_baseline with the same version, series, fold, lead and repeat, and stops if there is none or more (R16).
@@ -23,6 +26,10 @@ BASELINE = "naive_yday"
 ENERGY_ALIAS = {"control_hod": "naive_yday"}       # the control reuses copy-yesterday's forecasts
 NO_TRAIN = {"naive_yday", "control_hod", "chronos2", "chronos2_q99"}   # nothing fitted on our data
 MAIN_PHASES = ("train", "forecast")                 # tune-day energy is logged but not in the main figure
+# D87 (18 Nov): a trained model is charged its training kWh / RETRAIN_INTERVAL_DAYS on each test day, plus that
+# day's forecasting kWh; this replaces D52's "training counted in full against each test day".
+RETRAIN_INTERVAL_DAYS = 28
+PHASE_WEIGHT = {"train": 1.0 / RETRAIN_INTERVAL_DAYS, "forecast": 1.0}
 # shortage_target is a key since relay leg 10 (D67, R94): runs at 0.005, 0.01 and 0.02 must not be mixed.
 KEYS = ["series", "fold", "lead_min", "capacity_scale", "shortage_target", "demand_measure"]
 OUT_COLUMNS = ["series", "version", "fold", "lead_min", "capacity_scale", "shortage_target", "demand_measure",
@@ -75,10 +82,12 @@ def model_energy(energy: pd.DataFrame, version: str, series: str, fold: int, net
                  lead_min: int | None = None):
     """(kWh per test day, method, measured share) for one model on one fold.
 
-    Per phase: sum the components of each repeat, then take the median over repeats; phases are added.
+    Per phase: sum the components of each repeat, then take the median over repeats; the test day is charged
+    median(train) / RETRAIN_INTERVAL_DAYS + median(forecast) (D87; replaces D52's train counted in full).
     method is `measured` (all rows measured), `estimated` (none measured), `mixed`, or `pending` (no log).
     measured share (R17) = measured kWh ÷ all kWh over every counted row (train and forecast, all repeats,
-    same energy basis); a ratio of sums, so it stays within [0, 1]. None if pending or the total is 0."""
+    same energy basis), with train rows weighted by 1 / RETRAIN_INTERVAL_DAYS as in the charged energy (D87);
+    a ratio of weighted sums, so it stays within [0, 1]. None if pending or the total is 0."""
     v = ENERGY_ALIAS.get(version, version)
     sel = energy[(energy["version"] == v) & (energy["series"] == series) & (energy["fold"] == fold)]
     # interfaces v0.5 (proposed): energy logs carry lead_min; logs without it (v0.4) are used as before.
@@ -93,10 +102,11 @@ def model_energy(energy: pd.DataFrame, version: str, series: str, fold: int, net
             return None, "pending", None
         kwh = _net_gpu(rows, sel[sel["phase"] == "idle_baseline"]) if net else rows["kwh"].astype(float)
         per_repeat = kwh.groupby(rows["repeat"]).sum()
-        total += float(np.median(per_repeat.to_numpy()))
+        w = PHASE_WEIGHT[phase]                      # D87: train / 28, forecast in full
+        total += w * float(np.median(per_repeat.to_numpy()))
         methods |= set(rows["method"])
-        all_kwh += float(kwh.sum())
-        measured_kwh += float(kwh[rows["method"] == "measured"].sum())
+        all_kwh += w * float(kwh.sum())
+        measured_kwh += w * float(kwh[rows["method"] == "measured"].sum())
     share = measured_kwh / all_kwh if all_kwh > 0 else None
     if methods == {"measured"}:
         return total, "measured", share

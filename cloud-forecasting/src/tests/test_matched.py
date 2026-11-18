@@ -2,7 +2,9 @@
 no results). Owner: Reina. New (13 Nov, relay leg 12; R109): first version: interpolation, not bracketed, exact
 hit, ties, non-monotone flag, several versions and days, and energy-basis selection (D66).
 New (14 Nov, relay leg 13; D74/D75; R114, R116): net saving at s* uses one fixed copy-yesterday baseline (its 1%
-target) and the version's extra model energy from headroom.py; a point with no achieved share is not counted."""
+target) and the version's extra model energy from headroom.py; a point with no achieved share is not counted.
+New (18 Nov, relay leg 15; D87; R124): the scale test charges training kWh / 28 per test day, so it fails under
+D52's old "in full" rule."""
 import sys
 import unittest
 from pathlib import Path
@@ -196,18 +198,19 @@ class ComputeTest(unittest.TestCase):
         self.assertEqual(out.iloc[0]["energy_basis"], "gross")      # main basis listed first
 
     def test_extra_at_scale_two_and_ten(self):
-        # X = (e_v - e_b)/k as headroom.py computes it from made-up energy logs
+        # X = (e_v - e_b)/k as headroom.py computes it from made-up energy logs; e_v charges train / 28 (D87)
         from src import headroom as H
         energy = pd.DataFrame([dict(version=v, series="chat", fold=1, lead_min=10, phase=ph, repeat=0,
                                     seconds=1.0, kwh=kwh, method="estimated", component="cpu")
-                               for v, ph, kwh in (("ets", "train", 1.0), ("ets", "forecast", 1.0),
+                               for v, ph, kwh in (("ets", "train", 2.8), ("ets", "forecast", 1.0),
                                                   ("naive_yday", "forecast", 0.2))])
         runs = self.runs[self.runs["fold"] == 1]
         hd = H.compute(runs, energy, scales=(1, 2, 10))
         out = M.compute(runs, hd)
         r = out[(out["version"] == "ets") & (out["s_star"] == 0.01)].set_index("ai_efficiency_scale")
         for k in (1, 2, 10):
-            self.assertAlmostEqual(r.loc[k, "net_saved_kwh"], 4.8 - 3.0 - (2.0 - 0.2) / k)
+            # e_v = 2.8 / 28 + 1.0 = 1.1 (old "in full" rule: 3.8); e_b = 0.2
+            self.assertAlmostEqual(r.loc[k, "net_saved_kwh"], 4.8 - 3.0 - (1.1 - 0.2) / k)
 
     def test_copy_yesterday_own_net_uses_zero_extra(self):
         runs = pd.DataFrame([run("naive_yday", 0.005, 0.004, 10.0, 5.0), run("naive_yday", 0.01, 0.008, 9.6, 4.8),

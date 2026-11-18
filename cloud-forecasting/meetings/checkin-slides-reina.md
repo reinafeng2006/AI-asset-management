@@ -138,7 +138,7 @@ You decide #23, #24 and #27; the team decides #25. The AI recommendations are pr
 
 - **The question.** The study also looks at results by time of day (four 6-hour blocks). Net saving and headroom per block need the forecaster's energy per block, and energy is measured per day, not per block.
 - **Options.** (a) A quarter of the day's training-plus-forecast energy goes to each block, stated as an allocation (each block holds 72 of the 288 daily forecasts). (b) No per-block net saving or headroom, only spare server-hours and short minutes per block.
-- **AI recommendation: (a).** It is the simplest transparent split, labelled as an allocation and not a measurement. Training is a daily cost, so (a) cannot say "it paid off at night but not by day"; read per-block headroom with that limit in mind.
+- **AI recommendation: (a).** It is the simplest transparent split, labelled as an allocation and not a measurement. Training is charged per day (÷ 28, D87), not per block, so (a) cannot say "it paid off at night but not by day"; read per-block headroom with that limit in mind.
 - **What it changes.** (a) gives per-block net saving and headroom; (b) drops them and leaves the time-of-day look to spare server-hours and short minutes only.
 
 ## What is still open in the Phase B draft (D79)
