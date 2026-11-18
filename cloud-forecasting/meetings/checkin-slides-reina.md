@@ -4,6 +4,13 @@
 
 **Rules followed:** no result number on any slide (D80); every setup number has a source file in the Sources table of its slide; timings are for the 10-minute talk (Reina about 4:30 in total). Items in [square brackets] need a person.
 
+## Deck order and timing (saved in Canva, 17 Nov)
+
+The deck has 11 pages: 1 cover (0:10), 2 problem (1:00), 3 three ways and headroom (1:00), 4 **how a forecaster fits in** (0:45; diagram with the three options marked A, B, C), 5 how we test it (David, 2:00), 6 making the comparison fair (Steven, 2:00), 7 plan and where we are (1:00), 8 **what the first small test taught us** (0:30; method finding, no numbers), 9 who did what (0:30), 10 questions for the class (1:00), 11 thank you (0:10). Total about 10 minutes. The speaker notes on these pages were shortened to fit.
+
+- **Page 4 (diagram):** past demand, then the forecaster (option A: a better forecaster), then forecast plus safety buffer (option B: a smarter goal, a level enough 99% of the time), then servers switched on (option C: sharing servers, one pool instead of two), then real demand arrives and we count minutes with too few servers and wasted server-hours. The forecaster's own electricity is counted against what it saves (headroom).
+- **Page 8 (test lesson):** most forecasters came out more reliable than aimed, so raw electricity is unfair to compare; we compare at the same reliability, reading each forecaster at exactly 1% from two nearby test points, decided before anyone looked at electricity or savings; one round and one test day, so it shows the pipeline works, not which option wins.
+
 ## Cover and closing pages (added 17 Nov; saved in Canva)
 
 - **Cover (page 1, about 10 seconds, Reina):** team name THE CHILI 🌶️, "Cutting the electricity AI servers waste while they wait", David · Steven · Reina, Check-in · 19 Nov 2026. The team name lives here, not as a bullet on the problem slide.
