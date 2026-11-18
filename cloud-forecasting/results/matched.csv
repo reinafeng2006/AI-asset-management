@@ -7,6 +7,30 @@ chat,chronos2,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated
 chat,chronos2,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0034722222222222,0.01,0.0076388888888888,0.015,15.280555555555528,28.421833333333286,41.32815922007237,,mixed,estimate
 chat,chronos2,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0076388888888888,0.015,0.0104166666666666,0.02,13.537499999999994,25.17974999999999,44.57019051344869,,mixed,estimate
 chat,chronos2,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0034722222222222,0.01,0.0076388888888888,0.015,15.280555555555528,28.421833333333286,41.3281071801154,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0194444444444444,0.015,10.79285714285714,20.07471428571428,-6.279792243298001,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0194444444444444,0.015,10.79285714285714,20.07471428571428,-6.279753264506139,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0194444444444444,0.015,10.79285714285714,20.07471428571428,-6.2797220814726495,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0194444444444444,0.015,10.79285714285714,20.07471428571428,-6.279778526135438,,mixed,estimate
+chat,chronos2,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0118055555555555,0.015,13.161111111111087,24.47966666666662,21.55524477251516,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0097222222222222,0.01,16.627777777777762,30.927666666666642,15.107244772515138,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0118055555555555,0.015,13.161111111111087,24.47966666666662,21.555289052924266,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0097222222222222,0.01,16.627777777777762,30.927666666666642,15.107289052924246,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0118055555555555,0.015,13.161111111111087,24.47966666666662,21.555324477251553,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0097222222222222,0.01,16.627777777777762,30.927666666666642,15.107324477251533,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.01,0.0118055555555555,0.015,13.161111111111087,24.47966666666662,21.555262339449555,,mixed,estimate
+chat,chronos2,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0097222222222222,0.01,16.627777777777762,30.927666666666642,15.107262339449532,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.02,0.03125,0.03,12.112903225806447,22.52999999999999,84.10989942680737,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0097222222222222,0.015,15.263333333333307,28.38979999999995,78.25009942680741,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.03125,0.03,12.112903225806447,22.52999999999999,84.1099497134037,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0097222222222222,0.015,15.263333333333307,28.38979999999995,78.25014971340373,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.03125,0.03,12.112903225806447,22.52999999999999,84.10998994268076,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0097222222222222,0.015,15.263333333333307,28.38979999999995,78.25018994268079,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.03125,0.03,12.112903225806447,22.52999999999999,84.10991982175977,,mixed,estimate
+chat,chronos2,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0097222222222222,0.015,15.263333333333307,28.38979999999995,78.25011982175981,,mixed,estimate
 chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0076388888888888,0.01,0.0118055555555555,0.015,13.722222222222193,25.52333333333328,44.22659220072328,,mixed,estimate
 chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0076388888888888,0.01,14.983333333333325,27.868999999999986,41.88092553405658,,mixed,estimate
 chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0076388888888888,0.01,0.0118055555555555,0.015,13.722222222222193,25.52333333333328,44.226629433695,,mixed,estimate
@@ -15,6 +39,30 @@ chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpol
 chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0076388888888888,0.01,14.983333333333325,27.868999999999986,41.88099255340567,,mixed,estimate
 chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0076388888888888,0.01,0.0118055555555555,0.015,13.722222222222193,25.52333333333328,44.2266071801154,,mixed,estimate
 chat,chronos2_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0076388888888888,0.01,14.983333333333325,27.868999999999986,41.8809405134487,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.00625,0.01,0.0173611111111111,0.015,11.296875,21.0121875,-7.217265457583721,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.00625,0.01,12.299999999999997,22.877999999999997,-9.083077957583718,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.00625,0.01,0.0173611111111111,0.015,11.296875,21.0121875,-7.21722647879186,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.00625,0.01,12.299999999999997,22.877999999999997,-9.083038978791857,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.00625,0.01,0.0173611111111111,0.015,11.296875,21.0121875,-7.21719529575837,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.00625,0.01,12.299999999999997,22.877999999999997,-9.083007795758368,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.00625,0.01,0.0173611111111111,0.015,11.296875,21.0121875,-7.217251740421158,,mixed,estimate
+chat,chronos2_q99,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.00625,0.01,12.299999999999997,22.877999999999997,-9.083064240421155,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.00625,0.01,0.0152777777777777,0.015,12.85128205128204,23.903384615384596,82.73651481142277,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0048611111111111,0.005,0.00625,0.01,15.516666666666655,28.86099999999998,77.77889942680738,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.00625,0.01,0.0152777777777777,0.015,12.85128205128204,23.903384615384596,82.73656509801908,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0048611111111111,0.005,0.00625,0.01,15.516666666666655,28.86099999999998,77.7789497134037,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.00625,0.01,0.0152777777777777,0.015,12.85128205128204,23.903384615384596,82.73660532729615,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0048611111111111,0.005,0.00625,0.01,15.516666666666655,28.86099999999998,77.77898994268077,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.00625,0.01,0.0152777777777777,0.015,12.85128205128204,23.903384615384596,82.73653520637517,,mixed,estimate
+chat,chronos2_q99,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0048611111111111,0.005,0.00625,0.01,15.516666666666655,28.86099999999998,77.77891982175979,,mixed,estimate
 chat,control_hod,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0006944444444444,0.03,0.0201388888888888,0.05,42.683333333333316,79.39099999999998,-9.640999999999977,,estimated,estimate
 chat,control_hod,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0006944444444444,0.03,0.0201388888888888,0.05,43.88333333333331,81.62299999999998,-11.872999999999976,,estimated,estimate
 chat,control_hod,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0006944444444444,0.03,0.0201388888888888,0.05,42.683333333333316,79.39099999999998,-9.640999999999977,,estimated,estimate
@@ -23,22 +71,94 @@ chat,control_hod,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpola
 chat,control_hod,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0006944444444444,0.03,0.0201388888888888,0.05,43.88333333333331,81.62299999999998,-11.872999999999976,,estimated,estimate
 chat,control_hod,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0006944444444444,0.03,0.0201388888888888,0.05,42.683333333333316,79.39099999999998,-9.640999999999977,,estimated,estimate
 chat,control_hod,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0006944444444444,0.03,0.0201388888888888,0.05,43.88333333333331,81.62299999999998,-11.872999999999976,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.01914138352933,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.78099852638653,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.0191421203361,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.7809992631933,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.01914270978152,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.78099985263872,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.01914138352933,,estimated,estimate
-chat,lgbm,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.78099852638653,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.552124332955046,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.192999332955125,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.55212466647753,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.19299966647761,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.552124933295524,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.1929999332956,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.552124332955046,,estimated,estimate
-chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.192999332955125,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,control_hod,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.01914280588792,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.78099994874512,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.019142831515396,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.7809999743726,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.01914285201738,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.780999994874584,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0069444444444444,0.015,0.0118055555555555,0.02,14.371428571428561,26.730857142857126,43.01914280588792,,estimated,estimate
+chat,lgbm,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.0069444444444444,0.01,16.649999999999956,30.96899999999992,38.78099994874512,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,12.26874999999996,22.819874999999925,23.21512477637967,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,15.493749999999993,28.81837499999999,17.216624776379607,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,12.26874999999996,22.819874999999925,23.21512488818987,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,15.493749999999993,28.81837499999999,17.216624888189806,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,12.26874999999996,22.819874999999925,23.21512497763803,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,15.493749999999993,28.81837499999999,17.216624977637967,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,12.26874999999996,22.819874999999925,23.21512477637967,,estimated,estimate
+chat,lgbm,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,15.493749999999993,28.81837499999999,17.216624776379607,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0055555555555555,0.01,0.0138888888888888,0.015,16.816666666666652,31.27899999999997,75.36099978802176,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0055555555555555,0.01,18.32777777777773,34.089666666666574,72.55033312135515,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0055555555555555,0.01,0.0138888888888888,0.015,16.816666666666652,31.27899999999997,75.36099989401089,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0055555555555555,0.01,18.32777777777773,34.089666666666574,72.55033322734428,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0055555555555555,0.01,0.0138888888888888,0.015,16.816666666666652,31.27899999999997,75.3609999788022,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0055555555555555,0.01,18.32777777777773,34.089666666666574,72.55033331213559,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0055555555555555,0.01,0.0138888888888888,0.015,16.816666666666652,31.27899999999997,75.36099978802176,,estimated,estimate
+chat,lgbm,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0034722222222222,0.005,0.0055555555555555,0.01,18.32777777777773,34.089666666666574,72.55033312135515,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.55212492634247,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.19299992634255,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.552124963171245,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.192999963171324,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.55212499263426,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.19299999263434,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.00625,0.01,0.0118055555555555,0.015,16.235416666666655,30.19787499999998,39.55212492634247,,estimated,estimate
+chat,lgbm_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0041666666666666,0.005,0.00625,0.01,19.116666666666614,35.5569999999999,34.19299992634255,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0090277777777777,0.015,0.0222222222222222,0.02,12.478947368421045,23.210842105263144,-9.415842332752744,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0090277777777777,0.015,0.0222222222222222,0.02,12.478947368421045,23.210842105263144,-9.415842219007942,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0090277777777777,0.015,0.0222222222222222,0.02,12.478947368421045,23.210842105263144,-9.415842128012102,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0090277777777777,0.015,0.0222222222222222,0.02,12.478947368421045,23.210842105263144,-9.415842332752744,,estimated,estimate
+chat,lgbm_q99,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0125,0.02,14.441666666666658,26.861499999999985,19.1734997479536,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0034722222222222,0.01,0.0097222222222222,0.015,17.35370370370369,32.27788888888887,13.757110859064717,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0125,0.02,14.441666666666658,26.861499999999985,19.173499873976805,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0034722222222222,0.01,0.0097222222222222,0.015,17.35370370370369,32.27788888888887,13.757110985087923,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0125,0.02,14.441666666666658,26.861499999999985,19.17349997479537,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0034722222222222,0.01,0.0097222222222222,0.015,17.35370370370369,32.27788888888887,13.757111085906487,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0125,0.02,14.441666666666658,26.861499999999985,19.1734997479536,,estimated,estimate
+chat,lgbm_q99,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0034722222222222,0.01,0.0097222222222222,0.015,17.35370370370369,32.27788888888887,13.757110859064717,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0076388888888888,0.03,0.0145833333333333,0.05,13.566666666666642,25.233999999999952,81.40599972796807,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0034722222222222,0.02,0.0076388888888888,0.03,16.21111111111108,30.152666666666608,76.48733306130141,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0076388888888888,0.03,0.0145833333333333,0.05,13.566666666666642,25.233999999999952,81.40599986398405,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0034722222222222,0.02,0.0076388888888888,0.03,16.21111111111108,30.152666666666608,76.4873331973174,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0076388888888888,0.03,0.0145833333333333,0.05,13.566666666666642,25.233999999999952,81.40599997279685,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0034722222222222,0.02,0.0076388888888888,0.03,16.21111111111108,30.152666666666608,76.4873333061302,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0076388888888888,0.03,0.0145833333333333,0.05,13.566666666666642,25.233999999999952,81.40599972796807,,estimated,estimate
+chat,lgbm_q99,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0034722222222222,0.02,0.0076388888888888,0.03,16.21111111111108,30.152666666666608,76.48733306130141,,estimated,estimate
 chat,naive_yday,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
 chat,naive_yday,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
 chat,naive_yday,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
@@ -47,19 +167,91 @@ chat,naive_yday,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,not compar
 chat,naive_yday,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
 chat,naive_yday,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
 chat,naive_yday,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
-chat,nn,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.792331767890825,,mixed,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0083333333333333,0.015,0.0104166666666666,0.02,23.383333333333287,43.492999999999924,2.5420000000000726,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0083333333333333,0.015,0.0104166666666666,0.02,23.383333333333287,43.492999999999924,2.5420000000000726,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0083333333333333,0.015,0.0104166666666666,0.02,23.383333333333287,43.492999999999924,2.5420000000000726,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0083333333333333,0.015,0.0104166666666666,0.02,23.383333333333287,43.492999999999924,2.5420000000000726,,,estimate
+chat,naive_yday,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,,estimate
+chat,naive_yday,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,,estimate
+chat,nn,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.792369159192543,,mixed,estimate
 chat,nn,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
-chat,nn,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.792356360135894,,mixed,estimate
+chat,nn,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.792375055786753,,mixed,estimate
 chat,nn,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
-chat,nn,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.79237603393195,,mixed,estimate
+chat,nn,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.792379773062123,,mixed,estimate
 chat,nn,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
-chat,nn,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.79234160761724,,mixed,estimate
+chat,nn,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.02,0.0243055555555555,0.03,25.246031746031733,46.95761904761903,22.792369676795417,,mixed,estimate
 chat,nn,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327185994276427,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374185994276402,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327217997138227,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374217997138203,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327243599427668,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374243599427643,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.32720011422723,,mixed,estimate
-chat,nn_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374200114227207,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0055555555555555,0.03,0.0180555555555555,0.05,30.829629629629604,57.34311111111107,49.29687470592863,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0041666666666666,0.02,0.0055555555555555,0.03,33.16666666666661,61.6899999999999,44.9499858170398,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0055555555555555,0.03,0.0180555555555555,0.05,30.829629629629604,57.34311111111107,49.29688179740878,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0041666666666666,0.02,0.0055555555555555,0.03,33.16666666666661,61.6899999999999,44.94999290851995,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0055555555555555,0.03,0.0180555555555555,0.05,30.829629629629604,57.34311111111107,49.2968874705929,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0041666666666666,0.02,0.0055555555555555,0.03,33.16666666666661,61.6899999999999,44.94999858170407,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0055555555555555,0.03,0.0180555555555555,0.05,30.829629629629604,57.34311111111107,49.296875071975634,,mixed,estimate
+chat,nn,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0041666666666666,0.02,0.0055555555555555,0.03,33.16666666666661,61.6899999999999,44.94998618308681,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327234035653305,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.37423403565328,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327242017826666,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374242017826642,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327248403565356,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374248403565332,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,24.420833333333317,45.42274999999997,24.327234617732497,,mixed,estimate
+chat,nn_q99,1,2024-05-15,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0104166666666666,0.015,25.47083333333333,47.37575,22.374234617732473,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.005,0.0118055555555555,0.01,16.30555555555553,30.328333333333283,-16.533344772977824,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,gross,1,True,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.005,0.0118055555555555,0.01,16.30555555555553,30.328333333333283,-16.533339053155554,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,gross,2,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.005,0.0118055555555555,0.01,16.30555555555553,30.328333333333283,-16.533334477297736,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,gross,10,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.005,0.0118055555555555,0.01,16.30555555555553,30.328333333333283,-16.53334419098345,,mixed,estimate
+chat,nn_q99,2,2024-05-16,10,1.0,weighted,net,1,False,0.005,secondary,not comparable at s*,6,,,,,,,,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0111111111111111,0.02,14.216666666666665,26.442999999999998,19.591988606089064,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0097222222222222,0.015,17.97380952380951,33.43128571428569,12.603702891803367,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0111111111111111,0.02,14.216666666666665,26.442999999999998,19.59199430304453,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0097222222222222,0.015,17.97380952380951,33.43128571428569,12.603708588758836,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0111111111111111,0.02,14.216666666666665,26.442999999999998,19.591998860608903,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0097222222222222,0.015,17.97380952380951,33.43128571428569,12.60371314632321,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0097222222222222,0.015,0.0111111111111111,0.02,14.216666666666665,26.442999999999998,19.59198916004212,,mixed,estimate
+chat,nn_q99,3,2024-05-17,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0048611111111111,0.01,0.0097222222222222,0.015,17.97380952380951,33.43128571428569,12.603703445756427,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,gross,1,True,0.01,main,interpolated,6,0.0076388888888888,0.02,0.0125,0.03,16.10476190476189,29.95485714285712,76.6851314260854,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,gross,1,True,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0076388888888888,0.015,18.34999999999996,34.13099999999993,72.5089885689426,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,gross,2,False,0.01,main,interpolated,6,0.0076388888888888,0.02,0.0125,0.03,16.10476190476189,29.95485714285712,76.68513714161413,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,gross,2,False,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0076388888888888,0.015,18.34999999999996,34.13099999999993,72.50899428447133,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,gross,10,False,0.01,main,interpolated,6,0.0076388888888888,0.02,0.0125,0.03,16.10476190476189,29.95485714285712,76.68514171403713,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,gross,10,False,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0076388888888888,0.015,18.34999999999996,34.13099999999993,72.50899885689432,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,net,1,False,0.01,main,interpolated,6,0.0076388888888888,0.02,0.0125,0.03,16.10476190476189,29.95485714285712,76.6851319796737,,mixed,estimate
+chat,nn_q99,4,2024-05-18,10,1.0,weighted,net,1,False,0.005,secondary,interpolated,6,0.0027777777777777,0.01,0.0076388888888888,0.015,18.34999999999996,34.13099999999993,72.50898912253089,,mixed,estimate
