@@ -1,10 +1,10 @@
 > **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator and the people can see which zero-token checks pass without re-running them. Overwritten on every run.
 
-# Last check: 35 of 35 pass
+# Last check: 47 of 47 pass
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 154 tests in 12.018s / OK (skipped=14) |
+| unit tests | pass | Ran 154 tests in 12.233s / OK (skipped=14) |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/coding_1min.csv | pass |  |
@@ -13,7 +13,13 @@
 | format cloud-forecasting/data/processed/pool_5min.csv | pass |  |
 | format folds.csv | pass |  |
 | format cloud-forecasting/results/forecasts/chronos2_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_chat_fold2_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_chat_fold3_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_chat_fold4_lead10.csv | pass |  |
 | format cloud-forecasting/results/forecasts/chronos2_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_q99_chat_fold2_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_q99_chat_fold3_lead10.csv | pass |  |
+| format cloud-forecasting/results/forecasts/chronos2_q99_chat_fold4_lead10.csv | pass |  |
 | format cloud-forecasting/results/forecasts/lgbm_chat_fold1_lead10.csv | pass |  |
 | format cloud-forecasting/results/forecasts/lgbm_q99_chat_fold1_lead10.csv | pass |  |
 | format cloud-forecasting/results/forecasts/naive_yday_chat_fold1_lead10.csv | pass |  |
@@ -23,7 +29,13 @@
 | format cloud-forecasting/results/forecasts/nn_chat_fold1_lead10.csv | pass |  |
 | format cloud-forecasting/results/forecasts/nn_q99_chat_fold1_lead10.csv | pass |  |
 | format cloud-forecasting/results/energy/chronos2_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_chat_fold2_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_chat_fold3_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_chat_fold4_lead10.csv | pass |  |
 | format cloud-forecasting/results/energy/chronos2_q99_chat_fold1_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_q99_chat_fold2_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_q99_chat_fold3_lead10.csv | pass |  |
+| format cloud-forecasting/results/energy/chronos2_q99_chat_fold4_lead10.csv | pass |  |
 | format cloud-forecasting/results/energy/lgbm_chat_fold1_lead10.csv | pass |  |
 | format cloud-forecasting/results/energy/lgbm_q99_chat_fold1_lead10.csv | pass |  |
 | format cloud-forecasting/results/energy/naive_yday_chat_fold1_lead10.csv | pass |  |
