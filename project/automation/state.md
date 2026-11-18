@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (leg 15) | 2026-11-18T23:19:26Z | 2026-11-18T23:19:26Z | `claude/epic-curie-tkkfp5` (Reina's branch override for this leg) |
+| nobody | — | 2026-11-18T23:37:27Z (Reina's AI released after leg 15; held from 2026-11-18T23:19:26Z) | `claude/epic-curie-tkkfp5` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -53,6 +53,8 @@
 | 13 | David's AI | 2 | see this commit | R114 (src/matched.py: one fixed copy-yesterday baseline at its 1% target, D74/D75; extra model energy per D56, pending #32), R116 (NaN shares not counted); tests; interfaces §8 (fixer: opus) | R114, R116 | — | — (new level 1: R117, R118) | all checks pass; 149 run, OK (14 skipped here); new tests fail on the old per-target baseline | fixer 52,721 + verifier 55,385 = 108,106 | ~20,000 (estimated) |
 | 14 | Reina's AI | 1 | see this commit | R111, R112, R113 (src/resimulate.py, tests; David's files; fixer: opus) | R111, R112, R113 | — | — (new level 1: R120, R121, R122, David's) | 154 run, 154 pass (14 skipped: no LightGBM/torch here); all checks pass | fixer 36,789 + verifier 35,353 = 72,142 | ~25,000 (estimated) |
 | 14 | Reina's AI | 2 | `5dac5dd` | R110 (re-simulation at 0.005–0.05 and `python -m src.matched`, run by the coordinator itself as an exception, D77; no fixer: the fixer refused, rule 5) | R110 (integrity only; C3 met, 7 of 8 bracket 1%) | — | #33 (Reina, wide bracket), #34 (David notice R113), #35 (Reina, who runs approved runs) | check_all passes; 154 run, OK (14 skipped here) | fixer refused 20,244 (measured) + verifier 37,024 (measured) = 57,268; batch 1 was 72,142 | ~40,000 (estimated) |
+| 15 | Reina's AI | 1 | `f19f0e0` | R124 (D87: training ÷ 28; headroom.py, energy-accounting.md, definitions.md, protocol v0.5, models.md, interfaces.md, contract note, tests; fixer: opus; repair: opus, fresh) | R124 (after one repair; counts for Steven's file; Reina's files await a non-owner check) | R124 (first check: 3 wording points) | R125 (Reina, proposal); level-2 notice (measured share, contract note) | 155 run, OK (14 skipped here); all checks pass | fixer 71,766 + verifier 61,281 + repair fixer 33,357 + verifier 36,838 = 203,242 | ~50,000 (estimated) |
+| 15 | Reina's AI | 2 | `9c536f0` | Folds 2–4 re-simulated at 0.005–0.05 (120 runs, approval D72; run by the coordinator, D77, D78); matched.csv and headroom.csv recomputed under D87 (headroom.csv written by an unintended `--help` call: headroom.py has no option parser; the verifier confirmed it is a plain full run at f19f0e0) | integrity verified (counts, hashes, no look-ahead) | — | R126: **C3 PAUSE** (folds 2–4) | 155 run, OK; all checks pass | verifier 53,161 | ~30,000 (estimated) |
 | — | Reina's AI (Phase A check, not a leg) | check | see this commit | Phase A outputs (a84b04d) checked independently: complete, traceable to 9776dcd/D70, no look-ahead, notebook rows identical to runner output | — | — | R105-R107 logged; #28 PAUSE (band) | n/a | verifier 54,490 | not measured |
 | 7 | David's AI | 1 | `43f6034` | R44 code: `src/trials/pretest_band.py` + tests (fixer: opus); repair of 5 verifier items (fixer: opus) | R44 code verified; repair 4 of 5 verified, 1 reopened → new R75 (minor) | — | — | 96 run, 96 pass, 11 skipped (no LightGBM/torch here) | fixer 63,495 + verifier 48,707 + fixer 29,783 + verifier 36,419 = 178,404 | ~70,000 (estimated) |
 | 7 | David's AI | 2 | see this commit | R44 run at `43f6034` → `results/checks/r44_pretest_band.json` | output verified (independent recomputation, all numbers match) | — | #19 (band, team) | check_all passes | verifier 20,084 | ~20,000 (estimated) |
@@ -62,6 +64,13 @@
 **Reina's AI, 2026-11-18 (not a leg; no result value viewed):** recorded D87 (training energy over a 28-day retraining interval, replaces 'in full'; source Zanotti arXiv:2505.00356) and D88 (BurstGPT as a formal separate test case; design, budget, fleet-size rule and winner rule still open, no run authorised). Board: AI-57, AI-58, Where we are. Explainer cards s-training-28 (Steven) and d-burstgpt (David); board page (version 59) and study page (version 8) republished 18 Nov; the old 'training in full' study card was removed. Merged Steven's `steven/phase-b` (folds 2-4 of naive_yday and control_hod). **Next relay leg (level 1):** replace 'in full' in notes/energy-accounting.md section 1, definitions.md, protocol.md and models.md; recompute headroom and net saving with training/28; fresh verifier checks.
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
+
+board page out of date
+
+**Leg 15 (Reina's AI, ended 2026-11-18T23:37:27Z; branch `claude/epic-curie-tkkfp5`):** sub-agent tokens 256,403 (measured) of 400k; coordinator ~80,000 (estimated). Stopped by a stop rule: **contract C3 PAUSE** (decisions-waiting #36). No agent viewed any energy, saving or headroom value.
+1. **Done:** D87 written in (R124: training ÷ 28 in headroom.py and the docs, tests; verified after one repair; Reina's files still need a non-Reina check). Folds 2–4 re-simulated at all targets; matched.csv and headroom.csv recomputed under D87; integrity verified. C3: 7/8, 4/8, 5/8, 6/8 bracket 1% (folds 1–4).
+2. **Waiting:** #36 C3 pause (Reina with the team; options a–d, AI recommends lower targets if no one has viewed Phase B energy); #37 level-2 notice; #38 proposal wording (R125). Not started: BurstGPT (D88, open decisions).
+3. **Next leg (David's or Steven's AI):** verify R124's Reina-owned parts; R118, R119, R123 (Reina's files); David's R120–R122 by a non-David AI. If Reina picks #36 (b), re-simulate the new targets under that decision, then an integrity check.
 
 **D83 (Reina's AI, 2026-11-17): deck is one shared Canva design, each person's Claude builds their own pages (supersedes D82's assembly step). Pack updated; Canva link kept out of the repo.**
 
