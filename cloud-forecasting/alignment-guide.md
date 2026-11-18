@@ -1,8 +1,8 @@
-> **What this file is for:** the screen-by-screen guide that the team goes through together in the 17 Nov meeting (projected, about 16 minutes plus a 5-minute check), so that David, Steven and Reina leave with the same understanding of the study, in plain words that someone outside the project would follow. **New (17 Nov 2026, Reina's AI):** rewritten from a long document into short screens at Reina's request; project shorthand (H1 to H5, Phase A and B, decision numbers, fold, margin and similar) is translated on the screens, and the full translation table is in Appendix B so the repository's own terms can still be found.
+> **What this file is for:** the screen-by-screen guide the team goes through together on screen, in two layers so that we understand the study, not just the slides: a main path of 14 screens (about 16 minutes plus a 5-minute check) and a "Go deeper" layer, with explanations of why each choice was made, worked examples with invented numbers, how we could be wrong, and how Phase B becomes an answer (screens 15 to 22, about 20 more minutes, for a second session or for reading). **New (17 Nov 2026, Reina's AI):** refined at Reina's request so the guide goes beyond the deck; project shorthand is translated on the screens and the translation table is in Appendix B. The invented numbers in the worked examples are for understanding only and are not data or results.
 
 # Alignment guide: THE CHILI 🌶️
 
-**How to run it (host notes, not shown on the web page).** Project the page ("Present" mode, arrow keys to move). Read each screen's one-sentence version aloud, then ask the screen's check question to a different person each time. About 16 minutes for screens 1 to 13, then 5 minutes for screen 14. If the meeting is short: go quickly over screens 4, 8, 10 and 13 (30 seconds each), and let each person do screen 14 alone afterwards. Anything that does not match a decision record is wrong here: the record wins, and the guide is corrected. Status date: 17 Nov 2026. This guide contains no result numbers.
+**How to run it (host notes, not shown on the web page).** Project the page ("Present" mode, arrow keys to move). Read each screen's one-sentence version aloud, then ask the screen's check question to a different person each time. Press **A** to show the answer and **D** to open the "Go deeper" box when a question needs it. About 16 minutes for screens 1 to 13, then 5 minutes for screen 14. Screens 15 to 22 are the deeper layer: use them in a second session or as reading; each takes 2 to 3 minutes. If the meeting is short: go quickly over screens 4, 8, 10 and 13 (30 seconds each), and let each person do screen 14 alone afterwards. Anything that does not match a decision record is wrong here: the record wins, and the guide is corrected. Status date: 17 Nov 2026. This guide contains no result numbers; the numbers in screens 15 to 18 are invented.
 
 ## 1. Why this study
 Time: 1.5 min
@@ -18,6 +18,13 @@ Time: 1.5 min
 **Check:** Why can't a provider just switch servers on when users arrive?
 **Answer:** Starting a server takes minutes, so users would wait; that is why servers are switched on in advance.
 
+Deeper:
+
+- **Why a forecast at all?** Starting a server means powering it up and loading a very large model into GPU memory, which is why it takes minutes. A system that only reacted to demand would always be late. (A "react when you see it" baseline is left out of our study and named as a limitation.)
+- **How big is one idle server?** 1.86 kW around the clock is about 45 kWh per server per day (1.86 × 24). That is the electricity a spare server wastes if it stays on and unused.
+- **Where the 1.86 kW comes from:** a published measurement of an idle 8-GPU server at the rack, so it counts the whole machine, not just the GPUs.
+- **What we are not asking:** how to build a perfect forecaster. We ask how much a better forecast, a smarter target or sharing is worth, and when a better forecast costs more than it saves.
+
 ## 2. Three ways to waste less
 Time: 1.5 min
 
@@ -31,6 +38,13 @@ Time: 1.5 min
 **Check:** What does option B change, compared with just using the average forecast?
 **Answer:** It aims for "enough demand covered 99% of the time", so the buffer adapts: larger when demand is unpredictable, smaller when it is calm.
 
+Deeper:
+
+- **Why these three?** They act at three different places in the same system: the forecaster (A), what the forecast aims at (B), and how the servers are organised (C). Because they are separate switches, we can test them alone and combined.
+- **"Add up or overlap"** means: if A saves 10 and B saves 10, does using both save 20 (they add up), or about 12 (they overlap, because both remove the same waste)? We build a table of all combinations to see this.
+- **A winner is not "use only that".** The winner rule tells us which single switch saves most, not that the others are useless.
+- **Why chat and coding for sharing?** They have different busy hours, so a shared pool can need fewer servers than two separate fleets (screen 16).
+
 ## 3. The twist: the forecaster uses electricity too
 Time: 1.5 min
 
@@ -43,6 +57,13 @@ Time: 1.5 min
 
 **Check:** A forecaster has a headroom of 0.5. What does that mean?
 **Answer:** It uses twice as much extra electricity as it saves, so it is not worth it.
+
+Deeper:
+
+- **Break-even:** headroom of exactly 1 means the forecaster uses as much electricity as it saves. We also show where headroom crosses 1 as the fleet grows or as AI hardware gets more efficient.
+- **"AI more efficient"** means we divide only the forecaster's own electricity by 2 or 10. If we also divided the idle servers' power, both sides would shrink together and headroom would not change, so that variant shows nothing.
+- **Why net saving first?** It puts everything in one unit, electricity: saved minus used. Headroom shows the ratio. Wasted server-hours do not need the assumption that a spare server is switched off, so we report them third.
+- **A hint from our small trial:** a forecaster's electricity looked small next to an idle server's. If that holds, the real question is whether a forecaster saves server-hours at equal reliability.
 
 ## 4. The forecasters we compare
 Time: 1 min
@@ -59,6 +80,13 @@ Time: 1 min
 **Check:** Which model counts as "the bigger forecaster", and why was it named in advance?
 **Answer:** Chronos-2. We named it before seeing any results so we cannot pick the best one afterwards.
 
+Deeper:
+
+- **Why a ladder?** Each rung adds one idea: no model (copy yesterday), the shape of the day (hour-of-day rule), trend and season (classical statistics), patterns learned from recent demand (machine learning), knowledge from many other series (a pretrained model).
+- **Settings are fixed in advance.** We do not tune them on the practice or exam days; tuning on those days would quietly leak the answer.
+- **Why the learned models predict a change, not a level:** with only two training days for the first round, tomorrow's level can be outside anything seen; a change from the latest value is easier to learn than an absolute level.
+- **Why the 99% versions reuse the exact version's forecast:** nothing is fitted twice, so the electricity is not double-counted.
+
 ## 5. How we test without a data center
 Time: 1.5 min
 
@@ -71,6 +99,13 @@ Time: 1.5 min
 
 **Check:** What two things does the simulator count?
 **Answer:** Minutes with too few servers (users would wait) and wasted server-hours (servers on but not needed).
+
+Deeper:
+
+- **Why tokens, not requests?** A request's work depends on its size. In the coding service the answer is tiny (a median of 8 tokens) while the question is long, so counting requests would hide the difference. We weight input tokens by 0.47 against output tokens, using a measured cost ratio, so one capacity number works for chat, coding and the shared pool.
+- **Why decide every 5 minutes but check every minute?** Operators decide in steps, but users feel every minute without enough capacity, so shortage is checked per minute.
+- **Why 10 minutes ahead?** A server takes about ten minutes to come online (published figure); we also test 5 and 15 minutes.
+- **The chat fleet is tiny** (about 4 to 8 servers), so rounding up to whole servers adds noise; we show whole servers as the headline and the unrounded figure as a check.
 
 ## 6. A fair test: practice day, exam day
 Time: 2 min
@@ -86,6 +121,13 @@ Time: 2 min
 **Check:** Why do we tune the safety buffer on a different day from the one we judge?
 **Answer:** If we tuned it on the exam day, the forecaster would be graded on a day it had already seen.
 
+Deeper:
+
+- **"Fit once, then filter forward":** each forecaster learns its settings once from training days only, but at each decision it may use everything observed up to that moment, as a real system would. Without that, the trained models would forecast up to two days ahead while Chronos-2 forecasts 10 minutes ahead, which is unfair.
+- **The first round has only two training days**, so it is the weakest. A check drops it and asks whether any conclusion changes.
+- **The weekday trap:** copy-yesterday is weakest when yesterday was a different kind of day (Saturday copies Friday; Monday copies Sunday). We labelled every exam day by weekday and run a check without those two days.
+- **Why four rounds?** One exam day could be lucky; four give a way to ask "does it hold on most days?" without claiming significance.
+
 ## 7. Same reliability, or no comparison
 Time: 1.5 min
 
@@ -100,6 +142,13 @@ Time: 1.5 min
 **Check:** Why not just compare the electricity each forecaster used?
 **Answer:** Because they reached different reliability; a less reliable one would look cheaper unfairly.
 
+Deeper:
+
+- **Why the tolerance is two-sided (0.75% to 1.5%):** a forecaster far below the aim buys reliability with spare servers; one far above it saves by risking users. Both distort the comparison.
+- **How the reading works** (invented numbers, see screen 18): if one forecaster's re-tuned test points are (0.6% short, 100 spare server-hours) and (1.4%, 90), we read it at 1% as 95, halfway along the line. We never extend beyond the points we have: such a forecaster is reported as "not comparable at 1%".
+- **We kept the original view too:** the results at the plain 1% target, with the tolerance, are still reported unchanged as the pre-agreed view.
+- **Declared before looking:** the rule, the target grid and the interpolation were written down before anyone looked at electricity or savings.
+
 ## 8. Measuring the forecaster's own electricity
 Time: 1 min
 
@@ -113,6 +162,13 @@ Time: 1 min
 **Check:** Is the CPU's electricity measured?
 **Answer:** No. It is a load-based estimate, and the results say so.
 
+Deeper:
+
+- **Why counting "in full" is conservative:** the forecaster's training is charged to every exam day, not spread across many days. That works against bigger models, so a win is a harder win.
+- **The GPU's idle floor is included.** A GPU draws power even when idle; we count it, because a real deployment would pay it. A "net of idle" figure is shown as a check.
+- **Why an estimate for the CPU:** Colab gives no CPU power sensor, so a standard tool estimates it from the load; every result says "measured" or "estimated".
+- **Why a free-tier GPU:** it is what we can afford and repeat. We say plainly that a T4 is not an H100 and claim nothing about other hardware.
+
 ## 9. How we call a winner
 Time: 1.5 min
 
@@ -125,6 +181,13 @@ Time: 1.5 min
 
 **Check:** With only four exam days, how do we avoid over-claiming?
 **Answer:** We claim no statistical significance; a win has to hold in total and on at least 3 of 4 days, and mixed results are called inconclusive.
+
+Deeper:
+
+- **Why both a total and 3 of 4 days?** The total prevents one slightly-better day from deciding; the days rule prevents one huge day from carrying the total. Together they ask for a win that is both large and repeatable.
+- **Three outcomes we agreed to report honestly** (screen 20): a clear win, a mixed result called inconclusive, and a forecaster that is worth less than its own electricity (headroom below 1).
+- **No stars, no p-values:** with four days they would suggest precision we do not have.
+- **Headroom as a ratio of totals:** one day with a tiny denominator cannot make the average ratio explode.
 
 ## 10. Rules that keep us honest
 Time: 1 min
@@ -140,6 +203,13 @@ Time: 1 min
 **Check:** Why did we run a small first test before the full run?
 **Answer:** To catch pipeline mistakes before spending most of the compute budget.
 
+Deeper:
+
+- **The idea in plain words:** decide how you will judge before you see the answer, write it down, and then judge that way. This stops us from unconsciously choosing the analysis that looks best.
+- **The viewing rule:** a phase's results are first seen after that phase's go decision; afterwards we may read them as they arrive, but nothing about the method changes because of them. A change needs a new written decision and a rerun of what it affects.
+- **What independent checking looked like:** a separate checking agent recomputed the first test's rows and found them identical to the runner's; another agent checked the matched analysis for completeness without reading any savings.
+- **People decide, AI proposes:** about 60 numbered decisions are logged with who decided and why, so any of us can explain why a rule exists.
+
 ## 11. What we claim, and what we don't
 Time: 1 min
 
@@ -154,6 +224,12 @@ Time: 1 min
 
 **Check:** Can we say how much a real cloud provider would save?
 **Answer:** No. We use one provider's public demand and simulated servers.
+
+Deeper:
+
+- **What "for this setup" means:** one provider's public demand, one week per service, simulated servers, one measured GPU type. A different provider or hardware could rank things differently; our extension tests other demand patterns.
+- **The switch-off assumption:** we assume spare servers can be switched off. If they are really lent to other work, the saving is "freed capacity", not electricity; wasted server-hours are reported either way.
+- **Why no life-cycle (manufacturing) emissions:** a server switched off for a day saves electricity that day, but manufacturing emissions are avoided only if fewer servers are bought over years, which a day-level simulation cannot show.
 
 ## 12. Where we are now
 Time: 2 min
@@ -175,6 +251,12 @@ Time: 2 min
 **Check:** What may we say about results on Thursday?
 **Answer:** That the first small run worked end to end and was checked independently, and that the full run is starting. No result numbers.
 
+Deeper:
+
+- **How the full run becomes an answer** (screen 20): every forecaster is run on three more rounds; each round is re-simulated at several reliability targets; values are read at 1% reliability; then the winner rule and the headroom rule are applied; then a separate check confirms the numbers trace to the code and data.
+- **What can still change the plan:** a failed job, a disconnect, ETS and ARIMA not being ready, or the first timings showing the comparison finishes later than hoped. Each has a pre-agreed response (screen 13).
+- **Why we moved a checkpoint, not the end dates:** the course dates are fixed; the checkpoint was a planning date set before we knew how long the runs take.
+
 ## 13. If time runs short
 Time: 0.5 min
 
@@ -185,6 +267,11 @@ Time: 0.5 min
 
 **Check:** What is cut first?
 **Answer:** The extensions.
+
+Deeper:
+
+- **Why this order?** Extensions and extra what-if runs add new questions; the neural network is the slowest and least essential forecaster; the first round has the fewest training days. We would rather drop the least informative work than rush the core comparison.
+- **Fixed before seeing results,** so cutting is never a way of hiding an unwelcome answer.
 
 ## 14. Check ourselves
 Time: 5 min
@@ -201,6 +288,10 @@ Ask each question to someone different, then reveal the answer.
 8. Which part of the forecaster's electricity is measured, which is estimated?
 9. What may we say about results on Thursday, and what not?
 10. What is cut first if time runs short?
+11. Teach-back: explain headroom to a friend outside the project in two sentences, using one number.
+12. Why do we tune the safety buffer on a practice day and not the exam day, and what would go wrong otherwise?
+13. A forecaster has fewer minutes with too few servers than another and uses less electricity. Is it better? What else do you need to know?
+14. Name two ways our conclusions could be wrong and what we do about each.
 
 **Answers.**
 
@@ -214,6 +305,160 @@ Ask each question to someone different, then reveal the answer.
 8. GPU electricity is measured; CPU and memory are estimated.
 9. That the first small run worked and was checked and the full run is starting; no result numbers, no winner.
 10. The extensions.
+11. Example: "If a computer program costs 1 kWh to run and saves 20 kWh of idle electricity, headroom is 20: it is worth running. If it costs 10 kWh and saves 8, headroom is 0.8: not worth it."
+12. The buffer would be set using a day we then grade on, so the result would look better than it is. The exam day must stay unseen.
+13. Not necessarily. We need to know whether they reached the same reliability; a forecaster that risks more users will look cheaper. We compare at the same reliability.
+14. For example: only four exam days (no significance claims, win must hold in total and on 3 of 4 days); the cheap GPU (we claim nothing about other hardware).
+
+## 15. A tiny worked day (invented numbers)
+Time: 2 min
+
+- *Invented numbers for understanding only; not data.* One server handles 10 units of demand per minute.
+- The forecaster predicts 38 units for the next period; our safety buffer adds 6. We need 44, so we switch on **5 servers** (capacity 50).
+- Real demand then arrives, minute by minute. Compare it with the capacity we switched on:
+
+| Minute | Real demand | Servers needed | Servers on | Result |
+| --- | --- | --- | --- | --- |
+| 1 | 41 | 5 | 5 | fine |
+| 2 | 47 | 5 | 5 | fine |
+| 3 | 52 | 6 | 5 | **too few servers**: users wait |
+| 4 | 39 | 4 | 5 | 1 spare server |
+| 5 | 36 | 4 | 5 | 1 spare server |
+| 6 | 44 | 5 | 5 | fine |
+
+- In this toy hour: **1 minute with too few servers** out of 6, and **2 spare server-minutes**. A bigger buffer would remove the short minute but add spare servers. Tuning the buffer is finding the smallest one that keeps short minutes at our 1% aim.
+
+> In one sentence: the buffer trades users waiting against wasted servers, and we tune it to a fixed reliability so every forecaster plays the same game.
+
+**Check:** If we raise the safety buffer, what happens to the two things we count?
+**Answer:** Minutes with too few servers go down, and wasted server-hours go up.
+
+## 16. Why sharing can help (invented numbers)
+Time: 2 min
+
+- *Invented numbers for understanding only.* Chat is busy in the morning, coding in the afternoon.
+- Separate fleets must each cover their own peak: chat needs 8 servers at 10:00, coding needs 8 at 15:00. **Total: 16 servers** kept ready.
+- A shared pool only needs to cover the peak of the *combined* demand: at no moment are both at their peak, so the pool might need **10 servers**.
+- The idle servers we save are **6**, and the pool also needs one forecaster instead of two, so it pays one forecaster's electricity.
+- It does not always work: if both services peak at the same time, the pool saves little. That is why we test it on real traces, and why our extension asks whether the answer changes with the shape of demand.
+
+> In one sentence: sharing helps when busy moments do not coincide, because the pool only has to cover the combined peak.
+
+**Check:** When would sharing save almost nothing?
+**Answer:** When both services peak at the same time, so the combined peak is about the sum of the two peaks.
+
+## 17. Headroom, worked (invented numbers)
+Time: 2 min
+
+- *Invented numbers for understanding only.* Compare two forecasters against the baseline for one day:
+
+| Forecaster | Idle electricity saved | Extra electricity used | Net saved | Headroom |
+| --- | --- | --- | --- | --- |
+| X (modest) | 60 kWh | 3 kWh | 57 kWh | 20 |
+| Y (heavy) | 8 kWh | 10 kWh | -2 kWh | 0.8 |
+
+- X is worth its electricity many times over. Y uses more than it saves: **headroom below 1**.
+- If AI became **10 times more efficient**, Y's own electricity would fall to 1 kWh and its headroom would become 8. That is the second half of our research question: *when* does a bigger forecaster become worth it?
+- Headroom depends on the fleet size too: more servers means more idle electricity to save, so the same forecaster pays off more.
+
+> In one sentence: headroom turns "is the bigger model worth it" into a single ratio, and it moves with fleet size and hardware efficiency.
+
+**Check:** Forecaster Y has headroom 0.8. What would make it worth using?
+**Answer:** A larger fleet (more idle electricity to save) or more efficient AI (less electricity used by the forecaster), either of which pushes headroom above 1.
+
+## 18. Comparing at the same reliability, as a picture (invented numbers)
+Time: 2 min
+
+- *Invented numbers for understanding only.* For each forecaster we re-tune the safety buffer to several reliability targets, which gives points of (share of minutes with too few servers, spare server-hours):
+
+| Forecaster | Point 1 | Point 2 |
+| --- | --- | --- |
+| P | 0.6% short, 100 spare | 1.4% short, 90 spare |
+| Q | 0.2% short, 95 spare | 0.5% short, 92 spare |
+
+- **P** brackets 1%: its two points lie on either side of 1%, so the reading at 1% is the value halfway along the line, **95 spare server-hours**.
+- **Q** never reaches 1%: both its points are below it. We cannot read it at 1% without guessing beyond what we measured, so we report Q as **"not comparable at 1%"**, never extrapolate.
+- If we had compared P at 90 (its most relaxed point) with Q at 95 (its only information), P would look better only because it was allowed to risk more users.
+
+> In one sentence: we read every forecaster at the same reliability by drawing a line between two measured points, and we never read beyond them.
+
+**Check:** Why do we say Q is "not comparable at 1%" instead of estimating its value?
+**Answer:** Both of Q's points are below 1%, so any value at 1% would be a guess beyond our data; we report it as not comparable.
+
+## 19. How we could be wrong
+Time: 3 min
+
+| Risk | Why it matters | What we do about it |
+| --- | --- | --- |
+| One provider, one week per service | Another provider or season could rank things differently | Say so; the extension tests other demand patterns |
+| Only four exam days | One odd day could drive a conclusion | No significance claims; win must hold in total and on 3 of 4 days; first round dropped as a check |
+| A small chat fleet (4 to 8 servers) | Rounding to whole servers adds noise | Report whole servers and the unrounded figure |
+| Energy measured on a cheap GPU | Not the hardware a data center uses | State it; claim nothing about other hardware |
+| CPU energy is an estimate | No sensor on our cloud notebook | Label measured versus estimated on every result |
+| "Spare servers can be switched off" | If they are lent out, the saving is freed capacity | Report wasted server-hours too, which do not need the assumption |
+| Different reliability across forecasters | Makes raw electricity unfair | Compare at the same reliability |
+| Choosing the analysis after seeing results | Quietly biases the answer | Rules and reading order fixed before looking; changes need a written decision |
+
+> In one sentence: we know the weak points, we named them in advance, and each has a stated response.
+
+**Check:** Name two risks and what we do about each.
+**Answer:** For example: only four exam days, so we claim no significance and require a win in total and on 3 of 4 days; the cheap GPU, so we say we claim nothing about other hardware.
+
+## 20. How the full run becomes an answer
+Time: 3 min
+
+- **Inputs:** every forecaster's forecasts, electricity logs and results for the remaining three rounds of chat.
+- **Step 1:** re-simulate each round at several reliability targets (no new forecasts).
+- **Step 2:** read every forecaster at the same reliability (1%) by drawing a line between two measured points.
+- **Step 3:** net electricity saved against copy-yesterday, then headroom, then wasted server-hours.
+- **Step 4:** apply the winner rule (total and at least 3 of 4 days) and the headroom rule; report everything.
+- **Step 5:** a separate check that every number traces to the committed code and data.
+
+Agreed wording, written before we see the results:
+
+| If we find | We say |
+| --- | --- |
+| A saves more in total and on at least 3 of 4 days | "Under our setup, at the same reliability, A saved more electricity" |
+| Mixed days, or one version cannot be compared at 1% | "Inconclusive", and we show both views |
+| A forecaster with headroom below 1 | "Not worth its own electricity under our setup" |
+
+> In one sentence: the full run goes from forecasts to a fixed reading order to wording we agreed before we saw any number.
+
+**Check:** What do we say if A wins on only 2 of 4 days but wins in total?
+**Answer:** Inconclusive: the win must hold on at least 3 of 4 days as well as in total.
+
+## 21. Five decisions and the reasons behind them
+Time: 3 min
+
+| We chose | Why | What we turned down |
+| --- | --- | --- |
+| Demand in weighted tokens | One capacity works for chat, coding and the shared pool | Counting requests, or input tokens only |
+| Aim 1% with a tolerance, then compare at the same reliability | Fair comparison; a saving must not be bought by making users wait | Comparing raw electricity; widening the tolerance until everyone fits |
+| Fit once, then filter forward | Matches how a real system works and keeps models comparable | Refitting on the exam day; forecasting days ahead with trained models |
+| Chronos-2 named "the bigger forecaster" in advance | The headline cannot be picked after seeing results | Choosing the best model afterwards |
+| No result numbers on Thursday | We will not show numbers we cannot yet defend | "Preliminary" numbers from a single-round test |
+
+> In one sentence: each rule exists to prevent a specific way of fooling ourselves.
+
+**Check:** Pick one rule and say what mistake it prevents.
+**Answer:** For example: naming Chronos-2 in advance prevents choosing the headline model after seeing which one looks best.
+
+## 22. Common misunderstandings
+Time: 2 min
+
+| Someone might say | What is actually true |
+| --- | --- |
+| "The 99% version is 99% accurate." | It aims at a level enough 99% of the time, a safety margin, not an accuracy score |
+| "More reliable is always better." | Not for electricity: extra reliability is bought with spare servers. We compare at the same reliability |
+| "Headroom 1.5 means 50% more efficient." | It means it saves 1.5 times the electricity it uses |
+| "Phase A showed which option wins." | It was one round and one test day; it showed the pipeline works |
+| "Wasted server-hours are saved electricity." | Only if spare servers are really switched off; otherwise they are freed capacity |
+| "The best forecaster wins." | The forecaster that saves the most net electricity at the same reliability wins, and only if it holds in total and on most days |
+
+> In one sentence: most confusion comes from mixing up accuracy, reliability and saved electricity.
+
+**Check:** Is a more accurate forecaster automatically the best?
+**Answer:** No: the best one saves the most net electricity at the same reliability, after paying for its own electricity.
 
 ## Appendix A. Numbers to know
 Time: reference
