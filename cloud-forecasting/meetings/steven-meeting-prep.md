@@ -44,3 +44,36 @@ python -m src.runner --series chat --fold 4 --lead 10 --versions naive_yday,cont
 ```
 
 After each fold: commit the forecasts, energy files and `runs.csv` rows, then run `python project/automation/check_all.py` and `python -m unittest discover -s cloud-forecasting/src/tests -p 'test_*.py'`; a failure stops that module. On a Colab disconnect, re-run the same command unchanged with `--versions` set to the missing versions only (D79 "Reuse"). Post the wall-clock minutes of the first fold in the team chat. `ets` and `arima` are added only if written and checked by a non-author (D79 "Scope").
+
+## Colab environment check (`data/colab_env_check.py`), run 18 Nov 2026, 11:30 UTC, Steven's Colab account
+
+Setup check only (not Phase A; no forecast, no result file). Fresh Colab notebook, runtime type **T4 GPU**; `requirements.txt` and the check script written into the runtime from this branch (the repository is private, so Colab could not clone it); `pip install -r requirements.txt`, then `pip uninstall torchvision torchaudio` (R74); the check run with `!python` (a fresh interpreter, so no session restart was needed). **Result: all checks passed.**
+
+```text
+python 3.13.16 on Linux-6.6.159+-x86_64-with-glibc2.39
+numpy          2.2.6        pin 2.2.6 ok
+pandas         2.2.3        pin 2.2.3 ok
+statsforecast  2.0.3        pin 2.0.3 ok
+lightgbm       4.6.0        pin 4.6.0 ok
+torch          2.8.0+cu128  pin 2.8.0 ok
+chronos        2.3.2        pin 2.3.2 ok
+codecarbon     3.0.7        pin 3.0.7 ok
+yaml           6.0.3        pin 6.0.3 ok
+transformers   4.57.1       pin 4.57.1 ok
+accelerate     1.11.0       pin 1.11.0 ok
+cuda available: True | torch CUDA build: 12.8
+gpu: Tesla T4
+cuda matmul ok: True
+nvml power now (W): 29.511
+codecarbon 10 s: cpu 0.000118 kWh, ram 2.78e-05 kWh, cpu Intel(R) Xeon(R) CPU @ 2.00GHz x2 threads
+RESULT: all checks passed
+```
+
+Notes: pip reported only conflicts with Colab's own preinstalled packages that the project does not use (gradio, gradio-client and the removed torchvision). CodeCarbon logged "Linux OS detected: Please ensure RAPL files exist", i.e. no RAPL on Colab, so CPU stays estimated, as `notes/energy-accounting.md` §2 says. The idle GPU drew about 29.5 W just after the matmul, close to the warm-idle value in §3. Lines containing "warn" were filtered from the display.
+
+## Briefs for Steven's own answers (Steven decides; the AI does not)
+
+- **#3, D52 (confirm or object).** The 20 method choices Reina made at the 12 Nov H1 meeting, each the AI's recommendation (weighted tokens, the ETS/ARIMA season method, devices per model, the reliability band from a pre-test check, the winner rule, the capacity grid, and others). Options: confirm; or object to a named item, which becomes a recorded amendment. Note: Steven's own later decision D66 (gross energy decides) builds on D52 without conflict.
+- **#5, field-log consent (D-P5).** `project/workflow-field-log.md` records how the AI workflow performed, for Reina's research-workflow project. With consent it may also record Steven's time and AI use; without it, only what is visible in git. Options: consent; consent to artifacts only (no time or effort); decline.
+- **#25 (option C band).** Already recorded by Reina as D85, option (a): combined short-minute share, each fleet's share also reported. Steven may confirm or object.
+- **R105 (GPU idle-baseline flag, level 2, Steven may veto).** In Phase A, 8 of 12 GPU repeats never cooled below 15 W before the idle baseline, so their net-of-idle check is flagged. Gross energy, which decides winners (D66), is unaffected. Options: (a) report net as flagged; (b) use only repeats that reached 15 W for the net check. Nothing is needed from Steven before Phase B runs: the rule for Phase B is already in `notes/energy-accounting.md` §3 (wait up to 180 s, then log and flag). Steven's CPU versions have no GPU baseline at all (D52, R41).
