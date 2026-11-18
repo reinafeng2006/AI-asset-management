@@ -66,19 +66,21 @@ Status wording to choose from (write the chosen one on the slide; none has a res
 
 **Check before saying it:** the stop rule on the slide has no dates on purpose. D82 records, as the AI's reading and not yet confirmed by you, that the stop-rule dates move with H3 and H4. Confirm that reading before you say "a few days" about the stop rules; the notes above only say checkpoint dates may slip.
 
-## Slide 6: Who did what (0:30)
+## Slide 6: Who did what (0:30 to 1:00)
 
-Three columns, one line each. Your own line is final; David's and Steven's are starting points copied from `checkin-2026-11-19.md`, which they overwrite with their own words.
+Saved in Canva on 17 Nov. One summary sentence under the title, then each person's own column as one sentence in the same style. Each person writes only what they can explain clearly.
+
+Summary sentence: "We split the work by strength: David built the test, Steven tied it to real-world numbers and energy, and Reina wrote the rules we compare by and coordinated the project."
 
 | David | Steven | Reina |
 | --- | --- | --- |
-| *[David writes this]* Starting point: demand data and fold calendar, simulator and tests, package list; gradient boosting, neural network, runner | *[Steven writes this]* Starting point: outside numbers with sources, energy-measurement rules and Colab check; statistical models and the no-AI control | Research question and proposal, experiment rulebook (protocol, interfaces, contract), Chronos-2, headroom; assembles the deck |
+| *(David's own words, on the Canva page)* Built the shared code: the demand data and test-day split, the server simulator and margin tuning, the runner, and the LightGBM and neural-network forecasters, with their tests | *(Steven's own words, on the Canva page)* Found and checked the outside numbers (idle power, capacity, start-up time), wrote the energy-measurement rules and ran the first Colab energy check; Block 2: copy-yesterday, with ETS and ARIMA to follow | Wrote the research question, the proposal and the rulebook for a fair comparison; set up Chronos-2 and built the headroom calculation; set up how we use AI and check its work |
 
-Speaker notes (about 65 words, 0:30): "Here is who did what. Each of us reads our own line. David built the data, the simulator and the machine-learning models. Steven set the outside numbers, the energy rules and the statistical models. I wrote the rulebook, Chronos-2 and the headroom calculation. Everyone used AI, under rules: AI wrote and checked code, and every method decision was taken by the team and logged."
+Speaker notes (about 70 words, 0:30 to 1:00): "We split the work by strength. David built the test: the data, the simulator and the machine-learning models. Steven tied it to real-world numbers and energy. I wrote the rules we compare by, the question, Chronos-2 and the headroom calculation, and kept the project coordinated. Everyone used AI, under rules: AI wrote and checked code, and every method decision was taken by the team and written down."
 
 | Number or claim | Source file |
 | --- | --- |
-| Roles | `cloud-forecasting/schedule.md` "Who does what"; `checkin-2026-11-19.md` "Contribution slide" |
+| Roles | `cloud-forecasting/schedule.md` "Who does what"; the owner files in `schedule.md` "Code and file owners" |
 | How we used AI | `project/board.md` AI-13 |
 
 ## The 7-slide skeleton (paste into the deck; already built in the shared Canva design)
