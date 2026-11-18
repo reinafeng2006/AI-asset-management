@@ -106,6 +106,7 @@ Deeper:
 - **Why decide every 5 minutes but check every minute?** Operators decide in steps, but users feel every minute without enough capacity, so shortage is checked per minute.
 - **Why 10 minutes ahead?** A server takes about ten minutes to come online (published figure); we also test 5 and 15 minutes.
 - **The chat fleet is tiny** (about 4 to 8 servers), so rounding up to whole servers adds noise; we show whole servers as the headline and the unrounded figure as a check.
+- **Where the data comes from:** Microsoft's public Azure LLM inference trace (2024, CC-BY 4.0); links to it and to every other source are in Appendix E.
 
 ## 6. A fair test: practice day, exam day
 Time: 2 min
@@ -528,3 +529,27 @@ Time: reference
 - The talk: `meetings/checkin-slides-*.md`, `checkin-2026-11-19.md`, and the shared Canva deck.
 - Study cards by person, with a self-test page: `project/explainers.md` and https://claude.ai/artifact/1QqKMBKYKgd2TTKe9ks5ii.
 - This guide as a web page: https://claude.ai/artifact/X5ggw5w2HyE2mDVS7bHWsQ (private until shared from the page's Share menu). The file in the repository is the source; republish the page when it changes.
+
+## Appendix E. Where our data and numbers come from (with links)
+Time: reference
+
+If someone asks "where does your data come from?": the demand is **Microsoft Azure's public LLM inference trace (2024)**, a real week of chat requests and a real week of coding requests; the idle power is a **published measurement**; everything else is a stated assumption with a source. All links below are taken from our own source files, and every downloaded file is pinned with a checksum.
+
+| What we use | Source | Link | Where in our repository |
+| --- | --- | --- | --- |
+| Demand data: chat and coding requests, one week each (about 44 million requests), CC-BY 4.0 licence | Microsoft Azure LLM Inference Trace 2024; the dataset asks to cite DynamoLLM (Stojkovic et al., HPCA 2025) | [Dataset page](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md); [chat CSV](https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_conv_1week.csv); [coding CSV](https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_code_1week.csv) | `cloud-forecasting/data/README.md`; checksums in `data/SHA256SUMS` |
+| Idle power of a server, about 1.86 kW (8 H100 GPUs, measured at the rack, whole node) | Latif et al. 2024, arXiv 2412.08602, Table 1 "Idle Node" | [arXiv:2412.08602](https://arxiv.org/abs/2412.08602) | `cloud-forecasting/params.yaml` |
+| Upper end of the idle-power range, 2.7 kW (a modelling assumption, not a measurement) | Oviedo et al. (Microsoft), arXiv 2509.20241 | [arXiv:2509.20241](https://arxiv.org/abs/2509.20241) | `params.yaml` |
+| Server capacity in tokens per second (and the half and double variations) | NVIDIA TensorRT-LLM v0.19 performance overview (Llama 3.1 70B, H100, 8-way tensor parallel); cross-checked with the ML.ENERGY leaderboard | [NVIDIA overview](https://nvidia.github.io/TensorRT-LLM/0.19.0/performance/perf-overview.html); [ML.ENERGY leaderboard](https://github.com/ml-energy/leaderboard) (commit 2bdd007) | `params.yaml` |
+| About 10 minutes to bring a model server online; forecast-based scaling used in industry (ARIMA); the case for forecasting | SageServe (Jaiswal et al., POMACS 2025), Microsoft | [SageServe code and data](https://github.com/shashwatj07/SageServe) | `proposal.md` §2; `params.yaml` |
+| The bigger forecaster: Chronos-2, a large pretrained forecasting model | Ansari et al., arXiv 2510.15821; weights `amazon/chronos-2` on Hugging Face (revision pinned in `protocol.md`) | [arXiv:2510.15821](https://arxiv.org/abs/2510.15821); [Hugging Face model](https://huggingface.co/amazon/chronos-2) | `background/forecasting-tools.md`; `protocol.md` §2 |
+| Extension only: other companies' demand | Alibaba ServeGen (Xiang et al., arXiv 2505.09999); BurstGPT; Mooncake | [ServeGen](https://github.com/alibaba/ServeGen); [arXiv:2505.09999](https://arxiv.org/abs/2505.09999); [BurstGPT](https://github.com/HPMLL/BurstGPT); [Mooncake](https://github.com/kvcache-ai/Mooncake) | `data/README.md`; `background/other-traces.md` |
+| Background cited in the proposal | Elsworth et al. arXiv 2508.15734 (energy of an AI request at Google scale); Epoch AI data insight 2024; Chung et al., ML.ENERGY, NeurIPS 2025; Wang et al. arXiv 2401.17644 | [arXiv:2508.15734](https://arxiv.org/abs/2508.15734); [arXiv:2401.17644](https://arxiv.org/abs/2401.17644) | `proposal.md` References |
+
+**The software we use** (exact versions pinned in `cloud-forecasting/requirements.txt`): statsforecast 2.0.3 (classical statistics), LightGBM 4.6.0, PyTorch 2.8.0 (the neural network and Chronos-2), chronos-forecasting 2.3.2, CodeCarbon 3.0.7 (estimating CPU and memory energy), transformers 4.57.1. The simulator and the runner are our own code in `cloud-forecasting/src/`.
+
+**If asked:**
+- *Is the data real?* Yes: Microsoft's public release, real requests from Azure, 2024, with timestamps and token counts but no request text.
+- *Can we share it?* It is public under CC-BY 4.0; our repository does not store the raw files, only a script and checksums to fetch them.
+- *Why only one provider?* Public request-level traces with both input and output tokens are rare; other companies' traces are used only as an extension.
+- *Where does 1.86 kW come from?* A published measurement of an idle 8-H100 server at the rack (Latif et al. 2024), so it includes the whole machine.
