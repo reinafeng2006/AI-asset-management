@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-16T23:41:05Z (Reina's AI released after the H2 meeting draft, not a leg; held from 2026-11-16T23:40:24Z) | `h1-review` |
+| Reina's AI (leg 15) | 2026-11-18T23:19:26Z | 2026-11-18T23:19:26Z | `claude/epic-curie-tkkfp5` (Reina's branch override for this leg) |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
