@@ -59,9 +59,7 @@
 
 ## Hand-off note
 
-board page out of date
-
-**Reina's AI, 2026-11-18 (not a leg; no result value viewed):** recorded D87 (training energy over a 28-day retraining interval, replaces 'in full'; source Zanotti arXiv:2505.00356) and D88 (BurstGPT as a formal separate test case; design, budget, fleet-size rule and winner rule still open, no run authorised). Board: AI-57, AI-58, Where we are. Explainer cards s-training-28 (Steven) and d-burstgpt (David); study page and board page need republishing. Merged Steven's `steven/phase-b` (folds 2-4 of naive_yday and control_hod). **Next relay leg (level 1):** replace 'in full' in notes/energy-accounting.md section 1, definitions.md, protocol.md and models.md; recompute headroom and net saving with training/28; fresh verifier checks.
+**Reina's AI, 2026-11-18 (not a leg; no result value viewed):** recorded D87 (training energy over a 28-day retraining interval, replaces 'in full'; source Zanotti arXiv:2505.00356) and D88 (BurstGPT as a formal separate test case; design, budget, fleet-size rule and winner rule still open, no run authorised). Board: AI-57, AI-58, Where we are. Explainer cards s-training-28 (Steven) and d-burstgpt (David); board page (version 59) and study page (version 8) republished 18 Nov; the old 'training in full' study card was removed. Merged Steven's `steven/phase-b` (folds 2-4 of naive_yday and control_hod). **Next relay leg (level 1):** replace 'in full' in notes/energy-accounting.md section 1, definitions.md, protocol.md and models.md; recompute headroom and net saving with training/28; fresh verifier checks.
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 

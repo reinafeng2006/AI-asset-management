@@ -146,14 +146,6 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Running everything on one device would be simpler but would overcharge small models or undercharge big ones.
 - **Likely question:** "Did the CPU and GPU models get a fair energy comparison?" → Each runs on the device it would plausibly use. GPU energy is measured and CPU energy estimated, and every result says which.
 
-### Training energy counts in full
-*Status: proposed (board AI-17). Source: board AI-17.*
-
-- **What we decided:** A model's training energy is charged in full against every test day.
-- **Why:** This is conservative against bigger models: it can only make them look worse, so a win for them is robust.
-- **Rejected or limit:** In practice training is spread over many days of use; that alternative is stated, not used.
-- **Likely question:** "Is the forecaster's training energy charged fairly?" → Conservatively: it counts in full against every test day, which can only hurt bigger models. Spreading it over several days is a stated alternative.
-
 ### Copy-yesterday and the no-AI control
 *Status: decided (protocol §3); stat.py being written (R43). Source: models.md; protocol §3.*
 

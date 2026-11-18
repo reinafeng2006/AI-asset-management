@@ -200,18 +200,6 @@
    "src": "D52; board AI-23"
   },
   {
-   "id": "s-training",
-   "owner": "Steven",
-   "title": "Training energy counts in full",
-   "status": "proposed (board AI-17)",
-   "what": "A model's training energy is charged in full against every test day.",
-   "why": "This is conservative against bigger models: it can only make them look worse, so a win for them is robust.",
-   "limits": "In practice training is spread over many days of use; that alternative is stated, not used.",
-   "q": "Is the forecaster's training energy charged fairly?",
-   "a": "Conservatively: it counts in full against every test day, which can only hurt bigger models. Spreading it over several days is a stated alternative.",
-   "src": "board AI-17"
-  },
-  {
    "id": "s-baseline",
    "owner": "Steven",
    "title": "Copy-yesterday and the no-AI control",
