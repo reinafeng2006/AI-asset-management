@@ -10,7 +10,7 @@ Fill in the three placeholders before sending: **[MEETING TIME]**, **[DECK LINK]
 | --- | --- | --- |
 | **Mon 16 Nov, tonight** | Pre-work, 30–45 minutes each: own slides, own answers, Colab minutes. Reina sends the team message and each person's own message | David, Steven, Reina |
 | **Tue 17 Nov, morning** | Short reminder message. Everyone has pulled the repository and has a Colab T4 runtime ready | Reina sends |
-| **Tue 17 Nov, meeting** (about 45 minutes, section 5; most items are done individually in the chat first) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
+| **Tue 17 Nov, meeting** (about 55 minutes, section 5; most items are done individually in the chat first) | Decide four questions → read Phase A together → Phase B decision → start the long jobs → review time for the new H3 date → finish and cross-check the deck → one timed rehearsal | everyone |
 | **Tue evening** | Each person posts the minutes their first job took; Reina sets the new H3 date (she has little time on Wed) | each, Reina |
 | **Wed 18 Nov** (the original H3 date) | Each person writes speaker notes and does a timed run alone (section 7). Nothing needs Reina; a second all-three rehearsal only if everyone can | each |
 | **Thu 19 Nov, morning** | Deck loaded, PDF on two laptops, last read-through | Reina, backup person |
@@ -122,7 +122,7 @@ Canva pages (<NAME>). Paste the common setup first, then:
 
 ## 5. The meeting: short version (17 Nov, after Reina's instruction: do individually whatever can be done individually)
 
-**Rule of thumb:** the meeting is only for what needs three voices at once. Everything else is done on your own, in the team chat, before the meeting. Target: **about 45 minutes**.
+**Rule of thumb:** the meeting is only for what needs three voices at once. Everything else is done on your own, in the team chat, before the meeting. Target: **about 55 minutes**, including 16 minutes for the alignment guide on screen.
 
 ### Done individually, before the meeting (post a one-line result in [TEAM CHAT] when done)
 
@@ -140,16 +140,17 @@ Canva pages (<NAME>). Paste the common setup first, then:
 | Read Phase A's matched values (`results/matched.csv`), **only after #23, #24, #25, #27 are recorded**, each person on their own; no method, margin or criterion changes because of what you read (D70, D72, D78) | each | Note questions for the meeting |
 | **D79 (Phase B go)**: recorded by Reina on 17 Nov evening (decisions.md). **No chat message is sent first (Reina, 17 Nov): David and Steven confirm or object, and the first jobs are started, in the meeting** | all three | Meeting, 0:10–0:30 |
 
-### In the meeting (about 45 minutes)
+### In the meeting (about 55 minutes)
 
 | Time | Item | Who |
 | --- | --- | --- |
-| 0:00–0:10 | Questions about the matched values (only what is unclear); confirm nothing changes in method | team |
-| 0:10–0:20 | D79 (already recorded by Reina): David and Steven confirm or object; the open items (Phase A minutes, ETS/ARIMA, C7 left out); set the time of the H3 review | team |
-| 0:20–0:30 | Start the jobs: each person in their own Colab (section 6 prompt), GPU first. Jobs run while you continue | David, Reina (GPU); Steven (CPU) |
-| 0:30–0:45 | One timed run of the whole talk (target 9:30), all three, from the Canva deck; note where time is lost; fix the status wording on page 5 | all |
+| 0:00–0:16 | **Alignment guide on screen** (screens 1–13 of `alignment-guide.md`, projected; one-sentence version read aloud, check question to a different person each time). Screen 14 (self-test) is done alone afterwards, not in the meeting | Reina hosts; all |
+| 0:16–0:24 | Questions about the matched values (only what is unclear); confirm nothing changes in method | team |
+| 0:24–0:32 | D79 (already recorded by Reina): David and Steven confirm or object; the open items (Phase A minutes, ETS/ARIMA, C7 left out); set the time of the H3 review | team |
+| 0:32–0:40 | Start the jobs: each person in their own Colab (section 6 prompt), GPU first. Jobs run while you continue | David, Reina (GPU); Steven (CPU) |
+| 0:40–0:55 | One timed run of the whole talk (target 9:30), all three, from the Canva deck; note where time is lost; fix the status wording on page 5 | all |
 
-If D79 is recorded before the meeting, start the jobs then and use the meeting only for the matched values and the rehearsal.
+If D79 is recorded before the meeting, start the jobs then and use the meeting only for the guide, the matched values and the rehearsal. If the meeting must be shorter, cut the matched-values questions first (people read them alone), then shorten the guide by going quickly over screens 4, 8, 10 and 13.
 
 ### Decision cards for the four questions
 
