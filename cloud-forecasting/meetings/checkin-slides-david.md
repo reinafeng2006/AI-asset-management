@@ -46,3 +46,16 @@ No Phase A result value is on this slide or in these notes (D80).
 David: built the shared code: the demand data and test-day split, the server simulator and margin tuning, the runner, and the LightGBM and neural-network forecasters, with their tests.
 
 Sources: `cloud-forecasting/schedule.md`:24 ("David (CS) builds the shared code and the ML models"); files `data/prepare_demand.py`, `src/simulator.py`, `src/runner.py`, `src/models/ml.py`, `src/tests/`.
+
+## David's answers for the meeting (18 Nov 2026, given by David to his AI)
+
+| Item | Answer |
+| --- | --- |
+| #3 D52 | Confirm all choices |
+| #5 field-log consent (D-P5) | Yes |
+| #26, #29, #34 veto windows | Keep all three (no veto) |
+| #25 option C band check | (a) combined short-minute share, each fleet's share also reported |
+| Class question (page 7) | Candidate 4: "We have four test days per service and make no significance claims; a version wins only if it is better in total and on at least 3 of 4 days. Is that convincing enough?" (`data/README.md`:97; protocol §5 rule 3) |
+| Colab env check | pending: David runs `data/colab_env_check.py` on a Colab T4 |
+| Canva page 3 | not edited: Canva refused edit access (view only) three times; fallback `checkin-david-page3.pptx` on this branch |
+| Cross-check of Steven's page 4 | pending: page 4 and Steven's column are still empty (checked 18 Nov) |
