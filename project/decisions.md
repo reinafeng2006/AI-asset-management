@@ -62,6 +62,7 @@
 | D84 | 17 Nov | #23: one headline answer (Chronos-2 stands for B and C), and every model's result also kept and reported; #24 (a): all three options use the pool-calendar coding runs; #27 (a): forecaster energy split in four equal parts across the 6-hour blocks, stated as an allocation (Reina) |
 | D79 | 17 Nov | **Phase B go:** formal execution on chat folds 2–4 (8 versions, 3 energy repeats, GPU versions first), budget from the contract, Reina authorised for the team; David and Steven asked to confirm or object. (ID reserved since 16 Nov, recorded after D84) |
 | D85 | 17 Nov | #25: option C's separate arm is checked against the reliability band on the combined short-minute share, with each fleet's share also reported (Reina's choice (a); David and Steven asked to confirm or object) |
+| D86 | 17 Nov | Class questions: page 7 lists all five candidate questions in talk order, with no names; everyone must be able to explain each (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -562,3 +563,5 @@ D85 — 2026-11-17 (recorded 2026-11-18T02:36Z; Tue 17 Nov 2026, evening, Chicag
 - **Effect.** Fewer option-C results are excluded than under (b). Example: chat 0.5% and coding 1.4% with equal minutes give a combined 0.95%, which is in band.
 - **Not changed.** No run is started by this decision; option C runs are Block 3 and not authorised by D79. With #23, #24, #27 (D84), all four "before results are read" decisions are now made, so people may read Phase A's matched values on their own, with no method change because of them (D70, D72, D78).
 - **To do (relay, level 1):** write it into `protocol.md` §5 and `models.md`, and close R93; a fresh verifier from a different person's AI checks the wording.
+
+D86 — 2026-11-17 (recorded 2026-11-18T05:00Z; Tue 17 Nov 2026, late evening, Chicago). **Class questions are not assigned to people** (Reina: "没有必要标注人名...每个人都可以解释也都应该搞清楚在问什么，所以直接把我们认为有用的所有问题按合理顺序列上去就好"). Page 7 of the Canva deck lists all five candidate questions from `checkin-2026-11-19.md`, numbered, with no names, in the order of the talk: fleet size, idle servers (off or lent), forecaster energy measured on a T4, four test days, extension choice. Reina named the extension choice and the idle-servers question as the most useful to her. Everyone should be able to explain every question. Supersedes the "one question each" lines in the check-in plan and the meeting pack. Saved in Canva on 17 Nov.

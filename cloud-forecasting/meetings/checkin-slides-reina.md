@@ -91,7 +91,7 @@ Speaker notes (about 65 words, 0:30): "Here is who did what. Each of us reads ou
 | 4 | Making the comparison fair, and counting the forecaster's energy | Steven | Steven | 2:00 | David |
 | 5 | Plan and where we are (no numbers) | Reina | Reina | 1:15 | Steven |
 | 6 | Who did what | each writes their own line | each reads their own line | 0:30 | Steven checks Reina's line, David checks Steven's, Reina checks David's |
-| 7 | Questions for the class | one each | Steven, David, Reina | 1:30 | none |
+| 7 | Questions for the class | all five questions listed, no names (D86) | whoever asks; everyone can explain every question | 1:30 | none |
 
 Reina speaks about 4:30 (slides 1, 2, 5 and her line on 6), David and Steven about 2:30 each.
 
