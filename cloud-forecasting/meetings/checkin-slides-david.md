@@ -58,4 +58,4 @@ Sources: `cloud-forecasting/schedule.md`:24 ("David (CS) builds the shared code 
 | Class question (page 7) | Candidate 4: "We have four test days per service and make no significance claims; a version wins only if it is better in total and on at least 3 of 4 days. Is that convincing enough?" (`data/README.md`:97; protocol §5 rule 3) |
 | Colab env check | pending: David runs `data/colab_env_check.py` on a Colab T4 |
 | Canva page 3 | done 18 Nov: page 3 (six lines, diagram, timeline, speaker notes) and David's column on page 6 filled in the shared design; title shrunk to 64 px and footer moved to the bottom to fit, matching page 6's footer style; no other page touched. The .pptx stays as a backup |
-| Cross-check of Steven's page 4 | pending: page 4 and Steven's column are still empty (checked 18 Nov) |
+| Steven's page 4 and column | built by David's AI on 18 Nov at Steven's request (Steven's OK given to David in chat); text in `checkin-slides-steven.md`. David cannot check his own build, so Reina (or Steven) cross-checks it |
