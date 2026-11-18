@@ -52,7 +52,7 @@ Block 1 hand-offs (with fallbacks) are in [block1/README.md](../archive/cloud-bl
 | Energy logs for every model | everyone → Reina (headroom) | 16 Nov | Headroom is shown for the models that have logs; the rest are marked "pending" |
 | `forecast()` packaged for every model | Steven (stat), David (ML), Reina (Chronos) → David (runner) | 18 Nov | Runner cannot run that model in Block 3; its owner runs it by hand on coding and the pool |
 | Runner | David → Steven (variations), Reina (extensions) | 20 Nov | Steven re-simulates with saved forecasts (no runner needed for capacity and efficiency); Reina waits for the H4 decision anyway |
-| Own check-in slides and contribution line | David, Steven → Reina | 16 Nov | Reina drafts the slide from the files and the owner corrects it at the 18 Nov rehearsal |
+| Own check-in slides and contribution line | David, Steven → Reina | 16 Nov | No drafting by Reina: the owner finishes their own page (Reina, 17 Nov) |
 | 30-configuration table | David → Steven, Reina | 23 Nov (H4) | Extensions do not start (stop rule) |
 
 ## Interfaces (frozen at H1)

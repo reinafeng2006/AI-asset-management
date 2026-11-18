@@ -245,7 +245,7 @@ Reina writes the feedback as a meeting note in `cloud-forecasting/meetings/`. Su
 
 | Problem | What to do |
 | --- | --- |
-| Someone's slide is not ready tonight | Reina drafts it from the repository files; the owner corrects it in the meeting (fallbacks in `schedule.md`, hand-offs) |
+| Someone's page is not ready | The owner finishes it with their own Claude. Reina does not draft other people's pages (Reina, 17 Nov). If it is still missing at the meeting, say so in the status, and the owner fixes it afterwards |
 | Colab T4 not available | Tell the team before the meeting; the GPU jobs move to whoever has a T4; report the GPU type (a type change is logged and reported) |
 | Steven says ETS/ARIMA cannot be ready | Phase B runs without them; the status slide says "pending"; the team confirms this in the D79 item |
 | The meeting runs out of time | Cut the rehearsal first, not the D79 decision or the cross-check; rehearse alone and report minutes in the chat |
