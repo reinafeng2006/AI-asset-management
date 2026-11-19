@@ -1,4 +1,4 @@
-> **What this file is for:** one short list of every outside source the study uses, what we take from it, and where the exact detail lives, so anyone can answer "where does this come from?" without searching the repo. Copied from the files named in the last column (19 Nov 2026); BurstGPT's provider and models were added from its release README, checked 19 Nov.
+> **What this file is for:** one short list of every outside source the study uses, what we take from it, and where the exact detail lives, so anyone can answer "where does this come from?" without searching the repo. Copied from the files named in the last column (19 Nov 2026); BurstGPT's provider and models and the Azure service labels were added from their release pages, checked 19 Nov.
 
 # Sources
 
@@ -6,9 +6,9 @@
 
 | Source | What we use | Detail in |
 | --- | --- | --- |
-| Azure LLM inference trace 2024 ([AzurePublicDataset](https://github.com/Azure/AzurePublicDataset), release `dataset-llm-2024`, CC-BY 4.0) | One week of chat and one week of coding requests (44.1 million); the main test data | `data/README.md`, `data/sources.lock.json` |
+| Azure LLM inference trace 2024 ([AzurePublicDataset](https://github.com/Azure/AzurePublicDataset), release `dataset-llm-2024`, CC-BY 4.0) | Two LLM services on Microsoft Azure, labelled only "Conversation" and "Code" (Microsoft does not name the products): one week each, 44.1 million requests; the main test data | `data/README.md`, `data/sources.lock.json` |
 | BurstGPT ([HPMLL/BurstGPT](https://github.com/HPMLL/BurstGPT), release v2.0, CC-BY 4.0) | ChatGPT (GPT-3.5) and GPT-4 traffic served on Microsoft Azure (release README); we use files 1+2, 121 days (5.29 M requests), and the release has 110 more days in file 3. The planned second test case (D88) | `data/sources.lock.json` |
-| Alibaba ServeGen ([alibaba/ServeGen](https://github.com/alibaba/ServeGen); arXiv 2505.09999) | A non-Microsoft trace, surveyed as a possible extension | `background/other-traces.md` |
+| Alibaba ServeGen ([alibaba/ServeGen](https://github.com/alibaba/ServeGen); arXiv 2505.09999) | Alibaba Cloud Model Studio (Bailian): the only non-Microsoft trace, surveyed as a possible extension | `background/other-traces.md` |
 
 ## Outside numbers
 
