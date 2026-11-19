@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-19T16:55Z (grid data check, approved by Reina's "go"; no result value viewed):** EIA-930 hourly demand and fuel mix complete for 12 US grids, 10–20 May 2024; hourly idle electricity possible by re-simulating saved forecasts with 1-hour blocks (code change + recorded approval needed). Gaps: emission factors, generation vs consumption, grid choice, forecaster-energy timing. Note: `cloud-forecasting/notes/grid-data-check.md`. About 15k coordinator tokens (estimated).
+
 **Reina's AI, 2026-11-19T19:00Z (not a leg; nothing run; no result value viewed):** reframed question narrowed to Q1 or Q3, left open for the next meeting (#41). Consultant Rajini Wijayawardana recorded with a verified paper (arXiv 2311.11645). Data check not yet approved. Open: #36, #39, #40, #41, 2.7 kW decision.
 
 **Reina's AI, 2026-11-19T18:00Z (not a leg; nothing run; no result value viewed):** professor's check-in feedback recorded (`cloud-forecasting/meetings/checkin-feedback-2026-11-19.md`, T27): power grid, sustainability, simplify. Reina reads it as a change of focus; options proposed (AI-62), decision #40 open, to be taken with #36 before any Phase B energy is viewed. No method changed.
