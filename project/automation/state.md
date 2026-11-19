@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-19T17:00Z (not a leg; nothing run; no result value viewed):** page 5 has a fifth bullet and a matching paragraph in David's notes: BurstGPT planned as the next test, Alibaba surveyed (Reina's request; BurstGPT design still open, D88). David had rewritten his Canva notes; the full script now follows them (talk about 8:57). David's own script on `david/meeting-prep` still has his old text. Open: 2.7 kW decision, #36, #39.
+
 **Reina's AI, 2026-11-19 (later):** David confirmed the cut of his token-weighting sentence (relayed by Reina). Open: 2.7 kW decision, #36, #39.
 
 **Reina's AI, 2026-11-19T16:30Z (not a leg; nothing run; no result value viewed):** deck now 13 pages: page 12 "Appendix: what we compare" (table of models per comparison) before page 13 "Appendix: sources". Script Q&A adds the within/across/combination answer with the same table. New decisions-waiting #39 (team, level 3): which two forecasters fill the 2 × 2 × 2 combination table; copy yesterday has no 99% twin. Open: 2.7 kW decision, #36, #39 (David's cut since confirmed).
