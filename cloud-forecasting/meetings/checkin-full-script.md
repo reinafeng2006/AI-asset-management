@@ -2,14 +2,13 @@
 
 # Full check-in script (19 Nov, 10-minute slot, target 9:30)
 
-**Running time:** about 9:25 including about 3 s per slide change (10 changes). Words: Reina 641, David 293, Steven 316. No result number is said anywhere (D80).
+**Running time:** about 9:03 including about 3 s per slide change (10 changes). Words: Reina 589, David 293, Steven 316. No result number is said anywhere (D80).
 
 **If a rehearsal runs long, cut in this order** (each person's own list, merged):
-1. Reina p7: the stop-rules sentence ("The plan also has stop rules… reported."), about 15 s.
-2. Steven p6: "which is why we forecast ten minutes ahead" (about 2 s) and "because in practice a model is retrained about monthly, not daily." (about 4 s).
-3. David p5: "Ten minutes is roughly how long a server needs to start." (about 4 s).
-4. Reina p4: "We add a safety buffer, and option B is about how that buffer is chosen." (about 6 s).
-5. Reina p10: the opening line; let the slide speak (about 10 s).
+1. Steven p6: "which is why we forecast ten minutes ahead" (about 2 s) and "because in practice a model is retrained about monthly, not daily." (about 4 s).
+2. David p5: "Ten minutes is roughly how long a server needs to start." (about 4 s).
+3. Reina p4: "We add a safety buffer, and option B is about how that buffer is chosen." (about 6 s).
+4. Reina p10: the opening line; let the slide speak (about 10 s).
 
 ## Page 1: Cover  (starts at 0:00)
 
@@ -83,11 +82,11 @@ Where my part stands: the outside numbers and the energy rules are done. Copy-ye
 
 *Point at:* Left to right: DONE, NOW (rose, where we are), NEXT.
 
-**Reina** (139 words, about 60 s)
+**Reina** (87 words, about 37 s)
 
-Where are we? Before running anything, we froze the rules: the protocol, the file formats, and the checks. Then we ran a small first batch, one fold of the chat service, end to end, and an independent check confirmed the runs were complete and traceable. Since then, the remaining folds have run. We are not showing result numbers today. Before anyone looked at electricity or savings, a check we wrote in advance told us to pause, and we are deciding how to fix it first. The plan also has stop rules fixed in advance: sharing only starts if the forecaster comparison is finished, and extensions only if sharing is finished. Unfinished work is dropped and reported. Our checkpoint dates may slip a few days, but the third of December presentation and the tenth of December report do not move.
+Where are we? Before running anything, we fixed the rules: the protocol, the file formats, and the checks. Then we ran a small first batch, one fold of the chat service, end to end, and an independent check confirmed the runs were complete and traceable. Since then, the remaining folds have run. We are not showing result numbers today. Before anyone looked at electricity or savings, a check we wrote in advance told us to pause, and we are fixing that first, so every comparison stays fair.
 
-## Page 8: What the first small test taught us  (starts at 8:06)
+## Page 8: What the first small test taught us  (starts at 7:44)
 
 *Point at:* Bullet 3 (rose) is the fix; bullet 4 is that it was decided in advance.
 
@@ -95,7 +94,7 @@ Where are we? Before running anything, we froze the rules: the protocol, the fil
 
 One lesson from the first test. Most forecasters came out more reliable than we aimed for, so comparing raw electricity would be unfair. So we compare at the same reliability, reading each forecaster at exactly one percent from two nearby test points. We decided that before looking at any electricity result. And one test day shows the pipeline works, not which option wins.
 
-## Page 9: Who did what  (starts at 8:36)
+## Page 9: Who did what  (starts at 8:14)
 
 *Point at:* Each person reads their own line, top to bottom.
 
@@ -111,7 +110,7 @@ I found and checked the outside numbers, wrote the energy rules and ran the Cola
 
 I wrote the question, the rulebook for a fair comparison, and the headroom calculation, set up Chronos-2, and coordinated the project.
 
-## Page 10: Questions for the class  (starts at 9:09)
+## Page 10: Questions for the class  (starts at 8:46)
 
 *Point at:* Leave the slide up; let the class pick a question.
 
@@ -119,7 +118,7 @@ I wrote the question, the rulebook for a fair comparison, and the headroom calcu
 
 We would like your feedback, especially on these five questions. Pick any, and anything that would change our method, we will take to the team.
 
-## Page 11: Thank you  (starts at 9:22)
+## Page 11: Thank you  (starts at 9:00)
 
 **Reina** (7 words, about 3 s)
 
@@ -128,5 +127,5 @@ Thank you. We're happy to take questions.
 ## Before you go on
 
 - **Hand-offs:** p4 ends "David will now show how we test this." → p5 starts "Thanks, Reina" and ends "Steven will now show…" → p6 starts "Thanks, David" and ends "Reina will now show where we are." → p7 starts "Where are we?".
-- **Don't say:** any result, accuracy, energy, savings or headroom number; that idle power was tested at 2.7 kW; that capacity or start-up variations have run; that ETS or ARIMA have run; how the paused comparison will be fixed (not decided).
+- **Don't say:** stop rules or future checkpoint dates (not needed today; Reina, 19 Nov); any result, accuracy, energy, savings or headroom number; that idle power was tested at 2.7 kW; that capacity or start-up variations have run; that ETS or ARIMA have run; how the paused comparison will be fixed (not decided).
 - **Q&A:** each person's short answers are in their own script file.

@@ -18,9 +18,9 @@ We study three ways. A: a bigger forecaster, a better model of demand. In our te
 
 Here is how it fits together. We start from past demand. The forecaster, option A, predicts demand ten minutes ahead. We add a safety buffer, and option B is about how that buffer is chosen. That decides how many servers we switch on, and option C is whether those servers are one shared pool or two. Then real demand arrives, and we count two things: minutes when we had too few servers, and server-hours we kept on for nothing. The forecaster's own electricity is subtracted from what it saves. That is headroom again. David will now show how we test this.
 
-## Page 7: Plan and where we are  (target 1:00, about 140 words; this text 139 words, about 60 s)
+## Page 7: Plan and where we are  (target 1:00; this text 87 words, about 37 s)
 
-Where are we? Before running anything, we froze the rules: the protocol, the file formats, and the checks. Then we ran a small first batch, one fold of the chat service, end to end, and an independent check confirmed the runs were complete and traceable. Since then, the remaining folds have run. We are not showing result numbers today. Before anyone looked at electricity or savings, a check we wrote in advance told us to pause, and we are deciding how to fix it first. The plan also has stop rules fixed in advance: sharing only starts if the forecaster comparison is finished, and extensions only if sharing is finished. Unfinished work is dropped and reported. Our checkpoint dates may slip a few days, but the third of December presentation and the tenth of December report do not move.
+Where are we? Before running anything, we fixed the rules: the protocol, the file formats, and the checks. Then we ran a small first batch, one fold of the chat service, end to end, and an independent check confirmed the runs were complete and traceable. Since then, the remaining folds have run. We are not showing result numbers today. Before anyone looked at electricity or savings, a check we wrote in advance told us to pause, and we are fixing that first, so every comparison stays fair.
 
 ## Page 8: What the first small test taught us  (target 0:30, about 70 words; this text 63 words, about 27 s)
 
@@ -40,19 +40,18 @@ We would like your feedback, especially on these five questions. Pick any, and a
 
 Thank you. We're happy to take questions.
 
-**Total: 641 words, about 4.6 minutes at 140 words per minute.** David and Steven speak about 2:00 each (pages 5 and 6), the page 9 line is only yours, and the whole talk is 10 minutes.
+**Total: 589 words, about 4.2 minutes at 140 words per minute.** David and Steven speak about 2:00 each (pages 5 and 6), the page 9 line is only yours, and the whole talk is 10 minutes.
 
 ## Pace and hand-offs
 
 - Pages are numbered as in the 11-page deck saved in Canva on 17 Nov (`checkin-slides-reina.md`, "Deck order and timing"). If your deck numbers differ, follow the page names. Pages 4 and 8 (the diagram and the test lesson) are assumed to be yours; if David or Steven read them, drop them from your time.
 - After page 4 you hand off to David ("David will now show how we test this"). Steven follows David. You pick up again at page 7, so start with "Where are we?".
-- At 140 words per minute your script is about 4.6 minutes, so you have roughly 25 seconds of slack on top of the planned 5 minutes. Do not add words; pauses at slide changes will use it.
+- At 140 words per minute your script is about 4.2 minutes, so you have roughly 50 seconds of slack on top of the planned 5 minutes. Do not add words; pauses at slide changes will use it.
 
 ## If time runs short (cut in this order)
 
-1. On page 7, drop the sentence about stop rules (keep the dates sentence): saves about 15 s.
-2. On page 4, drop "We add a safety buffer, and option B is about how that buffer is chosen." and keep the rest: saves about 6 s.
-3. On page 10, drop the opening line and let the slide speak: saves about 10 s.
+1. On page 4, drop "We add a safety buffer, and option B is about how that buffer is chosen." and keep the rest: saves about 6 s.
+2. On page 10, drop the opening line and let the slide speak: saves about 10 s.
 
 ## What changed since the 17 Nov notes (so you do not say the old version)
 
