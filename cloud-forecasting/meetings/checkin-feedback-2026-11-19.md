@@ -58,3 +58,16 @@ Keep: the three options, net electricity saved, headroom, spare server-hours, th
 1. Reina confirms what the professor meant by "parameters" and "grid" (if known).
 2. The team decides #40: which options above, in writing, before any Phase B energy value is viewed, together with #36.
 3. The protocol gets a dated amendment; dropped items are listed as dropped, not silently removed.
+
+## Reframed research question (open: decide at the next meeting)
+
+Reina narrowed it to Q1 or Q3 (19 Nov); Q2 alone was not chosen. **Not decided:** the team picks one at the next meeting (decisions-waiting #41).
+
+- **Q1. Carbon through the grid.** "For AI chatbot and coding services, how much grid carbon do idle GPU servers waste, and which approach (a bigger forecaster, a smarter goal or shared servers) cuts the most emissions once the forecaster's own emissions are counted, on grids with low and high carbon intensity?" One headline metric (CO2); simplest; most direct answer to "sustainability through the power grid".
+- **Q3. Carbon and grid load.** Q1's carbon headline plus a second measure: load avoided at the grid's busiest hours (closest to Rajini Wijayawardana's grid-capacity work). More complete, but two outcomes, which works against "simplify".
+
+Both keep the simulation; both need hourly idle electricity and hourly grid data (bounded data check, not yet approved). Q3 also needs hourly grid-load data for the same regions.
+
+## Consultant suggested by the professor
+
+Rajini Wijayawardana (rajini@uchicago.edu), PhD student in Andrew Chien's Large-scale Sustainable Systems Group (zero-carbon cloud; datacenter–grid coordination). Verified paper: Lin, Wijayawardana et al., "Exploding AI Power Use: an Opportunity to Rethink Grid Planning and Management", ACM e-Energy 2024, arXiv 2311.11645. Questions to ask her once the question is fixed: which hourly grid data to trust (carbon intensity or load, US regions, May 2024); carbon per hour versus load at grid peak hours as the metric; whether comparing a few grids is a sound way to handle the Azure trace's unknown region.
