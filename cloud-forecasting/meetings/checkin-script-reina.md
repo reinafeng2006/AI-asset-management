@@ -30,7 +30,7 @@ One lesson from the first test. Most forecasters came out more reliable than we 
 
 I wrote the question, the rulebook for a fair comparison, and the headroom calculation, set up Chronos-2, and coordinated the project.
 
-*Speaking order on this page: David, then Steven, then you last. After your line, close with the summary sentence saved on 17 Nov (`checkin-slides-reina.md`:87): "We split the work by strength: David built the test, Steven tied it to real-world numbers and energy, and Reina wrote the rules we compare by and coordinated the project." (about 25 words, 11 s, which uses most of the slack.)*
+*Speaking order on this page: David, then Steven, then you last. No closing summary sentence: it repeated the three lines and the talk was about 16 s over (dropped 19 Nov, Reina).*
 
 ## Page 10: Questions for the class (opening)  (target 0:10, about 25 words; this text 25 words, about 11 s)
 
@@ -40,7 +40,7 @@ We would like your feedback, especially on these five questions. Pick any, and a
 
 Thank you. We're happy to take questions.
 
-**Total: 642 words, about 4.6 minutes at 140 words per minute.** David and Steven speak about 2:00 each (pages 5 and 6), the page 9 line is only yours, and the whole talk is 10 minutes.
+**Total: 641 words, about 4.6 minutes at 140 words per minute.** David and Steven speak about 2:00 each (pages 5 and 6), the page 9 line is only yours, and the whole talk is 10 minutes.
 
 ## Pace and hand-offs
 
