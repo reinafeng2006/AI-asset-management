@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-19T18:00Z (not a leg; nothing run; no result value viewed):** professor's check-in feedback recorded (`cloud-forecasting/meetings/checkin-feedback-2026-11-19.md`, T27): power grid, sustainability, simplify. Reina reads it as a change of focus; options proposed (AI-62), decision #40 open, to be taken with #36 before any Phase B energy is viewed. No method changed.
+
 **Reina's AI, 2026-11-19T17:00Z (not a leg; nothing run; no result value viewed):** page 5 has a fifth bullet and a matching paragraph in David's notes: BurstGPT planned as the next test, Alibaba surveyed (Reina's request; BurstGPT design still open, D88). David had rewritten his Canva notes; the full script now follows them (talk about 8:57). David's own script on `david/meeting-prep` still has his old text. Open: 2.7 kW decision, #36, #39.
 
 **Reina's AI, 2026-11-19 (later):** David confirmed the cut of his token-weighting sentence (relayed by Reina). Open: 2.7 kW decision, #36, #39.
