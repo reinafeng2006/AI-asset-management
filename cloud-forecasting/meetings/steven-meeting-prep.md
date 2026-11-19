@@ -77,3 +77,17 @@ Notes: pip reported only conflicts with Colab's own preinstalled packages that t
 - **#5, field-log consent (D-P5).** `project/workflow-field-log.md` records how the AI workflow performed, for Reina's research-workflow project. With consent it may also record Steven's time and AI use; without it, only what is visible in git. Options: consent; consent to artifacts only (no time or effort); decline.
 - **#25 (option C band).** Already recorded by Reina as D85, option (a): combined short-minute share, each fleet's share also reported. Steven may confirm or object.
 - **R105 (GPU idle-baseline flag, level 2, Steven may veto).** In Phase A, 8 of 12 GPU repeats never cooled below 15 W before the idle baseline, so their net-of-idle check is flagged. Gross energy, which decides winners (D66), is unaffected. Options: (a) report net as flagged; (b) use only repeats that reached 15 W for the net check. Nothing is needed from Steven before Phase B runs: the rule for Phase B is already in `notes/energy-accounting.md` §3 (wait up to 180 s, then log and flag). Steven's CPU versions have no GPU baseline at all (D52, R41).
+
+## Page 6 script, "Making the comparison fair" (2:00, about 275 words; 18 Nov evening)
+
+For the speaker notes of page 6 in Canva design DAHbVFEzVsA (Steven cannot edit that design; Reina or Steven pastes it in). Every number traces to `params.yaml` (`idle_kw` 1.86, range 1.86–2.7; `capacity_tps_weighted` about 9,000, varied 1/2x and 2x; `lead_min_main` 10, range 5–15) and D87 (training ÷ 28). No result numbers (D80).
+
+"Thanks, David. My job is to make the comparison fair. That means two things: the numbers we plug in come from the real world, and every forecaster pays for its own electricity.
+
+First, three outside numbers. No provider publishes its server costs, so each comes from a published source and is tested over a range. Idle power: an eight-GPU H100 server draws about 1.86 kilowatts doing nothing, measured at the rack in a 2024 study. Another study assumes 2.7, so we test up to that. Capacity: about nine thousand tokens per second, fitted to NVIDIA's benchmarks; we test half and double. Start-up: about ten minutes to bring a server online, which is why we forecast ten minutes ahead; we test five to fifteen. If a ranking flips inside these ranges, we report it.
+
+Second, the forecaster's own energy. Every model runs on the same Colab T4. GPU energy is measured by its own sensor. Colab has no CPU sensor, so CPU and memory are estimated, and every number is labelled as measured or estimated. Training energy is spread over a month, one twenty-eighth per test day, because in practice a model is retrained about monthly, not daily. Each run is repeated three times and we take the median.
+
+Third, the model ladder, from simple to large: copy yesterday, which every saving is measured against; a no-AI control with a smarter margin; ETS and ARIMA; LightGBM; a small neural network; and Chronos-2.
+
+Where my part stands: the outside numbers and the energy rules are done, and copy-yesterday and the control are written and have run. ETS and ARIMA are next. Reina will now show the plan."
