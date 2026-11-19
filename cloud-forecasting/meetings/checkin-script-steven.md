@@ -43,7 +43,7 @@ I found and checked the outside numbers, wrote the energy rules and ran the Cola
 | about 1.86 kilowatts idle, measured at the rack, 2024 study | `cloud-forecasting/params.yaml`:44–48 (`idle_kw`, Latif et al. 2024, arXiv 2412.08602, Table 1) |
 | another study assumes 2.7, we test up to that | `cloud-forecasting/params.yaml`:49–50 (range [1.86, 2.7]; Oviedo et al., arXiv 2509.20241, an assumption, not a measurement) |
 | about nine thousand tokens per second, NVIDIA benchmarks | `cloud-forecasting/params.yaml`:27–31 (`capacity_tps_weighted: 9000` = 13,800 × 0.65 latency factor) |
-| half and double | `cloud-forecasting/params.yaml`:33 (range [4500, 18000]) |
+| half and double | `cloud-forecasting/params.yaml`:32 (range [4500, 18000]) |
 | about ten minutes start-up; five to fifteen | `cloud-forecasting/params.yaml`:55 (`lead_min_main: 10`, range 5–15) |
 | GPU measured, CPU and memory estimated | `cloud-forecasting/notes/energy-accounting.md`:22–28 (NVML measured; CodeCarbon estimated; no RAPL on Colab, confirmed 10 Nov) |
 | training spread over a month, one twenty-eighth per test day | D87 (18 Nov); `notes/energy-accounting.md` §1 |
