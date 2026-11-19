@@ -1,4 +1,4 @@
-> **What this file is for:** the professor's feedback on the 19 Nov check-in, written down the same day (task T27), with Reina's reading of it as a change of focus and the options the team must choose between before any Phase B energy value is viewed. Nothing here changes the method yet: under the check-in rule, feedback that would change methods goes to a recorded team decision.
+> **What this file is for:** the professor's feedback on the 19 Nov check-in, written down the same day (task T27), with Reina's reading of it as a change of focus toward sustainability through the power grid and the options the team must choose between before any Phase B energy value is viewed. Nothing here changes the method yet: under the check-in rule, feedback that would change methods goes to a recorded team decision.
 
 # Check-in feedback (19 Nov 2026)
 
@@ -9,6 +9,8 @@
 3. **Simplify: some parameters are not important.**
 
 Reina's reading: **a change of focus.** Not yet a decision (decisions-waiting #40).
+
+**Reina's direction (19 Nov, later):** "make it more related to the theme of sustainability through power grid". So the new theme is **sustainability through the power grid**: options 1b and 2a below move to the front, and simplification frees the time. Still to be confirmed by the team and recorded as a decision (#40).
 
 ## Why the timing matters
 
