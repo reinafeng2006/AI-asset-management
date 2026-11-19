@@ -44,7 +44,7 @@ On the slide:
 - Headroom = idle electricity saved ÷ extra electricity the model uses (above 1 = worth it)
 
 Speaker notes (about 160 words, 1:15):
-"We study three ways to waste less. First, a bigger forecaster: a better model of demand. Second, a smarter goal: instead of predicting the expected demand, the same model predicts a level that is enough 99% of the time, so the margin grows when demand is unpredictable and shrinks when it is calm. Third, sharing servers: two services use one pool, so their busy periods partly cancel out. Our first question is which of these saves the most idle electricity, and whether they add up or overlap when combined. Our second question has a twist. The forecaster itself uses electricity, training every day and forecasting. So we compute headroom: the extra idle electricity a model saves, divided by the extra electricity it uses. If headroom is above one, the upgrade pays for itself. If it is below one, the bigger model uses more than it saves. We compare everything at comparable reliability, so a saving is never bought by making users wait."
+"We study three ways to waste less. First, a bigger forecaster: a better model of demand. Second, a smarter goal: instead of predicting the expected demand, the same model predicts a level that is enough 99% of the time, so the margin grows when demand is unpredictable and shrinks when it is calm. Third, sharing servers: two services use one pool, so their busy periods partly cancel out. Our first question is which of these saves the most idle electricity, and whether they add up or overlap when combined. Our second question has a twist. The forecaster itself uses electricity, for training (spread over a month of use, D87) and for forecasting. So we compute headroom: the extra idle electricity a model saves, divided by the extra electricity it uses. If headroom is above one, the upgrade pays for itself. If it is below one, the bigger model uses more than it saves. We compare everything at comparable reliability, so a saving is never bought by making users wait."
 
 | Number or claim | Source file |
 | --- | --- |
@@ -53,6 +53,8 @@ Speaker notes (about 160 words, 1:15):
 | Options compared at comparable reliability | `cloud-forecasting/proposal.md` §1; `protocol.md` §5 |
 
 ## Slide 5: Plan and where we are (1:15). Status slide: no result numbers (D80)
+
+*Updated 19 Nov: the spoken version for the 19 Nov talk is in [checkin-script-reina.md](checkin-script-reina.md): Phase B has run and the matched comparison is paused by a pre-declared check (C3). The speaker notes below date from 16 Nov and say Phase B was just starting.*
 
 On the slide:
 - Rules fixed before any run: protocol, interfaces, contract

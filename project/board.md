@@ -46,8 +46,8 @@
   2. **A relay leg by David's or Steven's AI** verifies R124 in Reina's files and fixes R118–R123.
   3. **19 Nov check-in** goes ahead without result numbers (D80); Phase B is shown as run and under a pre-declared check.
 - **Open people's items:** **Reina/team #36 (C3 pause)**, Reina #38 (proposal wording), #37 (veto notice); Reina #21, #22, #31 (veto window), (#23, #24, #27 decided, D84; #25 decided, D85; #32 decided, D76; Phase B go decided, D79); Steven R105 (GPU idle baseline flag; main gross figure unaffected); David #26, #29, #34 (veto windows).
-- **19 Nov check-in (Thursday).** A 10-minute talk; the own slides were due 16 Nov; no deck file is in git (it may live elsewhere), so they are due before the meeting. Results are not required; the AI recommends no result number on the status slide.
-- **Biggest risk.** Time: Phase B (folds 2–4) has not started, and H3 (18 Nov) is the day after the meeting, so H3 as written is unlikely to be met. Reina moved it (D80, re-confirmed D82; H4 and H5 may slip a few days too); the new date is set after the first fold timings. Phase B's run time is unknown until the first (module, fold) finishes. And if most versions still cannot be matched at 1% achieved reliability (contract C3), we pause again.
+- **19 Nov check-in (Thursday, today).** A 10-minute talk; results are not required and no result number goes on a slide (D80). Phase B is shown as **run**, with the matched comparison **paused by a pre-declared check** (C3) while the team decides how to proceed; no AI has viewed any energy or savings value.
+- **Biggest risk.** The C3 pause (#36): the choice must be made **before anyone reads Phase B energy or savings**, because option (b), adding lower targets, is allowed only if nobody has viewed them (D72). Reading the results first would remove the cleanest option. Time is the second risk: H3 is moved (D80, D82), and BurstGPT (D88) cannot start before the C3 choice and its own open decisions.
 
 ## AI decisions you need to know
 

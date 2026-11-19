@@ -65,8 +65,6 @@
 
 Only the latest note is kept here; older notes are in [archive/relay-handoffs-legs-1-4.md](../../archive/relay-handoffs-legs-1-4.md) (D57).
 
-board page out of date
-
 **Leg 15 (Reina's AI, ended 2026-11-18T23:37:27Z; branch `claude/epic-curie-tkkfp5`):** sub-agent tokens 256,403 (measured) of 400k; coordinator ~80,000 (estimated). Stopped by a stop rule: **contract C3 PAUSE** (decisions-waiting #36). No agent viewed any energy, saving or headroom value.
 1. **Done:** D87 written in (R124: training ÷ 28 in headroom.py and the docs, tests; verified after one repair; Reina's files still need a non-Reina check). Folds 2–4 re-simulated at all targets; matched.csv and headroom.csv recomputed under D87; integrity verified. C3: 7/8, 4/8, 5/8, 6/8 bracket 1% (folds 1–4).
 2. **Waiting:** #36 C3 pause (Reina with the team; options a–d, AI recommends lower targets if no one has viewed Phase B energy); #37 level-2 notice; #38 proposal wording (R125). Not started: BurstGPT (D88, open decisions).
