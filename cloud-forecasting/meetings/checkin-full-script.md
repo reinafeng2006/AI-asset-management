@@ -1,12 +1,12 @@
-> **What this file is for:** the whole 19 Nov check-in talk in speaking order, all three speakers, to rehearse from: who speaks on each page, the hand-off lines, where to point on each slide, and a running clock at 140 words per minute. **New (19 Nov 2026, Reina's AI):** assembled from the three scripts without changing them (Reina `checkin-script-reina.md` here; David `checkin-script-david.md` on `david/meeting-prep` f7e05aa; Steven `checkin-script-steven.md` on `steven/meeting-prep` ff30dbb). Two cuts are applied to bring the talk under 9:30 (Reina, 19 Nov): Reina's page 9 closing summary is dropped, and David's sentence on token weighting is cut (David confirmed, 19 Nov; it stays in his Q&A answers).
+> **What this file is for:** the whole 19 Nov check-in talk in speaking order, all three speakers, to rehearse from: who speaks on each page, the hand-off lines, where to point on each slide, and a running clock at 140 words per minute. **New (19 Nov 2026, Reina's AI):** assembled from the three scripts without changing them (Reina `checkin-script-reina.md` here; David `checkin-script-david.md` on `david/meeting-prep` f7e05aa; Steven `checkin-script-steven.md` on `steven/meeting-prep` ff30dbb). Two cuts are applied to bring the talk under 9:30 (Reina, 19 Nov): Reina's page 9 closing summary is dropped, and David's sentence on token weighting is cut. **Later 19 Nov:** page 5 follows David's rewritten Canva notes and adds the other services (BurstGPT planned, Alibaba surveyed; Reina) (David confirmed, 19 Nov; it stays in his Q&A answers).
 
 # Full check-in script (19 Nov, 10-minute slot, target 9:30)
 
-**Running time:** about 9:03 including about 3 s per slide change (10 changes). Words: Reina 589, David 293, Steven 316. No result number is said anywhere (D80).
+**Running time:** about 8:57 including about 3 s per slide change (10 changes). Words: Reina 589, David 280, Steven 316. No result number is said anywhere (D80).
 
 **If a rehearsal runs long, cut in this order** (each person's own list, merged):
 1. Steven p6: "which is why we forecast ten minutes ahead" (about 2 s) and "because in practice a model is retrained about monthly, not daily." (about 4 s).
-2. David p5: "Ten minutes is roughly how long a server needs to start." (about 4 s).
+2. David p5: "Ten minutes, because that’s about how long a server takes to start." (about 4 s), or "We have also looked at Alibaba’s cloud model platform." (about 4 s).
 3. Reina p4: "We add a safety buffer, and option B is about how that buffer is chosen." (about 6 s).
 4. Reina p10: the opening line; let the slide speak (about 10 s).
 
@@ -42,25 +42,25 @@ Here is how it fits together. We start from past demand. The forecaster, option 
 
 ## Page 5: How we test it  (starts at 2:57)
 
-*Point at:* Bullets 1–2: real demand and the 5-minute loop. Bullet 3 (rose): the two scores. Bullet 4: train, tune, test. (The slide is now a plain list; there are no boxes or timeline on it.)
+*Point at:* Bullets 1–2: real demand and the 5-minute loop. Bullet 3 (rose): the two scores. Bullet 4: train, tune, test. Bullet 5: the other services, BurstGPT planned and Alibaba surveyed. (Text as in David's Canva notes, 19 Nov, plus the other-services paragraph.)
 
-**David** (271 words, about 116 s)
+**David** (258 words, about 111 s)
 
-*(Reina hands off: "David will now show how we test this.")*
+Thanks, Reina. So how do we test which idea works? We use real demand, and a server simulator that we built ourselves.
 
-Thanks, Reina. To test those three options fairly, we need two things: real demand, and simulated servers. That is my part.
+First, the demand is real. Microsoft Azure shared a record of the requests people sent to two of its AI services: a chatbot and a coding assistant. One week of each, about forty-four million requests.
 
-The demand is real. Microsoft Azure published a trace of the requests to its AI services: one week of a chat service and one week of a coding service, about forty-four million requests.
+Second, the servers are simulated. Every five minutes, our simulator takes a forecaster’s guess of how busy we’ll be ten minutes from now. By forecaster, I mean the prediction model we’re testing. Ten minutes, because that’s about how long a server takes to start. From that guess, it switches on enough servers, plus a little extra for safety.
 
-The servers are simulated. Every five minutes, the simulator asks a forecaster how much demand will arrive ten minutes from now. Ten minutes is roughly how long a server needs to start. It switches on enough whole servers for that forecast, plus a safety margin. Then the real demand plays back, minute by minute. A minute with too few servers is a short minute: users wait. A server that is on but not needed is spare, and it still uses electricity. So every forecaster gets two scores: short minutes, and spare server-hours.
+Then it replays what really happened, minute by minute. Too few servers, and users wait. We call that a short minute. Too many, and the extra servers sit idle, wasting electricity. So every forecaster gets two scores: short minutes, and wasted server-hours.
 
-To keep it fair, no forecaster is judged on data it has seen. Each version trains on earlier days, its margin is tuned on the next day to at most one percent short minutes, and it is judged on the day after that. One week gives four test days per service.
+To keep it fair, a forecaster is never tested on a day it has already seen. It learns from earlier days, its safety extra is set on the next day, and it’s tested on the day after. One week gives us four test days.
 
-Where my part stands. The data is frozen with checksums, so anyone can rebuild exactly what we used. The simulator is checked by thirty-four automated tests. And my two machine-learning forecasters, LightGBM and a small neural network, have now run on all four chat test days.
+And Azure is only our first test. Next, we plan the same test on a different kind of service: BurstGPT, about four months of ChatGPT and GPT-4 traffic, much of it from apps calling the model directly. We have also looked at Alibaba’s cloud model platform.
 
-Steven will now show how we turn servers into electricity, and how we keep the comparison fair.
+Steven will now show how those wasted server-hours turn into electricity.
 
-## Page 6: Making the comparison fair  (starts at 4:56)
+## Page 6: Making the comparison fair  (starts at 4:51)
 
 *Point at:* Bullets 1–3: the three outside numbers. Bullets 4–5: the forecaster's own energy. Bullet 6: the model ladder.
 
@@ -78,7 +78,7 @@ Third, the model ladder, from simple to large: copy yesterday, which every savin
 
 Where my part stands: the outside numbers and the energy rules are done. Copy-yesterday is written, and it and the no-AI control have run on all four chat test days. ETS and ARIMA are next. Reina will now show where we are.
 
-## Page 7: Plan and where we are  (starts at 7:04)
+## Page 7: Plan and where we are  (starts at 6:58)
 
 *Point at:* Left to right: DONE, NOW (rose, where we are), NEXT.
 
@@ -86,7 +86,7 @@ Where my part stands: the outside numbers and the energy rules are done. Copy-ye
 
 Where are we? Before running anything, we fixed the rules: the protocol, the file formats, and the checks. Then we ran a small first batch, one fold of the chat service, end to end, and an independent check confirmed the runs were complete and traceable. Since then, the remaining folds have run. We are not showing result numbers today. Before anyone looked at electricity or savings, a check we wrote in advance told us to pause, and we are fixing that first, so every comparison stays fair.
 
-## Page 8: What the first small test taught us  (starts at 7:44)
+## Page 8: What the first small test taught us  (starts at 7:39)
 
 *Point at:* Bullet 3 (rose) is the fix; bullet 4 is that it was decided in advance.
 
@@ -94,7 +94,7 @@ Where are we? Before running anything, we fixed the rules: the protocol, the fil
 
 One lesson from the first test. Most forecasters came out more reliable than we aimed for, so comparing raw electricity would be unfair. So we compare at the same reliability, reading each forecaster at exactly one percent from two nearby test points. We decided that before looking at any electricity result. And one test day shows the pipeline works, not which option wins.
 
-## Page 9: Who did what  (starts at 8:14)
+## Page 9: Who did what  (starts at 8:09)
 
 *Point at:* Each person reads their own line, top to bottom.
 
@@ -110,7 +110,7 @@ I found and checked the outside numbers, wrote the energy rules and ran the Cola
 
 I wrote the question, the rulebook for a fair comparison, and the headroom calculation, set up Chronos-2, and coordinated the project.
 
-## Page 10: Questions for the class  (starts at 8:46)
+## Page 10: Questions for the class  (starts at 8:41)
 
 *Point at:* Leave the slide up; let the class pick a question.
 
@@ -118,7 +118,7 @@ I wrote the question, the rulebook for a fair comparison, and the headroom calcu
 
 We would like your feedback, especially on these five questions. Pick any, and anything that would change our method, we will take to the team.
 
-## Page 11: Thank you  (starts at 9:00)
+## Page 11: Thank you  (starts at 8:54)
 
 **Reina** (7 words, about 3 s)
 
