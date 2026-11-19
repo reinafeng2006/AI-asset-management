@@ -48,7 +48,7 @@ Deeper:
 ## 3. The twist: the forecaster uses electricity too
 Time: 1.5 min
 
-- Training the forecaster every day and running it also costs electricity.
+- Training the forecaster (spread over a month of use) and running it also costs electricity.
 - **Headroom = electricity saved on idle servers ÷ extra electricity the forecaster uses.**
 - **Above 1:** the upgrade pays for itself. **Below 1:** it uses more than it saves.
 - We read results in this order: **net electricity saved** (saved minus the forecaster's extra), then headroom, then wasted server-hours.
