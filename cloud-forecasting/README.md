@@ -13,6 +13,7 @@ For where the project stands, see the [board](../project/board.md). The question
 | [interfaces.md](interfaces.md) | See exact file formats and function signatures shared by the code |
 | [definitions.md](definitions.md) | Check what each term means and where its limits are |
 | [params.yaml](params.yaml) | See the external numbers (capacity, idle power, `w`) with sources |
+| [sources.md](sources.md) | One short list of every outside source: data, numbers, models, papers |
 | [notes/energy-accounting.md](notes/energy-accounting.md) | See how the forecasters' own electricity is counted and labelled |
 
 ## Code and data
