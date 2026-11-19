@@ -61,7 +61,9 @@
 
 ## Hand-off note
 
-**Reina's AI, 2026-11-19T16:30Z (not a leg; nothing run; no result value viewed):** deck now 13 pages: page 12 "Appendix: what we compare" (table of models per comparison) before page 13 "Appendix: sources". Script Q&A adds the within/across/combination answer with the same table. New decisions-waiting #39 (team, level 3): which two forecasters fill the 2 × 2 × 2 combination table; copy yesterday has no 99% twin. Open: David's cut, 2.7 kW decision, #36, #39.
+**Reina's AI, 2026-11-19 (later):** David confirmed the cut of his token-weighting sentence (relayed by Reina). Open: 2.7 kW decision, #36, #39.
+
+**Reina's AI, 2026-11-19T16:30Z (not a leg; nothing run; no result value viewed):** deck now 13 pages: page 12 "Appendix: what we compare" (table of models per comparison) before page 13 "Appendix: sources". Script Q&A adds the within/across/combination answer with the same table. New decisions-waiting #39 (team, level 3): which two forecasters fill the 2 × 2 × 2 combination table; copy yesterday has no 99% twin. Open: 2.7 kW decision, #36, #39 (David's cut since confirmed).
 
 **Reina's AI, 2026-11-19T15:20Z (not a leg; nothing run; no result value viewed):** after the earlier note: page 7 trimmed (no stop rules or checkpoint dates; talk about 9:03); new `cloud-forecasting/sources.md`; deck page 12 "Appendix: sources" table (12 pages now); script Q&A on why Azure, BurstGPT and Alibaba, and on chat + coding versus chat + API. BurstGPT confirmed from its release README as ChatGPT/GPT-4 traffic on Microsoft Azure (files 1+2 = 121 days, file 3 = 110 more). Correction: the script cited AI-59 for D89; fixed to AI-61. Open items unchanged (David's cut, 2.7 kW decision, #36).
 
