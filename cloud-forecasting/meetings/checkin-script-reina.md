@@ -1,4 +1,4 @@
-> **What this file is for:** Reina's spoken script for the 19 Nov check-in (her pages only), timed at 140 words per minute, with the hand-off lines, the pages whose wording changed since 17 Nov, and what to cut if time runs short. **New (19 Nov, Reina's AI):** the plan page now says Phase B has run and that the matched comparison is paused by a pre-declared check (no result numbers, D80); the headroom page no longer says training happens every day (D87). **Also 19 Nov:** Q&A answers on why these three demand traces and on chat + coding versus chat + API. **Steven's cross-check (AI-61, D89):** the team is introduced once (cover only); page 4 says "demand ten minutes ahead"; page 7 says the independent check covered the runs; the Phase B sentence for page 8 is dropped (D80); the Q&A headroom example is labelled as made-up numbers; page 9 speaking order is David, Steven, then Reina with the summary.
+> **What this file is for:** Reina's spoken script for the 19 Nov check-in (her pages only), timed at 140 words per minute, with the hand-off lines, the pages whose wording changed since 17 Nov, and what to cut if time runs short. **New (19 Nov, Reina's AI):** the plan page now says Phase B has run and that the matched comparison is paused by a pre-declared check (no result numbers, D80); the headroom page no longer says training happens every day (D87). **Also 19 Nov:** Q&A answers on why these three demand traces, on chat + coding versus chat + API, and on how the comparisons work (with a table of models per comparison). **Steven's cross-check (AI-61, D89):** the team is introduced once (cover only); page 4 says "demand ten minutes ahead"; page 7 says the independent check covered the runs; the Phase B sentence for page 8 is dropped (D80); the Q&A headroom example is labelled as made-up numbers; page 9 speaking order is David, Steven, then Reina with the summary.
 
 # Reina's check-in script (19 Nov)
 
@@ -71,4 +71,23 @@ Thank you. We're happy to take questions.
   - *API* (about 89% of BurstGPT): software, not a person (apps, back-end services, batch jobs). Not tied to human routines and very spiky.
   - So: chat and coding are human-facing and fairly predictable; API traffic is machine-driven and harder to forecast, which is why BurstGPT is a useful second test.
   - Sources: `params.yaml` (token ratios), `background/other-traces.md` (time-of-day shares, peaks; a first look), D88 (API share, from the 6 Nov data check, not independently re-checked). Don't name products (Microsoft does not; not Copilot).
+- **Do you compare horizontally and vertically?** "Yes. Within each option we change one thing at a time against the same baseline; then we put all three options on one scale, net electricity saved against copy yesterday, so they can be compared directly and combined." Background:
+  1. *Within each option* (does it save electricity?): A goes up the model ladder; B compares each model with its own 99% twin (only the goal changes); C runs the same model on one shared pool against two separate fleets (only the fleet changes).
+  2. *Across options* (which saves most?): all three as net electricity saved against copy yesterday (exact goal, separate fleets), compared on chat + coding, 15–16 May, the only days with a shared-pool run (D64).
+  3. *Combinations* (do they add up?): every run is a cell of forecaster × goal × fleet (2 × 2 × 2); the table shows whether options together save more or less than their separate gains (descriptive only).
+  - Every comparison: same reliability (read at exactly 1% short minutes), and a winner must win in total and on at least 3 of 4 test days (2 of 2 for the pool); otherwise "inconclusive".
+
+  **Which models each comparison uses** (`models.md`; protocol §5 rule 4):
+
+  | Comparison | Versions compared | Fleet | Test days |
+  | --- | --- | --- | --- |
+  | Baseline for everything | copy yesterday (`naive_yday`), expected-value goal | separate chat and coding | — |
+  | A, within (bigger forecaster) | copy yesterday → ETS, ARIMA → LightGBM → neural net → Chronos-2, all expected-value; headline Chronos-2 against copy yesterday | separate | chat 15–18 May, coding 13–16 May |
+  | B, within (smarter goal) | LightGBM against LightGBM 99%; neural net against neural net 99%; Chronos-2 against Chronos-2 99% | separate | same as A |
+  | C, within (sharing servers) | the same model on the shared pool against chat + coding added together (the separate pair pays for two forecasters, the pool for one) | pool against separate | 15–16 May |
+  | Across options | A = Chronos-2; B = 99% twin minus its expected-value version; C = pooled minus separate; all as net saving against copy yesterday | chat + coding | 15–16 May |
+  | Combinations | forecaster × goal × fleet, 2 × 2 × 2 cells | both | 15–16 May |
+  | No-AI control (not an option) | copy yesterday with an hour-of-day margin (`control_hod`) against copy yesterday | separate | same as A |
+
+  ETS and ARIMA have no 99% twin, so they appear only in A; they are not written yet (Steven). Open detail, don't claim it: which two forecasters fill the 2 × 2 × 2 table is not spelled out in the protocol, and copy yesterday has no 99% twin.
 - **Why only four test days?** Each Azure trace is one week. BurstGPT (about 121 days) is the planned second test case after this phase (D88).
