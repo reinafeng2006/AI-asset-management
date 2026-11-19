@@ -202,6 +202,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** The study is about retail demand, two datasets, stable demand and measures compute time, not energy, so 28 days is an anchor, not a proof. Chronos-2's pre-training is left out because it is shared by every user.
 - **Likely question:** "Why do you charge training over 28 days?" → Because in practice a forecaster is retrained about monthly, not daily. A study of retraining frequency found 2 to 4 weeks keeps accuracy and recommends monthly, so we spread each model's training energy over 28 days. Chronos-2 comes pre-trained and shared, so its pre-training is left out and we say so.
 
+### Idle power 2.7 kW is a recorded range, not a test
+*Status: confirmed (D89, Reina); adding a 2.7 kW calculation is an open team decision. Source: params.yaml idle_kw (range [1.86, 2.7]); protocol.md §3 item 9; decisions D89.*
+
+- **What we decided:** Idle power is 1.86 kW per 8×H100 server, measured at the rack (Latif et al. 2024). A second study assumes 2.7 kW, so we record 1.86–2.7 kW as the plausible range. Only capacity (×2 down to 1/10) and start-up time (5 and 15 min) are planned variations.
+- **Why:** The protocol's planned variations (§3 item 9) do not re-run idle power, so the slides must not say it was tested.
+- **Rejected or limit:** Idle electricity is spare server-hours × idle power, so 2.7 kW would scale every version's idle saving by about 1.45× while the forecaster's own energy stays the same. Reporting that needs no new runs, but it is not in the protocol, so it needs a recorded decision first.
+- **Likely question:** "Did you test the higher idle-power value?" → No. 2.7 kW is the range from a second study, recorded with its source. Capacity and start-up time are our planned variations; whether to add a 2.7 kW calculation is still a team decision.
+
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
 ### Chronos-2 is 'the bigger forecaster', named in advance

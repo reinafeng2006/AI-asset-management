@@ -65,6 +65,7 @@
 | D86 | 17 Nov | Class questions: page 7 lists all five candidate questions in talk order, with no names; everyone must be able to explain each (Reina) |
 | D87 | 18 Nov | **Training energy is charged over a 28-day retraining interval**, not in full to every test day (replaces D52's "in full"; Reina; David and Steven asked to confirm or object) |
 | D88 | 18 Nov | **BurstGPT becomes a formal, separate test case** beside Azure (Azure unchanged; Reina); design, budget and fleet scaling still to be settled before any run |
+| D89 | 19 Nov | Check-in wording after Steven's cross-check: deck page 6 says idle power is a recorded range (not tested) and capacity and start-up variations are planned (not run); Reina's script introduces the team once, says "demand ten minutes ahead", scopes the independent check to the runs, drops the Phase B sentence on page 8 (D80), labels the Q&A headroom example as made-up numbers, and sets the page 9 order David → Steven → Reina with the 17 Nov summary sentence (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 

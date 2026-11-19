@@ -474,6 +474,18 @@
    "q": "Why only four test days, and what will you do about it?",
    "a": "Each Azure trace is a single week, so four test days is what the data allow. We are adding BurstGPT, which has about 121 days, as a separate test case after this phase, to see whether the conclusions hold on very different traffic.",
    "src": "D88; data-review-checklist.md item 6; protocol.md §3 item 10"
+  },
+  {
+   "id": "s-idle-range",
+   "owner": "Steven",
+   "title": "Idle power 2.7 kW is a recorded range, not a test",
+   "status": "confirmed (D89, Reina); adding a 2.7 kW calculation is an open team decision",
+   "what": "Idle power is 1.86 kW per 8×H100 server, measured at the rack (Latif et al. 2024). A second study assumes 2.7 kW, so we record 1.86–2.7 kW as the plausible range. Only capacity (×2 down to 1/10) and start-up time (5 and 15 min) are planned variations.",
+   "why": "The protocol's planned variations (§3 item 9) do not re-run idle power, so the slides must not say it was tested.",
+   "limits": "Idle electricity is spare server-hours × idle power, so 2.7 kW would scale every version's idle saving by about 1.45× while the forecaster's own energy stays the same. Reporting that needs no new runs, but it is not in the protocol, so it needs a recorded decision first.",
+   "q": "Did you test the higher idle-power value?",
+   "a": "No. 2.7 kW is the range from a second study, recorded with its source. Capacity and start-up time are our planned variations; whether to add a 2.7 kW calculation is still a team decision.",
+   "src": "params.yaml idle_kw (range [1.86, 2.7]); protocol.md §3 item 9; decisions D89"
   }
  ]
 }
