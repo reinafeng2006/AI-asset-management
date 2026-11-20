@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-20:** `main` fast-forwarded to `claude/epic-curie-tkkfp5` at Reina's instruction (no conflicts; main had no commits of its own). Rajini meeting prep in `cloud-forecasting/meetings/rajini-meeting-prep-2026-11-20.md`. Open: #36, #39, #40, #41, 2.7 kW decision.
+
 **Reina's AI, 2026-11-19T16:55Z (grid data check, approved by Reina's "go"; no result value viewed):** EIA-930 hourly demand and fuel mix complete for 12 US grids, 10–20 May 2024; hourly idle electricity possible by re-simulating saved forecasts with 1-hour blocks (code change + recorded approval needed). Gaps: emission factors, generation vs consumption, grid choice, forecaster-energy timing. Note: `cloud-forecasting/notes/grid-data-check.md`. About 15k coordinator tokens (estimated).
 
 **Reina's AI, 2026-11-19T19:00Z (not a leg; nothing run; no result value viewed):** reframed question narrowed to Q1 or Q3, left open for the next meeting (#41). Consultant Rajini Wijayawardana recorded with a verified paper (arXiv 2311.11645). Data check not yet approved. Open: #36, #39, #40, #41, 2.7 kW decision.
