@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-20 (Zoom summary):** Rajini meeting summary added to the notes; two readings corrected (headroom confirmed; option C: Splitwise is about splitting, not evidence against sharing). Reina's next steps listed there; reframing with the team this weekend.
+
 **Reina's AI, 2026-11-20 (later):** Rajini's feedback written up (`cloud-forecasting/meetings/rajini-meeting-notes-2026-11-20.md`); new #42 (test-split fairness, may explain C3). No method changed. Open: #36, #39, #40, #41, #42, 2.7 kW.
 
 **Reina's AI, 2026-11-20:** `main` fast-forwarded to `claude/epic-curie-tkkfp5` at Reina's instruction (no conflicts; main had no commits of its own). Rajini meeting prep in `cloud-forecasting/meetings/rajini-meeting-prep-2026-11-20.md`. Open: #36, #39, #40, #41, 2.7 kW decision.
