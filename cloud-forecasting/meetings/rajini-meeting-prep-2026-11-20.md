@@ -29,3 +29,17 @@
 - Write her feedback into `meetings/` the same day.
 - Turn any suggestions into options for #40 and #41 for the next team meeting.
 - Thank-you email.
+
+## Power grid primer (background, written by Reina's AI from general knowledge; not sourced study inputs, so check before citing)
+
+- **Supply must match demand every moment.** Grid operators ("balancing authorities", e.g. PJM in the Mid-Atlantic, CAISO in California, ERCOT in Texas) switch generators up and down to follow load. EIA-930 reports this hour by hour.
+- **Merit order.** Cheapest plants run first: wind, solar, nuclear and hydro (near-zero running cost), then gas, coal and oil. At high demand, more expensive and often dirtier plants are switched on.
+- **Carbon intensity** (grams CO2 per kWh) depends on which plants are running, so it changes **by grid and by hour**: lower when sun and wind are high, higher when coal or gas cover the load. Coal emits roughly twice as much per kWh as gas; nuclear, wind, solar and hydro emit almost nothing while running.
+- **Average vs marginal emissions.** Average = the mix of everything generating that hour. Marginal = the plant that actually changes when a load goes up or down (usually gas or coal). For "electricity we saved", the marginal view is often argued to be more accurate; it is harder to get data for. A key question for Rajini.
+- **Generation vs consumption.** A grid's fuel mix is what it generates; it also imports from and exports to neighbours. Using the generation mix for a datacenter's electricity is a common simplification.
+- **Peak load.** Grids are sized for their highest-demand hours. New load at peak may require new power plants and transmission lines, which is why big AI datacenters wait in grid connection queues (the topic of Rajini's e-Energy 2024 paper). Cutting load at peak hours helps the grid more than cutting it at night.
+- **Flexible load / demand response.** Loads that can reduce or shift use when the grid is stressed are valuable to the grid, and operators may pay them. Datacenters (and idle servers) are discussed as potential flexible load.
+- **Location-based vs market-based carbon.** Location-based = the actual grid mix where electricity is used. Market-based = after a company's renewable contracts and certificates (how firms say "100% renewable"). Research on real grid impact usually uses location-based.
+- **24/7 carbon-free energy.** Matching every hour of use with clean supply, not just the yearly total; an industry push related to hourly carbon.
+- **PUE (power usage effectiveness).** Facility power ÷ IT power; above 1 because of cooling and losses. Our main figure leaves it out (IT energy only).
+- **Units.** kW = power at a moment; kWh = energy over time. One idle 8-GPU server at 1.86 kW for 24 hours uses about 45 kWh. MW and MWh are 1,000 times bigger; grid data is in MW.
