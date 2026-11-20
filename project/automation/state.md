@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-20 (later):** Rajini's feedback written up (`cloud-forecasting/meetings/rajini-meeting-notes-2026-11-20.md`); new #42 (test-split fairness, may explain C3). No method changed. Open: #36, #39, #40, #41, #42, 2.7 kW.
+
 **Reina's AI, 2026-11-20:** `main` fast-forwarded to `claude/epic-curie-tkkfp5` at Reina's instruction (no conflicts; main had no commits of its own). Rajini meeting prep in `cloud-forecasting/meetings/rajini-meeting-prep-2026-11-20.md`. Open: #36, #39, #40, #41, 2.7 kW decision.
 
 **Reina's AI, 2026-11-19T16:55Z (grid data check, approved by Reina's "go"; no result value viewed):** EIA-930 hourly demand and fuel mix complete for 12 US grids, 10–20 May 2024; hourly idle electricity possible by re-simulating saved forecasts with 1-hour blocks (code change + recorded approval needed). Gaps: emission factors, generation vs consumption, grid choice, forecaster-energy timing. Note: `cloud-forecasting/notes/grid-data-check.md`. About 15k coordinator tokens (estimated).
