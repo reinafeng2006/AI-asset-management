@@ -1,10 +1,10 @@
 > **What this file is for:** the latest output of `project/automation/check_all.py`, so the coordinator and the people can see which zero-token checks pass without re-running them. Overwritten on every run.
 
-# Last check: 71 of 71 pass
+# Last check: 70 of 71 pass
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 155 tests in 12.818s / OK (skipped=14) |
+| unit tests | pass | Ran 155 tests in 14.242s / OK (skipped=14) |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/coding_1min.csv | pass |  |
@@ -72,6 +72,6 @@
 | issue register rules (99 issues) | pass |  |
 | 'What this file is for' line on reference files added since 6 Nov (49) | pass |  |
 | agent definition frontmatter (3 files) | pass |  |
-| archive folders at most 7 days old | pass |  |
+| archive folders at most 7 days old | **FAIL** | delete: 2026-11-13 |
 | model spec (models.md) matches code | pass |  |
 | relative markdown links resolve (0 broken) | pass |  |
