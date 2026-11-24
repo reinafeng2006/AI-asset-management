@@ -331,3 +331,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Copy-yesterday also runs a forecaster, so charging each version only its extra energy keeps 'net saving' the same quantity as in the fixed-target view (D56).
 - **Rejected or limit:** D74's words say 'the version's own model energy'; the other reading lowers every version by the same amount, so rankings do not change, but levels, signs and the break-even do.
 - **Likely question:** "Does your net saving count copy-yesterday's own forecaster?" → Yes. Each version is charged only the forecaster energy it uses beyond copy-yesterday's, the same rule as in our main comparison.
+
+### Proposed new focus: the carbon cost of reliability
+*Status: proposed (AI-63; team decides #41). Source: meetings/new-focus-options-2026-11-24.md; board AI-63.*
+
+- **What we decided:** Ask how much electricity and grid carbon each extra level of reliability (90, 95, 99, 99.9, 100%) costs an AI chatbot service, by grid (ERCOT, PJM) and hour, with one simple forecaster. Carbon = hourly server power × the grid's hourly average carbon intensity.
+- **Why:** The professor asked for the grid and sustainability; Rajini Wijayawardana suggested reliability percentiles (SLOs), one or two metrics and one simple model. From the abstracts we read, DynamoLLM, SageServe, EcoServe and PRISM keep reliability fixed, so treating it as a carbon lever looks new.
+- **Rejected or limit:** The gap is checked at abstract level only; the full papers still need reading. Grid carbon uses the generation mix of an assumed grid, because the Azure trace's region is not published.
+- **Likely question:** "What is new compared with DynamoLLM or EcoServe?" → They optimise the serving system at a fixed reliability. We ask what each extra 'nine' of reliability costs in grid carbon, and how that depends on the grid and the hour.
