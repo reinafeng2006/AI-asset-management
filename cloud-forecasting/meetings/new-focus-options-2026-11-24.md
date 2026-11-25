@@ -54,3 +54,19 @@
 
 - Read the full DynamoLLM, SageServe and EcoServe papers for anything close to F1/F2 (the gap is from abstracts only).
 - Electricity Maps historical access for May 2024 vs EIA-930 (EIA-930 is confirmed complete for ERCOT and PJM).
+
+## 5. Decided: F1 (D90, 25 Nov). Draft experiment design
+
+1. **Data and split.** Azure chat per-minute demand (coding optional). Fix or justify the split first (#42), e.g. compare like days only.
+2. **One simple forecaster** (which one is still open; LightGBM has saved forecasts), optionally with copy yesterday as a no-forecast reference line. Forecast every 5 minutes, 10 minutes ahead.
+3. **For each reliability target** (90, 95, 99, 99.9, 100%, i.e. at most 10, 5, 1, 0.1, 0% short minutes): tune the margin on the tune day, then simulate the test day. Re-simulated from saved forecasts; no forecaster reruns.
+4. **Servers → power.** The difference between two levels is extra spare servers, so the cost of reliability = extra spare server-hours × idle power (1.86 kW). Whole-fleet power is optional and would need a new full-load power parameter.
+5. **Power → carbon.** Hourly MW × the grid's hourly average carbon intensity (kg CO2/MWh), ERCOT and PJM, 10–19 May 2024; the same electricity under each grid.
+
+**Metrics:** achieved reliability (check); average and peak MW; kWh per day; kg CO2 per day per grid; **marginal kWh and kg CO2 per extra "nine"** (main); share of the extra carbon in the grid's dirtiest hours.
+
+**Parameters kept:** reliability targets; capacity 9,000 tokens/s and token weight 0.47; idle power 1.86 kW (2.7 kW as a check, if approved); 10-minute lead, 5-minute decisions; one forecaster; test days. **New:** hourly carbon intensity for ERCOT and PJM (EIA-930 + emission factors, or Electricity Maps); optional full-load power. **Dropped (proposed):** capacity grid, 5/15-minute lead times, "AI more efficient" scaling, option C, the 2 × 2 × 2 table, extra checks.
+
+**What the results can show:** the shape of the reliability price curve (whether the last "nines" cost the most is a hypothesis, not a result); MW and CO2 saved by 99% or 99.9% instead of 100%; how the same electricity means different carbon by grid and hour (motivating F2); with the reference line, how much forecasting lowers the curve.
+
+**Limits:** tiny fleet (report per 1,000 servers or as shares); region unknown (compare grids); average not marginal intensity; idle power only, no PUE or embodied carbon; simulation, not measurement.

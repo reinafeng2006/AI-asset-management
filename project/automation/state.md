@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-25:** D90 recorded: the team agreed on F1 (carbon cost of reliability); #40 and #41 settled. Open: forecaster choice, F2/F3, option C and #39, carbon data source, #42, #36, 2.7 kW. Next: protocol amendment v0.6 for team approval.
+
 **Reina's AI, 2026-11-24:** prior-work check (abstracts: DynamoLLM, SageServe, EcoServe, PRISM, Splitwise) and three focus options in `cloud-forecasting/meetings/new-focus-options-2026-11-24.md`; AI recommends F1 (carbon cost of reliability) as core (AI-63, proposed). Open: #36, #39, #40, #41, #42, 2.7 kW.
 
 **Reina's AI, 2026-11-20 (Zoom summary):** Rajini meeting summary added to the notes; two readings corrected (headroom confirmed; option C: Splitwise is about splitting, not evidence against sharing). Reina's next steps listed there; reframing with the team this weekend.

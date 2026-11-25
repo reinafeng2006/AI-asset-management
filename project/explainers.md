@@ -332,8 +332,8 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** D74's words say 'the version's own model energy'; the other reading lowers every version by the same amount, so rankings do not change, but levels, signs and the break-even do.
 - **Likely question:** "Does your net saving count copy-yesterday's own forecaster?" → Yes. Each version is charged only the forecaster energy it uses beyond copy-yesterday's, the same rule as in our main comparison.
 
-### Proposed new focus: the carbon cost of reliability
-*Status: proposed (AI-63; team decides #41). Source: meetings/new-focus-options-2026-11-24.md; board AI-63.*
+### New main focus: the carbon cost of reliability
+*Status: decided (D90). Source: meetings/new-focus-options-2026-11-24.md; board AI-63.*
 
 - **What we decided:** Ask how much electricity and grid carbon each extra level of reliability (90, 95, 99, 99.9, 100%) costs an AI chatbot service, by grid (ERCOT, PJM) and hour, with one simple forecaster. Carbon = hourly server power × the grid's hourly average carbon intensity.
 - **Why:** The professor asked for the grid and sustainability; Rajini Wijayawardana suggested reliability percentiles (SLOs), one or two metrics and one simple model. From the abstracts we read, DynamoLLM, SageServe, EcoServe and PRISM keep reliability fixed, so treating it as a carbon lever looks new.
