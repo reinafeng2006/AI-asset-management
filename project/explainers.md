@@ -7,7 +7,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 ## Everyone
 
 ### The question and the three options
-*Status: decided (D25). Source: D25; proposal.md.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D25). Source: D25; proposal.md.*
 
 - **What we decided:** In cloud AI serving, which cuts idle-server energy most: (A) a bigger forecaster, (B) a smarter goal, forecasting the 99th percentile instead of the average, or (C) sharing servers between chat and coding? And when is a bigger forecaster worth its own electricity?
 - **Why:** Servers are switched on in advance because starting one takes minutes, so the fleet is planned on a forecast. An idle 8-GPU H100 server still draws about 1.86 kW, so every server kept as a buffer costs energy.
@@ -15,7 +15,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Why does forecasting matter for energy at all?" → Servers must be started before the demand arrives. A better forecast lets us keep fewer idle servers as a safety buffer, which saves their idle electricity.
 
 ### How we read results: net saving first, then headroom
-*Status: decided (D56). Source: D56; models.md.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D56). Source: D56; models.md.*
 
 - **What we decided:** 1. Net energy saving = idle electricity saved against copy-yesterday minus the forecaster's extra electricity. 2. Headroom = saved / extra (above 1 means worth it), with the break-even point across the capacity grid. 3. Spare server-hours, which do not depend on switching idle servers off.
 - **Why:** The net saving answers 'how much do we save after paying for the model'. Headroom was kept so that a result where the bigger forecaster always wins still says by how much, and how close it is to not paying off.
@@ -31,7 +31,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Is this real data?" → The demand is real (Microsoft's public trace). The servers are simulated with published hardware numbers, which we vary to test whether conclusions hold.
 
 ### When does one option 'win'?
-*Status: decided (D52, D-M5). Source: protocol §5; D52; board AI-05.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D52, D-M5). Source: protocol §5; D52; board AI-05.*
 
 - **What we decided:** Version A beats B only if it is better in total over the test days AND on at least 3 of 4 days (2 of 2 for the shared pool), with both inside the reliability band. Otherwise the result is 'inconclusive'. The same rule decides whether headroom is above 1.
 - **Why:** With 4 test days a significance test means little. Requiring consistency across days guards against one lucky day.
@@ -89,7 +89,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Isn't your saving just a rounding effect in a tiny fleet?" → We report the unrounded figure next to it. If the two disagree, the result is flagged.
 
 ### Capacity grid with the margin re-tuned
-*Status: decided (D52). Source: D52; board AI-22.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D52). Source: D52; board AI-22.*
 
 - **What we decided:** Server capacity is varied over 5 points (x2, x1, 1/2, 1/4, 1/10). At each point the margin is tuned again to the same 1% target.
 - **Why:** Smaller servers mean a bigger fleet, where rounding matters less and forecasting may matter more. Re-tuning keeps reliability equal, so only fleet size changes.
@@ -111,6 +111,22 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Azure gives only four test days per service, because each trace is one week. BurstGPT is long enough for many more, and it shows whether our conclusions hold on a very different service.
 - **Rejected or limit:** BurstGPT is about 170 times smaller than Azure chat, much burstier, mostly API traffic and has no calendar weekdays. The fleet size, test days, energy budget and winner rule for it are not decided yet, and nothing runs before they are.
 - **Likely question:** "Why only four test days, and what will you do about it?" → Each Azure trace is a single week, so four test days is what the data allow. We are adding BurstGPT, which has about 121 days, as a separate test case after this phase, to see whether the conclusions hold on very different traffic.
+
+### Only like days are compared (2 Azure test days)
+*Status: decided (D91, V1–V2). Source: protocol v0.6 §5.1; stage1-review-david.*
+
+- **What we decided:** A test day counts only if it and the day used to set the margin are the same day type (both weekdays), their hourly demand curves correlate at 0.9 or more, and their totals differ by 15% or less. Chat folds 1 and 2 pass; fold 3 (0.891), fold 4 (Fri to Sat) and coding fold 1 (Sun to Mon) fail and are reported as a separate check.
+- **Why:** Rajini pointed out that setting the margin on a weekday and testing on a weekend is unfair. The rule was fixed on input demand only, before any result was viewed.
+- **Rejected or limit:** Only 2 Azure test days remain, so Azure results are thin and limited to 90–99%; days were selected using their own demand, so results describe ordinary days similar to the day before.
+- **Likely question:** "Why only two test days?" → The Azure trace is one week. We only compare days that look like the day the margin was set on; the other days are reported separately. BurstGPT adds many more days for the report.
+
+### Capacity × 0.1 means ten times the demand on the same servers
+*Status: decided (D91, V5). Source: protocol v0.6 §5.1.*
+
+- **What we decided:** The main result divides each server's capacity by 10, which is the same as running ten times Azure chat's demand on unchanged 8×H100 servers: 20–76 servers instead of 2–8.
+- **Why:** With only a handful of servers, each reliability step is one whole server or nothing, so the curve would be dominated by rounding.
+- **Rejected or limit:** kWh at this scale belong to the 10× fleet; divide by 10 to compare with the original size. Results are reported per 1,000 servers or as shares.
+- **Likely question:** "Are your kWh for one-tenth-size servers?" → No. It is the same server serving ten times the demand, a larger version of the same service.
 
 ## Steven: outside numbers, energy, statistical models (slide 4)
 
@@ -155,7 +171,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Why compare against copy-yesterday?" → It is what an operator could do with no model at all, so the saving we report is what forecasting adds on top.
 
 ### ETS and ARIMA with a daily profile
-*Status: decided (D52, R21). Source: D52; models.md; board AI-25.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D52, R21). Source: D52; models.md; board AI-25.*
 
 - **What we decided:** Subtract an hour-of-day profile computed from the training days, fit a non-seasonal ETS or ARIMA model to the rest, add the profile back. Parameters stay fixed; only the model's state is updated as new data arrives.
 - **Why:** With only 2 to 5 training days, a seasonal model with 288 five-minute steps per day is impractical; a synthetic check showed AutoETS then drops the season anyway.
@@ -163,7 +179,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Are your ETS and ARIMA models re-fitted on test data?" → No. Checked in the library source and by a run: parameters stay fixed and only the state is updated.
 
 ### 'What if AI gets more efficient?'
-*Status: decided (D52, D-M3). Source: D52; board AI-15.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D52, D-M3). Source: D52; board AI-15.*
 
 - **What we decided:** Only the forecaster's energy is divided by 2 and by 10. Idle server power is not scaled.
 - **Why:** If both fell by the same factor, saved divided by used would not change, so that variant would show nothing.
@@ -171,7 +187,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Why not scale idle power too?" → If both fall by the same factor, the ratio of saved to used electricity does not change, so that variant shows nothing.
 
 ### Other companies' traces use the same hardware setups
-*Status: decided (D52, R35). Source: D52; board AI-28.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D52, R35). Source: D52; board AI-28.*
 
 - **What we decided:** Azure is the main trace; Alibaba ServeGen is the extension. Every trace is tested under the same three hardware setups (H100 TP2, H100 TP8, H200 TP4).
 - **Why:** No company publishes its per-token costs. Changing hardware and demand together would hide which one changed the result.
@@ -187,7 +203,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Why no life-cycle or embodied carbon?" → Our savings come from switching servers off, which avoids electricity, not manufacturing. Fewer purchases would be needed for that, which we show at most as a labelled bound.
 
 ### The forecaster's energy is tiny next to idle servers
-*Status: proposed (board AI-41); feasibility output. Source: results/trials/chronos2_trial_chat_fold1_tune.md; board AI-41.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: proposed (board AI-41); feasibility output. Source: results/trials/chronos2_trial_chat_fold1_tune.md; board AI-41.*
 
 - **What we decided:** In the Chronos-2 trial on a Colab T4, one day of forecasts (288) took about 1.2 s and about 0.00004 kWh (GPU measured, CPU and RAM estimated). One spare server-hour at the assumed 1.86 kW idle draw is 1.86 kWh, about 50,000 times more.
 - **Why:** Almost any forecaster pays for its own electricity if it saves server time, so the deciding question is whether it saves server-hours at equal reliability.
@@ -195,7 +211,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Isn't the forecaster's energy negligible anyway?" → Our trial suggests so. That shifts the useful question to whether bigger forecasters save server-hours at the same reliability, which is what we test.
 
 ### Training energy is spread over 28 days, not charged in full to every test day
-*Status: proposed (D87, Reina confirmed; David and Steven may object). Source: D87; Zanotti, arXiv:2505.00356 v3; notes/energy-accounting.md §1; D52.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: proposed (D87, Reina confirmed; David and Steven may object). Source: D87; Zanotti, arXiv:2505.00356 v3; notes/energy-accounting.md §1; D52.*
 
 - **What we decided:** Each test day is charged training kWh ÷ 28 plus that day's forecasting kWh, for every forecaster we train. Chronos-2's pre-training is still not counted.
 - **Why:** Retraining every day is not realistic. A retail-forecasting study found that retraining every 3 weeks or longer keeps accuracy and recommends monthly, so 28 days is a monthly rhythm. The old rule also overcharged our trained models next to Chronos-2, which has no training cost to us.
@@ -210,10 +226,18 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Idle electricity is spare server-hours × idle power, so 2.7 kW would scale every version's idle saving by about 1.45× while the forecaster's own energy stays the same. Reporting that needs no new runs, but it is not in the protocol, so it needs a recorded decision first.
 - **Likely question:** "Did you test the higher idle-power value?" → No. 2.7 kW is the range from a second study, recorded with its source. Capacity and start-up time are our planned variations; whether to add a 2.7 kW calculation is still a team decision.
 
+### How electricity becomes carbon
+*Status: decided (D91, V10–V13). Source: protocol v0.6 §5.4; stage1-review-steven.*
+
+- **What we decided:** Each hour's idle electricity is multiplied by the grid's average carbon intensity for that hour of day (weekday or weekend, May 2024, ERCOT and PJM). Source: Electricity Maps via Rajini's group if available, otherwise EIA-930 generation by fuel × EIA's 2023 emission factors.
+- **Why:** The professor asked for the grid and sustainability; Rajini showed this calculation (MW × kg CO2 per MWh). Typical-day profiles work for both Azure and the undated BurstGPT and can be reused for any load curve.
+- **Rejected or limit:** Average, not marginal, intensity (likely a low estimate in clean hours); the datacenter's region is unknown, so this is 'if it ran on grid X'; no PUE, start-up or embodied carbon.
+- **Likely question:** "Why average and not marginal emissions?" → Average intensity is available hourly for both grids and is what Rajini's example used; marginal is usually higher in clean hours, so our carbon numbers are conservative.
+
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
 ### Chronos-2 is 'the bigger forecaster', named in advance
-*Status: proposed (board AI-06). Source: protocol §5 rule 4; models.md; board AI-06, AI-02.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: proposed (board AI-06). Source: protocol §5 rule 4; models.md; board AI-06, AI-02.*
 
 - **What we decided:** The headline comparison for option A is Chronos-2 against copy-yesterday, declared before any result. Chronos-2 is Amazon's pre-trained transformer, used without training on our data, at a pinned version. Its point forecast is the median.
 - **Why:** Picking the best model after seeing results would bias the comparison. Every model is still reported.
@@ -229,7 +253,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Why would aiming at the 99th percentile save energy?" → It might need less safety margin than an average forecast plus a margin. We test that by comparing each 99% model with its own twin at the same reliability.
 
 ### Headroom over several days: a ratio of totals
-*Status: proposed (board AI-38). Source: protocol §5 rule 5; D52; D53; board AI-38.*
+*Status: retired by protocol v0.6 (D91, 30 Nov): "headroom" is no longer used. Was: proposed (board AI-38). Source: protocol §5 rule 5; D52; D53; board AI-38.*
 
 - **What we decided:** Total headroom = all idle kWh saved over the test days divided by all extra forecaster kWh, plus headroom above 1 on at least 3 of 4 days (2 of 2 for the pool). Only versions inside the reliability band are read.
 - **Why:** Averaging daily ratios lets one day with a tiny denominator dominate. A ratio of totals weights each day by the energy actually used.
@@ -245,7 +269,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "What if a model misses the 1% target on the test day?" → Then it is not compared on energy. We only compare versions inside a reliability band that was set before any test day was seen.
 
 ### Option C: sharing servers
-*Status: decided (D64). Source: models.md; decisions-waiting #11.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D64). Source: models.md; decisions-waiting #11.*
 
 - **What we decided:** The same version runs on one shared fleet for chat and coding, compared with two separate fleets, on 15 and 16 May (the only days with both). Separate arm = chat + coding added day by day; it pays for two forecasters, the pool for one; its reliability is total short minutes over total minutes. Coding is re-run for those two days with the pool's training days.
 - **Why:** Peaks of two services rarely coincide, so a shared fleet may need fewer spare servers.
@@ -253,7 +277,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Is the sharing comparison fair when the pool needs only one forecaster?" → Yes: both arms see the same days and the same training days, the two separate fleets pay for two forecasters and the pool for one, and both are tuned to the same reliability.
 
 ### Do the options add up?
-*Status: decided (D52, D-M2). Source: D52.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D52, D-M2). Source: D52.*
 
 - **What we decided:** We report the interaction: saving(A and B together) minus saving(A) minus saving(B), with a 2x2 table, against copy-yesterday on separate servers.
 - **Why:** Two options may target the same waste, so their savings need not add.
@@ -285,7 +309,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "How did you use AI, and how do you know its work is right?" → AI wrote and checked code under rules: no AI verifies its own fix, every method decision was made by the team and logged, and every fix was checked by a separate agent.
 
 ### Three layers: winners, combinations, dials
-*Status: decided (D62, D63, D64). Source: D62; D63; D64; protocol §5.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D62, D63, D64). Source: D62; D63; D64; protocol §5.*
 
 - **What we decided:** 1. Each option is one switch changed alone against copy-yesterday on separate fleets; the winner rule (net saving) says which single switch saves most. 2. A 2×2×2 table turns switches on together and shows whether savings add up. 3. How far to turn each switch (for example 95% instead of 99%, or pooling half the capacity) is a Block 3 proposal, chosen on the tune day. A descriptive check also reports whether ranking by headroom would change any option-A winner.
 - **Why:** The three options are different switches, not rivals: knowing which matters most and whether they combine are separate questions.
@@ -301,7 +325,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Does the best method depend on the time of day or the weekday?" → We test it: results per 6-hour block, compared only where reliability is equal, and a check without the days where copy-yesterday crosses the weekend.
 
 ### Reliability: the band and the trade-off curve
-*Status: decided (D67); band pending (#19). Source: D52 (D-M4); D67; protocol §5.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D67); band pending (#19). Source: D52 (D-M4); D67; protocol §5.*
 
 - **What we decided:** Energy is compared at equal reliability: a method enters winner claims only if its test-day share of short minutes is inside the band (proposed 0.75%–1.5%). Besides the 1% target, every margin is also tuned to 0.5% and 2%, giving each method an energy–reliability curve.
 - **Why:** A method can save energy just by letting users wait more (too few servers), or waste energy by being over-cautious (too many). The band rules out both for winner claims; the curve shows the whole trade-off.
@@ -317,7 +341,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "If you always follow the AI's recommendation, who is really deciding?" → We can't tell from agreement alone, so we track it: people often added conditions or new ideas, and we propose blind checks where we answer before seeing the AI's view.
 
 ### Comparing at the same achieved reliability
-*Status: decided (D72). Source: D72; protocol §5, §10.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: decided (D72). Source: D72; protocol §5, §10.*
 
 - **What we decided:** Margins are tuned on the tune day, so on the test day each version's reliability drifts. In Phase A 7 of 8 versions were more reliable than planned. So each version's margin is re-tuned on the tune day to several targets (0.5% to 5% short minutes), the test day is re-simulated, and energy is read at the point where each version actually reached 1% short minutes (0.5% secondary), by interpolation.
 - **Why:** Comparing energy between a version that ran short 0% of the time and one at 0.7% would reward caution, not better forecasting. Matching achieved reliability removes that.
@@ -325,7 +349,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Your models all missed the reliability target, so how is the comparison fair?" → We compare each model's energy at the same reliability it actually achieved, read from curves we committed to before looking at any energy result.
 
 ### Net saving charges only the extra forecaster energy
-*Status: proposed (#32, Reina to confirm before any matched value is viewed). Source: D56; D74; D75; protocol §5 item 4 (v0.4); decisions-waiting #32.*
+*Status: superseded by protocol v0.6 (D91, 30 Nov); kept for the record. Was: proposed (#32, Reina to confirm before any matched value is viewed). Source: D56; D74; D75; protocol §5 item 4 (v0.4); decisions-waiting #32.*
 
 - **What we decided:** In the matched comparison, net saving at 1% achieved reliability = copy-yesterday's idle kWh at its own 1% target − the version's interpolated idle kWh − the version's forecaster energy beyond copy-yesterday's (divided by the efficiency scale for scales 2 and 10).
 - **Why:** Copy-yesterday also runs a forecaster, so charging each version only its extra energy keeps 'net saving' the same quantity as in the fixed-target view (D56).
@@ -333,7 +357,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Does your net saving count copy-yesterday's own forecaster?" → Yes. Each version is charged only the forecaster energy it uses beyond copy-yesterday's, the same rule as in our main comparison.
 
 ### New main focus: the carbon cost of reliability
-*Status: decided (D90). Source: meetings/new-focus-options-2026-11-24.md; board AI-63.*
+*Status: decided (D90); method approved in protocol v0.6 (D91). Source: meetings/new-focus-options-2026-11-24.md; board AI-63.*
 
 - **What we decided:** Ask how much electricity and grid carbon each extra level of reliability (90, 95, 99, 99.9, 100%) costs an AI chatbot service, by grid (ERCOT, PJM) and hour, with one simple forecaster. Carbon = hourly server power × the grid's hourly average carbon intensity.
 - **Why:** The professor asked for the grid and sustainability; Rajini Wijayawardana suggested reliability percentiles (SLOs), one or two metrics and one simple model. From the abstracts we read, DynamoLLM, SageServe, EcoServe and PRISM keep reliability fixed, so treating it as a carbon lever looks new.

@@ -43,7 +43,7 @@ checks:
       share; count the versions whose points bracket s* = 1% achieved short minutes; pass if at least 80% of kept
       versions do, otherwise pause. The fixed-target view (pooled short-minute share vs the approved band at the 1%
       target) is still computed and reported unchanged (D72 item 5).
-    applicability: applicable
+    applicability: not_applicable   # retired for new work by protocol v0.6 (D91, 30 Nov 2026)
     verdict: pending
     authors_and_material_contributors: [David]
     verifier: Reina
@@ -134,7 +134,7 @@ checks:
       the two points that bracket s* after sorting by achieved short-minute share; a version not bracketed is reported
       as "not comparable at s*" with empty values. Pass if no value lies outside its version's bracketing points and
       every unbracketed version is reported.
-    applicability: applicable
+    applicability: not_applicable   # retired for new work by protocol v0.6 (D91, 30 Nov 2026)
     verdict: pending
     authors_and_material_contributors: [to be assigned]
     verifier: to be assigned (a non-author)
@@ -146,7 +146,7 @@ checks:
       Monotonicity flag (D72 item 3): for each version and s*, if energy is not monotone in achieved shortage between
       the two bracketing points, the comparison is flagged. Pass if every such case carries the flag and no flagged
       comparison is reported without it.
-    applicability: applicable
+    applicability: not_applicable   # retired for new work by protocol v0.6 (D91, 30 Nov 2026)
     verdict: pending
     authors_and_material_contributors: [to be assigned]
     verifier: to be assigned (a non-author)
@@ -163,7 +163,7 @@ checks:
       Pass if every version uses the same copy-yesterday value, and the baseline point was not changed after any
       matched value was viewed (a later change is a separate, labelled post-hoc sensitivity check with the original
       kept; D75, boundary to be confirmed by Reina).
-    applicability: applicable
+    applicability: not_applicable   # retired for new work by protocol v0.6 (D91, 30 Nov 2026)
     verdict: pending
     authors_and_material_contributors: [to be assigned]
     verifier: to be assigned (a non-author)

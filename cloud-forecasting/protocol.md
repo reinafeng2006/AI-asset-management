@@ -2,7 +2,7 @@
 
 # Research protocol — cloud forecasting (Step 2)
 
-**Status:** draft v0.5 (18 Nov 2026): training energy ÷ 28 written into §3 item 7 and the §10 log (decided, D87; R124). Draft v0.4 (14 Nov 2026): matched-reliability amendment written into §3 item 5, §5, §9 and the §10 log (decided, D72, D74, D75; R108). Draft v0.3 (12 Nov 2026): D52 written in; decisions approved (D52); document passes on a fresh verifier plus check_all (D53) · **Version:** 0.5 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.7 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.3 (draft)
+**Status:** v0.6 (30 Nov 2026, approved, D91): new focus F1, the carbon cost of reliability; see "Amendment v0.6" below, which governs from 30 Nov; earlier text kept as the record. Previously: draft v0.5 (18 Nov 2026): training energy ÷ 28 written into §3 item 7 and the §10 log (decided, D87; R124). Draft v0.4 (14 Nov 2026): matched-reliability amendment written into §3 item 5, §5, §9 and the §10 log (decided, D72, D74, D75; R108). Draft v0.3 (12 Nov 2026): D52 written in; decisions approved (D52); document passes on a fresh verifier plus check_all (D53) · **Version:** 0.5 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.7 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.3 (draft)
 
 ## Decision summary
 
@@ -180,8 +180,92 @@ Pause and ask the team before continuing if:
 Each change gets a new protocol version, an entry in `project/decisions.md`, and a list of affected runs, which are then redone.
 
 **Log:**
+- **30 Nov 2026 — new focus F1, v0.6 (D90, D91).** Why: the professor's check-in feedback (grid, sustainability, simplify) and the meeting with Rajini Wijayawardana; stage 1 reviews (`meetings/stage1-vote-list-2026-11-30.md`). Declared before any Phase B or F1 energy or savings value was viewed. Changed: question, design, outputs and reading rules (section "Amendment v0.6"); the three-option comparison, headroom and contract C3 (CHK-04, CHK-12–14) retired for new work; suspended items listed in v0.6 §7. Affected runs: none rerun; 16 existing Phase B runs reused; saved forecasts reused.
 - **18 Nov 2026 — training energy spread over 28 days, v0.5 (D87; R124).** Why: retraining a forecaster every day is not done in practice, and charging training in full against each test day overcharged trained models against Chronos-2 (D87). Declared before any Phase B result is viewed (D70). Changed: §3 item 7 (each test day is charged training kWh ÷ 28 + forecasting kWh), with `notes/energy-accounting.md` §1, `definitions.md` B4, `models.md`, `interfaces.md` §8 and `src/headroom.py`. Affected runs: none is redone; headroom, net saving and the matched values are to be recomputed by `src/headroom.py` and `src/matched.py` from the logged `train` and `forecast` rows (not yet run). Chat fold 1 (Phase A) values viewed under D52 are marked as computed under D52 (D87).
 - **14 Nov 2026 — matched-reliability comparison, v0.4 (D72, D74, D75; R108).** Why: on 15 May only 1 of 8 Phase A versions reached the band (0.75%–1.5%) and most were more reliable than targeted (0%–0.69%); comparing energy across versions at different reliability is unfair, and widening the band would leave copy-yesterday (0%) unequal to everyone (D72). Declared before anyone viewed any energy, spare server-hours, idle kWh or savings value; only the test-day short-minute shares had been seen (D72), and D74 was decided before any matched value was viewed (D74). Changed: §5 (new "Matched-reliability comparison" block; the trade-off curve's targets extended) and contract C3 with check registry CHK-04 and CHK-12 to CHK-14. Also changed: §3 item 5 (re-tune targets) and §9 (the pause rule follows the new C3; before D72 it read "the reached shortage rate is far from 1% for most runs, so comparisons would not be at comparable reliability"). Affected runs: chat fold 1 for all 8 Phase A versions, re-simulated at 0.5%, 1.5%, 2%, 3% and 5% from the saved forecasts (R110); no Phase A run is redone. The fixed-target results stay as they are.
+
+## Amendment v0.6 (F1, approved 30 Nov 2026, D91)
+
+**This section governs the study from 30 Nov 2026.** It replaces the three-option comparison (options A, B, C; §5 rules 3–5 on winners and headroom; the matched comparison across versions) for all new work. Earlier sections stay as the record of v0.1–v0.5 and of the Phase A/B runs. Full text and history: `protocol-amendment-v0.6.md`.
+
+### v0.6 §2. Research question and claims
+
+> How much electricity and grid carbon does each extra level of reliability cost an AI chatbot service, and how does that cost change with the grid and the hour of day?
+
+**Position (V21).** Carbon–SLO trade-offs have been studied for request routing and autoscaling (Topcu et al. 2026, arXiv 2610.14571; Qi et al. 2024, CASA). We ask what each extra reliability level costs in electricity and grid carbon when servers are provisioned from a demand forecast, on real LLM traces. The prior-work check was at abstract level, except Topcu et al., which is read in full before 3 Dec.
+
+**Prohibited interpretations:** carbon of a real Azure or BurstGPT datacenter (regions not published; both are "if it ran on grid X"); marginal grid emissions (we use average intensity, which likely understates the carbon of extra load in clean hours, V13); totals beyond the simulated fleet without stating the scaling; Azure claims at 99.9% or 100%; claims about days unlike their previous day, because Azure test days were selected using their own demand (V2); BurstGPT step costs as an estimate for a large service, since scaling keeps a small service's burstiness, so they are an **upper bound** (V20); any claim from fewer test days than declared.
+
+**Retired (V9):** "headroom" (saved ÷ forecaster energy). It is not used in the talk or report; in datacenters the term means maximum safe capacity − current load. Forecaster energy is dropped from F1 (V6): with one forecaster it is the same at every level.
+
+### v0.6 §3. What stays from v0.5
+
+Weighted-token demand (D52); 5-minute decisions with a 10-minute lead; whole-server simulator (`src/simulator.py`, **not edited**, V3); margin tuned on a separate day, never the test day; capacity 9,000 tokens/s and token weight 0.47; idle power 1.86 kW; the result-viewing rule (D70) and the no-look-ahead rules (§4).
+
+### v0.6 §4. Two datasets, each where it is reliable
+
+| | Azure 2024 (main; 3 Dec) | BurstGPT (whole curve; 10 Dec; own go) |
+| --- | --- | --- |
+| Why | Real large-scale traffic; forecasts already saved | Many test days; enough short minutes for 99.9–100% |
+| Weak point | **2 like test days** (2,880 minutes): at 99% about 29 short minutes in total, at 99.9% about 3 | About 170× smaller; rate × k keeps the 15% empty 5-minute intervals and the peak-to-mean ratio of a small service |
+| Levels claimed | 90, 95, 99% (99.9 and 100% shown as "too few minutes to estimate") | 90–100%, as an upper bound |
+| Cross-check | — | Overlap 90–99%: agreement or gap with Azure |
+
+### v0.6 §5. Procedure
+
+#### 5.1 Azure
+
+1. **Series:** chat only (V7). Coding needs new forecasts (none saved) and its own go; not before 10 Dec.
+2. **Like-day rule (V1, V2).** A fold counts if its tune and test day are the same day type (both Mon–Fri or both Sat–Sun, UTC calendar days), the Pearson correlation of their 24 hourly sums of weighted demand is at least 0.9, and the test day's daily total is within 15% of the tune day's. Checked on input demand only (30 Nov): **chat folds 1 and 2 pass; chat fold 3 (0.891), chat fold 4 and coding fold 1 fail.** Failing chat folds are reported as a separate weekday→weekend/unlike-day check.
+3. **Forecasters (V6):** LightGBM (main) and copy yesterday (reference), from the 8 saved chat forecasts (approvals D70, D79). No forecaster is rerun.
+4. **Fleet scale (V5):** main result at `capacity_scale` 0.1, equivalent to 10× Azure chat's demand on unchanged 8×H100 servers (20–76 servers, median 46, from demand alone); kWh at 0.1 refer to that 10× fleet. Check at scale 1 (2–8 servers, median 5) and with fractional spare server-hours (already in `runs.csv`).
+5. **Targets:** at most 10%, 5%, 1%, 0.1% short minutes, and **100% run as target 0.0005** (V4): on the 1,440-minute tune day it allows floor(0.72) = 0 short minutes, the same margin as 0%; labelled 100% in every table. 99.9% allows 1 short minute on the tune day.
+6. **Re-simulation** with `resimulate.py` under approval D91: 2 versions × 4 chat folds × 5 targets × 2 scales = 80 runs, of which 16 exist (scale 1, targets 1% and 5%, D79) and are reused; **64 new**. All 4 chat folds are run; only like-day folds enter the main result.
+
+#### 5.2 BurstGPT (own go needed, D88)
+
+1. **Data (V20):** `BurstGPT_1.csv` + `BurstGPT_2.csv` (with failures; 121 days, 5.29 M requests; failed requests count with zero response tokens). Timestamps are seconds from 0:00 on day 1, "calibrated to the local time zone" (README), zone not named, so hour of day is the trace's own clock. Check whether file 2's timestamps continue from file 1.
+2. **Weekday rule (V18):** for each of the 7 phase offsets, average daily `Conversation log` counts by position in the 7-day cycle over training days only; the two consecutive positions with the lowest mean are the weekend; if their mean is not at least 10% below the other five, day type is not used. Holidays cannot be identified.
+3. **Scale (V17):** k from training days only, so that the mean demand-only server need matches Azure chat at scale 0.1 (about 44); applied as `capacity_scale` = 1/k. Check: **superposition** (sum several same-type days aligned by hour, then scale to the same mean fleet); a lower step cost than rate × k measures the burstiness bias. Scaling is allowed by the README ("you may scale"), not prescribed.
+4. **Model (V19):** LightGBM trained on the first 28 days and frozen for 28 days (needs a runner change); copy yesterday as reference.
+5. **Scope (V16):** first scope one 28-day training cycle, 5 targets, superposition check on a fixed subset of about 8 days. Effort 2–3 AI days plus verification.
+
+#### 5.3 Hourly output (V3)
+
+A new module `src/hourly.py` writes append-only `results/runs_hourly.csv`: for each listed `runs.csv` row, it reloads the saved forecast and test-day demand, applies the row's recorded margin, and calls the unchanged `simulator.interval_metrics`. Columns: `run_id`, `hour_start`, `clock` (`utc` for Azure, `trace` for BurstGPT), `servers_on_hours`, `spare_server_hours`, `short_minutes`, `idle_kwh`. Integer counts must equal the daily row exactly and kWh within 1e-9, or it stops. Written by a fixer, checked by a separate verifier, before any F1 result is viewed.
+
+#### 5.4 Grid carbon (V10–V12)
+
+- **Source:** hourly average carbon intensity (direct emissions) for ERCOT and PJM from Electricity Maps via Rajini Wijayawardana's group if it arrives by 1 Dec; otherwise EIA-930 generation by fuel × EIA 2023 national factors (FAQ 74: coal 1,048, natural gas 435, petroleum 1,116, other/unknown 367 kg CO2/MWh; nuclear, hydro, wind, solar 0). The other source is a cross-check when available. eGRID2022 subregion rates are a sanity check only.
+- **Profiles (main):** May 2024, built in UTC, converted to local time (ERCOT CDT, UTC−5; PJM EDT, UTC−4); EIA hour-ending H assigned to the hour starting H−1; weekday profile (22 days) and non-weekday profile (8 weekend days + Memorial Day, 27 May); each simulated hour priced by its hour of day and day type. BurstGPT hours are priced with this typical May 2024 day; the trace's own season is unknown. **Check (Azure):** exact intensity for the same UTC hours, 10–19 May 2024.
+- **Stop rule (input only):** if a grid's May mean differs by more than 30% from its eGRID2022 rate (ERCOT about 350; PJM about 300–455 kg CO2/MWh), check before use.
+- Data fixed and checksummed before any F1 result is viewed. Optional third grid CAISO only if it adds no delay (V15).
+
+#### 5.5 Electricity and carbon
+
+Per run and hour: `idle_kwh` = spare server-hours × 1.86 kW; `kg_co2` = `idle_kwh` ÷ 1000 × intensity. Not counted: PUE (×1.0), start-up, network and storage energy (V13). 2.7 kW is shown as the upper end of an absolute range (×1.45), not a robustness check (V14).
+
+### v0.6 §6. Reading results
+
+1. **Main result:** the reliability price curve, kWh and kg CO2 per grid at each level against **achieved** test-day reliability (resolves the C3 pause, V8).
+2. **Main statistic:** the step cost between levels, read at achieved reliability by the v0.4 interpolation (two nearest points, never extrapolated). Not reached → "not reached". **Not separable (V22):** if two targets' achieved levels are closer than half their target gap, the step is reported as not separable.
+3. **Where each dataset may speak:** Azure at 90–99% only; BurstGPT all levels, as an upper bound; overlap reported.
+4. **Robustness (descriptive):** Azure: in total **and on both like test days**; BurstGPT: in total and on at least 75% of test days; otherwise "inconclusive".
+5. **Grid and hour (main slide, V14):** the same electricity under both grids; the share of each step's extra carbon in each grid's dirtiest 25% of hours, as the bridge to F2 (future work).
+6. **Units:** per test day, per 1,000 servers or shares; never a real datacenter's total.
+7. **Openness (V22):** the talk and report say the original comparison was replaced after the check-in feedback, before any energy result was viewed.
+
+### v0.6 §7. Suspended or retired
+
+Suspended (kept in the log as "not run"): option C (sharing servers), the 2 × 2 × 2 table (#39), capacity grid, 5/15-minute lead, "AI more efficient" scaling, input/output-only checks, 6-hour blocks, trade-off curve, headroom ranking, day-of-week check, Alibaba, F3. Future work: F2, Chutes, FineServe, coding beyond 10 Dec. Retired: "headroom"; contract clause C3 and checks CHK-04, CHK-12–14 for F1 (contract amendment, D91).
+
+### v0.6 §8. Budget, stop rules, timeline
+
+- By 3 Dec (Azure): `src/hourly.py` with tests and verification about 2 hours of AI work; carbon profiles about 1 hour; 64 re-simulations, CPU, minutes; analysis and figures about 2 hours. No Colab GPU.
+- By 10 Dec (BurstGPT): 2–3 AI days plus verification, after its own go.
+- Stop rules: hourly ≠ daily; gaps in carbon profiles; carbon sanity range failed; fewer than 2 like test days. Stop and report before any result is viewed.
+- Fixed dates: 3 Dec talk, 10 Dec report.
+
 
 ## Outstanding choices (decided in D52, 12 Nov 2026; David and Steven may object, and an objection becomes a recorded amendment)
 

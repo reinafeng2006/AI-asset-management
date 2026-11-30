@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-30 (D91):** protocol v0.6 approved (all V1–V23), merged into `protocol.md`; contract C3 and CHK-04, CHK-12–14 retired for new work; #36, #39, #42, #43 closed; board AI-64–68; explainer cards updated. Next: `src/hourly.py` (David's AI + verifier), carbon profiles (Steven's AI), records and talk outline (Reina's AI), then 64 Azure re-simulations under D91. Open: BurstGPT go; 2.7 kW decided as range (V14).
+
 **Reina's AI, 2026-11-30 (stage 1 merge):** David's, Steven's (two files) and Reina's reviews copied onto this branch and merged into `cloud-forecasting/meetings/stage1-vote-list-2026-11-30.md` (V1–V23). Next: team vote on #43, then D91 and the revised v0.6.
 
 **Reina's AI, 2026-11-30 (later):** v0.6 draft revised: Azure (90–99%, 3 Dec) + BurstGPT (whole curve, 10 Dec), typical-day carbon profiles, like-day rule from input-demand check, capacity × 1/10; choices C1–C9 (#43). BurstGPT facts checked: local time of day known, no date/region; Chutes and FineServe have no real dates.
