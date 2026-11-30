@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "series": "burstgpt_conv",
+  "log_type": "conversation",
+  "demand_measure": "weighted",
+  "w": "0.47",
+  "rounding": "half-even per minute (0.47 x Request tokens + Response tokens); 5-minute values sum minutes",
+  "sources": {
+    "BurstGPT_1.csv": {
+      "sha256": "4bb3783693d0a435686fbfc885615d2349bd067239079fa4b749f2e679e12122",
+      "rows": 1429737,
+      "first_s": 5,
+      "last_s": 5269973
+    },
+    "BurstGPT_2.csv": {
+      "sha256": "44bf5942b03fca42c01a226a545ad3a750ec62688faecd67b6831c56a8928bf7",
+      "rows": 3858436,
+      "first_s": 5270414,
+      "last_s": 10454395
+    },
+    "continuity": {
+      "file2_starts_after_file1_s": 441,
+      "reading": "file 2 continues file 1's clock (no restart at 0)"
+    }
+  },
+  "days": 121,
+  "trace_day0_standin_date": "2001-01-03",
+  "clock": "trace (seconds from 0:00:00 on day 1, local time of an unnamed zone; 'Z' is format only)",
+  "totals": {
+    "requests": 235279,
+    "input_tokens": 178751942,
+    "output_tokens": 59515889,
+    "demand_tokens": 143529359
+  },
+  "empty_5min_share": 0.262,
+  "weekday_rule": {
+    "daily_conversation_counts_training": [
+      3375,
+      3168,
+      2658,
+      1574,
+      2098,
+      3133,
+      3114,
+      3240,
+      4170,
+      3142,
+      1494,
+      1673,
+      3056,
+      3418,
+      3047,
+      3590,
+      2866,
+      1363,
+      1566,
+      3461,
+      3308,
+      3530,
+      3099,
+      3133,
+      1429,
+      2033,
+      3111,
+      3128
+    ],
+    "position_means": [
+      3298.0,
+      3506.75,
+      2949.75,
+      1465.0,
+      1842.5,
+      3190.25,
+      3242.0
+    ],
+    "weekend_positions": [
+      3,
+      4
+    ],
+    "weekend_mean": 1653.75,
+    "other_mean": 3237.35,
+    "dip": 0.4892,
+    "used": true
+  },
+  "scale": {
+    "azure_chat_mean_servers_at_0.1": 44.2733,
+    "k_solved": 21926.1745,
+    "capacity_scale": 4.561e-05,
+    "k_used": 21925.0164,
+    "burstgpt_training_mean_servers_at_k_used": 44.2719,
+    "rule": "smallest k with mean ceil(demand x k / (9000 x 300)) over training days 0-27 >= Azure chat's mean at scale 0.1 (all 7 days, demand only); capacity_scale = 1/k to 4 digits"
+  },
+  "folds": {
+    "training_days": [
+      0,
+      27
+    ],
+    "test_days": [
+      29,
+      55
+    ],
+    "like_rule": "v0.6 \u00a75.1.2 (same day type, r of 24 hourly sums >= 0.9, total within 15% of tune)",
+    "selection": "first 10 like test days in time order (D92: 8-10)",
+    "like_test_days_cycle1": [
+      32,
+      36,
+      41,
+      44
+    ],
+    "like_test_days_all_cycles": [
+      32,
+      36,
+      41,
+      44,
+      63,
+      64,
+      70,
+      71
+    ],
+    "selected_test_days": [
+      32,
+      36,
+      41,
+      44
+    ],
+    "selected_folds": [
+      4,
+      8,
+      13,
+      16
+    ]
+  },
+  "outputs": {
+    "burstgpt_conv_1min.csv": "9530aad0b03fefd99d9b436dd1debc9f8b6f30e129f7dbb6ee4e40eb3c65b79f",
+    "burstgpt_conv_5min.csv": "70e4829f742ff0c6034a54fe95242f25eba80b5763005e4364bbdf313b156add",
+    "day_types.csv": "fdbcd56e5d5c8a9b544991bf0d2aa2c7310861c562b216c5d6d5848d6db4c053",
+    "folds_burstgpt.csv": "7bfee81094eb36f36054829978ffe7319ee6829d9127b8348c6750330213d4b5",
+    "like_days.csv": "f9979210b526e0c31c37eebfa854aae170cd0565dc376b90e88c4d70ca00a4d8"
+  }
+}
