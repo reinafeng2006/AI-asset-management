@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-30 (stage 1 merge):** David's, Steven's (two files) and Reina's reviews copied onto this branch and merged into `cloud-forecasting/meetings/stage1-vote-list-2026-11-30.md` (V1–V23). Next: team vote on #43, then D91 and the revised v0.6.
+
 **Reina's AI, 2026-11-30 (later):** v0.6 draft revised: Azure (90–99%, 3 Dec) + BurstGPT (whole curve, 10 Dec), typical-day carbon profiles, like-day rule from input-demand check, capacity × 1/10; choices C1–C9 (#43). BurstGPT facts checked: local time of day known, no date/region; Chutes and FineServe have no real dates.
 
 **Reina's AI, 2026-11-30:** draft protocol amendment v0.6 for F1 written (`cloud-forecasting/protocol-amendment-v0.6-draft.md`); team approval needed (#43, choices C1–C7). Nothing run, no code changed, no result viewed.
