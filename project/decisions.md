@@ -71,6 +71,7 @@
 | D92 | 30 Nov | **Go for the F1 sprint extras** (Reina): BurstGPT first look (files 1+2, one 28-day LightGBM cycle + copy yesterday, 5 targets, 8–10 test days, superposition check on a subset; CPU, at most 2 AI-days; cut-off Wed 2 Dec 18:00; upper bound); Azure coding folds 2–4 (new CPU forecasts, same grid as chat); first looks together Tue 20:00 (Azure) and Wed 20:00 (BurstGPT, coding) |
 | D93 | 30 Nov | #44 robustness statement confirmed; #45 (a) coding folds 2–4 are like days (checked on input demand); #46 no veto; 11 overtaken decisions-waiting rows closed (Reina) |
 | D94 | 30 Nov | #38 (a): the submitted proposal v1.3 stays as submitted; the protocol carries later changes such as D87 (Reina) |
+| D95 | 30 Nov | #21 (b): no blind check; #22 (a): the owner-verification rule stays (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -633,3 +634,7 @@ D93 — 2026-11-30 (recorded 2026-11-30T23:08:30Z; Mon 30 Nov 2026, 17:08 CST). 
   - #1 and #20: records only, with no roll-back requested.
 
 D94 — 2026-11-30 (recorded 2026-11-30T23:10:25Z; Mon 30 Nov 2026, 17:10 CST). **#38 (a): the final proposal v1.3 stays as submitted** (Reina: "#38 a"). Its phrase "daily retraining" in the headroom definition (`proposal.md`:43) is not edited. Later method changes, such as D87 (training energy ÷ 28) and v0.6 (headroom retired, D91), are carried by the protocol and its amendment log. The final report says that the method changed after the proposal and cites the protocol. Rejected: (b) a proposal v1.4 with new PDF/DOCX; (c) a note in `proposal.md` only. Register R125 is closed by this decision.
+
+D95 — 2026-11-30 (recorded 2026-11-30T23:12:15Z; Mon 30 Nov 2026, 17:12 CST). **Two workflow choices by Reina** ("#21 b, #22 a").
+- **#21 (b): no blind check** (workflow-proposals P06). People keep seeing the AI recommendation with each question. The report's section on AI use states the limitation: the decision ledger cannot tell real agreement from following the recommendation, because no decision was taken blind.
+- **#22 (a): the owner-verification rule stays** (workflow-proposals P07). A fix in a person's file counts as verified only when another person's AI, or a fresh verifier that did not make the fix and was not started by the file's owner, checks it. This keeps P03's ordering (files the holder does not own first). It is unchanged from current practice.

@@ -64,6 +64,10 @@
 
 board page out of date
 
+**Reina's AI, 2026-11-30T23:12:15Z:** D95 recorded (#21 (b) no blind check; #22 (a) owner-verification rule stays). Records only.
+
+board page out of date
+
 **Reina's AI, 2026-11-30T23:10:25Z:** D94 recorded (#38 (a): proposal v1.3 stays as submitted; R125 closed). Records only.
 
 board page out of date
