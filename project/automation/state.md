@@ -64,6 +64,10 @@
 
 board page out of date
 
+**Reina's AI, 2026-11-30T23:21:20Z:** merged steven/s2-followups (S2 rebuilt from raw EIA-930, byte-identical; follow-ups; S4 page 6 script), steven/r2-check (Steven's R2 check passes), steven/stage1-review and steven/f1-review (already in, no change). Gate 2 waits for David's sign-off on S2 and D4.
+
+board page out of date
+
 **Reina's AI, 2026-11-30T23:12:15Z:** D95 recorded (#21 (b) no blind check; #22 (a) owner-verification rule stays). Records only.
 
 board page out of date

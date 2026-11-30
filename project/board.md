@@ -29,25 +29,26 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: Mon 30 Nov 2026, 16:47 CST (Chicago), by Reina's AI session (F1 sprint, evening 30 Nov). Earlier states are in git and `project/automation/state.md`.*
+*Last updated: Mon 30 Nov 2026, 17:21 CST (Chicago), by Reina's AI session (merged Steven's S2 follow-ups and R2 check). Earlier states are in git and `project/automation/state.md`.*
 
 - **Stage.** F1 sprint, "the carbon cost of reliability" (D90, protocol v0.6 approved in D91, sprint extras D92). Talk Thu 3 Dec, report 10 Dec. The C3 pause and the old A/B/C comparison were replaced by v0.6 before any energy value was viewed. **No F1 energy, carbon or savings value has been viewed by anyone.**
 - **Ready:**
   - `src/f1_analysis.py` (R2): price curve, step costs at achieved reliability, "not separable" rule, dirtiest-25% share, two figures. Verified on the third independent check, after two rounds of fixes; tested on made-up data only;
   - `src/hourly.py` (David, D1): verified for Azure and merged. For BurstGPT, one label format still has to be fixed (#47);
-  - carbon profiles for ERCOT and PJM (Steven, S2): verified and merged, with one caveat. The verifier could not rebuild them from the raw EIA file, so Steven re-runs the build once;
+  - carbon profiles for ERCOT and PJM (Steven, S2): verified, merged, and rebuilt from the raw EIA-930 file byte-identical (caveat closed); David's sign-off pending;
+  - R2 also passed Steven's own check (carbon join, 2.7 kW range, time offsets); Steven's page 6 script is drafted;
   - **the 64 Azure chat re-simulations (R3)** under approval D91. That makes 80 runs with the 16 reused. Only counts were checked;
   - the talk outline (R1), waiting for David's check.
 - **Missing:**
   - David's D4: hourly output for the 80 runs and its integrity check (Tue 12:00);
-  - Steven's raw-file rebuild of the profiles; David's sign-off on D1 and S2;
+  - David's sign-off on D1 and S2 (gate 2);
   - BurstGPT conversion and forecasts (D2, D5); coding forecasts (D3);
 - **Next three steps:**
   1. David runs D4 (hourly output + integrity) on the 80 Azure runs.
   2. Reina's AI runs R4 (`f1_analysis` for chat at scales 0.1 and 1) once D4 and S2 are signed off. Outputs are written but not opened.
   3. **First look, Tue 1 Dec 20:00, all three together**, then the result pages of the talk.
 - **Biggest risk.** Time. BurstGPT must be finished by Wed 18:00 (gate 4), otherwise it becomes a "next step" in the talk. Any stop rule (hourly ≠ daily, carbon gaps, fewer than 2 like days) halts the Azure result until it is explained.
-- **Open people's items:** David #47 (veto notice, BurstGPT labels, by Wed 12:00); David and Steven: one-line confirm or object on D52, D79, D85, D87, D88, D91–D93 and field-log consent (#5); Steven: profile rebuild from the raw EIA file. Decided today: #44, #45, #46 (D93), #38 (D94), #21 and #22 (D95).
+- **Open people's items:** David #47 (veto notice, BurstGPT labels, by Wed 12:00); David and Steven: one-line confirm or object on D52, D79, D85, D87, D88, D91–D93 and field-log consent (#5). Decided today: #44, #45, #46 (D93), #38 (D94), #21 and #22 (D95).
 - **New focus decided (25 Nov, D90): F1, "the carbon cost of reliability"**: electricity and grid carbon per reliability level (90/95/99/99.9/100%), by grid and hour, one simple forecaster. Still to decide: which forecaster, F2/F3, dropping option C and #39, carbon data source, the test split (#42) and the C3 pause (#36). **Draft protocol amendment v0.6 is ready for team approval (#43):** `cloud-forecasting/protocol-amendment-v0.6-draft.md` (revised 30 Nov: Azure for 90–99% and the 3 Dec talk, BurstGPT for the whole curve in the 10 Dec report, one typical-day carbon method, like-day test rule, larger fleet scale; choices C1–C9; no run before approval). **APPROVED 30 Nov (D91): protocol v0.6, all recommendations.** **Sprint to Thu 3 Dec (D92: BurstGPT first look, Azure coding, first looks Tue 20:00 and Wed 20:00): everyone's tasks are in `cloud-forecasting/meetings/sprint-2026-11-30.md`.** Next in parallel: David's AI writes `src/hourly.py` (separate verifier); Steven's AI builds the carbon profiles and emails Rajini for Electricity Maps data; Reina's AI updates records and the talk outline; then 64 Azure re-simulations and integrity checks before anyone views results. **Stage 1 reviews (David's, Steven's and Reina's AIs) merged into a vote list V1–V23:** `cloud-forecasting/meetings/stage1-vote-list-2026-11-30.md`. Key points: hourly output must not edit `simulator.py` (it would lock out the saved forecasts); 100% as target 0.0005; Azure has 2 strict like test days; carbon from Electricity Maps via Rajini's API if it arrives, else EIA-930 × EIA factors; novelty narrowed.
 - **Branches (20 Nov):** `main` is fast-forwarded to `claude/epic-curie-tkkfp5` (Reina's instruction), so it now has everything up to and including this board update. **David and Steven: update your branches from `main` before new work** (`git fetch origin && git merge origin/main`).
 - **Rajini Wijayawardana (LSSG) met the team on 20 Nov (Zoom).** Her points: the test split may be unfair (day vs night, weekdays; **#42**, may explain the C3 pause); rename "headroom" (means spare capacity in datacenters); hourly carbon = hourly fleet power × average carbon intensity, grids ERCOT and PJM, data from Electricity Maps or CAISO; option B at 90/95/99/99.9% (cloud SLOs); option C: re-read the Splitwise paper (splitting vs sharing) before keeping it. Zoom summary adds: focus on one or two metrics (electricity, carbon), start with one simpler forecaster, and candidate questions (a) forecast accuracy, (b) electricity saved by the reliability level (99% vs 100%), (c) carbon impact; Reina reframes with the team over the weekend. Notes and proposals: `cloud-forecasting/meetings/rajini-meeting-notes-2026-11-20.md`. Nothing changed yet; all to the next team meeting.
