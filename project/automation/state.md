@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-30 (hand-over to Reina's other account):** R2 done (`src/f1_analysis.py`, 14 tests, commit 6673d46); its independent verifier was started in the old session and its result may not reach the new one, so re-run the verification. Next for Reina's AI: R1 talk outline (Mon 23:00), R3 the 64 Azure re-simulations after David's D1 (`src/hourly.py`) is verified, then R4 after D4 and S2. Input formats for `runs_hourly.csv` and `data/carbon/profiles.csv` are fixed in the docstring of `src/f1_analysis.py`. `main` is behind this branch (pushing to main needs Reina's explicit go each time). Project check fails only on the 7-day archive rule (`project/automation/archive/2026-11-13`), left for Reina.
+
 **Reina's AI, 2026-11-30 (D92):** sprint extras approved (BurstGPT first look, coding folds 2–4, first looks Tue/Wed 20:00); schedule `cloud-forecasting/meetings/sprint-2026-11-30.md` (R1–R7, D1–D8, S1–S5, gates 1–5).
 
 **Reina's AI, 2026-11-30 (D91):** protocol v0.6 approved (all V1–V23), merged into `protocol.md`; contract C3 and CHK-04, CHK-12–14 retired for new work; #36, #39, #42, #43 closed; board AI-64–68; explainer cards updated. Next: `src/hourly.py` (David's AI + verifier), carbon profiles (Steven's AI), records and talk outline (Reina's AI), then 64 Azure re-simulations under D91. Open: BurstGPT go; 2.7 kW decided as range (V14).
