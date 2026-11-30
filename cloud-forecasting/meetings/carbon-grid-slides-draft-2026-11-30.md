@@ -35,7 +35,7 @@
 
 ## Slide D (or bullets on C): Limits
 
-- **Average, not marginal, intensity.** Extra load is usually met by gas, so we likely **understate** carbon in clean hours.
+- **Average, not marginal, intensity.** *Inference, not measured here:* extra load is usually met by gas, so we likely **understate** carbon in clean hours.
 - **Idle power only:** no cooling overhead (PUE ×1.0), start-up, network or storage energy. 2.7 kW is shown as an upper range (×1.45).
 - **Grid placement is hypothetical:** the trace's region is unknown. The intensity is generation-based (imports excluded), uses national fuel factors, and is a typical May day.
 - **No embodied carbon:** we look at electricity only, as Chien asked.

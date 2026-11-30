@@ -3,7 +3,10 @@ EIA-930 bulk file EIA930_BALANCE_2024_Jan_Jun.csv x EIA 2023 national CO2 factor
 profiles for May 2024 (weekday 22 days; non-weekday 8 weekend days + Memorial Day) and the exact UTC hours
 10-19 May 2024, for ERCOT (ERCO) and PJM, plus the eGRID2022 sanity check (stop rule). Also writes
 profiles.csv and exact_hours.csv in the input format of src/f1_analysis.py (same values, fewer columns). Grid input data only;
-it reads no simulation result.
+it reads no simulation result. Follow-ups from the S2 verification (1 Dec, David's AI, sprint list handed over;
+outputs unchanged): for every hour used, the UTC→local offset is checked against EIA's own local-time column and an
+hour with every fuel cell empty stops the build (it would otherwise read as zero generation); the eGRID sanity stop
+now runs before any file is written.
 
 Usage: python build_carbon_profiles.py /path/to/EIA930_BALANCE_2024_Jan_Jun.csv
 """
@@ -33,9 +36,9 @@ def main(path):
     d = d[d["Balancing Authority"].isin(GRIDS)].copy()
     d["hour_end_utc"] = pd.to_datetime(d["UTC Time at End of Hour"], format="%m/%d/%Y %I:%M:%S %p")
     d["hour_start_utc"] = d["hour_end_utc"] - pd.Timedelta(hours=1)    # hour-ending H -> hour starting H-1
-    gen = pd.DataFrame(index=d.index)
-    for fuel in FACTORS:
-        gen[fuel] = pd.to_numeric(d[f"Net Generation (MW) from {fuel} (Adjusted)"], errors="coerce").fillna(0.0)
+    raw = pd.DataFrame({fuel: pd.to_numeric(d[f"Net Generation (MW) from {fuel} (Adjusted)"], errors="coerce")
+                        for fuel in FACTORS}, index=d.index)
+    gen = raw.fillna(0.0)
     if (gen < 0).any().any():
         sys.exit("STOP: negative fuel generation found; rule not defined")
     d["gen_mwh"] = gen.sum(axis=1)
@@ -48,6 +51,14 @@ def main(path):
     d["local_hour"] = d["hour_start_local"].dt.hour
     d["day_type"] = d["hour_start_local"].map(
         lambda t: "non_weekday" if t.weekday() >= 5 or t.date() in HOLIDAYS else "weekday")
+    used = ((d.hour_start_local >= "2024-05-01") & (d.hour_start_local < "2024-06-01")) | \
+           ((d.hour_start_utc >= "2024-05-10") & (d.hour_start_utc < "2024-05-20"))
+    empty = raw[used].isna().all(axis=1)
+    if empty.any():                                               # S2 follow-up 4
+        sys.exit(f"STOP: {int(empty.sum())} used hour(s) have every fuel cell empty (would read as 0 MWh)")
+    local_end = pd.to_datetime(d.loc[used, "Local Time at End of Hour"], format="%m/%d/%Y %I:%M:%S %p")
+    if not (local_end == d.loc[used, "hour_end_utc"] + pd.to_timedelta(d.loc[used, "utc_offset_h"], unit="h")).all():
+        sys.exit("STOP: the UTC offset differs from EIA's local-time column for a used hour")   # S2 follow-up 1
 
     # Exact UTC hours, 10-19 May 2024 (hour starts 2024-05-10 00:00 .. 2024-05-19 23:00)
     ex = d[(d.hour_start_utc >= "2024-05-10") & (d.hour_start_utc < "2024-05-20")]
@@ -82,6 +93,10 @@ def main(path):
     if len(prof) != 2 * 2 * 24:
         sys.exit("STOP: profile table is not 2 grids x 2 day types x 24 hours")
 
+    print(pd.DataFrame(checks).to_string(index=False))
+    if not all(c["pass"] for c in checks):                         # S2 follow-up 2: stop before writing anything
+        sys.exit("STOP RULE: a grid's May mean is outside its eGRID2022 range +-30%; check before use")
+
     r = lambda df: df.round(3)
     r(prof).to_csv(OUT / "carbon_profiles_may2024.csv", index=False)
     exact = exact.copy()
@@ -94,9 +109,6 @@ def main(path):
       ).to_csv(OUT / "profiles.csv", index=False)
     r(exact.rename(columns={"intensity_kg_per_mwh": "kg_per_mwh"})[["grid", "hour_start_utc", "kg_per_mwh"]]
       ).to_csv(OUT / "exact_hours.csv", index=False)
-    print(pd.DataFrame(checks).to_string(index=False))
-    if not all(c["pass"] for c in checks):
-        sys.exit("STOP RULE: a grid's May mean is outside its eGRID2022 range +-30%; check before use")
 
 
 if __name__ == "__main__":
