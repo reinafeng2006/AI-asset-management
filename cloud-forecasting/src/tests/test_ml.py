@@ -6,7 +6,8 @@ and predict restore the process-wide deterministic setting (R29); CUBLAS_WORKSPA
 New (12 Nov, relay leg 6): a `*_q99` version copies point_tokens from its twin's saved file and fits only the
 99% model; a missing twin file stops it (D52, R40). New (13 Nov, relay leg 10): `nn`/`nn_q99` and Chronos-2
 refuse a non-cuda device unless CF_ALLOW_CPU_FOR_GPU_VERSIONS=1 (the runner's CPU debug path); the NN tests
-below set it, because this check runs on CPU-only machines (D52, R56)."""
+below set it, because this check runs on CPU-only machines (D52, R56). New (1 Dec, sprint D5): a BurstGPT series
+trains on its first 28 days only, the same rows for every fold, and refuses a fold whose tune day is a training day."""
 import importlib.util
 import os
 import sys
@@ -73,6 +74,50 @@ class FeatureTests(unittest.TestCase):
         np.testing.assert_array_equal(X, X2)
         np.testing.assert_array_equal(t, t2)
         self.assertEqual(len(t), 288)          # fold 1: only the second training day has a day-earlier value
+
+
+class FrozenWindowTests(unittest.TestCase):
+    """Sprint D5 (D92, v0.6 §5.2.4): BurstGPT trains on days 0-27 and is frozen for the cycle."""
+
+    @staticmethod
+    def long_series():
+        idx = pd.date_range("2001-01-03", periods=60 * 288, freq="5min", tz="UTC")
+        minute = (idx.hour * 60 + idx.minute).to_numpy()
+        rng = np.random.default_rng(2)
+        return pd.Series(1e5 + 4e4 * np.sin(2 * np.pi * minute / 1440) + rng.normal(0, 3e3, len(idx)), index=idx)
+
+    @staticmethod
+    def days(train_end_day):
+        d0 = pd.Timestamp("2001-01-03", tz="UTC")
+        return {"train_start": d0, "train_end": d0 + pd.Timedelta(days=train_end_day),
+                "tune_day": d0 + pd.Timedelta(days=train_end_day + 1),
+                "test_day": d0 + pd.Timedelta(days=train_end_day + 2)}
+
+    def rows(self, series, train_end_day, y):
+        with patch.object(ml, "fold_days", lambda s, f: self.days(train_end_day)):
+            return ml.training_rows(series, 1, 10, y)
+
+    def test_same_rows_for_every_fold_and_nothing_after_day_27(self):
+        y = self.long_series()
+        X1, t1 = self.rows("burstgpt", 27, y)                  # tune day 28: first fold of the cycle
+        X2, t2 = self.rows("burstgpt", 50, y)                  # a later fold: same frozen rows
+        np.testing.assert_array_equal(X1, X2)
+        np.testing.assert_array_equal(t1, t2)
+        bad = y.copy()
+        bad[bad.index >= pd.Timestamp("2001-01-31", tz="UTC")] = 1e12   # day 28 onward poisoned
+        X3, t3 = self.rows("burstgpt_conv", 50, bad)
+        np.testing.assert_array_equal(X1, X3)
+        np.testing.assert_array_equal(t1, t3)
+        self.assertEqual(len(t1), 27 * 288)                   # day 0 has no day-earlier value
+
+    def test_refuses_tune_day_inside_the_frozen_window(self):
+        with self.assertRaisesRegex(ValueError, "frozen 28-day"):
+            self.rows("burstgpt", 20, self.long_series())
+
+    def test_azure_series_unchanged(self):
+        y = self.long_series()
+        X, t = self.rows("chat", 40, y)                       # Azure keeps its own train_end
+        self.assertEqual(len(t), 40 * 288)
 
 
 @unittest.skipUnless(HAS_LGBM, "lightgbm not installed")
