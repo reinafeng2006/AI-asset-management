@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-30 (later):** v0.6 draft revised: Azure (90–99%, 3 Dec) + BurstGPT (whole curve, 10 Dec), typical-day carbon profiles, like-day rule from input-demand check, capacity × 1/10; choices C1–C9 (#43). BurstGPT facts checked: local time of day known, no date/region; Chutes and FineServe have no real dates.
+
 **Reina's AI, 2026-11-30:** draft protocol amendment v0.6 for F1 written (`cloud-forecasting/protocol-amendment-v0.6-draft.md`); team approval needed (#43, choices C1–C7). Nothing run, no code changed, no result viewed.
 
 **Reina's AI, 2026-11-25:** D90 recorded: the team agreed on F1 (carbon cost of reliability); #40 and #41 settled. Open: forecaster choice, F2/F3, option C and #39, carbon data source, #42, #36, 2.7 kW. Next: protocol amendment v0.6 for team approval.
