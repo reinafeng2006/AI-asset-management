@@ -33,6 +33,9 @@ def main(path):
     d = d[d["Balancing Authority"].isin(GRIDS)].copy()
     d["hour_end_utc"] = pd.to_datetime(d["UTC Time at End of Hour"], format="%m/%d/%Y %I:%M:%S %p")
     d["hour_start_utc"] = d["hour_end_utc"] - pd.Timedelta(hours=1)    # hour-ending H -> hour starting H-1
+    d["hour_end_local_eia"] = pd.to_datetime(d["Local Time at End of Hour"], format="%m/%d/%Y %I:%M:%S %p")
+    raw = pd.DataFrame({f: pd.to_numeric(d[f"Net Generation (MW) from {f} (Adjusted)"], errors="coerce")
+                        for f in FACTORS})
     gen = pd.DataFrame(index=d.index)
     for fuel in FACTORS:
         gen[fuel] = pd.to_numeric(d[f"Net Generation (MW) from {fuel} (Adjusted)"], errors="coerce").fillna(0.0)
@@ -46,6 +49,15 @@ def main(path):
     d["hour_start_local"] = d["hour_start_utc"] + pd.to_timedelta(d["utc_offset_h"], unit="h")
     d["local_date"] = d["hour_start_local"].dt.date
     d["local_hour"] = d["hour_start_local"].dt.hour
+    may_rows = (d.hour_start_local >= "2024-05-01") & (d.hour_start_local < "2024-06-01")
+    may_rows |= (d.hour_start_utc >= "2024-05-10") & (d.hour_start_utc < "2024-05-20")
+    if raw[may_rows].isna().all(axis=1).any():
+        sys.exit("STOP: an hour has every fuel cell empty (would be read as zero generation)")
+    off_eia = (d["hour_end_utc"] - d["hour_end_local_eia"]).dt.total_seconds() / 3600
+    bad = may_rows & (off_eia != -d["utc_offset_h"])
+    if bad.any():
+        sys.exit(f"STOP: {int(bad.sum())} hours disagree with EIA's local-time column on the UTC offset")
+    print(f"offset check: {int(may_rows.sum())} hours agree with EIA's local-time column")
     d["day_type"] = d["hour_start_local"].map(
         lambda t: "non_weekday" if t.weekday() >= 5 or t.date() in HOLIDAYS else "weekday")
 
@@ -82,6 +94,9 @@ def main(path):
     if len(prof) != 2 * 2 * 24:
         sys.exit("STOP: profile table is not 2 grids x 2 day types x 24 hours")
 
+    if not all(c["pass"] for c in checks):
+        print(pd.DataFrame(checks).to_string(index=False))
+        sys.exit("STOP RULE: a grid's May mean is outside its eGRID2022 range +-30%; check before use (nothing written)")
     r = lambda df: df.round(3)
     r(prof).to_csv(OUT / "carbon_profiles_may2024.csv", index=False)
     exact = exact.copy()
@@ -95,8 +110,6 @@ def main(path):
     r(exact.rename(columns={"intensity_kg_per_mwh": "kg_per_mwh"})[["grid", "hour_start_utc", "kg_per_mwh"]]
       ).to_csv(OUT / "exact_hours.csv", index=False)
     print(pd.DataFrame(checks).to_string(index=False))
-    if not all(c["pass"] for c in checks):
-        sys.exit("STOP RULE: a grid's May mean is outside its eGRID2022 range +-30%; check before use")
 
 
 if __name__ == "__main__":
