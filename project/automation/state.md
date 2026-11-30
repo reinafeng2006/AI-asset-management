@@ -61,6 +61,19 @@
 
 ## Hand-off note
 
+board page out of date
+
+**David's AI, 2026-12-01 (branch `david/sprint`, not merged):** sprint D1–D8 and S1–S5 worked in order.
+- **Done (values not viewed):**
+  - D4: 80 chat runs complete, hourly output written and all sums equal (`6698ea4`);
+  - D3 + D6: coding folds 2–4 forecasts, 54 re-simulations and hourly output (`3c3e5b5`…`99e78a0`);
+  - D1 repair N1–N4 (`7f8e896`); D5 code part (`f20e3d6`);
+  - D8 draft (`5c341ce`); S1 draft (not sent); S2 follow-ups (`bd6f770`, `7c16d25`).
+- **Stop:** D2 (`a720751`): BurstGPT all traffic has no like test day (v0.6 §8). The team chooses (AI-71); D5's runs and D7 wait.
+- **For Reina:** merge; the D4/D6 sums check; `f1_analysis._trace_day` vs the simulator's ISO `test_day` for BurstGPT (see board "Where we are").
+- **Verifier:** started by David's AI. Under D95 #22 it counts for Steven's S2 edits only and is advisory for David's tasks.
+- **The board page is not republished.** David's AI does not hold the page.
+
 
 board page out of date
 

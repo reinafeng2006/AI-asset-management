@@ -25,7 +25,7 @@ k is set so that the mean demand-only server need on training days equals Azure 
 | All traffic (`burstgpt`) | 2,587 | 0.0003866 |
 | Conversation only (`burstgpt_conv`) | 21,925 | 4.561e-05 |
 
-These k values are far larger than the "about 170×" in D88, which compared request rates, not weighted tokens. Scaling by k keeps the trace's burstiness, so the protocol's upper-bound wording (v0.6 §2) matters even more here.
+k is measured against the main scale, which is already 10× Azure chat's demand. Against Azure chat at its real size, BurstGPT is scaled up about 259× (all traffic) or about 2,190× (conversation only). D88's "about 170× smaller" compared request rates, not weighted tokens. Scaling by k keeps the trace's burstiness, so the protocol's upper-bound wording (v0.6 §2) matters even more for the conversation-only variant.
 
 ## Like-day rule: the stop
 
