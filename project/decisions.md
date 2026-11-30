@@ -69,6 +69,7 @@
 | D90 | 25 Nov | **New main focus F1, "the carbon cost of reliability"** (team, relayed by Reina): how much electricity and grid carbon each reliability level (90/95/99/99.9/100%) costs, by grid and hour, with one simple forecaster. Settles #40 and #41. Follow-on choices still open (see D90 text) |
 | D91 | 30 Nov | **Protocol v0.6 approved: all stage 1 recommendations V1–V23** (Reina for the team): Azure chat, 2 like test days, scale 0.1, LightGBM + copy yesterday, 100% as target 0.0005, hourly output in a new module (no simulator edit), carbon via Electricity Maps or EIA-930, BurstGPT as upper bound after its own go; headroom and contract C3 retired; #36, #39, #42, #43 closed |
 | D92 | 30 Nov | **Go for the F1 sprint extras** (Reina): BurstGPT first look (files 1+2, one 28-day LightGBM cycle + copy yesterday, 5 targets, 8–10 test days, superposition check on a subset; CPU, at most 2 AI-days; cut-off Wed 2 Dec 18:00; upper bound); Azure coding folds 2–4 (new CPU forecasts, same grid as chat); first looks together Tue 20:00 (Azure) and Wed 20:00 (BurstGPT, coding) |
+| D93 | 30 Nov | #44 robustness statement confirmed; #45 (a) coding folds 2–4 are like days (checked on input demand); #46 no veto; 11 overtaken decisions-waiting rows closed (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -607,3 +608,25 @@ D92 — 2026-11-30. **Sprint extras approved** (Reina: "go 1, 2, 3 as suggested"
 3. **Result viewing:** the team looks together, first at Tue 1 Dec 20:00 (Azure chat), then Wed 2 Dec 20:00 (BurstGPT, coding). No one views results before.
 Schedule: `cloud-forecasting/meetings/sprint-2026-11-30.md`.
 
+
+D93 — 2026-11-30 (recorded 2026-11-30T23:08:30Z; Mon 30 Nov 2026, 17:08 CST). **Four answers from Reina** ("close group 4, #44 confirm, #45 a, #46 no veto"). Declared before any F1 energy, carbon or savings value has been viewed.
+- **#44, the robustness statement (protocol v0.6 §6.4).** Confirmed as the analysis code tests it: "each step costs more per percentage point of reliability than the step before". It is tested on kWh and on each grid's carbon. Azure counts it as holding when it holds in total and on both like test days; BurstGPT when it holds in total and on at least 75% of test days, where a day without a usable step counts as not holding. Otherwise the result is "inconclusive". The analysis output's label "statement pending team decision #44" now reads as decided (D93). Changing it is a wording-only update, done in the next code change; it is not needed before the run.
+- **#45, coding like days: (a).** Azure coding folds 2, 3 and 4 pass the §5.1.2 like-day rule on input demand, and fold 1 fails. The table below was computed independently by David's AI on 30 Nov (stage 1 review) and again by Reina's AI on 30 Nov, with the same results. Coding is run with `--like-days` set to these test days (14, 15, 16 May); `f1_analysis.py` is not changed. Coding stays a backup / second-look result (D92).
+
+  | Fold | Tune → test | r of 24 hourly sums | Total gap | Day type |
+  | --- | --- | --- | --- | --- |
+  | 1 | Sun 12 → Mon 13 May | 0.649 | 263.9% | differs (fail) |
+  | 2 | Mon 13 → Tue 14 May | 0.989 | 9.5% | same (pass) |
+  | 3 | Tue 14 → Wed 15 May | 0.993 | 1.5% | same (pass) |
+  | 4 | Wed 15 → Thu 16 May | 0.997 | 4.8% | same (pass) |
+
+- **#46: no veto.** The three level-2 choices in `src/f1_analysis.py` stand:
+  - hours tied at the dirtiest-25% cut-off share the weight equally;
+  - every BurstGPT test day counts as a like day unless `--like-days` is given;
+  - coding needs `--like-days`.
+- **Closed as overtaken** (decisions-waiting rows #1, #6, #8, #20, #26, #29, #31, #34, #37, #40, #41):
+  - #8, #26, #29 and #34: their veto windows passed with no veto;
+  - #31 and #37: they concern the matched comparison and headroom, which v0.6 replaced (D91);
+  - #40 and #41: decided in D90;
+  - #6: ETS/ARIMA are not part of F1 (v0.6 §5.1.3);
+  - #1 and #20: records only, with no roll-back requested.

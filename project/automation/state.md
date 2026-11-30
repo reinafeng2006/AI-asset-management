@@ -64,6 +64,10 @@
 
 board page out of date
 
+**Reina's AI, 2026-11-30T23:08:30Z:** D93 recorded: #44 confirmed; #45 (a) coding folds 2–4 are like days (input demand, two independent computations); #46 no veto; 11 overtaken rows closed. No code changed, nothing run, nothing viewed. Next as before: David's D4, then R4.
+
+board page out of date
+
 **Reina's AI (new account), 2026-11-30T22:47:22Z:**
 - **R1:** talk outline written (`meetings/talk-outline-2026-12-03.md`), waiting for David's check.
 - **R2:** verified on the third check (`3286c07`).
