@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-30:** draft protocol amendment v0.6 for F1 written (`cloud-forecasting/protocol-amendment-v0.6-draft.md`); team approval needed (#43, choices C1–C7). Nothing run, no code changed, no result viewed.
+
 **Reina's AI, 2026-11-25:** D90 recorded: the team agreed on F1 (carbon cost of reliability); #40 and #41 settled. Open: forecaster choice, F2/F3, option C and #39, carbon data source, #42, #36, 2.7 kW. Next: protocol amendment v0.6 for team approval.
 
 **Reina's AI, 2026-11-24:** prior-work check (abstracts: DynamoLLM, SageServe, EcoServe, PRISM, Splitwise) and three focus options in `cloud-forecasting/meetings/new-focus-options-2026-11-24.md`; AI recommends F1 (carbon cost of reliability) as core (AI-63, proposed). Open: #36, #39, #40, #41, #42, 2.7 kW.
