@@ -93,6 +93,6 @@ O1–O3b, C1–C3, C8 and C9 are David's; O7, C5 and C7 are Reina's. `project/bo
 
 ## Time and tokens
 
-- Time: about 15 minutes of review in this session (21:51–22:06 UTC, clock-measured start; end estimated).
+- Time: 21:51–21:55 UTC by the sandbox clock (`date -u`), about 4 minutes of wall time for reading, source checks and writing.
 - Tokens: about 60,000 coordinator tokens (estimated; no telemetry). No sub-agents, so this review is not independent of its author.
 - Public pages opened: EIA About EIA-930, EIA FAQ 74, eGRID2022 summary tables, Electricity Maps 2024 datasets. EIA bulk download refused by the sandbox proxy.
