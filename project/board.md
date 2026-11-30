@@ -29,7 +29,9 @@
 
 ## Where we are (plain language; every AI session updates this before it ends)
 
-*Last updated: 30 Nov 2026, by Reina's AI session (D91: protocol v0.6 approved). Earlier states are in git and `project/automation/state.md`.*
+*Last updated: 30 Nov 2026, by David's AI session (branch `david/hourly`: `src/hourly.py` written, verification pending). Before that: Reina's AI session (D91: protocol v0.6 approved). Earlier states are in git and `project/automation/state.md`.*
+
+- **F1 hourly output (30 Nov, David's AI; v0.6 §5.3, V3).** *Stage:* step 3, F1 code before any F1 run. *Ready:* `cloud-forecasting/src/hourly.py` and `src/tests/test_hourly.py` (17 synthetic tests) on branch `david/hourly`; `src/simulator.py` not edited; all unit tests and `check_all.py` pass except the archive-age check that already failed on the base branch. Not run on real runs; no energy, savings or spare-server value viewed. *Missing:* the separate verifier's pass; merge into `claude/epic-curie-tkkfp5`; the 64 new re-simulations (D91). *Next three steps:* (1) a fresh verifier checks `david/hourly`; (2) merge, then run the 64 re-simulations under D91; (3) run `python -m src.hourly --run-ids …` for all 80 runs and commit `runs_hourly.csv`. *Biggest risk:* time to 3 Dec; any stop (hourly ≠ daily) halts the Azure results until explained.
 
 - **Stage.** Step 3/4: Phase B (chat folds 2–4, all 8 versions) has run, and every fold is now re-simulated at the extra reliability targets (leg 15, integrity checked). **The matched comparison is paused by contract C3**: on folds 2–4 too few versions reach 1% achieved short minutes (fold 1: 7 of 8; fold 2: 4; fold 3: 5; fold 4: 6; at least 80% needed). On most of the failing cells the test day stays above 1% short minutes even at the strictest target, i.e. those test days were harder than their tune days. No AI has viewed any energy or savings value.
 - **Ready:**
