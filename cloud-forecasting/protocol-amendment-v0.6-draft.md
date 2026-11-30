@@ -33,7 +33,7 @@ Weighted-token demand (D52); 5-minute decisions with a 10-minute lead; whole-ser
 2. **Like-day test rule (C1, #42):** a fold counts if its tune day and test day are the same day type (both weekdays or both weekend days), their 24-hour demand shapes correlate at 0.9 or more, and their daily totals differ by 15% or less. Checked on input demand only (30 Nov): chat folds 1–2 pass, fold 3 (Thu → Fri) is borderline at 0.89 and kept with a flag, fold 4 (Fri → Sat) fails; coding fold 1 (Sun → Mon) fails, folds 2–4 pass. Failing folds are reported separately as a weekday → weekend check.
 3. **Forecaster (C2):** LightGBM from saved forecasts; copy yesterday as a reference line. No forecaster is rerun.
 4. **Fleet scale (C8):** main result at capacity × 1/10 per server (about 10× more servers, so 40–80 for chat) to avoid whole-server rounding dominating the steps; capacity × 1 as a check. Uses the existing `capacity_scale` argument.
-5. **Reliability targets:** at most 10, 5, 1, 0.1 and 0% short minutes (90, 95, 99, 99.9, 100%). The margin search accepts 0% (`simulator.search_margin`).
+5. **Reliability targets:** at most 10, 5, 1, 0.1 and 0% short minutes (90, 95, 99, 99.9, 100%). The margin search accepts 0% (`simulator.search_margin`), but the re-simulation command refuses it (`resimulate.py`:133 requires `0 < shortage_target < 1`), so 100% needs a small change, verified with the hourly-output change (5.3).
 6. **Re-simulation** with `resimulate.py` under this amendment's approval ID: 4 folds × 2 versions × 5 targets × 2 scales = 80 runs at most, CPU only.
 
 ### 5.2 BurstGPT (for 10 Dec; after its own go, building on D88)
