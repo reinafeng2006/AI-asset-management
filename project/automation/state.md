@@ -61,6 +61,18 @@
 
 ## Hand-off note
 
+
+board page out of date
+
+**Reina's AI (new account), 2026-11-30T22:47:22Z:**
+- **R1:** talk outline written (`meetings/talk-outline-2026-12-03.md`), waiting for David's check.
+- **R2:** verified on the third check (`3286c07`).
+- **D1:** verified for Azure and merged; BurstGPT labels open (#47).
+- **S2:** verified with one caveat and merged; Steven rebuilds once from the raw file.
+- **R3:** 64 Azure re-simulations under D91 (`01fb54e`); only counts seen.
+- **Tokens:** sub-agents 54,009 + 58,522 + 101,728 + 75,313 = 289,572 (measured); coordinator about 90,000 (estimated).
+- **Next:** David's D4; then R4 after D4 and S2 are signed off, with outputs not opened before Tue 20:00.
+- **Pages:** not republished; this account cannot publish them.
 **Reina's AI, 2026-11-30 (R2 reopened and fixed):** the first independent verification of `src/f1_analysis.py` reopened it (record: `cloud-forecasting/meetings/r2-verification-2026-11-30.md`); defects 1–4 and 6 fixed, 27 tests pass; defect 5 is a team decision (#44, before Tue 20:00). A fresh re-verification is still needed before R4.
 
 **Reina's AI, 2026-11-30 (hand-over to Reina's other account):** R2 done (`src/f1_analysis.py`, 14 tests, commit 6673d46); its independent verifier was started in the old session and its result may not reach the new one, so re-run the verification. Next for Reina's AI: R1 talk outline (Mon 23:00), R3 the 64 Azure re-simulations after David's D1 (`src/hourly.py`) is verified, then R4 after D4 and S2. Input formats for `runs_hourly.csv` and `data/carbon/profiles.csv` are fixed in the docstring of `src/f1_analysis.py`. `main` is behind this branch (pushing to main needs Reina's explicit go each time). Project check fails only on the 7-day archive rule (`project/automation/archive/2026-11-13`), left for Reina.
