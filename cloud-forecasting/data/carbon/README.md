@@ -8,6 +8,7 @@
 | --- | --- |
 | `carbon_profiles_may2024.csv` | **Main (fallback source):** average carbon intensity (kg CO2/MWh) per grid × day type (`weekday`, `non_weekday`) × local hour 0–23 (hour start), with `n_days` (22 or 9) and the min and max over those days |
 | `carbon_exact_hours_2024-05-10_19_utc.csv` | **Check (Azure):** intensity for each UTC hour starting 2024-05-10 00:00 to 2024-05-19 23:00, 240 hours per grid, with generation (MWh) and CO2 (kg) |
+| `profiles.csv`, `exact_hours.csv` | The same values in the input format of `src/f1_analysis.py` (task R2): `grid, day_type (weekday/nonweekday), local_hour, kg_per_mwh` and `grid, hour_start_utc, kg_per_mwh`; checked against its `hour_intensity` on two sample hours |
 | `egrid_sanity_check.csv` | Stop-rule check: May mean vs eGRID2022 ±30% |
 | `build_carbon_profiles.py` | Rebuilds all three from the EIA file; refuses a file with a different sha256 and stops on any gap |
 | `SHA256SUMS` | Checksums of the files above |

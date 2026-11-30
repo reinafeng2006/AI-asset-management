@@ -1,7 +1,8 @@
 """What this file is for: builds the F1 fallback grid-carbon inputs (protocol v0.6 §5.4, D91) from the
 EIA-930 bulk file EIA930_BALANCE_2024_Jan_Jun.csv x EIA 2023 national CO2 factors (FAQ 74): typical-day
 profiles for May 2024 (weekday 22 days; non-weekday 8 weekend days + Memorial Day) and the exact UTC hours
-10-19 May 2024, for ERCOT (ERCO) and PJM, plus the eGRID2022 sanity check (stop rule). Grid input data only;
+10-19 May 2024, for ERCOT (ERCO) and PJM, plus the eGRID2022 sanity check (stop rule). Also writes
+profiles.csv and exact_hours.csv in the input format of src/f1_analysis.py (same values, fewer columns). Grid input data only;
 it reads no simulation result.
 
 Usage: python build_carbon_profiles.py /path/to/EIA930_BALANCE_2024_Jan_Jun.csv
@@ -87,6 +88,12 @@ def main(path):
     exact["hour_start_utc"] = exact.hour_start_utc.dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     r(exact).to_csv(OUT / "carbon_exact_hours_2024-05-10_19_utc.csv", index=False)
     pd.DataFrame(checks).to_csv(OUT / "egrid_sanity_check.csv", index=False)
+    # Same values in the input format fixed by src/f1_analysis.py (task R2): profiles.csv and exact_hours.csv
+    r(prof.assign(day_type=prof.day_type.str.replace("non_weekday", "nonweekday"))
+      .rename(columns={"intensity_kg_per_mwh": "kg_per_mwh"})[["grid", "day_type", "local_hour", "kg_per_mwh"]]
+      ).to_csv(OUT / "profiles.csv", index=False)
+    r(exact.rename(columns={"intensity_kg_per_mwh": "kg_per_mwh"})[["grid", "hour_start_utc", "kg_per_mwh"]]
+      ).to_csv(OUT / "exact_hours.csv", index=False)
     print(pd.DataFrame(checks).to_string(index=False))
     if not all(c["pass"] for c in checks):
         sys.exit("STOP RULE: a grid's May mean is outside its eGRID2022 range +-30%; check before use")
