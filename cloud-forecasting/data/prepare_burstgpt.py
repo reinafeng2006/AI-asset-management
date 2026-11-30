@@ -1,7 +1,7 @@
 """What this file is for: sprint task D2 (approval D92; protocol v0.6 §5.2): converts BurstGPT v2.0 files 1+2
 (with failures; 121 days) into 1- and 5-minute weighted demand on the trace's own clock, checks that file 2
 continues file 1, applies the pre-declared weekday rule (v0.6 §5.2.2) and derives the scale k from training days
-only (§5.2.3), and proposes the like test days (§5.1.2 rule, D92: 8-10 days). New (1 Dec 2026, David's AI).
+only (§5.2.3), and proposes the like test days (§5.1.2 rule, D92: 8-10 days). New (30 Nov 2026, David's AI).
 Uses input demand only; no model, no simulation, no result value.
 
 Outputs (staging folder data/burstgpt/, NOT data/processed/, which the re-simulation guard R103 protects; the two
@@ -19,7 +19,7 @@ done, task D5):
 Weighted demand: 0.47 x Request tokens + Response tokens per minute, rounded half-even (same convention as the
 Azure data, data/processed/manifest.json); failed requests (Response tokens 0) count with their request tokens.
 
-Variants (1 Dec): `--log-type all` (default; series `burstgpt`, both log types, as approved in v0.6 §5.2.1) and
+Variants (30 Nov): `--log-type all` (default; series `burstgpt`, both log types, as approved in v0.6 §5.2.1) and
 `--log-type conversation` (series `burstgpt_conv`, Conversation-log requests only), written to
 data/burstgpt/<log-type>/. The second exists because on all traffic no test day passes the like-day rule (the
 v0.6 §8 stop rule); which variant is used is a people's decision, not made here. like_days.csv covers every test

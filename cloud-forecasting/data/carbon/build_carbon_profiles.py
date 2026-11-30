@@ -3,7 +3,7 @@ EIA-930 bulk file EIA930_BALANCE_2024_Jan_Jun.csv x EIA 2023 national CO2 factor
 profiles for May 2024 (weekday 22 days; non-weekday 8 weekend days + Memorial Day) and the exact UTC hours
 10-19 May 2024, for ERCOT (ERCO) and PJM, plus the eGRID2022 sanity check (stop rule). Also writes
 profiles.csv and exact_hours.csv in the input format of src/f1_analysis.py (same values, fewer columns). Grid input data only;
-it reads no simulation result. Follow-ups from the S2 verification (1 Dec, David's AI, sprint list handed over;
+it reads no simulation result. Follow-ups from the S2 verification (30 Nov evening, David's AI, sprint list handed over;
 outputs unchanged): for every hour used, the UTC→local offset is checked against EIA's own local-time column and an
 hour with every fuel cell empty stops the build (it would otherwise read as zero generation); the eGRID sanity stop
 now runs before any file is written.

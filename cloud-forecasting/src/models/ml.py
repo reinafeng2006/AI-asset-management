@@ -16,7 +16,7 @@ Model (both families, the same inputs):
   earlier (T - 1 day), each minus `last`; plus the target's time of day as sin/cos. Output: demand(T) - last.
   Working in differences from `last` lets a model follow a level it never saw in training; T - 1 day carries
   the daily cycle, so fold 1 (2 training days) has 288 training targets (the second training day only).
-- Frozen BurstGPT model (sprint D5, D92, protocol v0.6 §5.2.4; 1 Dec): for the series in FROZEN_TRAIN_DAYS the
+- Frozen BurstGPT model (sprint D5, D92, protocol v0.6 §5.2.4; 30 Nov): for the series in FROZEN_TRAIN_DAYS the
   training window is the first 28 days of the fold's train_start (days 0-27), whatever the fold's train_end, so
   every fold of a cycle fits the same model (deterministic settings below: identical trees). The fold calendar
   keeps train_end = tune_day - 1 because the simulator requires consecutive days; folds whose train_end is

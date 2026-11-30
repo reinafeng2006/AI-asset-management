@@ -4,7 +4,7 @@
 target 0.0005 (V4, V5); and the stops: a daily row that does not add up, a run_id missing, repeated or already
 written, a change in data/processed, params.yaml or src/simulator.py since the row's commit, a changed forecast
 file, a dirty tree. Only runs_hourly.csv is written, through the unchanged simulator.interval_metrics. New (30 Nov
-2026). 1 Dec (D1 verification N1-N3): control_hod with 24 different margins, so a one-hour shift fails (N2);
+2026). Evening 30 Nov (D1 verification N1-N3): control_hod with 24 different margins, so a one-hour shift fails (N2);
 servers-on hours against interval_metrics (N3); a BurstGPT run labelled 'dNNN-HH' and priced by
 f1_analysis.hour_intensity (N1). Uses the runner tests' fake module and made-up demand that varies by hour in a temporary git repository;
 no Azure data, no model run."""

@@ -1,6 +1,6 @@
 > **What this file is for:** sprint task D8, the draft text for David's data and simulator pages (pages 4 and 5 of the 3 Dec talk outline), with one figure built from input demand only (`figures/demand-data-slide.png`). It newly says why only 2 Azure days count, and that BurstGPT on all traffic has no like days (D2), so what BurstGPT adds now depends on the team's choice. No energy, carbon or savings result was viewed. Checker: Steven.
 
-# Data and simulator pages (draft, 1 Dec 2026)
+# Data and simulator pages (draft, 30 Nov 2026)
 
 ## Page 4: Data: real AI chatbot demand (David, 3:00–4:45)
 

@@ -2,7 +2,7 @@
 runs.csv row it reloads the saved forecast and the test-day demand, applies the row's recorded margin through the
 unchanged simulator.interval_metrics, and appends 24 rows to results/runs_hourly.csv. It stops, writing nothing,
 if the hourly sums differ from the daily row (short minutes and spare server-intervals exactly, kWh within 1e-9).
-New (30 Nov 2026, David's AI): first version. 1 Dec (D1 verification N1-N4): BurstGPT hours are labelled
+New (30 Nov 2026, David's AI): first version. 30 Nov evening (D1 verification N1-N4): BurstGPT hours are labelled
 'dNNN-HH' as f1_analysis.py reads them, servers-on hours are checked against the day, docstring lists every input. src/simulator.py is not edited (V3), so the re-simulation guard
 (GUARDED in resimulate.py, R103) still accepts the saved forecasts. Tested on made-up data only; it has not been
 run on Azure data.

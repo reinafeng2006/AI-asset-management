@@ -6,7 +6,7 @@ and predict restore the process-wide deterministic setting (R29); CUBLAS_WORKSPA
 New (12 Nov, relay leg 6): a `*_q99` version copies point_tokens from its twin's saved file and fits only the
 99% model; a missing twin file stops it (D52, R40). New (13 Nov, relay leg 10): `nn`/`nn_q99` and Chronos-2
 refuse a non-cuda device unless CF_ALLOW_CPU_FOR_GPU_VERSIONS=1 (the runner's CPU debug path); the NN tests
-below set it, because this check runs on CPU-only machines (D52, R56). New (1 Dec, sprint D5): a BurstGPT series
+below set it, because this check runs on CPU-only machines (D52, R56). New (30 Nov, sprint D5): a BurstGPT series
 trains on its first 28 days only, the same rows for every fold, and refuses a fold whose tune day is a training day."""
 import importlib.util
 import os

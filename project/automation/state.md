@@ -63,7 +63,7 @@
 
 board page out of date
 
-**David's AI, 2026-12-01 (branch `david/sprint`, not merged):** sprint D1–D8 and S1–S5 worked in order.
+**David's AI, 2026-11-30T23:40Z (branch `david/sprint`, not merged):** sprint D1–D8 and S1–S5 worked in order.
 - **Done (values not viewed):**
   - D4: 80 chat runs complete, hourly output written and all sums equal (`6698ea4`);
   - D3 + D6: coding folds 2–4 forecasts, 54 re-simulations and hourly output (`3c3e5b5`…`99e78a0`);

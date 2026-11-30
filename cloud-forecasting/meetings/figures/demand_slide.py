@@ -1,6 +1,6 @@
 """What this file is for: builds the figure for the talk's data page (sprint task D8, page 4 of the 3 Dec outline)
 from input demand only: Azure chat's week with the like-day verdict per fold, and BurstGPT's daily demand by log
-type, showing why only conversation traffic has like days. No simulation output is read. New (1 Dec 2026, David's AI).
+type, showing why only conversation traffic has like days. No simulation output is read. New (30 Nov 2026, David's AI).
 
 Run from cloud-forecasting/:  python meetings/figures/demand_slide.py   (writes meetings/figures/demand-data-slide.png)
 """
