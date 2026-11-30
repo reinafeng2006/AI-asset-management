@@ -7,7 +7,14 @@ the independent R2 verification reopened it: Azure 99.9/100% blanked ("too few m
 in_main_result columns; stops on blank or duplicate carbon values, blank kWh, runs without 24 hours, duplicate runs
 at a target, misaligned hours, or fewer than 2 like days; "run missing at target"; exact top-25% hours; BurstGPT
 75% rule over all like days; robustness on kWh and each grid's carbon; non-monotone flag; Memorial Day;
-second figure. The statement the robustness rule tests is open for the team (decisions-waiting #44).
+second figure. The statement the robustness rule tests is open for the team (decisions-waiting #44). Revised again
+30 Nov after a second verifier reopened R2: main keeps only the v0.6 design runs (level targets, 10-minute lead,
+weighted demand) and prints how many rows it dropped and why; BurstGPT uses all its test days as like days (§6.4,
+D92); coding has no like-day rule in §5.1.2, so --like-days is required for it; dirtiest-share rows carry status,
+like_day, in_main_result and a flag for shares outside 0-1, tied hours at the 25% cut-off are split proportionally,
+and the figure shows one bar per version; "not separable (no achieved share)"; Azure robustness at 99.9/100% is
+"too few minutes to estimate"; robustness rows say the statement is pending #44; non-monotone flag on exact hits as
+in src/matched.py; every hourly row must fall on its run's test day.
 
 Inputs (formats fixed here so the producers can match them):
 - results/runs.csv (simulator; one row per run; uses series, version, fold, test_day, lead_min, capacity_scale,
@@ -31,12 +38,19 @@ Rules (protocol v0.6 §6):
 - Step cost = value at the more reliable level minus value at the less reliable level. "Not separable" (v0.6
   §6.2): if the runs tuned at the two levels' targets reached achieved shares closer than half the target gap.
   "Not reached" if either level is not reached.
+  If a run tuned at either target has no achieved share: "not separable (no achieved share)".
+- Design filter (v0.6 §3, §5.1.5): only runs at the five level targets, lead_min 10 and demand_measure weighted are
+  used; other rows (e.g. D77's 0.005-0.03 targets) are dropped, never used as interpolation points.
+- Like days: Azure chat folds 1-2 (v0.6 §5.1.2); Azure coding: none stated, --like-days required; BurstGPT: all
+  test days (v0.6 §6.4 "75% of test days"; D92 "8-10 like test days"), unless --like-days is given.
 - Robustness (v0.6 §6.4): a statement holds if it holds in total and on the required share of like test days
   (Azure: every like day; BurstGPT: at least 75%); otherwise "inconclusive". The statement tested here is "the
-  step costs more per percentage point of reliability than the step before it".
+  step costs more per percentage point of reliability than the step before it" (pending team decision #44).
 - Dirtiest-hours share (secondary, v0.6 §6.5): per test day, the 25% of hours with the highest intensity on that
   grid; share of the step's extra kg CO2 that falls in them, computed from the runs tuned at the two targets
-  (hourly data exists per run, not per interpolated level).
+  (hourly data exists per run, not per interpolated level). Hours tied in intensity at the cut-off share the
+  remaining weight equally (see _dirty_weights). Shares outside 0-1 are flagged (mixed-sign hourly differences).
+- Every hourly row must fall on its run's test day (UTC date for Azure; trace day for BurstGPT), or it stops.
 - Range: the 2.7 kW case multiplies kWh and kg by 2.7 / 1.86 (v0.6 §5.5); it is a range, not a robustness check.
 
 Run from cloud-forecasting/:  python -m src.f1_analysis --series chat --scale 0.1
@@ -56,7 +70,10 @@ LEVELS = ((0.90, 0.10), (0.95, 0.05), (0.99, 0.01), (0.999, 0.001), (1.0, 0.0)) 
 LEVEL_TARGET = {0.90: 0.10, 0.95: 0.05, 0.99: 0.01, 0.999: 0.001, 1.0: 0.0005}
 CURVE_KEYS = ["series", "version", "fold", "test_day", "lead_min", "capacity_scale", "demand_measure"]
 UTC_OFFSET = {"ERCOT": -5, "PJM": -4, "CAISO": -7}     # May 2024 (CDT, EDT, PDT); no DST change in May
-LIKE_FOLDS = {"chat": [1, 2], "coding": [2, 3, 4]}     # v0.6 §5.1.2 (strict rule, D91 V1)
+# v0.6 §5.1.2 (strict rule, D91 V1) names like folds for chat only (1 and 2). It says coding fold 1 fails but does
+# not say coding folds 2-4 pass, so coding has no default: --like-days is required (question for Reina).
+LIKE_FOLDS = {"chat": [1, 2]}
+LEAD_MIN, DEMAND_MEASURE = 10, "weighted"              # v0.6 §3: 10-minute lead, weighted-token demand (D52)
 REQUIRED_SHARE = {"azure": 1.0, "burstgpt": 0.75}      # v0.6 §6.4
 IDLE_KW, IDLE_KW_HIGH = 1.86, 2.7
 TOL = 1e-12
@@ -64,6 +81,10 @@ NOT_REACHED, NOT_SEPARABLE = "not reached", "not separable"
 NOT_OBSERVED_LOW = "not observed (all runs more reliable)"   # s* above every achieved share
 TOO_FEW = "too few minutes to estimate"                        # Azure 99.9% and 100% (v0.6 §4, §6.3)
 RUN_MISSING = "run missing at target"
+NO_SHARE = "not separable (no achieved share)"                 # a tuned run has no short_minute_pct
+SHARE_FLAG = "outside 0-1 (mixed-sign hourly differences)"
+STATEMENT = "step costs more per percentage point of reliability than the step before"
+STATEMENT_STATUS = "statement pending team decision #44"
 ALLOWED_LEVELS = {"azure": (0.90, 0.95, 0.99), "burstgpt": (0.90, 0.95, 0.99, 0.999, 1.0)}   # v0.6 §6.3
 HOLIDAYS = {"2024-05-27"}                                      # Memorial Day: non-weekday (v0.6 §5.4)
 HOURS_PER_DAY = 24
@@ -135,8 +156,35 @@ def run_carbon(runs: pd.DataFrame, hourly: pd.DataFrame, profiles: pd.DataFrame,
     diff = (daily - sums["idle"]).abs()
     if (diff > tol_kwh).any():
         raise ValueError("Hourly idle kWh do not add up to the daily row; stop (protocol v0.6 §8)")
+    _check_test_day(runs, hourly)
     runs["mean_servers_on"] = runs["run_id"].map(sums["son"] / sums["n"])
     return runs
+
+
+def _trace_day(test_day) -> int:
+    """BurstGPT test_day as a trace day number: "dNNN" (as in hour_start) or a whole number."""
+    s = str(test_day).strip()
+    s = s[1:] if s.startswith("d") else s
+    if not s.isdigit():
+        raise ValueError(f"BurstGPT test_day {test_day!r} is not a trace day (dNNN or a number); stop")
+    return int(s)
+
+
+def _check_test_day(runs: pd.DataFrame, hourly: pd.DataFrame):
+    """Stops if any hourly row of a run is not on the run's test day: the UTC calendar date for clock utc (Azure
+    test days are UTC days, v0.6 §5.1.2) and the trace day for clock trace (BurstGPT, v0.6 §5.2.1)."""
+    day = runs.set_index("run_id")["test_day"]
+    for rid, hs, clock in zip(hourly["run_id"], hourly["hour_start"], hourly["clock"]):
+        if rid not in day.index:
+            continue
+        if clock == "utc":
+            ok = pd.Timestamp(hs).tz_convert("UTC").date() == pd.Timestamp(str(day[rid])).date()
+        elif clock == "trace":
+            ok = int(str(hs)[1:].split("-")[0]) == _trace_day(day[rid])
+        else:
+            raise ValueError(f"Unknown clock {clock}")
+        if not ok:
+            raise ValueError(f"Hourly row {hs} of run {rid} is not on its test day {day[rid]}; stop")
 
 
 # ---------------------------------------------------------------- reading at achieved reliability
@@ -147,14 +195,10 @@ def read_at(points: pd.DataFrame, s_star: float, values) -> dict:
     p = p.sort_values(["short_minute_pct", "shortage_target"], kind="mergesort").reset_index(drop=True)
     s = p["short_minute_pct"].to_numpy()
     out = {v: None for v in values}
+    out["non_monotone"] = ""
     hit = np.flatnonzero(np.abs(s - s_star) <= TOL)
     below = np.flatnonzero(s <= s_star + TOL)
     above = np.flatnonzero(s >= s_star - TOL)
-    if len(hit):
-        for v in values:
-            out[v] = float(p.loc[hit, v].astype(float).mean())
-        out["status"] = "exact" if len(hit) == 1 else "exact (tie, mean)"
-        return out
     if len(below) == 0:
         out["status"] = NOT_REACHED            # no run reached this reliability
         return out
@@ -162,13 +206,20 @@ def read_at(points: pd.DataFrame, s_star: float, values) -> dict:
         out["status"] = NOT_OBSERVED_LOW       # every run was more reliable than this level
         return out
     lo, hi = int(below[-1]), int(above[0])
+    if len(hit):                               # as matched.py:82-88: the flag covers the tied points at s*
+        lo, hi = int(hit[0]), int(hit[-1])
+    seg = p.iloc[lo:hi + 1]
+    out["non_monotone"] = ";".join(v for v in ("spare_server_hours", "idle_kwh") if v in values
+                                   and (np.diff(seg[v].astype(float).to_numpy()) > TOL).any())
+    if len(hit):
+        for v in values:
+            out[v] = float(p.loc[hit, v].astype(float).mean())
+        out["status"] = "exact" if len(hit) == 1 else "exact (tie, mean)"
+        return out
     w = (s_star - s[lo]) / (s[hi] - s[lo])
     for v in values:
         a, b = float(p.loc[lo, v]), float(p.loc[hi, v])
         out[v] = a + w * (b - a)
-    seg = p.iloc[lo:hi + 1]
-    out["non_monotone"] = ";".join(v for v in values if v in ("idle_kwh", "spare_server_hours")
-                                   and (np.diff(seg[v].astype(float).to_numpy()) > TOL).any())
     out["status"] = "interpolated"
     return out
 
@@ -215,6 +266,9 @@ def steps(lv: pd.DataFrame, runs: pd.DataFrame, grids) -> pd.DataFrame:
                 row["status"] = bad[0]
             elif not len(a) or not len(b):
                 row["status"] = RUN_MISSING
+            elif not (np.isfinite(pd.to_numeric(a["short_minute_pct"].iloc[0], errors="coerce"))
+                      and np.isfinite(pd.to_numeric(b["short_minute_pct"].iloc[0], errors="coerce"))):
+                row["status"] = NO_SHARE           # the separability test cannot be made (v0.6 §6.2)
             elif abs(float(a["short_minute_pct"].iloc[0]) - float(b["short_minute_pct"].iloc[0])) < gap / 2:
                 row["status"] = NOT_SEPARABLE
             else:
@@ -243,11 +297,14 @@ def robustness(st: pd.DataFrame, dataset: str, like_days, value: str = "d_idle_k
             days = [d for d in like_days if d in p.index and d in c.index
                     and p.loc[d, "status"] == "ok" and c.loc[d, "status"] == "ok"]
             row = {**dict(zip(group, key)), "step": f"{cur[0][0]}->{cur[1][0]}", "vs_step": f"{prev[0][0]}->{prev[1][0]}",
-                   "like_days": len(like_days), "usable_days": len(days)}
+                   "like_days": len(like_days), "usable_days": len(days),
+                   "statement": STATEMENT, "statement_status": STATEMENT_STATUS}
             # Denominator: all like days; a day without a usable step counts as not holding (v0.6 §6.4; the tested
             # statement is open for confirmation, decisions-waiting #44).
             n = len(like_days)
-            if not days:
+            if not {prev[0][0], prev[1][0], cur[0][0], cur[1][0]} <= set(ALLOWED_LEVELS[dataset]):
+                row["verdict"] = TOO_FEW              # Azure 99.9% and 100% (v0.6 §4, §6.3), as in the step rows
+            elif not days:
                 row["verdict"] = "inconclusive (no usable day)"
             else:
                 more = sum(c.loc[d, value] > p.loc[d, value] + TOL for d in days)
@@ -266,32 +323,66 @@ def robustness(st: pd.DataFrame, dataset: str, like_days, value: str = "d_idle_k
     return pd.DataFrame(rows)
 
 
+def _dirty_weights(ci: np.ndarray, q: float = 0.25, tol: float = 1e-9) -> np.ndarray:
+    """Weight of each hour in the dirtiest q share of hours: 1 above the cut-off, 0 below. Level-2 choice (R2 repair
+    round 2, coordinator's instruction): hours tied in intensity at the cut-off share the remaining weight equally,
+    (q x hours - hours above the cut-off) / tied hours, so the result does not depend on hour order. The weights add
+    up to q x hours (6 of 24 hours)."""
+    ci = np.asarray(ci, dtype=float)
+    k = q * len(ci)
+    w = np.zeros(len(ci))
+    if k <= 0:
+        return w
+    cut = np.sort(ci)[::-1][math.ceil(k - 1e-9) - 1]       # intensity of the k-th dirtiest hour
+    above = ci > cut + tol
+    tied = np.abs(ci - cut) <= tol
+    w[above] = 1.0
+    w[tied] = (k - above.sum()) / tied.sum()
+    return w
+
+
 def dirtiest_share(runs: pd.DataFrame, hourly: pd.DataFrame, profiles, grid: str, day_types=None, q: float = 0.25,
-                   ok_steps=None):
+                   ok_steps=None, like_days=None):
     """Per curve and step: share of the step's extra kg CO2 (runs tuned at the two targets) in the day's dirtiest
-    25% of hours on this grid (the ceil(25% x hours) dirtiest, ties broken by hour order). Empty if a run is
-    missing, the step is not "ok" (when ok_steps is given) or the step adds no carbon."""
+    25% of hours on this grid (6 of 24 hours; ties at the cut-off split proportionally, see _dirty_weights).
+    ok_steps: a set of (curve key, from, to) whose step is "ok", or a dict of the same keys to the step status.
+    Every row is kept, with status ("ok", the step's status if not ok, run missing, or "no extra carbon"),
+    like_day, in_main_result (like day and status ok) and share_flag (share outside 0-1)."""
     h = hourly.assign(ci=hour_intensity(hourly, profiles, grid, day_types))
     rows = []
     for key, pts in runs.groupby(CURVE_KEYS, dropna=False):
+        k = dict(zip(CURVE_KEYS, key))
+        like = like_days is None or k["test_day"] in like_days
         for (r1, _), (r2, _) in zip(LEVELS[:-1], LEVELS[1:]):
             a = pts[np.isclose(pts["shortage_target"].astype(float), LEVEL_TARGET[r1])]
             b = pts[np.isclose(pts["shortage_target"].astype(float), LEVEL_TARGET[r2])]
-            row = {**dict(zip(CURVE_KEYS, key)), "grid": grid, "from": r1, "to": r2, "dirtiest_share": None}
-            if ok_steps is not None and (tuple(key), r1, r2) not in ok_steps:
-                rows.append(row)
-                continue
-            if len(a) and len(b):
+            row = {**k, "grid": grid, "from": r1, "to": r2, "dirtiest_share": None, "share_flag": "",
+                   "status": "ok", "like_day": like}
+            if isinstance(ok_steps, dict):
+                step_status = ok_steps.get((tuple(key), r1, r2), "no step row")
+            elif ok_steps is not None:
+                step_status = "ok" if (tuple(key), r1, r2) in ok_steps else "step not ok"
+            else:
+                step_status = "ok"
+            if step_status != "ok":
+                row["status"] = step_status
+            elif not (len(a) and len(b)):
+                row["status"] = RUN_MISSING
+            else:
                 ha = h[h["run_id"] == a["run_id"].iloc[0]].set_index("hour_start").sort_index()
                 hb = h[h["run_id"] == b["run_id"].iloc[0]].set_index("hour_start").sort_index()
                 if list(ha.index) != list(hb.index):
                     raise ValueError("Hourly rows of the two runs do not cover the same hours")
-                d = (hb["idle_kwh"] - ha["idle_kwh"]).astype(float) / 1000 * hb["ci"]
-                k = math.ceil(q * len(hb))
-                order = hb.assign(_pos=range(len(hb))).sort_values(["ci", "_pos"], ascending=[False, True])
-                dirty = d.loc[order.index[:k]].sum()
-                total = d.sum()
-                row["dirtiest_share"] = float(dirty / total) if abs(total) > TOL else None
+                d = (hb["idle_kwh"] - ha["idle_kwh"]).astype(float).to_numpy() / 1000 * hb["ci"].to_numpy()
+                dirty = float((d * _dirty_weights(hb["ci"].to_numpy(), q)).sum())
+                total = float(d.sum())
+                if abs(total) > TOL:
+                    row["dirtiest_share"] = dirty / total
+                    if not (-TOL <= row["dirtiest_share"] <= 1 + TOL):
+                        row["share_flag"] = SHARE_FLAG
+                else:
+                    row["status"] = "no extra carbon"
+            row["in_main_result"] = bool(like and row["status"] == "ok")
             rows.append(row)
     return pd.DataFrame(rows)
 
@@ -327,17 +418,27 @@ def figures(lv: pd.DataFrame, grids, out_dir: Path):
         plt.close(fig)
 
 
+def dirtiest_table(ds: pd.DataFrame) -> pd.DataFrame:
+    """What the dirtiest-share figure plots: in_main_result rows only, mean over like test days, one column (bar)
+    per version and grid, one row per step (index = the more reliable level)."""
+    d = ds[ds["in_main_result"].astype(bool)].dropna(subset=["dirtiest_share"])
+    if d.empty:
+        return pd.DataFrame()
+    return d.groupby(["to", "version", "grid"])["dirtiest_share"].mean().unstack(["version", "grid"])
+
+
 def figure_dirtiest(ds: pd.DataFrame, out_dir: Path, tag: str):
+    t = dirtiest_table(ds)
+    if t.empty:
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    d = ds.dropna(subset=["dirtiest_share"])
-    if d.empty:
-        return
-    t = d.groupby(["grid", "to"])["dirtiest_share"].mean().unstack(0)
-    ax = t.plot(kind="bar", figsize=(6, 4))
+    ax = t.plot(kind="bar", figsize=(7, 4))
     ax.axhline(0.25, linestyle="--", linewidth=1)
-    ax.set_xlabel("Step to reliability level"); ax.set_ylabel("Share of extra carbon in dirtiest 25% of hours")
+    ax.set_xlabel("Step to reliability level")
+    ax.set_ylabel("Share of extra carbon in dirtiest 25% of hours\n(mean over like test days)")
+    ax.legend([f"{v}, {g}" for v, g in t.columns], fontsize=7)
     plt.tight_layout(); plt.savefig(out_dir / f"dirtiest_share_{tag}.png", dpi=150); plt.close()
 
 
@@ -352,16 +453,32 @@ def main(argv=None):
     ap.add_argument("--profiles", default=str(ROOT / "data/carbon/profiles.csv"))
     ap.add_argument("--day-types", default=None, help="BurstGPT: CSV trace_day,day_type")
     ap.add_argument("--single-day-type", default=None, help="BurstGPT when day type is not used (V18): profile to use")
-    ap.add_argument("--like-days", default=None, help="comma-separated test days; default from LIKE_FOLDS")
+    ap.add_argument("--like-days", default=None, help="comma-separated test days; default: Azure chat folds 1-2, "
+                    "BurstGPT all test days; required for Azure coding")
     ap.add_argument("--out", default=str(ROOT / "results/f1"))
     ap.add_argument("--no-figures", action="store_true")
     a = ap.parse_args(argv)
     grids = a.grids.split(",")
     if a.like_days and len(a.like_days.split(",")) < 2:
         raise SystemExit("Fewer than 2 like test days; stop (protocol v0.6 §8)")
+    if a.dataset == "azure" and not a.like_days and a.series not in LIKE_FOLDS:
+        raise SystemExit(f"Protocol v0.6 §5.1.2 names no like folds for {a.series}; give --like-days")
     runs = pd.read_csv(a.runs)
     runs = runs[(runs["series"] == a.series) & np.isclose(runs["capacity_scale"].astype(float), a.scale)
                 & runs["version"].isin(["lgbm", "naive_yday"])]
+    # v0.6 design only (§3, §5.1.5): level targets, 10-minute lead, weighted demand. Other rows (e.g. D77's targets)
+    # are dropped, never used as interpolation points; only their count is reported.
+    t = pd.to_numeric(runs["shortage_target"], errors="coerce").to_numpy(dtype=float)
+    is_level = np.isclose(t[:, None], np.array(list(LEVEL_TARGET.values()))[None, :], rtol=0, atol=1e-9).any(axis=1)
+    lead_ok = (pd.to_numeric(runs["lead_min"], errors="coerce") == LEAD_MIN).to_numpy()
+    dm_ok = (runs["demand_measure"].astype(str) == DEMAND_MEASURE).to_numpy()
+    keep = is_level & lead_ok & dm_ok
+    print(f"excluded {int((~keep).sum())} of {len(runs)} runs.csv rows for {a.series} at scale {a.scale}: "
+          f"{int((~is_level).sum())} with a shortage_target that is not a level target, "
+          f"{int((~lead_ok).sum())} with lead_min not {LEAD_MIN}, "
+          f"{int((~dm_ok).sum())} with demand_measure not {DEMAND_MEASURE} (a row can fail more than one)")
+    runs = runs[keep].copy()
+    runs["test_day"] = runs["test_day"].astype(str)
     hourly = pd.read_csv(a.hourly)
     hourly = hourly[hourly["run_id"].isin(runs["run_id"])]
     profiles = pd.read_csv(a.profiles)
@@ -371,17 +488,20 @@ def main(argv=None):
         day_types = dict(zip(dt["trace_day"].astype(int), dt["day_type"]))
     if a.like_days:
         like = a.like_days.split(",")
+    elif a.dataset == "burstgpt":
+        like = sorted(runs["test_day"].unique())    # all test days count (v0.6 §6.4 "75% of test days"; D92)
     else:
-        like = sorted(runs[runs["fold"].isin(LIKE_FOLDS.get(a.series, []))]["test_day"].unique())
+        like = sorted(runs[runs["fold"].isin(LIKE_FOLDS[a.series])]["test_day"].unique())
     if len(like) < 2:
         raise SystemExit(f"Fewer than 2 like test days ({len(like)}); stop (protocol v0.6 §8)")
     runs = run_carbon(runs, hourly, profiles, grids, day_types)
     lv = levels(runs, grids, a.dataset, like)
     st = steps(lv, runs, grids)
-    ok = {(tuple(r[k] for k in CURVE_KEYS), r["from"], r["to"]) for _, r in st[st["status"] == "ok"].iterrows()}
+    step_status = {(tuple(r[k] for k in CURVE_KEYS), r["from"], r["to"]): r["status"] for _, r in st.iterrows()}
     rb = pd.concat([robustness(st, a.dataset, like, v) for v in
                     ["d_idle_kwh_per_point"] + [f"d_kg_co2_{g}_per_point" for g in grids]])
-    ds = pd.concat([dirtiest_share(runs, hourly, profiles, g, day_types, ok_steps=ok) for g in grids])
+    ds = pd.concat([dirtiest_share(runs, hourly, profiles, g, day_types, ok_steps=step_status, like_days=like)
+                    for g in grids])
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     tag = f"{a.dataset}_{a.series}_c{a.scale}"
     for name, df in (("levels", lv), ("steps", st), ("robustness", rb), ("dirtiest_share", ds),
@@ -389,7 +509,7 @@ def main(argv=None):
         df.to_csv(out / f"{name}_{tag}.csv", index=False)
     if not a.no_figures:
         figures(lv, grids, out)
-        figure_dirtiest(ds[ds["test_day"].isin(like)], out, tag)
+        figure_dirtiest(ds, out, tag)
     print(f"wrote {len(lv)} level rows, {len(st)} step rows, {len(rb)} robustness rows, {len(ds)} dirtiest-hour rows")
 
 
