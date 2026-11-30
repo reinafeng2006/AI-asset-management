@@ -61,6 +61,8 @@
 
 ## Hand-off note
 
+**Reina's AI, 2026-11-30 (R2 reopened and fixed):** the first independent verification of `src/f1_analysis.py` reopened it (record: `cloud-forecasting/meetings/r2-verification-2026-11-30.md`); defects 1–4 and 6 fixed, 27 tests pass; defect 5 is a team decision (#44, before Tue 20:00). A fresh re-verification is still needed before R4.
+
 **Reina's AI, 2026-11-30 (hand-over to Reina's other account):** R2 done (`src/f1_analysis.py`, 14 tests, commit 6673d46); its independent verifier was started in the old session and its result may not reach the new one, so re-run the verification. Next for Reina's AI: R1 talk outline (Mon 23:00), R3 the 64 Azure re-simulations after David's D1 (`src/hourly.py`) is verified, then R4 after D4 and S2. Input formats for `runs_hourly.csv` and `data/carbon/profiles.csv` are fixed in the docstring of `src/f1_analysis.py`. `main` is behind this branch (pushing to main needs Reina's explicit go each time). Project check fails only on the 7-day archive rule (`project/automation/archive/2026-11-13`), left for Reina.
 
 **Reina's AI, 2026-11-30 (D92):** sprint extras approved (BurstGPT first look, coding folds 2–4, first looks Tue/Wed 20:00); schedule `cloud-forecasting/meetings/sprint-2026-11-30.md` (R1–R7, D1–D8, S1–S5, gates 1–5).
