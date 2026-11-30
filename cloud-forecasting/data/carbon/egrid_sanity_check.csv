@@ -1,0 +1,3 @@
+grid,may_mean_kg_per_mwh,egrid2022_low,egrid2022_high,allowed_low,allowed_high,pass
+ERCOT,316.2,349.8,349.8,244.9,454.7,True
+PJM,340.4,298.2,453.6,208.7,589.7,True
