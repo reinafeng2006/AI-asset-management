@@ -534,6 +534,18 @@
    "q": "Why average and not marginal emissions?",
    "a": "Average intensity is available hourly for both grids and is what Rajini's example used; marginal is usually higher in clean hours, so our carbon numbers are conservative.",
    "src": "protocol v0.6 §5.4; stage1-review-steven"
+  },
+  {
+   "id": "r-provider-framing",
+   "owner": "Reina",
+   "title": "What the study means for an AI service provider",
+   "status": "proposed (AI-71; to confirm after Rajini's answers, 1 Dec)",
+   "what": "Our working answer to Rajini's \"bigger picture\" question: the people who set SLAs are the likeliest users of a cost per extra level of reliability. Core paid service keeps its reliability; tiered service (free users, batch API, requests that can wait) could run at a lower level. If the extra carbon falls in each grid's dirtiest hours, a margin that follows the grid's hours is a second lever (F2).",
+   "why": "Rajini (30 Nov email) asked what the question means for a chatbot or inference provider; a price curve alone invites \"so what?\".",
+   "limits": "A hypothesis, written before any result was viewed; page 10 states only what the results support. Providers may treat reliability as fixed, in which case place and time are the levers.",
+   "q": "Why would a provider care about your price curve?",
+   "a": "The reliability target decides how many servers sit idle. Our cost per level tells whoever sets it what the last nine costs and in which hours, which supports tiered reliability or grid-aware margins.",
+   "src": "board AI-71; meetings/rajini-meeting-2026-12-01-checklist.md; talk outline pages 2 and 10"
   }
  ]
 }

@@ -363,3 +363,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** The professor asked for the grid and sustainability; Rajini Wijayawardana suggested reliability percentiles (SLOs), one or two metrics and one simple model. From the abstracts we read, DynamoLLM, SageServe, EcoServe and PRISM keep reliability fixed, so treating it as a carbon lever looks new.
 - **Rejected or limit:** The gap is checked at abstract level only; the full papers still need reading. Grid carbon uses the generation mix of an assumed grid, because the Azure trace's region is not published.
 - **Likely question:** "What is new compared with DynamoLLM or EcoServe?" → They optimise the serving system at a fixed reliability. We ask what each extra 'nine' of reliability costs in grid carbon, and how that depends on the grid and the hour.
+
+### What the study means for an AI service provider
+*Status: proposed (AI-71; to confirm after Rajini's answers, 1 Dec). Source: board AI-71; meetings/rajini-meeting-2026-12-01-checklist.md; talk outline pages 2 and 10.*
+
+- **What we decided:** Our working answer to Rajini's "bigger picture" question: the people who set SLAs are the likeliest users of a cost per extra level of reliability. Core paid service keeps its reliability; tiered service (free users, batch API, requests that can wait) could run at a lower level. If the extra carbon falls in each grid's dirtiest hours, a margin that follows the grid's hours is a second lever (F2).
+- **Why:** Rajini (30 Nov email) asked what the question means for a chatbot or inference provider; a price curve alone invites "so what?".
+- **Rejected or limit:** A hypothesis, written before any result was viewed; page 10 states only what the results support. Providers may treat reliability as fixed, in which case place and time are the levers.
+- **Likely question:** "Why would a provider care about your price curve?" → The reliability target decides how many servers sit idle. Our cost per level tells whoever sets it what the last nine costs and in which hours, which supports tiered reliability or grid-aware margins.
