@@ -22,6 +22,7 @@
 - **ERCOT** is cleanest from 9:00 to 14:00 (midday solar, about 270 kg/MWh on weekdays) and dirtiest 19:00–22:00 (about 365), roughly 1.35× apart.
 - **PJM** is flatter (about 330–370 on weekdays, 1.11× apart), dirtiest 17:00–22:00.
 - Monthly means: ERCOT 316, PJM 340 kg CO₂/MWh. Both are within 30% of EPA's eGRID2022 values (ERCOT 350; PJM's subregions 298–454).
+- **Cross-checked against Electricity Maps (direct):** about 6% lower on both grids, same dirtiest hours on ERCOT, 5 of 6 on PJM (`data/carbon/em_crosscheck/`). Slide footnote: "Data: EIA-930; cross-check: Electricity Maps (2026), 2024 hourly carbon intensity, version 9 Feb 2026."
 
 **Speaker note (about 30 s):** "The two grids differ less in their average than in their timing. Texas gets much cleaner at midday because of solar, then dirtier after sunset. PJM barely changes during the day. So the same extra servers cost more carbon in the evening in Texas, and about the same at any hour in PJM."
 
@@ -37,7 +38,7 @@
 
 - **Average, not marginal, intensity.** *Inference, not measured:* extra load is usually met by gas, so we likely **understate** carbon in clean hours (v0.6 §2, V13).
 - **Idle power only:** no cooling overhead (PUE ×1.0), start-up, network or storage energy. 2.7 kW is shown as an upper range (×1.45).
-- **Grid placement is hypothetical:** the trace's region is unknown. The intensity is generation-based (imports excluded), uses national fuel factors, and is a typical May day.
+- **Grid placement is hypothetical:** the trace's region is unknown. The intensity is generation-based (imports excluded), uses national fuel factors, and is a typical May day. An independent source (Electricity Maps) is about 6% lower; the comparisons don't change.
 - **No embodied carbon:** we look at electricity only, as Chien asked.
 
 ## Numbers used here (all grid input data)

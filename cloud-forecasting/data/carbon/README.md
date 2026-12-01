@@ -43,7 +43,7 @@ eGRID2022 values from the [eGRID2022 summary tables](https://www.epa.gov/system/
 - Average, not marginal, intensity (v0.6 §2, V13).
 - Generation-based (imports excluded).
 - A typical May 2024 day is used, not the trace's own dates (BurstGPT).
-- Electricity Maps (direct emissions, via Rajini Wijayawardana) becomes the main source if it arrives by 1 Dec; this table then becomes the cross-check.
+- **Electricity Maps cross-check done (S3, 1 Dec):** `em_crosscheck/README.md`. Electricity Maps direct is about 6% lower on both grids, with the same dirtiest hours on ERCOT and 5 of 6 on PJM; PJM has an unresolved 1-hour timestamp offset. The data arrived on 1 Dec through Steven's academic licence, so v0.6 §5.4's "Electricity Maps if it arrives by 1 Dec" needs a team decision (decisions-waiting #48); the AI recommends keeping these EIA profiles as the main source.
 
 ## Verification
 

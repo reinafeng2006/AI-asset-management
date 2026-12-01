@@ -1,0 +1,3 @@
+grid,profile_mean_eia,profile_mean_em_direct,profile_mean_pct_diff,profile_max_abs_pct_diff,profile_corr_weekday,profile_corr_nonweekday,dirtiest6_overlap_weekday_of6,dirtiest6_overlap_nonweekday_of6,exact_hours_corr,exact_hours_mean_pct_diff,lag_with_best_corr_h,exact_hours_corr_lag-2h,exact_hours_corr_lag-1h,exact_hours_corr_lag+0h,exact_hours_corr_lag+1h,exact_hours_corr_lag+2h,em_may_hours_estimated,em_days_weekday,em_days_nonweekday
+ERCOT,317.3,298.7,-5.9,6.1,1.0,1.0,6,6,1.0,-5.8,0,0.849,0.955,1.0,0.953,0.845,0,22,9
+PJM,336.2,316.6,-5.8,8.5,0.888,0.929,5,5,0.945,-6.1,1,0.815,0.889,0.945,0.976,0.939,0,22,9
