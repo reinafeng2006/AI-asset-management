@@ -1,4 +1,4 @@
-> **What this file is for:** Reina's tick-off checklist for the in-person meeting with Rajini Wijayawardana on Tue 1 Dec 2026, about 14:00 in JCL 395. It lists what to tell her and what to ask her, with space for notes. Her answers feed #48 (the main carbon source, due before tonight's 20:00 first look) and talk page 10. No result has been viewed; nothing is decided here.
+> **What this file is for:** Reina's tick-off checklist for the in-person meeting with Rajini Wijayawardana on Tue 1 Dec 2026, about 14:00 in JCL 395. It lists what to tell her, our own view on the big-picture question for her to challenge (added after the brainstorm), and what to ask her, with space for notes. Her answers feed #48 (the main carbon source, due before tonight's 20:00 first look) and talk page 10. No result has been viewed; nothing is decided here.
 
 # Rajini meeting, Tue 1 Dec, 14:00, JCL 395
 
@@ -10,6 +10,16 @@ She must leave by 15:30. Questions are in priority order, so the most important 
 - [ ] **EIA-930 timing:** we count "hour ending X" as the hour that starts at X−1, as she pointed out.
 - [ ] **No results yet, on purpose:** the 80 Azure runs are done, but nobody looks at them before the team's first look tonight at 20:00.
 - [ ] **Her feedback is in the plan:** reliability is framed as SLO percentiles; "headroom" is retired; we use one simple forecaster and average carbon intensity on ERCOT and PJM; we only compare test days that look like their tuning day.
+
+## Our own view on the big picture (say it, then let her challenge it)
+
+This is a hypothesis to test, not a finding. Results are first viewed tonight at 20:00.
+
+- [ ] **Who would use it:** most likely the people who set SLAs. They choose the reliability target but usually don't know what the last "nine" costs in electricity and carbon.
+- [ ] **Would a provider trade reliability for carbon:** not for its core paid service, where reliability is a promise. It might for tiered service: free users, batch API calls or requests that can wait could run at 95% instead of 99.9%. So the message is "keep high reliability for the requests that need it", not "lower reliability".
+- [ ] **What the grid and the hour add:** if the extra carbon falls mostly in each grid's dirtiest hours, a second lever is a looser margin in dirty hours and a stricter one in clean hours (future work F2). F1 measures where the cost falls; F2 would use it.
+- [ ] **One sentence to open with:** "We think the people most likely to use this are those who set SLAs: the electricity and carbon cost of each extra nine, and the hours it falls in, could support tiered reliability or a margin that follows the grid's hours. Do you think providers would actually think this way?"
+- [ ] **If she says providers never touch reliability:** then page 10 shifts to "place and time are the levers, and our data shows how much they differ".
 
 ## Ask her
 
