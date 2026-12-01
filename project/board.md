@@ -38,15 +38,15 @@
   - ERCOT and PJM carbon profiles (S2): verified, rebuilt byte-identical from the raw EIA-930 file;
   - the 80 Azure chat runs (R3: 64 new + 16 reused, approval D91): only counts checked;
   - the talk outline (R1): drafted; pages 2 and 10 now ask Rajini's provider questions as open questions. David's check is pending.
-- **New overnight, on Steven's branches (`steven/s3-em-crosscheck`, `steven/sprint-update`), not merged and not independently checked:** Steven got Electricity Maps academic access with his own licence and ran the cross-check (S3). Electricity Maps is about 6% lower than our EIA profiles on every value, within 9%; the dirtiest hours match 6 of 6 on ERCOT and 5 of 6 on PJM. A one-hour timing offset on PJM is unexplained. New team item **#48: which carbon source is the main one** (Steven's AI recommends EIA main, Electricity Maps cross-check; the licence forbids sharing the raw files). Must be decided before tonight's 20:00 first look.
+- **Electricity Maps cross-check (S3, Steven) checked by Reina's AI and merged (1 Dec):** Steven has academic access (his own licence, valid to 1 Jun 2027). Electricity Maps is about 6% lower than our EIA profiles on every value, within 9%; the dirtiest hours match 6 of 6 on ERCOT and 5 of 6 on PJM. A one-hour timing offset on PJM is unexplained. The one-line cross-check and the Electricity Maps citation are on talk page 6. The raw files are licensed and not in the repo, so the lag and exact-hour figures could not be re-run here. **Team item #48: which carbon source is the main one** (Steven's AI recommends EIA main, Electricity Maps cross-check). Must be decided before tonight's 20:00 first look.
 - **Missing before the 20:00 first look:**
   - David's D4: hourly output and integrity check for the 80 runs (due 12:00; not pushed yet);
   - David's sign-off on D1 and S2 (gate 2);
-  - the team's choice on #48;
+  - the team's choice on #48 (Rajini's view is question 3 of today's checklist);
   - then Reina's AI runs R4, writing outputs without opening them.
 - **Next three steps** (the Rajini checklist now opens with our own provider view to test, AI-71, proposed; a Notion copy for notes is in Reina's Notion as a private page):
   1. Reina meets Rajini at about 14:00 (JCL 395). The checklist is `cloud-forecasting/meetings/rajini-meeting-2026-12-01-checklist.md`; her answers go to #48 and talk page 10.
-  2. David pushes D4 and signs off D1 and S2; the team decides #48; Reina's AI merges Steven's branches after a non-author check.
+  2. David pushes D4 and signs off D1 and S2; the team decides #48. (Steven's branches are now merged.)
   3. Reina's AI runs R4 (Azure chat at scales 0.1 and 1); **first look at 20:00, all three together.**
 - **Biggest risk.** Time. If D4 slips, the first look slips. BurstGPT must be finished by Wed 18:00 (gate 4) or it becomes "next step" in the talk.
 - **Open people's items:** the team: #48 (before 20:00). David: #47 (BurstGPT labels, by Wed 12:00). David and Steven: one-line confirm or object on D52, D79, D85, D87, D88, D91–D93, and field-log consent (#5).
