@@ -75,6 +75,7 @@
 | D96 | 2 Dec | F1 margins follow the day: Azure percent of forecast, BurstGPT hour-of-day error shape; one-margin runs kept as a check; approval for the re-simulations (Reina) |
 | D97 | 2 Dec | Chronos-2 added to F1 as a third forecaster check, after R9: Azure chat from saved forecasts; BurstGPT needs new Chronos-2 forecasts on a GPU (Reina) |
 | D98 | 2 Dec | David's replies to Reina's five points: OK to D96, D97, #48 (a) and the R9/R10 checks; BurstGPT (AI-72) is option (a), conversation traffic, cycle 1, 4 like test days; superposition check a next step (David; choice delegated to his AI) |
+| D99 | 2 Dec | Steven's replies: OK to D96, D97 (BurstGPT Chronos-2 for the 10 Dec report only), #48 (a); supports BurstGPT option (a); R10 checked and passes. #48 and #49 closed (Steven) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -673,3 +674,12 @@ D98 — 2026-12-02 (recorded 2026-12-02T23:15Z; Wed 2 Dec 2026, 17:15 CST). **Da
    - **Superposition check (v0.6 §5.2.3): a next step**, as the runbook recommends; its three design choices stay open. The rate × k result is reported as an upper bound, as v0.6 §2 says.
 5. **Checks: OK.** David checks R9 (140 shaped runs) for counts and sums only: 80 chat + 60 coding with unique ids, 24 hourly rows each (3,360), hourly sums equal to the daily rows, approval D96, forecast provenance. No outcome value is opened. Steven checks R10. R4 on the shaped runs uses `--out results/f1_shaped` (verifier M4).
 - **Approval for the BurstGPT runs:** D5 forecasts under D92 (scope); D7 shaped re-simulations under D98 (`--approval D98`), margin form from D96.
+
+D99 — 2026-12-02 (recorded 2026-12-02T23:20Z; Wed 2 Dec 2026, 17:20 CST). **Steven's replies to Reina's five points** (relayed by Reina). Chosen **before any F1 result was viewed**.
+1. **D96: OK.**
+2. **D97: OK.** The Azure part is done (R10). BurstGPT Chronos-2 forecasts are for the 10 Dec report only, not the talk (no time before 3 Dec).
+3. **#48: OK to (a)**, EIA-930 main, Electricity Maps as the cross-check. With David's D98, **#48 is closed: (a)**.
+4. **AI-72 (BurstGPT test days):** David's call; Steven supports conversation traffic only, 4 like days, "for the report". David's D98 chose option (a); protocol v0.8 records it. Whether BurstGPT also appears in the talk depends on the D92 cut-off (18:00 CST).
+5. **Checks: OK.** R10 checked by Steven's AI: passes (40/40 runs, 24 hourly rows each, all sums equal, forecast files match; no values opened); `cloud-forecasting/meetings/r10-check-steven-2026-12-02.md`.
+- **#49 (D96 confirm or object) is closed:** both David (D98) and Steven confirmed.
+

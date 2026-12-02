@@ -1,0 +1,77 @@
+> **What this file is for:** the exact order, owners and commands for tonight's F1 experiment meeting (Wed 2 Dec 2026), so the three of us can run the remaining work in parallel and reach the first look with every output checked by someone other than its author. All approvals already exist (D96, D97, D98, D99); nothing here is a new decision. No result value has been viewed.
+
+# F1 experiment runbook, Wed 2 Dec (meeting)
+
+All commands run from `cloud-forecasting/` on branch `claude/epic-curie-tkkfp5`, after `git pull`. Every script refuses a dirty tree (outside `results/`), an unrecorded approval and an output that already exists. **Viewing rule:** nobody opens a results value (energy, carbon, spare servers, short minutes) before step 5. The scripts print counts only.
+
+## Order and owners
+
+| Step | Who | What | Checked by | Gate |
+| --- | --- | --- | --- | --- |
+| 0 | Reina's AI | Re-check of the last `test_f1_analysis` correction | fresh verifier: **verified 2 Dec ~23:45 UTC** (mutations caught, 86 tests OK) | before step 3 includes Chronos-2 |
+| 1 | David | R9 integrity check: 140 shaped runs | (David checks Reina's AI's runs) | before step 3 |
+| 2 | David | BurstGPT D5 + D7 (`data/burstgpt/RUNBOOK.md` steps 1–3) | Reina's AI: integrity | **run and checked by 18:00 CST**, else BurstGPT is a next step (D92) |
+| 3 | Reina's AI | R4: Azure analysis on the shaped runs + the one-margin check | Steven | after 0 and 1 |
+| 4 | Reina's AI | R5: BurstGPT analysis (runbook step 5) | Steven | after 2 |
+| 5 | All three | **First look** | — | after 3 (and 4 if done) |
+| 6 | Reina's AI | Levels page with real data | David or Steven | after 5 |
+
+Steps 1–2 (David) and step 0 run at the same time. Step 2 changes `data/processed/`; that is safe now, because all Azure re-simulations are done and step 3 reads only the results files.
+
+## Step 1: R9 integrity check (David), counts only
+
+```bash
+python3 -c "
+import pandas as pd
+r=pd.read_csv('results/runs_shaped.csv'); h=pd.read_csv('results/runs_shaped_hourly.csv')
+r=r[r.version!='chronos2']
+print(len(r), r.run_id.nunique(), r.groupby('series').size().to_dict(), r.approval.unique())
+print(h[h.run_id.isin(r.run_id)].groupby('run_id').size().unique())
+"
+```
+
+Expected: 140 runs, 140 unique ids, chat 80 + coding 60, approval D96, 24 hourly rows each. The script already stopped if any hourly sum differed; re-check the sums the way Steven did for R10 (`meetings/r10-check-steven-2026-12-02.md`).
+
+## Step 3: R4, Azure analysis (outputs written, not opened)
+
+Main runs (margin that follows the day), into `results/f1_shaped`:
+
+```bash
+python -m src.f1_analysis --series chat --scale 0.1 --runs results/runs_shaped.csv --hourly results/runs_shaped_hourly.csv --out results/f1_shaped --versions lgbm,naive_yday,chronos2
+```
+
+```bash
+python -m src.f1_analysis --series chat --scale 1 --runs results/runs_shaped.csv --hourly results/runs_shaped_hourly.csv --out results/f1_shaped --versions lgbm,naive_yday,chronos2
+```
+
+```bash
+python -m src.f1_analysis --series coding --scale 0.1 --runs results/runs_shaped.csv --hourly results/runs_shaped_hourly.csv --out results/f1_shaped --like-days 2024-05-14,2024-05-15,2024-05-16
+```
+
+One-margin check (the old rule, D96), into the default `results/f1`:
+
+```bash
+python -m src.f1_analysis --series chat --scale 0.1
+```
+
+```bash
+python -m src.f1_analysis --series chat --scale 1
+```
+
+```bash
+python -m src.f1_analysis --series coding --scale 0.1 --like-days 2024-05-14,2024-05-15,2024-05-16
+```
+
+Then commit `results/f1_shaped/` and `results/f1/` without opening them. Steven checks: the run counts in the printed lines (shaped chat: 60 runs per scale, 20 per version; shaped coding: 30; one-margin chat: 40 per scale), the carbon join against `data/carbon/profiles.csv`, the 2.7 kW range files, and that `--out` kept the two rules apart.
+
+## Step 4: R5, BurstGPT analysis
+
+`data/burstgpt/RUNBOOK.md` step 5, after David's D7 rows are checked.
+
+## Step 5: first look (all three together)
+
+Open, in this order: the level costs (`levels_*`), the step costs (`steps_*`), the robustness rows (`robustness_*`, protocol v0.6 §6.4: "holds" only if each step costs more per percentage point than the one before, in total and on both like days), then the dirtiest-hour shares. Read the one-margin check and Chronos-2 last, as checks. Write the first impressions into the board before discussing explanations.
+
+## Not tonight
+
+BurstGPT Chronos-2 (10 Dec report, D99); the superposition check (next step, D98).

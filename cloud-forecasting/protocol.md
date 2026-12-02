@@ -2,7 +2,7 @@
 
 # Research protocol — cloud forecasting (Step 2)
 
-**Status:** v0.7 (2 Dec 2026, approved, D96): margins that follow the day; see "Amendment v0.7" below. v0.6 (30 Nov 2026, approved, D91): new focus F1, the carbon cost of reliability; see "Amendment v0.6" below, which governs from 30 Nov except for the margin rule changed by v0.7; earlier text kept as the record. Previously: draft v0.5 (18 Nov 2026): training energy ÷ 28 written into §3 item 7 and the §10 log (decided, D87; R124). Draft v0.4 (14 Nov 2026): matched-reliability amendment written into §3 item 5, §5, §9 and the §10 log (decided, D72, D74, D75; R108). Draft v0.3 (12 Nov 2026): D52 written in; decisions approved (D52); document passes on a fresh verifier plus check_all (D53) · **Version:** 0.5 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.7 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.3 (draft)
+**Status:** v0.8 (2 Dec 2026, D98, D99): BurstGPT conversation traffic only, 4 like days; see "Amendment v0.8". v0.7 (2 Dec 2026, approved, D96): margins that follow the day; see "Amendment v0.7" below. v0.6 (30 Nov 2026, approved, D91): new focus F1, the carbon cost of reliability; see "Amendment v0.6" below, which governs from 30 Nov except for the margin rule changed by v0.7; earlier text kept as the record. Previously: draft v0.5 (18 Nov 2026): training energy ÷ 28 written into §3 item 7 and the §10 log (decided, D87; R124). Draft v0.4 (14 Nov 2026): matched-reliability amendment written into §3 item 5, §5, §9 and the §10 log (decided, D72, D74, D75; R108). Draft v0.3 (12 Nov 2026): D52 written in; decisions approved (D52); document passes on a fresh verifier plus check_all (D53) · **Version:** 0.5 · **Question:** proposal v1.3 (D41–D42), RQ1–RQ3 · **Interfaces:** `interfaces.md` v0.7 (draft) · **Contract:** `project/stages/step-2-3-contract.yaml` v0.3 (draft)
 
 ## Decision summary
 
@@ -180,6 +180,7 @@ Pause and ask the team before continuing if:
 Each change gets a new protocol version, an entry in `project/decisions.md`, and a list of affected runs, which are then redone.
 
 **Log:**
+- **2 Dec 2026 — BurstGPT scope, v0.8 (D98, D99).** Why: on all traffic no BurstGPT test day passes the like-day rule; David (delegated to his AI) chose conversation traffic, cycle 1, 4 like days; Steven agreed. Decided before any result was viewed.
 - **2 Dec 2026 — margins that follow the day, v0.7 (D96).** Why: Reina asked whether the buffer should differ within the day; one margin all day makes quiet hours pay for the busiest hour's risk. Decided before any F1 result was viewed. Azure: percent of forecast; BurstGPT: hour-of-day error shape; one-margin runs kept as a check.
 - **30 Nov 2026 — new focus F1, v0.6 (D90, D91).** Why: the professor's check-in feedback (grid, sustainability, simplify) and the meeting with Rajini Wijayawardana; stage 1 reviews (`meetings/stage1-vote-list-2026-11-30.md`). Declared before any Phase B or F1 energy or savings value was viewed. Changed: question, design, outputs and reading rules (section "Amendment v0.6"); the three-option comparison, headroom and contract C3 (CHK-04, CHK-12–14) retired for new work; suspended items listed in v0.6 §7. Affected runs: none rerun; 16 existing Phase B runs reused; saved forecasts reused.
 - **18 Nov 2026 — training energy spread over 28 days, v0.5 (D87; R124).** Why: retraining a forecaster every day is not done in practice, and charging training in full against each test day overcharged trained models against Chronos-2 (D87). Declared before any Phase B result is viewed (D70). Changed: §3 item 7 (each test day is charged training kWh ÷ 28 + forecasting kWh), with `notes/energy-accounting.md` §1, `definitions.md` B4, `models.md`, `interfaces.md` §8 and `src/headroom.py`. Affected runs: none is redone; headroom, net saving and the matched values are to be recomputed by `src/headroom.py` and `src/matched.py` from the logged `train` and `forecast` rows (not yet run). Chat fold 1 (Phase A) values viewed under D52 are marked as computed under D52 (D87).
@@ -279,6 +280,16 @@ Decided before any F1 result was viewed (the Tue 1 Dec first look did not take p
 3. **Code and files:** `src/shaped.py` re-simulates from the saved forecasts (no new forecast; `src/simulator.py` not edited, V3) and writes `results/runs_shaped.csv` and `results/runs_shaped_hourly.csv`; `src/f1_analysis.py` reads them with `--runs` and `--hourly`. Hourly sums must equal the daily rows (§8 stop rule).
 4. **Scope and approval (D96):** Azure chat 80 runs and Azure coding 60 runs (same grid as D91/D92); BurstGPT runs under D7 use the hour-of-day form. Budget 3 h and 300,000 tokens across all agents.
 5. **Talk and report:** say plainly that the buffer follows the day (share of the forecast on Azure, hour-of-day error shape on BurstGPT), that this was decided before any result was seen, and that one-margin runs are the check.
+
+## Amendment v0.8 (BurstGPT scope, 2 Dec 2026, D98 and D99)
+
+Decided before any F1 result was viewed. It changes only the BurstGPT design (v0.6 §5.2); everything else in v0.6 and v0.7 stands.
+- **Traffic:** conversation log only (not both log types of v0.6 §5.2.1), because on all traffic no test day passes the like-day rule (D2; board AI-72). This also matches the question (a chatbot service).
+- **Days:** training cycle 1 (days 0–27, model frozen); like test days 32, 36, 41, 44 (stand-in dates 2001-02-04, 02-08, 02-13, 02-16), below D92's 8–10 and above the stop rule's 2. R5 passes these with `--like-days`.
+- **Margin:** hour-of-day error shape (v0.7), run with `src/shaped.py --approval D98`.
+- **Superposition check (§5.2.3): a next step.** The rate × k result is reported as an upper bound.
+- **Chronos-2 on BurstGPT (D97):** for the 10 Dec report only, not the talk (Steven, D99).
+- **Cut-off (D92):** if D5 and D7 are not run and checked by Wed 2 Dec 18:00 CST, BurstGPT is a next step in the talk and runs for the report.
 
 ## Outstanding choices (decided in D52, 12 Nov 2026; David and Steven may object, and an objection becomes a recorded amendment)
 

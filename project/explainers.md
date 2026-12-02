@@ -105,7 +105,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Are your results reproducible?" → Yes. Each row records its code version, rows are only written from committed code, and a non-author reruns one fold per model.
 
 ### BurstGPT is a second, separate test case
-*Status: go for a first look (D92); like-day stop on all traffic, what to do is open (AI-72). Source: D88; D92; data/burstgpt/README.md.*
+*Status: go for a first look (D92); conversation traffic, 4 like test days (D98, AI-72). Source: D88; D92; data/burstgpt/README.md.*
 
 - **What we decided:** BurstGPT (about 121 days of another service's traffic) becomes a formal test case with its own table. It is never pooled with Azure, and Azure stays as is.
 - **Why:** Azure gives only four test days per service, because each trace is one week. BurstGPT is long enough for many more, and it shows whether our conclusions hold on a very different service.
@@ -129,7 +129,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Are your kWh for one-tenth-size servers?" → No. It is the same server serving ten times the demand, a larger version of the same service.
 
 ### Why BurstGPT would use conversation traffic only (if the team agrees)
-*Status: proposed (AI-72; needs a decision ID and a v0.6 amendment). Source: data/burstgpt/README.md; data/burstgpt/conversation/like_days.csv.*
+*Status: decided (D98, option (a); v0.6 §5.2.1 amendment to be written). Source: data/burstgpt/README.md; data/burstgpt/conversation/like_days.csv.*
 
 - **What we decided:** On BurstGPT's full traffic no test day looks like the day before, so a margin tuned on one day cannot be tested fairly on the next. Conversation traffic alone has a stable daily shape and gives 4 like test days in the first cycle.
 - **Why:** The like-day rule protects the test from comparing a quiet day with a burst of API calls. Our question is about an AI chatbot service, which conversation traffic matches.
