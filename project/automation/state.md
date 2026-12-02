@@ -271,3 +271,11 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 2. **Checks:** `shaped.py` was verified, and test gaps M1–M3 are closed. The f1_analysis `--versions` fix (`9c53ba5`) was verified for its row selection. The verifier's last test correction (test_f1_analysis, allowed-values check) is applied exactly as given; a mutation run confirms it bites. It has not been re-verified, because the D96 budget is nearly spent.
 3. **Next:** David or Steven checks the R9 and R10 counts and sums. R4 runs on `results/runs_shaped.csv` with `--out results/f1_shaped`, adding `--versions lgbm,naive_yday,chronos2` for the Chronos-2 check. The team agrees who makes BurstGPT Chronos-2 forecasts on a GPU. The levels explainer redraw is still to do.
 4. **Budget D96 (3 h, 300k tokens from 20:17 UTC):** about 55 minutes and about 260k tokens used (estimated; three verifiers about 130k). Stopped near the token limit; more work needs Reina's go.
+
+board page out of date
+
+**David's AI, Wed 2 Dec 2026, about 23:15 UTC, David's replies (D98).**
+1. **Done:** David asked his AI to decide his replies to Reina's five points and record them. D98: OK to D96, D97, #48 (a) and the checks (David: R9; Steven: R10). BurstGPT (AI-72): option (a), conversation traffic, cycle 1, like test days 32, 36, 41, 44; superposition check a next step. Recorded in decisions.md, decision-ledger.csv (D98-01, D98-02), decisions-waiting #48/#49, board (Where we are, AI-72 status, AI-77), sprint list, explainer cards, and the runbook (step 3 now `src/shaped.py --approval D98`; step 5 reads the shaped files). Branch `david/replies-2026-12-02`, not merged. No result value viewed.
+2. **Not done:** the board page and study page were not republished, and `build_explainers.py` was not run (Reina's AI). The protocol v0.6 §5.2.1 amendment text is for Reina. No runs were made; the BurstGPT path through `src/shaped.py` has not been run on real data.
+3. **Next:** D5 and D7 from the runbook before 18:00 CST, else BurstGPT is a next step (D92); David's R9 integrity check; Steven's replies on #48 and #49; re-check of the last `test_f1_analysis` correction before R4 includes Chronos-2.
+4. **Effort:** not measured (estimated well under one AI-hour).
