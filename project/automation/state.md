@@ -61,7 +61,6 @@
 
 ## Hand-off note
 
-board page out of date
 
 **David's AI, 2026-12-02T06:40Z:** David signed off D1 and S2 and confirmed the R1 check (recorded in the sprint list, both verification records and `r1-check-david-2026-12-02.md`). Gate 2 now waits only for Reina's merge of `david/sprint` and her AI's D4 sums check. Still open: the BurstGPT choice (AI-72) and the first-look time.
 
@@ -279,3 +278,5 @@ board page out of date
 2. **Not done:** the board page and study page were not republished, and `build_explainers.py` was not run (Reina's AI). The protocol v0.6 §5.2.1 amendment text is for Reina. No runs were made; the BurstGPT path through `src/shaped.py` has not been run on real data.
 3. **Next:** D5 and D7 from the runbook before 18:00 CST, else BurstGPT is a next step (D92); David's R9 integrity check; Steven's replies on #48 and #49; re-check of the last `test_f1_analysis` correction before R4 includes Chronos-2.
 4. **Effort:** not measured (estimated well under one AI-hour).
+
+**Reina's AI, Wed 2 Dec 2026, about 23:25 UTC, merge and D99.** Merged `steven/r10-check` (R10 passes) and `david/replies-2026-12-02` (D98); one sprint-list conflict resolved by keeping both updates. Recorded Steven's replies as D99; #48 closed (a), #49 closed; protocol v0.8 (BurstGPT conversation traffic, 4 like days, D98/D99). Board page (v86) and study page (v16) republished; "board page out of date" removed. Next: David's R9 check and D5/D7 by 18:00 CST; re-check of the last test_f1_analysis correction; R4 on the shaped runs. No result value viewed.
