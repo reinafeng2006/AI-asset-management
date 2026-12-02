@@ -8,7 +8,7 @@ All commands run from `cloud-forecasting/` on branch `claude/epic-curie-tkkfp5`,
 
 | Step | Who | What | Checked by | Gate |
 | --- | --- | --- | --- | --- |
-| 0 | Reina's AI | Re-check of the last `test_f1_analysis` correction | fresh verifier (running) | before step 3 includes Chronos-2 |
+| 0 | Reina's AI | Re-check of the last `test_f1_analysis` correction | fresh verifier: **verified 2 Dec ~23:45 UTC** (mutations caught, 86 tests OK) | before step 3 includes Chronos-2 |
 | 1 | David | R9 integrity check: 140 shaped runs | (David checks Reina's AI's runs) | before step 3 |
 | 2 | David | BurstGPT D5 + D7 (`data/burstgpt/RUNBOOK.md` steps 1–3) | Reina's AI: integrity | **run and checked by 18:00 CST**, else BurstGPT is a next step (D92) |
 | 3 | Reina's AI | R4: Azure analysis on the shaped runs + the one-margin check | Steven | after 0 and 1 |

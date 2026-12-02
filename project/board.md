@@ -33,7 +33,7 @@
 
 - **Reina's AI update (Wed 2 Dec, 17:25 CST): all confirmations in.** Steven confirmed D96, D97, #48 (a) and R10 (passes) (D99); with David's D98, **#48 is closed (EIA-930 main)** and **#49 is closed**. Protocol v0.8 records BurstGPT as conversation traffic, 4 like days. BurstGPT Chronos-2 is for the 10 Dec report only.
   - **Ready:** 180 shaped Azure runs (R9 + R10); R10 checked by Steven.
-  - **Missing:** David's R9 check; BurstGPT D5/D7 (18:00 CST cut-off); a re-check of the last `test_f1_analysis` correction before R4 includes Chronos-2.
+  - **Missing:** David's R9 check; BurstGPT D5/D7 (18:00 CST cut-off). The last `test_f1_analysis` correction is now verified, so R4 can include Chronos-2. Commands: `cloud-forecasting/meetings/experiment-runbook-2026-12-02.md`.
   - **Next three steps:** (1) David checks R9 and runs D5/D7; (2) R4 on the shaped runs (`--out results/f1_shaped`), outputs unopened, checked by Steven; (3) first look with all three, then the levels page with real data.
   - **Biggest risk:** the 18:00 BurstGPT cut-off and the talk tomorrow.
 - **David's AI update (Wed 2 Dec, 17:15 CST): David's replies to the five points (D98).** OK to D96, D97, #48 (a) and the checks; David checks R9, Steven R10. BurstGPT (AI-72): option (a), conversation traffic, 4 like test days; the superposition check is a next step. David delegated these choices to his AI ("decide for me").
