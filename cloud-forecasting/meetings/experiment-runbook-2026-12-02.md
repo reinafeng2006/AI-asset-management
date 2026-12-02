@@ -72,6 +72,8 @@ Then commit `results/f1_shaped/` and `results/f1/` without opening them. Steven 
 
 Open, in this order: the level costs (`levels_*`), the step costs (`steps_*`), the robustness rows (`robustness_*`, protocol v0.6 §6.4: "holds" only if each step costs more per percentage point than the one before, in total and on both like days), then the dirtiest-hour shares. Read the one-margin check and Chronos-2 last, as checks. Write the first impressions into the board before discussing explanations.
 
-## Not tonight
+## If time allows (Reina, 2 Dec: "we might also include this if time allows")
 
-BurstGPT Chronos-2 (10 Dec report, D99); the superposition check (next step, D98).
+Planned for the 10 Dec report; run tonight only after steps 0–5 are done. Results from these go to the report unless they are run and checked before the talk.
+- **BurstGPT Chronos-2 (D97, D99).** Needs BurstGPT step 1 (data) done first and a GPU (Colab T4; this cloud container has none). Reina runs `src/models/chronos.py` through the runner for folds 4, 8, 13, 16, then `python -m src.shaped --series burstgpt_conv --folds 4,8,13,16 --versions chronos2 --scales 4.561e-05 --approval D97` (D97 covers BurstGPT). Checker: David or Steven.
+- **Superposition check (v0.6 §5.2.3, D98: next step).** Three design choices are still open (how many days are summed, which days with training days only, own forecasts or copy-yesterday only; `data/burstgpt/RUNBOOK.md`). They must be decided before any code is written, and the code needs a non-author check.
