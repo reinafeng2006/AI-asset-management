@@ -186,6 +186,13 @@ class ShapedRunTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "--versions"):
             self.run_shaped("--versions", "control_hod")
 
+    def test_chronos2_allowed_but_not_default(self):
+        """D97: chronos2 (median) is accepted as a third forecaster; the default stays lgbm and naive_yday."""
+        self.assertIn("chronos2", shaped.VERSIONS)
+        self.assertNotIn("chronos2_q99", shaped.VERSIONS)
+        self.run_shaped()
+        self.assertEqual(sorted(pd.read_csv(self.root / shaped.RUNS_FILE)["version"].unique()), ["lgbm", "naive_yday"])
+
     def test_dirty_tree_refused(self):
         (self.root / "stray.txt").write_text("x = 1\n")
         before = self.snapshot()

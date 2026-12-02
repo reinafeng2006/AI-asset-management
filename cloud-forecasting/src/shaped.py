@@ -1,6 +1,6 @@
 """What this file is for: F1 margins that follow the day (decision D96, 2 Dec 2026). v0.6 tuned one margin per run,
 the same all day; D96 makes the main F1 runs use a margin that varies within the day, decided before any F1 result
-was viewed. It re-tunes and re-simulates from the saved forecasts (no refit, no new forecast, src/simulator.py not
+was viewed. D97 (2 Dec) adds chronos2 (median) as a third forecaster check; the default --versions is unchanged. It re-tunes and re-simulates from the saved forecasts (no refit, no new forecast, src/simulator.py not
 edited, so the re-simulation guard R103 still accepts them) and writes, in one go, the daily rows to
 results/runs_shaped.csv and 24 hourly rows per run to results/runs_shaped_hourly.csv (the v0.6 §5.3 columns).
 New (2 Dec 2026, Reina's AI). Tested on made-up data only.
@@ -18,7 +18,7 @@ idle kWh are counted exactly as in every other run.
 Guarantees, all checked before anything is written:
 - --approval must be a decision recorded in project/decisions.md (resimulate.check_approval, R113);
 - the tree is clean outside results/ (R07); each saved forecast passes resimulate.check_forecast (R68/R103);
-- only lgbm and naive_yday (v0.6 §5.1); targets in (0, 1); scales positive; run_ids not already written;
+- only lgbm and naive_yday (v0.6 §5.1), plus chronos2 as the third forecaster check (D97, median forecast); targets in (0, 1); scales positive; run_ids not already written;
 - the tune day only sets c (T5); the test day is never used for tuning;
 - the 24 hourly rows add up to the daily row (short minutes and spare server-intervals exactly, kWh within 1e-9),
   otherwise stop (v0.6 §8);
@@ -45,7 +45,7 @@ from . import hourly, resimulate, simulator
 RUNS_FILE = "results/runs_shaped.csv"
 HOURLY_FILE = "results/runs_shaped_hourly.csv"
 COLUMNS = simulator.RUN_COLUMNS + ["margin_mode", "approval", "forecast_sha256"]
-VERSIONS = ("lgbm", "naive_yday")       # v0.6 §5.1: LightGBM main, copy-yesterday reference
+VERSIONS = ("lgbm", "naive_yday", "chronos2")   # v0.6 §5.1: LightGBM main, copy-yesterday reference; D97: Chronos-2 check
 PCT_STEP = 0.001                        # grid of c for the percent form (0.1% of the forecast)
 LEAD_MIN = 10
 

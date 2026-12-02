@@ -475,7 +475,7 @@ def main(argv=None):
         raise SystemExit(f"Protocol v0.6 §5.1.2 names no like folds for {a.series}; give --like-days")
     runs = pd.read_csv(a.runs)
     runs = runs[(runs["series"] == a.series) & np.isclose(runs["capacity_scale"].astype(float), a.scale)
-                & runs["version"].isin(["lgbm", "naive_yday"])]
+                & runs["version"].isin(["lgbm", "naive_yday", "chronos2"])]   # chronos2: D97 check
     # v0.6 design only (§3, §5.1.5): level targets, 10-minute lead, weighted demand. Other rows (e.g. D77's targets)
     # are dropped, never used as interpolation points; only their count is reported.
     t = pd.to_numeric(runs["shortage_target"], errors="coerce").to_numpy(dtype=float)
