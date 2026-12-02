@@ -379,3 +379,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Rajini (30 Nov email) asked what the question means for a chatbot or inference provider; a price curve alone invites "so what?".
 - **Rejected or limit:** A hypothesis, written before any result was viewed; page 10 states only what the results support. Providers may treat reliability as fixed, in which case place and time are the levers.
 - **Likely question:** "Why would a provider care about your price curve?" → The reliability target decides how many servers sit idle. Our cost per level tells whoever sets it what the last nine costs and in which hours, which supports tiered reliability or grid-aware margins.
+
+### Why the buffer follows the day
+*Status: decided (D96, protocol v0.7). Source: board AI-75; protocol v0.7; decisions D96.*
+
+- **What we decided:** The main F1 runs keep a buffer of spare servers that changes through the day. Azure: servers on = (1 + c) × forecast, so the buffer is a fixed share of the forecast and is bigger in busy hours; one c per reliability level, tuned on a separate day. BurstGPT: an hour-of-day buffer from copy-yesterday's errors on 28 training days, plus one tuned level.
+- **Why:** With one margin all day, quiet hours pay for the busiest hour's risk, which inflates idle servers and no provider would do. Azure has too few training days to learn an hourly error shape, so it uses the share-of-forecast form; BurstGPT has enough days for the error shape.
+- **Rejected or limit:** Decided before any result was viewed; the one-margin runs are reported as a check. Two forms on two datasets, so the Azure and BurstGPT curves are compared in shape, not number by number.
+- **Likely question:** "Why does your buffer change during the day, and why differently on the two datasets?" → Forecast errors are larger in busy, bursty hours, so a fixed buffer wastes servers at night. Azure has only one week, too little to learn hour-by-hour errors, so its buffer is a share of the forecast; BurstGPT has months, so it learns the hourly error pattern.
