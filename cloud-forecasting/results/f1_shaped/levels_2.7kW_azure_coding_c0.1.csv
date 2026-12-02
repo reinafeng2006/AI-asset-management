@@ -1,0 +1,31 @@
+series,version,fold,test_day,lead_min,capacity_scale,demand_measure,reliability,s_star,idle_kwh,spare_server_hours,mean_servers_on,kg_co2_ERCOT,kg_co2_PJM,non_monotone,status,like_day,in_main_result,idle_kw
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.95,0.05,941.6402542372882,348.75564971751413,64.99652777777777,283.9663132970339,327.8166137161017,,interpolated,True,True,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.99,0.01,1477.8,547.3333333333334,73.31145833333333,445.61875087125003,513.7866155587501,,interpolated,True,True,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.9,0.1,668.0571428571428,247.42857142857133,61.45667989417989,200.64871232142852,231.76631915357137,,interpolated,True,True,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.95,0.05,954.1781249999998,353.39930555555543,65.95703124999999,286.5638436937499,330.8848577999999,,interpolated,True,True,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.99,0.01,1553.3265789473658,575.3061403508761,75.25595760233915,466.6848300307887,538.4140390894728,,interpolated,True,True,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.95,0.05,706.1957746478873,261.55399061032864,59.68104460093897,213.2859314915493,244.75073970422534,,interpolated,True,True,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.99,0.01,1187.3700000000001,439.76666666666665,67.13201388888888,358.320077631,411.381334854,,interpolated,True,True,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.99,0.01,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.99,0.01,1731.121071428569,641.1559523809515,78.00188492063488,523.1491193603564,600.2774940728563,,interpolated,True,True,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.95,0.05,940.5727941176466,348.3602941176469,63.25908905228757,282.3727422441175,325.8231648617646,,interpolated,True,True,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.99,0.01,1620.7708064516119,600.2854838709673,73.80896057347668,486.98996035064476,561.3587598977415,,interpolated,True,True,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7

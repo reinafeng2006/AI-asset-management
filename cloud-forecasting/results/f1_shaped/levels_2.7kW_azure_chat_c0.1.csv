@@ -1,0 +1,61 @@
+series,version,fold,test_day,lead_min,capacity_scale,demand_measure,reliability,s_star,idle_kwh,spare_server_hours,mean_servers_on,kg_co2_ERCOT,kg_co2_PJM,non_monotone,status,like_day,in_main_result,idle_kw
+chat,chronos2,1,2024-05-15,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,chronos2,1,2024-05-15,10,0.1,weighted,0.95,0.05,395.0669117647059,146.32107843137254,56.01991421568628,123.5002829625,136.23463321544116,,interpolated,True,True,2.7
+chat,chronos2,1,2024-05-15,10,0.1,weighted,0.99,0.01,582.4421052631576,215.7192982456139,58.936622807017535,182.2751595757894,200.88583942973676,,interpolated,True,True,2.7
+chat,chronos2,1,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,chronos2,1,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,chronos2,2,2024-05-16,10,0.1,weighted,0.9,0.1,280.9962209302326,104.07267441860465,53.66638404392764,88.04033863953488,97.00376898924416,,interpolated,True,True,2.7
+chat,chronos2,2,2024-05-16,10,0.1,weighted,0.95,0.05,364.8218023255814,135.11918604651163,55.01231427648578,114.42673324883721,125.94364395436045,,interpolated,True,True,2.7
+chat,chronos2,2,2024-05-16,10,0.1,weighted,0.99,0.01,582.5185714285711,215.74761904761888,58.4079365079365,182.79198470571419,201.05929066499988,,interpolated,True,True,2.7
+chat,chronos2,2,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,chronos2,2,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,chronos2,3,2024-05-17,10,0.1,weighted,0.9,0.1,292.20937499999997,108.22569444444446,50.12770061728395,92.032305065625,100.862182934375,,interpolated,False,False,2.7
+chat,chronos2,3,2024-05-17,10,0.1,weighted,0.95,0.05,368.01,136.29999999999995,51.33402777777777,115.93008656999997,126.99185507999998,,interpolated,False,False,2.7
+chat,chronos2,3,2024-05-17,10,0.1,weighted,0.99,0.01,515.3837142857143,190.88285714285715,53.625456349206345,162.4290783917143,177.85533352114288,,interpolated,False,False,2.7
+chat,chronos2,3,2024-05-17,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,chronos2,3,2024-05-17,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,chronos2,4,2024-05-18,10,0.1,weighted,0.9,0.1,225.29716981132074,83.44339622641509,32.64734014675052,71.87920486132076,74.23918602028301,,interpolated,False,False,2.7
+chat,chronos2,4,2024-05-18,10,0.1,weighted,0.95,0.05,286.3137640449438,106.04213483146067,33.62847222222222,91.30555408904493,94.28825213089887,,interpolated,False,False,2.7
+chat,chronos2,4,2024-05-18,10,0.1,weighted,0.99,0.01,421.9913414634145,156.29308943089427,35.73978658536585,134.55197821646337,138.90990746853655,,interpolated,False,False,2.7
+chat,chronos2,4,2024-05-18,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,chronos2,4,2024-05-18,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.1,322.425,119.41666666666669,54.84375,100.334757825,111.06211770000002,,exact,True,True,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.05,404.55523255813944,149.8352713178294,56.16351744186046,126.13019621337206,139.38867140232554,,interpolated,True,True,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.01,589.4531999999996,218.3159999999999,59.045222222222215,184.0934380841999,203.1740241641999,,interpolated,True,True,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.1,301.8732954545454,111.80492424242424,53.96417297979798,94.08947777642047,104.19160893238637,,interpolated,True,True,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.05,410.53790322580636,152.05107526881716,55.704077060931894,128.18630039516128,141.69661701532257,,interpolated,True,True,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.01,590.8685294117643,218.84019607843118,58.532434640522865,184.77682127470575,203.9271665955881,,interpolated,True,True,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.95,0.05,381.8360655737704,141.42076502732235,51.5343237704918,120.26634471885242,131.7100566651639,,interpolated,False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.99,0.01,571.4258823529411,211.63921568627447,54.48933823529412,180.07170713470586,197.10422611147055,,interpolated,False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.95,0.05,396.4874999999999,146.84722222222217,35.291749338624335,128.01083302499995,130.58398286785712,,interpolated,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.99,0.01,578.1206249999996,214.11874999999984,38.14730902777777,186.03091182374988,190.2779549212499,,interpolated,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.99,0.01,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.9,0.1,412.35697674418594,152.72480620155034,55.61821705426356,127.87095625116275,142.01250239825575,,interpolated,True,True,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.95,0.05,537.310465116279,199.00387596899222,57.63565891472868,167.05473337674417,185.13773650988367,,interpolated,True,True,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.99,0.01,,,,,,,not reached,True,False,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.95,0.05,650.8302631578947,241.04824561403504,55.609649122807014,200.4391742921052,224.6425472960526,,interpolated,False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.99,0.01,1009.5299999999993,373.89999999999975,61.236458333333324,313.08639285656227,348.4732532259373,,interpolated,False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.99,0.01,1337.321249999999,495.30416666666633,49.855208333333316,433.5902985262497,440.40297887437475,,interpolated,False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7

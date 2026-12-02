@@ -1,0 +1,31 @@
+series,version,fold,test_day,lead_min,capacity_scale,demand_measure,reliability,s_star,idle_kwh,spare_server_hours,mean_servers_on,kg_co2_ERCOT,kg_co2_PJM,non_monotone,status,like_day,in_main_result,idle_kw
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.9,0.1,619.281818181818,229.3636363636363,59.71517255892255,194.84915977840905,215.50208378181813,,interpolated,True,True,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.95,0.05,923.7749999999995,342.1388888888887,64.62037037037037,290.98262962499984,320.9381513999998,,interpolated,True,True,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.99,0.01,1271.758448275862,471.0216475095785,70.12151979565772,400.728208002931,441.4278729227586,,interpolated,True,True,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,2,2024-05-14,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.9,0.1,502.87500000000006,186.25,58.767361111111114,157.20733237500002,174.39660292500002,,exact,True,True,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.95,0.05,716.0123493975905,265.18975903614455,62.246276773761714,224.5004604569277,248.20300619728914,,interpolated,True,True,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.99,0.01,1243.9417924528293,460.71918238993686,70.48033280922431,390.79635239632046,430.9718161916035,,interpolated,True,True,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,3,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.95,0.05,604.8143617021276,224.00531914893614,58.0494976359338,189.88158807765956,209.54007059361703,,interpolated,True,True,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.99,0.01,1090.8266949152544,404.0098870056497,65.63514595103577,343.04527316288136,377.7776402064407,,interpolated,True,True,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,lgbm,4,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.99,0.01,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,2,2024-05-14,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.99,0.01,1468.2583333333316,543.7993827160487,73.92865226337445,464.05905669166617,508.76438516999946,,interpolated,True,True,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,3,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.99,0.01,1124.8147058823506,416.5980392156854,66.16139705882348,350.912945014411,389.49713286617566,,interpolated,True,True,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+coding,naive_yday,4,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7

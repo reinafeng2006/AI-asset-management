@@ -1,0 +1,41 @@
+series,version,fold,test_day,lead_min,capacity_scale,demand_measure,reliability,s_star,idle_kwh,spare_server_hours,mean_servers_on,kg_co2_ERCOT,kg_co2_PJM,non_monotone,status,like_day,in_main_result,idle_kw
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.05,381.3896103896103,141.25541125541122,55.808216089466086,119.16697410584413,131.73427096363636,,interpolated,True,True,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.01,568.8987096774191,210.70322580645148,58.728203405017915,178.21442423032252,196.64076206032252,,interpolated,True,True,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,1,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.1,295.82276785714276,109.56398809523806,53.861328125,92.3384388736607,102.29724346540175,,interpolated,True,True,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.05,400.52551546391726,148.34278350515456,55.54771620847651,125.28102155103086,138.57205257835045,,interpolated,True,True,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.01,566.0999999999991,209.66666666666632,58.14960317460316,177.39214350428543,195.90613104214253,,interpolated,True,True,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,2,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.95,0.05,374.2593749999999,138.61458333333331,51.435763888888886,117.64337273437498,129.44145487499998,,interpolated,False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.99,0.01,563.04,208.5333333333333,54.360416666666666,177.014133585,194.80670601749998,,interpolated,False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,3,2024-05-17,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.99,0.01,522.0149999999996,193.3388888888888,37.283101851851846,168.4436614349999,172.15614284999992,,interpolated,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,lgbm,4,2024-05-18,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.99,0.01,,,,,,,not observed (all runs more reliable),True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,1,2024-05-15,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.9,0.1,390.7383027522935,144.71788990825684,55.27847859327217,121.48292573669724,134.89578007844034,,interpolated,True,True,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.95,0.05,479.61536697247703,177.63532110091742,56.76242354740061,149.41777665963303,165.70675120871562,,interpolated,True,True,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.99,0.01,,,,,,,not reached,True,False,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,2,2024-05-16,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,True,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.95,0.05,632.9981249999998,234.4437499999999,55.34661458333332,195.0314351174999,218.90195509499992,,interpolated,False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.99,0.01,871.1169230769218,322.63589743589694,59.10352564102562,269.9280021703842,301.368947531538,,interpolated,False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,3,2024-05-17,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.9,0.1,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.95,0.05,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.99,0.01,,,,,,,not observed (all runs more reliable),False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,0.999,0.001,,,,,,,too few minutes to estimate,False,False,2.7
+chat,naive_yday,4,2024-05-18,10,0.1,weighted,1.0,0.0,,,,,,,too few minutes to estimate,False,False,2.7

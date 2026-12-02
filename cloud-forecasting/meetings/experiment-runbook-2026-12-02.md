@@ -77,3 +77,10 @@ Open, in this order: the level costs (`levels_*`), the step costs (`steps_*`), t
 Planned for the 10 Dec report; run tonight only after steps 0–5 are done. Results from these go to the report unless they are run and checked before the talk.
 - **BurstGPT Chronos-2 (D97, D99).** Needs BurstGPT step 1 (data) done first and a GPU (Colab T4; this cloud container has none). Reina runs `src/models/chronos.py` through the runner for folds 4, 8, 13, 16, then `python -m src.shaped --series burstgpt_conv --folds 4,8,13,16 --versions chronos2 --scales 4.561e-05 --approval D97` (D97 covers BurstGPT). Checker: David or Steven.
 - **Superposition check (v0.6 §5.2.3, D98: next step).** Three design choices are still open (how many days are summed, which days with training days only, own forecasts or copy-yesterday only; `data/burstgpt/RUNBOOK.md`). They must be decided before any code is written, and the code needs a non-author check.
+
+## Progress (Wed 2 Dec)
+
+- Step 1 R9: **passes** (David's AI, `meetings/r9-check-david-2026-12-02.md`).
+- Step 2 D5/D7: run by David's AI 17:13–17:31 CST; **integrity check passes** (Reina's AI, 17:58 CST, `meetings/d7-check-reina-2026-12-02.md`; line-ending hashes accepted with proof, proposed).
+- Step 3 R4 and step 4 R5: **run by Reina's AI ~18:05 CST**, outputs in `results/f1_shaped/` (shaped runs, Chronos-2 included for chat) and `results/f1/` (one-margin check), committed unopened. Printed counts: shaped chat 60 runs per scale, coding 30, BurstGPT 40; one-margin chat 40 per scale (32 D77-target rows skipped at scale 1), coding 30. **Waiting for Steven's check**, then the first look.
+

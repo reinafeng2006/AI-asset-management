@@ -1,0 +1,65 @@
+series,version,fold,test_day,lead_min,capacity_scale,demand_measure,grid,from,to,dirtiest_share,share_flag,status,like_day,in_main_result
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.9,0.95,0.23846800490772593,,ok,True,True
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.25543774781105594,,ok,True,True
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.99,0.999,,,not reached,True,False
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not reached,True,False
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.9,0.95,0.26616171419886653,,ok,True,True
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.27788868315620585,,ok,True,True
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.99,0.999,0.2778141683061833,,ok,True,True
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not separable,True,False
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.9,0.95,,,not observed (all runs more reliable),True,False
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.2778256145439161,,ok,True,True
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.99,0.999,0.2780221686015045,,ok,True,True
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not separable,True,False
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.9,0.95,0.26820578586233945,,ok,True,True
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.27854030272479446,,ok,True,True
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.99,0.999,0.27782840160313665,,ok,True,True
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not separable,True,False
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.9,0.95,0.23525645474847096,,ok,True,True
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.24807122438606333,,ok,True,True
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.99,0.999,0.27192975905477496,,ok,True,True
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not reached,True,False
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.9,0.95,,,not observed (all runs more reliable),True,False
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.2779928832715053,,ok,True,True
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.99,0.999,,,not separable,True,False
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,ERCOT,0.999,1.0,0.27840665181133795,,ok,True,True
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.9,0.95,,,not observed (all runs more reliable),True,False
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.95,0.99,,,not separable,True,False
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.99,0.999,,,not separable,True,False
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not separable,True,False
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.9,0.95,0.28049654998987494,,ok,True,True
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.95,0.99,0.27818134215821094,,ok,True,True
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.99,0.999,0.2778389753956922,,ok,True,True
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,ERCOT,0.999,1.0,,,not separable,True,False
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,PJM,0.9,0.95,0.334914972703182,,ok,True,True
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,PJM,0.95,0.99,0.27188451042128436,,ok,True,True
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,PJM,0.99,0.999,,,not reached,True,False
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,PJM,0.999,1.0,,,not reached,True,False
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,PJM,0.9,0.95,0.2735502479188442,,ok,True,True
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,PJM,0.95,0.99,0.26249816615276234,,ok,True,True
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,PJM,0.99,0.999,0.2626566409195576,,ok,True,True
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,PJM,0.999,1.0,,,not separable,True,False
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,PJM,0.9,0.95,,,not observed (all runs more reliable),True,False
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,PJM,0.95,0.99,0.26278413365861775,,ok,True,True
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,PJM,0.99,0.999,0.26249128008626216,,ok,True,True
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,PJM,0.999,1.0,,,not separable,True,False
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,PJM,0.9,0.95,0.2819864954593165,,ok,True,True
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,PJM,0.95,0.99,0.26328250690576777,,ok,True,True
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,PJM,0.99,0.999,0.26236913542349644,,ok,True,True
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,PJM,0.999,1.0,,,not separable,True,False
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,PJM,0.9,0.95,0.33565123828793325,,ok,True,True
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,PJM,0.95,0.99,0.26920648243113277,,ok,True,True
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,PJM,0.99,0.999,0.2628724193547609,,ok,True,True
+burstgpt_conv,naive_yday,4,2001-02-04,10,4.561e-05,weighted,PJM,0.999,1.0,,,not reached,True,False
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,PJM,0.9,0.95,,,not observed (all runs more reliable),True,False
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,PJM,0.95,0.99,0.26267328719839217,,ok,True,True
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,PJM,0.99,0.999,,,not separable,True,False
+burstgpt_conv,naive_yday,8,2001-02-08,10,4.561e-05,weighted,PJM,0.999,1.0,0.2628981047991375,,ok,True,True
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,PJM,0.9,0.95,,,not observed (all runs more reliable),True,False
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,PJM,0.95,0.99,,,not separable,True,False
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,PJM,0.99,0.999,,,not separable,True,False
+burstgpt_conv,naive_yday,13,2001-02-13,10,4.561e-05,weighted,PJM,0.999,1.0,,,not separable,True,False
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,PJM,0.9,0.95,0.2816564199282728,,ok,True,True
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,PJM,0.95,0.99,0.262725444847455,,ok,True,True
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,PJM,0.99,0.999,0.2624552518199999,,ok,True,True
+burstgpt_conv,naive_yday,16,2001-02-16,10,4.561e-05,weighted,PJM,0.999,1.0,,,not separable,True,False
