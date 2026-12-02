@@ -72,6 +72,7 @@
 | D93 | 30 Nov | #44 robustness statement confirmed; #45 (a) coding folds 2–4 are like days (checked on input demand); #46 no veto; 11 overtaken decisions-waiting rows closed (Reina) |
 | D94 | 30 Nov | #38 (a): the submitted proposal v1.3 stays as submitted; the protocol carries later changes such as D87 (Reina) |
 | D95 | 30 Nov | #21 (b): no blind check; #22 (a): the owner-verification rule stays (Reina) |
+| D96 | 2 Dec | F1 margins follow the day: Azure percent of forecast, BurstGPT hour-of-day error shape; one-margin runs kept as a check; approval for the re-simulations (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -638,3 +639,14 @@ D94 — 2026-11-30 (recorded 2026-11-30T23:10:25Z; Mon 30 Nov 2026, 17:10 CST). 
 D95 — 2026-11-30 (recorded 2026-11-30T23:12:15Z; Mon 30 Nov 2026, 17:12 CST). **Two workflow choices by Reina** ("#21 b, #22 a").
 - **#21 (b): no blind check** (workflow-proposals P06). People keep seeing the AI recommendation with each question. The report's section on AI use states the limitation: the decision ledger cannot tell real agreement from following the recommendation, because no decision was taken blind.
 - **#22 (a): the owner-verification rule stays** (workflow-proposals P07). A fix in a person's file counts as verified only when another person's AI, or a fresh verifier that did not make the fix and was not started by the file's owner, checks it. This keeps P03's ordering (files the holder does not own first). It is unchanged from current practice.
+
+D96 — 2026-12-02 (recorded 2026-12-02T20:20Z; Wed 2 Dec 2026, 14:20 CST). **F1 margins follow the day** (Reina: "B", then the details in four answers). Chosen **before any F1 result was viewed** (the Tue 20:00 first look did not take place; gate 2 had been closed).
+- **What changes:** v0.6 tuned one margin per run, the same all day (protocol §5 item 5, `models.md`, interfaces §6; the code matched). Reina chose a margin that varies within the day for the main F1 runs. The AI had recommended option C (keep one margin, add day-varying margins as a report check); Reina chose B.
+- **Azure (chat and coding): percent of forecast.** Servers on = ceil(max((1 + c) × forecast, 0) ÷ server capacity); one c per level, tuned on the tune day by bisection on a 0.001 grid. Reason (Reina): Azure has too few training days to learn an hourly error shape. This form was the AI's recommendation among the shapes.
+- **BurstGPT: hour-of-day error shape** (Reina). margin[h] = c + e_h, with e_h the 99th percentile of copy-yesterday errors in hour h (trace clock) over the training days (the `control_hod` method, `simulator.hour_of_day_shape`), used for both forecasters; one c per level tuned on the tune day.
+- **The 80 Azure chat runs with one margin per day are kept as a check** (not deleted; reported as "does the cost curve change when the buffer follows the day?").
+- **Scope (all F1 runs) and approval for re-simulation from saved forecasts, no new forecasts:** Azure chat, 80 runs (`lgbm`, `naive_yday` × folds 1–4 × targets 0.10, 0.05, 0.01, 0.001, 0.0005 × capacity scales 0.1 and 1); Azure coding, 60 runs (folds 2–4, same grid); BurstGPT runs under D7 use the hour-of-day shape. New module `src/shaped.py` writes `results/runs_shaped.csv` and `results/runs_shaped_hourly.csv`; `src/simulator.py` is not edited (V3, R103).
+- **Budget:** 3 hours and 300,000 tokens across all agents, counted from 20:17 UTC; stop and report if exceeded. BurstGPT keeps its Wed 18:00 cut-off.
+- **Checks:** a fresh verifier checks `src/shaped.py` before any shaped run is analysed; the hourly sums must equal the daily rows (v0.6 §8). Viewing rule unchanged: no energy, carbon or spare-server value is opened before the first look.
+- **David and Steven may object** (one line each).
+
