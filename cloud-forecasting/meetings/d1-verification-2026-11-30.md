@@ -19,3 +19,5 @@
 - **N4 (minor, level 1).** `clock_of` (`hourly.py`:43-45) assumes BurstGPT series names start with "burstgpt". Align it with D2's series name, or take the clock from the D2 manifest.
 
 Verifier tokens: about 60,000 (estimated by the verifier).
+
+**Sign-off:** D1 (including the N1–N4 repair, `7f8e896`) signed off by David, Wed 2 Dec 2026 00:38 CST (06:38 UTC), in his AI session.

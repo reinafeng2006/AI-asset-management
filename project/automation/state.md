@@ -63,6 +63,10 @@
 
 board page out of date
 
+**David's AI, 2026-12-02T06:40Z:** David signed off D1 and S2 and confirmed the R1 check (recorded in the sprint list, both verification records and `r1-check-david-2026-12-02.md`). Gate 2 now waits only for Reina's merge of `david/sprint` and her AI's D4 sums check. Still open: the BurstGPT choice (AI-72) and the first-look time.
+
+board page out of date
+
 **David's AI, 2026-12-02T06:45Z:**
 - GitHub access from this side failed early on 2 Dec ("repository not found") and came back later.
 - **Merged `claude/epic-curie-tkkfp5` into `david/sprint` and pushed.** Conflicts were resolved in favour of main for the carbon files (Steven's S2 follow-ups), the sprint list, the board and the explainers. David's rows were then re-applied on top. David's BurstGPT board rows are now **AI-72 to AI-74**.

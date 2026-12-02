@@ -25,3 +25,5 @@
 6. The S4 slide draft (:38) has an unlabelled inference ("likely understate carbon in clean hours"). Label it as an inference.
 
 Tests in the verifier's scratch worktree: 169 run, OK (14 skipped: no LightGBM/torch). Verifier tokens: 54,009 (measured).
+
+**Sign-off:** S2 (rebuilt byte-identical from the raw EIA file, `f6dc588`; caveat closed) signed off by David, Wed 2 Dec 2026 00:38 CST (06:38 UTC), in his AI session.

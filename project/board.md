@@ -40,9 +40,9 @@
     - **D2:** BurstGPT converted, **but on all traffic no test day passes the like-day rule** (AI-72).
     - A verifier started by David's AI checked all of these (advisory under D95 #22: 223 tests pass, all 6 coding forecasts reproduce, 140/140 hourly sums pass).
     - David's AI's own S2 follow-ups were dropped in the merge in favour of Steven's (same fixes, already merged). Its unused S1 draft was removed (Steven sent S1).
+  - **Signed off by David (2 Dec, 06:38 UTC):** D1 and S2; he also confirmed his R1 check (3 fixes for Reina).
   - **Missing:**
-    - Reina merges `david/sprint`, and her AI re-runs the D4 sums check;
-    - David signs off D1 and S2 (gate 2); then R4 runs and Steven checks it (S7);
+    - Reina merges `david/sprint`, and her AI re-runs the D4 sums check: **the last condition for gate 2**; then R4 runs and Steven checks it (S7);
     - a new time for the first look;
     - the team's BurstGPT choice (AI-72) before Wed 10:00 so D5 and D7 can make the 18:00 cut-off;
     - **Reina:** `f1_analysis._trace_day` rejects the simulator's ISO BurstGPT `test_day`; it needs a mapping from day 0 in `data/burstgpt/<variant>/manifest.json`.

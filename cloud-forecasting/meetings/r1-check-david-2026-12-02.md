@@ -1,4 +1,4 @@
-> **What this file is for:** David's AI's check of sprint task R1, the 3 Dec talk outline (`meetings/talk-outline-2026-12-03.md`, Reina's file, version on `claude/epic-curie-tkkfp5` at `704d2f1`). It newly finds that the outline passes on method and numbers but has three stale points after D2 and D93, and that its timeline still shows the first look on Tuesday, which did not happen. Wording is proposed for Reina; the file is not edited here. David confirms or changes this check.
+> **What this file is for:** David's AI's check of sprint task R1, the 3 Dec talk outline (`meetings/talk-outline-2026-12-03.md`, Reina's file, version on `claude/epic-curie-tkkfp5` at `704d2f1`). It newly finds that the outline passes on method and numbers but has three stale points after D2 and D93, and that its timeline still shows the first look on Tuesday, which did not happen. Wording is proposed for Reina; the file is not edited here. **David confirmed this check on Wed 2 Dec 2026 (06:38 UTC).**
 
 # R1 check (Wed 2 Dec 2026, David's AI)
 
