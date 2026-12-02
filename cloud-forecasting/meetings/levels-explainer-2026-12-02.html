@@ -1,0 +1,168 @@
+<!-- What this file is for: an interactive explainer (2 Dec 2026, Reina's request) of what the reliability levels 90/95/99/99.9/100% mean in F1: the same demand and the same forecast, with only the safety margin changing, drawn as demand, forecast and servers-on lines with short minutes and idle servers shaded. It uses made-up demand, so it shows no study result; it exists because "level" was being read as a different forecast. -->
+<title>Reliability Levels Explained</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an explainer for the team, Rajini and the talk
+   IDEA an operator's capacity chart: demand against the servers switched on, with the buffer as the only knob
+   PICTURE one large time chart (17:00-22:00) with demand, forecast and the servers-on step line; red where short, tint where idle
+   COLOUR oxford blue band, white panels, magenta for the servers-on line (the knob), orange-red for short minutes
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: band with title and level buttons, chart full width, figures and per-level bars side by side, three steps below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070f26);--card:light-dark(#ffffff,#0e1a3a);--ink:light-dark(#111a33,#e8ecf7);--mute:light-dark(#4b5675,#a3aecb);--line:light-dark(#d6dcea,#22305a);--band:#0b1f4b;--hot:light-dark(#d10f58,#ff5c95);--short:light-dark(#d9480f,#ff8a4c);--fc:light-dark(#5b6b8c,#9fb0d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px);padding-bottom:28px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05}
+h2{font-size:20px;margin-bottom:8px}
+header p{margin:12px 0 0;color:#cdd6ee;font-size:17px;max-width:62ch}
+.ctl{display:grid;gap:10px;justify-items:start}
+.ctl span{font-size:14px;color:#cdd6ee}
+.lv{display:flex;flex-wrap:wrap;gap:8px}
+.lv button{font:600 16px "Red Hat Display",sans-serif;min-width:64px;min-height:44px;padding:8px 12px;border-radius:8px;border:2px solid #8fa0cc;background:transparent;color:#fff;cursor:pointer}
+.lv button[aria-pressed=true]{background:#ff5c95;border-color:#ff5c95;color:#0b1f4b}
+.lv button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label.all{display:flex;gap:8px;align-items:center;font-size:14px;color:#cdd6ee;cursor:pointer}
+main{padding-block:24px 48px}
+main .wrap{display:grid;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid}
+.legend i.box{height:12px;border:0;border-radius:2px}
+.fig{position:relative;height:clamp(300px,42vw,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Red Hat Text",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg text.lab{font-weight:600}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.figs div{display:grid;gap:2px}
+.figs b{font:700 clamp(24px,3vw,32px)/1.1 "Red Hat Display",sans-serif;white-space:nowrap}
+.figs small{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;border:0;background:none;color:inherit;text-align:left;padding:4px;border-radius:6px;cursor:pointer;font-family:inherit}
+.row:hover{background:color-mix(in srgb,var(--hot) 8%,transparent)}
+.row .n{font:600 15px "Red Hat Display",sans-serif}
+.row .t{height:18px;background:color-mix(in srgb,var(--hot) 22%,transparent);border-radius:3px}
+.row.on .t{background:var(--hot)}
+.row .v{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.row.on .v{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps p{margin:0;font-size:15px;color:var(--mute)}
+.steps b{color:var(--ink)}
+.tag{display:inline-block;font:700 14px "Red Hat Display",sans-serif;color:var(--hot);margin-bottom:4px}
+@media(max-width:860px){header .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+</style>
+
+<header class="pad"><div class="wrap">
+  <div>
+    <h1>Same forecast, bigger buffer: what a reliability level means</h1>
+    <p>Demand and the forecast never change. Each level only sets how many spare servers we keep on top of the forecast. A higher level means fewer short minutes but more idle servers, so more electricity and grid carbon.</p>
+  </div>
+  <div class="ctl">
+    <span>Reliability level (share of minutes with enough servers)</span>
+    <div class="lv" id="lv" role="group" aria-label="Reliability level"></div>
+    <label class="all"><input type="checkbox" id="all"> Show all five levels at once</label>
+  </div>
+</div></header>
+
+<main class="pad"><div class="wrap">
+  <section class="panel" aria-label="Demand, forecast and servers on">
+    <h2 id="ttl">Evening of one made-up day, 17:00–22:00</h2>
+    <div class="legend">
+      <span><i style="border-color:var(--ink)"></i>Real demand (minute by minute)</span>
+      <span><i style="border-color:var(--fc);border-top-style:dashed"></i>Forecast, made 10 min ahead (same at every level)</span>
+      <span><i style="border-color:var(--hot)"></i>Servers switched on = forecast + margin</span>
+      <span><i class="box" style="background:var(--short)"></i>Short minute (not enough servers)</span>
+      <span><i class="box" style="background:color-mix(in srgb,var(--hot) 22%,transparent)"></i>Idle spare servers (cost electricity)</span>
+    </div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Demand, forecast and servers-on lines for the chosen level"></svg></div>
+    <p class="note">Made-up demand for illustration only; not a study result. In the study, demand is Azure or BurstGPT, the forecast is LightGBM, servers are decided every 5 minutes, and the margin is tuned on a separate day.</p>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <h2 id="lvl">At 99%, over the whole made-up day</h2>
+      <div class="figs" id="figs"></div>
+    </div>
+    <div class="panel">
+      <h2>Spare server-hours per level (whole day)</h2>
+      <div class="bars" id="bars"></div>
+      <p class="note">The last steps cost the most: 99.9% and 100% must cover the rare burst all day long, so the extra servers sit idle in almost every other minute.</p>
+    </div>
+  </section>
+
+  <section class="panel steps" aria-label="How a level becomes carbon">
+    <div><span class="tag">1 Forecast</span><p><b>The same at every level.</b> Every 5 minutes, predict demand 10 minutes ahead. A level is not a different forecast or model.</p></div>
+    <div><span class="tag">2 Margin</span><p><b>Set by the level.</b> Find the smallest buffer that keeps short minutes within the target: 144 a day at 90%, 72 at 95%, about 14 at 99%, 1 at 99.9%, 0 at 100%.</p></div>
+    <div><span class="tag">3 Cost</span><p><b>Idle servers × 1.86 kW = electricity</b>, then × the grid's carbon intensity in that hour (ERCOT or PJM) = kg CO₂. The study measures the extra cost of each step up.</p></div>
+  </section>
+</div></main>
+
+<script>
+{
+const N=1440,W0=17*60,W1=22*60;
+let seed=20261202;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=()=>{const u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const bursts=[[500,6,8],[665,5,7],[825,4,9],[990,5,6],[1090,6,10],[1180,9,15],[1275,4,8]];
+const base=[],d=[];let e=0;
+for(let m=0;m<N;m++){const h=m/60;const b=26+14*Math.exp(-((h-14)**2)/20)+10*Math.exp(-((h-20)**2)/5)-7*Math.exp(-((h-4)**2)/8);e=0.9*e+0.6*gauss();let x=b+e;for(const [m0,len,a] of bursts){if(m>=m0&&m<m0+len)x+=a*Math.sin(Math.PI*(m-m0+0.5)/len)}base.push(b);d.push(Math.max(4,x))}
+const f=[];let fe=0;
+for(let k=0;k<N/5;k++){fe=0.7*fe+0.9*gauss();let s=0;for(let j=0;j<5;j++)s+=base[5*k+j];f.push(s/5+fe)}
+const cap=(m,mg)=>Math.ceil(f[Math.floor(m/5)]+mg);
+const run=mg=>{let short=0,idle=0;for(let m=0;m<N;m++){const c=cap(m,mg);if(d[m]>c)short++;else idle+=c-d[m]}return{short,idle:idle/60}};
+const L=[{n:'90%',a:144},{n:'95%',a:72},{n:'99%',a:14},{n:'99.9%',a:1},{n:'100%',a:0}];
+for(const l of L){for(let mg=-10;mg<=60;mg+=0.1){const r=run(mg);if(r.short<=l.a){l.mg=Math.round(mg*10)/10;Object.assign(l,r);break}}}
+let cur=2,all=false;
+const fmt=(x,p=0)=>x.toLocaleString('en-US',{maximumFractionDigits:p,minimumFractionDigits:p});
+const lv=document.getElementById('lv'),svg=document.getElementById('svg');
+lv.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${l.n}</button>`).join('');
+lv.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(+b.dataset.i)});
+document.getElementById('all').addEventListener('change',ev=>{all=ev.target.checked;draw()});
+function pick(i){cur=i;[...lv.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));draw();side()}
+function side(){
+  const l=L[cur],b0=L[0];
+  document.getElementById('lvl').textContent=`At ${l.n}, over the whole made-up day`;
+  const cells=[[`+${fmt(l.mg,1)}`,'servers of margin on top of the forecast'],[`${l.short} of 1,440`,`short minutes (target: at most ${l.a})`],[fmt(l.idle,0),'spare server-hours'],[`${fmt(l.idle*1.86,0)} kWh`,`idle electricity at 1.86 kW${cur?`, ${fmt(100*(l.idle/b0.idle-1),0)}% more than 90%`:''}`]];
+  document.getElementById('figs').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
+  const mx=Math.max(...L.map(x=>x.idle));
+  const bars=document.getElementById('bars');
+  bars.innerHTML=L.map((x,i)=>`<button type="button" class="row${i===cur?' on':''}" data-i="${i}"><span class="n">${x.n}</span><span class="t" style="width:${(100*x.idle/mx).toFixed(1)}%"></span><span class="v">${fmt(x.idle)} h${i?` (+${fmt(x.idle-L[i-1].idle)})`:''}</span></button>`).join('');
+  bars.onclick=ev=>{const b=ev.target.closest('button');if(b)pick(+b.dataset.i)};
+}
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const narrow=W<560,ml=40,mr=narrow?70:150,mt=12,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+  let top=0;for(let m=W0;m<W1;m++)top=Math.max(top,d[m],cap(m,all?L[4].mg:L[cur].mg));
+  const ymax=Math.ceil((top+3)/10)*10;
+  const X=m=>ml+(m-W0)/(W1-W0)*pw,Y=v=>mt+ph-(v/ymax)*ph,cw=pw/(W1-W0)+0.6;
+  let o='';
+  for(let v=0;v<=ymax;v+=10)o+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  for(let h=17;h<=22;h++)if(!narrow||h%2===1||h===22)o+=`<text x="${X(h*60)}" y="${H-8}" text-anchor="middle">${h}:00</text>`;
+  o+=`<text x="${ml}" y="${mt+12}" text-anchor="start">servers' worth of demand</text>`;
+  const mg=L[cur].mg;
+  for(let m=W0;m<W1;m++){const c=cap(m,mg),x=X(m);
+    if(d[m]>c)o+=`<rect x="${x}" y="${Y(d[m])}" width="${cw}" height="${Y(c)-Y(d[m])}" fill="var(--short)" shape-rendering="crispEdges"/>`;
+    else o+=`<rect x="${x}" y="${Y(c)}" width="${cw}" height="${Y(d[m])-Y(c)}" fill="var(--hot)" fill-opacity=".16" shape-rendering="crispEdges"/>`}
+  const stepPath=g=>{let p='';for(let k=W0/5;k<W1/5;k++){const y=Y(g(k));p+=(p?`L${X(5*k)} ${y}`:`M${X(5*k)} ${y}`)+`L${X(5*k+5)} ${y}`}return p};
+  const labels=[];
+  if(all)L.forEach((l,i)=>{if(i===cur)return;o+=`<path d="${stepPath(k=>Math.ceil(f[k]+l.mg))}" fill="none" stroke="var(--hot)" stroke-opacity=".35" stroke-width="1.5"/>`;labels.push({y:Y(Math.ceil(f[W1/5-1]+l.mg)),t:l.n,c:'var(--mute)'})});
+  o+=`<path d="${stepPath(k=>f[k])}" fill="none" stroke="var(--fc)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  o+=`<path d="${stepPath(k=>Math.ceil(f[k]+mg))}" fill="none" stroke="var(--hot)" stroke-width="2.5"/>`;
+  let dp='';for(let m=W0;m<W1;m++)dp+=(m===W0?'M':'L')+X(m+0.5)+' '+Y(d[m]);
+  o+=`<path d="${dp}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`;
+  labels.push({y:Y(Math.ceil(f[W1/5-1]+mg)),t:narrow?`on (${L[cur].n})`:`servers on (${L[cur].n})`,c:'var(--hot)'},{y:Y(f[W1/5-1]),t:'forecast',c:'var(--fc)'},{y:Y(d[W1-1]),t:'demand',c:'var(--ink)'});
+  labels.sort((a,b)=>a.y-b.y);for(let i=1;i<labels.length;i++)if(labels[i].y-labels[i-1].y<16)labels[i].y=labels[i-1].y+16;
+  for(const l of labels)o+=`<text class="lab" x="${ml+pw+6}" y="${l.y+4}" style="fill:${l.c}">${l.t}</text>`;
+  svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+side();draw();
+}
+</script>
