@@ -90,9 +90,24 @@
       }
     },
     {
+      "path": "burstgpt_conv_1min.csv",
+      "rows": 174240,
+      "sha256": "9530aad0b03fefd99d9b436dd1debc9f8b6f30e129f7dbb6ee4e40eb3c65b79f"
+    },
+    {
+      "path": "burstgpt_conv_5min.csv",
+      "rows": 34848,
+      "sha256": "70e4829f742ff0c6034a54fe95242f25eba80b5763005e4364bbdf313b156add"
+    },
+    {
       "path": "folds.csv",
-      "rows": 10,
-      "sha256": "ecc868a74d9f03d85d75acf0b57d8309b59c9cdbdb9e67af0ea0762df22cff0c"
+      "rows": 37,
+      "sha256": "d34072ab0e91df00b4491c38e876e74b559a74ecf463c278ac357d5bb6563150"
     }
-  ]
+  ],
+  "burstgpt": {
+    "variant": "conversation",
+    "series": "burstgpt_conv",
+    "staging_manifest_sha256": "e52cf0f02901f3ee93d6a2cd04bce9614d637b6ef0e2fc7861837b0e20926231"
+  }
 }
