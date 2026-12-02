@@ -74,6 +74,7 @@
 | D95 | 30 Nov | #21 (b): no blind check; #22 (a): the owner-verification rule stays (Reina) |
 | D96 | 2 Dec | F1 margins follow the day: Azure percent of forecast, BurstGPT hour-of-day error shape; one-margin runs kept as a check; approval for the re-simulations (Reina) |
 | D97 | 2 Dec | Chronos-2 added to F1 as a third forecaster check, after R9: Azure chat from saved forecasts; BurstGPT needs new Chronos-2 forecasts on a GPU (Reina) |
+| D98 | 2 Dec | David's replies to Reina's five points: OK to D96, D97, #48 (a) and the R9/R10 checks; BurstGPT (AI-72) is option (a), conversation traffic, cycle 1, 4 like test days; superposition check a next step (David; choice delegated to his AI) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -659,3 +660,16 @@ D97 — 2026-12-02 (recorded 2026-12-02T20:35Z; Wed 2 Dec 2026, 14:35 CST). **Ch
 - **Budget (proposed by the AI, to confirm):** Azure part inside the D96 envelope (3 h, 300,000 tokens from 20:17 UTC). The BurstGPT Colab run needs its own time estimate from the person who runs it.
 - **David and Steven may object** (one line each).
 
+D98 — 2026-12-02 (recorded 2026-12-02T23:15Z; Wed 2 Dec 2026, 17:15 CST). **David's replies to Reina's five points** (Reina asked David and Steven for "OK" or an objection on each, before the remaining experiments). David asked his AI to decide for him ("decide for me and note it down"), so the choices below are the AI's, recorded on David's instruction. Read them as delegated, not as David's independent judgement (see D95 #21). Chosen **before any F1 result was viewed**; no result file was opened.
+1. **D96 (margins that follow the day): OK.** For the talk: Azure (share of the forecast) and BurstGPT (hour-of-day shape) now use different margin forms, so their costs are not compared head to head without saying so. D7 uses `src/shaped.py`, not `resimulate.py` (#49); `data/burstgpt/RUNBOOK.md` is updated to match.
+2. **D97 (Chronos-2 as a third forecaster check): OK.** Reina runs the BurstGPT Chronos-2 forecasts on a GPU (her message of 2 Dec), which settles "who runs it". Those forecasts cover the four like days of point 4 and still need D88's go and a time estimate. Before R4 includes Chronos-2, the verifier's last correction to `test_f1_analysis` should be re-checked: it was applied but not re-verified (state.md, Reina's AI, 21:10 UTC).
+3. **#48 (main carbon source): OK to (a)**, EIA-930 main and Electricity Maps as the cross-check. This departs from the literal wording of v0.6 §5.4 ("Electricity Maps if it arrives by 1 Dec") because the data came through Steven's own academic licence, which forbids sharing the raw files, and the cross-check changes no comparison (about −6% on every value, same dirtiest hours on ERCOT, 5 of 6 on PJM). The unresolved 1-hour PJM offset goes in the limitations. This is David's vote; #48 closes when Steven has replied.
+4. **AI-72 (which BurstGPT test days): option (a)**, conversation traffic only, cycle 1: like test days 32, 36, 41, 44 (folds 4, 8, 13, 16; stand-in dates 2001-02-04, 02-08, 02-13, 02-16), model trained on days 0–27.
+   - Why: (b) needs cycle-2 preparation that is not written and doubles the runtime, so it cannot meet the 18:00 cut-off; (d) would put every claim on unlike days, which v0.6 §2 bars; (c) gives up BurstGPT although (a) is ready to run. (a) also matches the question (a chatbot service). It was the AI's recommendation on AI-72.
+   - Cost: 4 like days, below D92's 8–10 (above the stop rule's 2). BurstGPT is reported as a first look and an upper bound.
+   - Needs a v0.6 amendment to §5.2.1 ("both log types" becomes conversation traffic only); the protocol text is Reina's, citing D98.
+   - R5 passes `--like-days 2001-02-04,2001-02-08,2001-02-13,2001-02-16`, overriding D93 #46's every-day default.
+   - **Fallback (D92):** if D5 and D7 are not run and checked by Wed 2 Dec 18:00 CST, BurstGPT is a next step in the talk and runs for the 10 Dec report.
+   - **Superposition check (v0.6 §5.2.3): a next step**, as the runbook recommends; its three design choices stay open. The rate × k result is reported as an upper bound, as v0.6 §2 says.
+5. **Checks: OK.** David checks R9 (140 shaped runs) for counts and sums only: 80 chat + 60 coding with unique ids, 24 hourly rows each (3,360), hourly sums equal to the daily rows, approval D96, forecast provenance. No outcome value is opened. Steven checks R10. R4 on the shaped runs uses `--out results/f1_shaped` (verifier M4).
+- **Approval for the BurstGPT runs:** D5 forecasts under D92 (scope); D7 shaped re-simulations under D98 (`--approval D98`), margin form from D96.
