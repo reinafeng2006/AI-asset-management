@@ -466,8 +466,13 @@ def main(argv=None):
     ap.add_argument("--like-days", default=None, help="comma-separated test days; default: Azure chat folds 1-2, "
                     "BurstGPT all test days; required for Azure coding")
     ap.add_argument("--out", default=str(ROOT / "results/f1"))
+    ap.add_argument("--versions", default="lgbm,naive_yday", help="forecasters to analyse; add chronos2 only for "
+                    "the shaped runs (D97), since results/runs.csv holds older chronos2 rows without hourly rows")
     ap.add_argument("--no-figures", action="store_true")
     a = ap.parse_args(argv)
+    versions = [v.strip() for v in a.versions.split(",") if v.strip()]
+    if not versions or set(versions) - {"lgbm", "naive_yday", "chronos2"}:
+        raise SystemExit(f"--versions must come from lgbm, naive_yday, chronos2 (D97): {a.versions}")
     grids = a.grids.split(",")
     if a.like_days and len(a.like_days.split(",")) < 2:
         raise SystemExit("Fewer than 2 like test days; stop (protocol v0.6 §8)")
@@ -475,7 +480,7 @@ def main(argv=None):
         raise SystemExit(f"Protocol v0.6 §5.1.2 names no like folds for {a.series}; give --like-days")
     runs = pd.read_csv(a.runs)
     runs = runs[(runs["series"] == a.series) & np.isclose(runs["capacity_scale"].astype(float), a.scale)
-                & runs["version"].isin(["lgbm", "naive_yday", "chronos2"])]   # chronos2: D97 check
+                & runs["version"].isin(versions)]
     # v0.6 design only (§3, §5.1.5): level targets, 10-minute lead, weighted demand. Other rows (e.g. D77's targets)
     # are dropped, never used as interpolation points; only their count is reported.
     t = pd.to_numeric(runs["shortage_target"], errors="coerce").to_numpy(dtype=float)

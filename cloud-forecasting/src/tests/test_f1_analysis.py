@@ -326,6 +326,25 @@ class MainEndToEnd(unittest.TestCase):
         parts += extra
         return pd.concat([p[0] for p in parts]), pd.concat([p[1] for p in parts])
 
+    def test_chronos2_only_when_asked(self):
+        """D97 (verifier, 2 Dec): older chronos2 rows without hourly rows are ignored by default; with
+        --versions ...,chronos2 they are analysed as their own version."""
+        import tempfile
+        runs, hourly = self.azure_inputs()
+        r, h = one_run("c2", "2024-05-15", 0.01, 0.008, 40.0, version="chronos2")
+        with tempfile.TemporaryDirectory() as tmp:            # default: the hourly-less chronos2 row is not used
+            _, o = run_main(tmp, pd.concat([runs, r]), hourly, profiles())
+            self.assertNotIn("chronos2", set(o["levels"]["version"]))
+        with tempfile.TemporaryDirectory() as tmp:            # asked for, without hourly rows: stops
+            with self.assertRaisesRegex(ValueError, "without hourly rows"):
+                run_main(tmp, pd.concat([runs, r]), hourly, profiles(), ["--versions", "lgbm,naive_yday,chronos2"])
+        with tempfile.TemporaryDirectory() as tmp:            # asked for, with hourly rows: its own version
+            _, o = run_main(tmp, pd.concat([runs, r]), pd.concat([hourly, h]), profiles(),
+                            ["--versions", "lgbm,naive_yday,chronos2"])
+            self.assertIn("chronos2", set(o["levels"]["version"]))
+        with self.assertRaises(SystemExit):
+            F.main(["--versions", "chronos2_q99"])
+
     def test_chat_filter_like_days_and_dirtiest_labels(self):
         import tempfile
         runs, hourly = self.azure_inputs()
