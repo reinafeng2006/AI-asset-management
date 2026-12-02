@@ -2,7 +2,7 @@
 forecast search (smallest c on the 0.001 grid, matches a brute-force search, refuses non-positive forecasts), how each
 margin form is applied, the tune day as the only tuning input, the written rows (one daily row and 24 hourly rows per
 run, sums equal), the hour-of-day form for BurstGPT, and the refusals (append-only, dirty tree, unrecorded approval,
-other versions). New (2 Dec 2026). Uses the runner tests' fake module and made-up demand in a temporary git
+other versions, a changed forecast, the rollback when the hourly append fails, hod tuning equal to the simulator's control_hod). New (2 Dec 2026). Uses the runner tests' fake module and made-up demand in a temporary git
 repository; no Azure data, no model run."""
 import sys
 import unittest
@@ -131,6 +131,43 @@ class ShapedRunTests(unittest.TestCase):
             rec = json.loads(m)
             self.assertEqual(rec["mode"], "hod")
             np.testing.assert_allclose(rec["shape"], expected)
+
+    def test_hod_tuning_equals_tune_margin(self):
+        """M3 (verifier, 2 Dec): the hour-of-day form tunes exactly as control_hod does in the simulator."""
+        p = simulator._params()
+        varying = list(np.arange(24) * 37.0 - 300.0)      # the fixture's own shape is flat, so hour shifts would hide
+        with patch.object(shaped, "mode_of", lambda s: "hod"), \
+                patch.object(simulator, "hour_of_day_shape", lambda demand: varying):
+            for t in (0.05, 0.01):
+                rec = shaped.tune("chat", 1, "naive_yday", 1.0, t, p)
+                ref = simulator.tune_margin("chat", 1, "control_hod", 10, "hour_of_day", 1.0, t)
+                np.testing.assert_allclose(np.asarray(rec["shape"]) + rec["c"], ref)
+
+    def test_daily_rows_undone_when_hourly_append_fails(self):
+        """M1 (verifier, 2 Dec): a failed hourly append leaves runs_shaped.csv as it was."""
+        before = self.snapshot()
+        real = simulator._append_run
+
+        def failing(path, rows, columns):
+            if path.name == Path(shaped.HOURLY_FILE).name:
+                raise OSError("disk full")
+            return real(path, rows, columns)
+        with patch.object(simulator, "_append_run", failing), self.assertRaises(OSError):
+            self.run_shaped()
+        runs = self.root / shaped.RUNS_FILE
+        self.assertEqual(runs.stat().st_size, 0)        # truncated back to its size before the run (none)
+        after = {k: v for k, v in self.snapshot().items() if k != runs.name}
+        self.assertEqual(after, before)
+
+    def test_changed_forecast_refused(self):
+        """M2 (verifier, 2 Dec): a saved forecast changed after the runner wrote it is refused, nothing written."""
+        from src import runner
+        f = runner.forecast_path(self.root, "lgbm", "chat", 1, 10)
+        f.write_bytes(f.read_bytes() + b"\n")
+        before = self.snapshot()
+        with self.assertRaisesRegex(SystemExit, "refused, nothing written"):
+            self.run_shaped()
+        self.assertEqual(self.snapshot(), before)
 
     def test_append_only(self):
         self.run_shaped()
