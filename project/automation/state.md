@@ -279,3 +279,9 @@ board page out of date
 2. **Not done:** the board page and study page were not republished, and `build_explainers.py` was not run (Reina's AI). The protocol v0.6 §5.2.1 amendment text is for Reina. No runs were made; the BurstGPT path through `src/shaped.py` has not been run on real data.
 3. **Next:** D5 and D7 from the runbook before 18:00 CST, else BurstGPT is a next step (D92); David's R9 integrity check; Steven's replies on #48 and #49; re-check of the last `test_f1_analysis` correction before R4 includes Chronos-2.
 4. **Effort:** not measured (estimated well under one AI-hour).
+
+**David's AI, Wed 2 Dec 2026, about 23:35 UTC, D5 and D7 run (BurstGPT, D98).**
+1. **Done:** Ran 2 Dec 17:13–17:31 CST on David's machine (Windows, Python 3.13.18 with the pinned numpy, pandas, LightGBM 4.6.0 and CodeCarbon 3.0.7). Step 1 `7f45e98`; D5 forecasts `5a27f76`, `703fd70`, `fc3ab7b`, `51b8624`, `ee5f08a`; D7 `bcc61d7`: 40 shaped runs (hod), 960 hourly rows, hourly sums match. Counts and labels checked by David's AI; no outcome value opened.
+2. **Issue:** on fold 13 the CodeCarbon meter crashed (`OfflineEmissionsTracker.stop()` left no `final_emissions_data`) after naive_yday had written; commit `fc3ab7b` holds only naive_yday despite its message. lgbm fold 13 rerun alone (`51b8624`). naive_yday fold 13 has no default-scale runs.csv row; that row is unused. The meter should handle a failed `stop()` (runner.py line 131) — not changed here.
+3. **Environment:** LightGBM on this Windows machine loads `vcomp140.dll`/`msvcp140.dll` copied from scikit-learn's wheel into a throwaway venv (no system VC++ runtime). Azure runs were made elsewhere; platform differs.
+4. **Next:** Reina's AI checks D7 integrity; R5 (`--runs results/runs_shaped.csv --hourly results/runs_shaped_hourly.csv --out results/f1_shaped`, like days as in the runbook) for the second look. Superposition check is a next step (D98). BurstGPT Chronos-2 (Reina, GPU) for these 4 folds.

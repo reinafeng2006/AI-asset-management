@@ -31,6 +31,7 @@
 
 *Last updated: Wed 2 Dec 2026, about 17:15 CST (Chicago), by David's AI session. Before that: Reina's AI, Wed 2 Dec about 14:40 CST; David's AI, Wed 2 Dec about 00:45 CST, and Steven's AI merged `david/sprint` (gate 2 open, 04:08 UTC). Earlier states are in git and `project/automation/state.md`.*
 
+- **David's AI update (Wed 2 Dec, 17:35 CST): BurstGPT D5 and D7 ran before the 18:00 cut-off.** 40 shaped runs (conversation traffic, 4 like test days, hour-of-day margin, D98) with 960 hourly rows; counts and labels checked, no value opened. One crash in the CodeCarbon meter on fold 13 (LightGBM rerun alone; recorded in the sprint list). Waiting for: Reina's AI integrity check, then R5 for the second look.
 - **David's AI update (Wed 2 Dec, 17:15 CST): David's replies to the five points (D98).** OK to D96, D97, #48 (a) and the checks; David checks R9, Steven R10. BurstGPT (AI-72): option (a), conversation traffic, 4 like test days; the superposition check is a next step. David delegated these choices to his AI ("decide for me").
   - **Next three steps:** (1) D5 and D7 from `data/burstgpt/RUNBOOK.md` (now on `src/shaped.py`), run and checked by 18:00 CST, otherwise BurstGPT is a next step (D92); (2) David's R9 integrity check; (3) Reina writes the v0.6 §5.2.1 amendment citing D98, and Steven replies on #48 and #49.
   - **Biggest risk:** the 18:00 cut-off; the BurstGPT path through `src/shaped.py` has not been run on real data yet.
