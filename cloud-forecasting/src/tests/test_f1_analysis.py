@@ -342,8 +342,8 @@ class MainEndToEnd(unittest.TestCase):
             _, o = run_main(tmp, pd.concat([runs, r]), pd.concat([hourly, h]), profiles(),
                             ["--versions", "lgbm,naive_yday,chronos2"])
             self.assertIn("chronos2", set(o["levels"]["version"]))
-        with self.assertRaises(SystemExit):
-            F.main(["--versions", "chronos2_q99"])
+        with self.assertRaisesRegex(SystemExit, "--versions must come from"):
+            F.main(["--runs", "/nonexistent/runs.csv", "--versions", "chronos2_q99"])
 
     def test_chat_filter_like_days_and_dirtiest_labels(self):
         import tempfile
