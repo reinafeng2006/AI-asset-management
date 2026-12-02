@@ -105,11 +105,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Are your results reproducible?" → Yes. Each row records its code version, rows are only written from committed code, and a non-author reruns one fold per model.
 
 ### BurstGPT is a second, separate test case
-*Status: proposed (D88, Reina confirmed; David and Steven may object; design and budget still open). Source: D88; data-review-checklist.md item 6; protocol.md §3 item 10.*
+*Status: go for a first look (D92); like-day stop on all traffic, what to do is open (AI-72). Source: D88; D92; data/burstgpt/README.md.*
 
 - **What we decided:** BurstGPT (about 121 days of another service's traffic) becomes a formal test case with its own table. It is never pooled with Azure, and Azure stays as is.
 - **Why:** Azure gives only four test days per service, because each trace is one week. BurstGPT is long enough for many more, and it shows whether our conclusions hold on a very different service.
-- **Rejected or limit:** BurstGPT is about 170 times smaller than Azure chat, much burstier, mostly API traffic and has no calendar weekdays. The fleet size, test days, energy budget and winner rule for it are not decided yet, and nothing runs before they are.
+- **Rejected or limit:** BurstGPT is much smaller than Azure chat in weighted tokens (about 260x for all traffic), mostly API traffic, undated and of unknown region. On all traffic no test day passes the like-day rule; conversation traffic gives 4 like days in the first 28-day cycle. Its results are an upper bound, because scaling keeps a small service's burstiness.
 - **Likely question:** "Why only four test days, and what will you do about it?" → Each Azure trace is a single week, so four test days is what the data allow. We are adding BurstGPT, which has about 121 days, as a separate test case after this phase, to see whether the conclusions hold on very different traffic.
 
 ### Only like days are compared (2 Azure test days)
@@ -127,6 +127,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** With only a handful of servers, each reliability step is one whole server or nothing, so the curve would be dominated by rounding.
 - **Rejected or limit:** kWh at this scale belong to the 10× fleet; divide by 10 to compare with the original size. Results are reported per 1,000 servers or as shares.
 - **Likely question:** "Are your kWh for one-tenth-size servers?" → No. It is the same server serving ten times the demand, a larger version of the same service.
+
+### Why BurstGPT would use conversation traffic only (if the team agrees)
+*Status: proposed (AI-72; needs a decision ID and a v0.6 amendment). Source: data/burstgpt/README.md; data/burstgpt/conversation/like_days.csv.*
+
+- **What we decided:** On BurstGPT's full traffic no test day looks like the day before, so a margin tuned on one day cannot be tested fairly on the next. Conversation traffic alone has a stable daily shape and gives 4 like test days in the first cycle.
+- **Why:** The like-day rule protects the test from comparing a quiet day with a burst of API calls. Our question is about an AI chatbot service, which conversation traffic matches.
+- **Rejected or limit:** Only 4 like days (8 with a second cycle), fewer than the 8-10 hoped for; scaled up about 2,200x, so it is an upper bound on the cost of reliability.
+- **Likely question:** "Why not use all of BurstGPT's traffic?" → 88% of it is API calls whose daily totals jump several-fold from one day to the next, so no test day resembles its tuning day; the conversations do, and they are the chatbot part.
 
 ## Steven: outside numbers, energy, statistical models (slide 4)
 

@@ -467,13 +467,13 @@
    "id": "d-burstgpt",
    "owner": "David",
    "title": "BurstGPT is a second, separate test case",
-   "status": "proposed (D88, Reina confirmed; David and Steven may object; design and budget still open)",
+   "status": "go for a first look (D92); like-day stop on all traffic, what to do is open (AI-72)",
    "what": "BurstGPT (about 121 days of another service's traffic) becomes a formal test case with its own table. It is never pooled with Azure, and Azure stays as is.",
    "why": "Azure gives only four test days per service, because each trace is one week. BurstGPT is long enough for many more, and it shows whether our conclusions hold on a very different service.",
-   "limits": "BurstGPT is about 170 times smaller than Azure chat, much burstier, mostly API traffic and has no calendar weekdays. The fleet size, test days, energy budget and winner rule for it are not decided yet, and nothing runs before they are.",
+   "limits": "BurstGPT is much smaller than Azure chat in weighted tokens (about 260x for all traffic), mostly API traffic, undated and of unknown region. On all traffic no test day passes the like-day rule; conversation traffic gives 4 like days in the first 28-day cycle. Its results are an upper bound, because scaling keeps a small service's burstiness.",
    "q": "Why only four test days, and what will you do about it?",
    "a": "Each Azure trace is a single week, so four test days is what the data allow. We are adding BurstGPT, which has about 121 days, as a separate test case after this phase, to see whether the conclusions hold on very different traffic.",
-   "src": "D88; data-review-checklist.md item 6; protocol.md §3 item 10"
+   "src": "D88; D92; data/burstgpt/README.md"
   },
   {
    "id": "s-idle-range",
@@ -546,6 +546,18 @@
    "q": "Why would a provider care about your price curve?",
    "a": "The reliability target decides how many servers sit idle. Our cost per level tells whoever sets it what the last nine costs and in which hours, which supports tiered reliability or grid-aware margins.",
    "src": "board AI-71; meetings/rajini-meeting-2026-12-01-checklist.md; talk outline pages 2 and 10"
+  },
+  {
+   "id": "d-burstgpt-likeday",
+   "owner": "David",
+   "title": "Why BurstGPT would use conversation traffic only (if the team agrees)",
+   "status": "proposed (AI-72; needs a decision ID and a v0.6 amendment)",
+   "what": "On BurstGPT's full traffic no test day looks like the day before, so a margin tuned on one day cannot be tested fairly on the next. Conversation traffic alone has a stable daily shape and gives 4 like test days in the first cycle.",
+   "why": "The like-day rule protects the test from comparing a quiet day with a burst of API calls. Our question is about an AI chatbot service, which conversation traffic matches.",
+   "limits": "Only 4 like days (8 with a second cycle), fewer than the 8-10 hoped for; scaled up about 2,200x, so it is an upper bound on the cost of reliability.",
+   "q": "Why not use all of BurstGPT's traffic?",
+   "a": "88% of it is API calls whose daily totals jump several-fold from one day to the next, so no test day resembles its tuning day; the conversations do, and they are the chatbot part.",
+   "src": "data/burstgpt/README.md; data/burstgpt/conversation/like_days.csv"
   }
  ]
 }

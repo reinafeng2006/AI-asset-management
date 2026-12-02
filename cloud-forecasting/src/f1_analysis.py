@@ -131,7 +131,7 @@ def hour_intensity(hourly: pd.DataFrame, profiles: pd.DataFrame, grid: str, day_
 
 
 def run_carbon(runs: pd.DataFrame, hourly: pd.DataFrame, profiles: pd.DataFrame, grids, day_types=None,
-               tol_kwh: float = 1e-9) -> pd.DataFrame:
+               tol_kwh: float = 1e-9, trace_day0=None) -> pd.DataFrame:
     """Adds kg_co2_<grid> to each run (sum over its hours) and mean_servers_on. Stops if a run's hourly idle kWh
     do not add up to its daily idle_kwh (v0.6 §8) or a run has no hourly rows."""
     runs = runs.copy()
@@ -156,21 +156,29 @@ def run_carbon(runs: pd.DataFrame, hourly: pd.DataFrame, profiles: pd.DataFrame,
     diff = (daily - sums["idle"]).abs()
     if (diff > tol_kwh).any():
         raise ValueError("Hourly idle kWh do not add up to the daily row; stop (protocol v0.6 §8)")
-    _check_test_day(runs, hourly)
+    _check_test_day(runs, hourly, trace_day0)
     runs["mean_servers_on"] = runs["run_id"].map(sums["son"] / sums["n"])
     return runs
 
 
-def _trace_day(test_day) -> int:
-    """BurstGPT test_day as a trace day number: "dNNN" (as in hour_start) or a whole number."""
+def _trace_day(test_day, day0=None) -> int:
+    """BurstGPT test_day as a trace day number: "dNNN" (as in hour_start), a whole number, or the stand-in ISO date
+    that simulator.simulate writes to runs.csv (2 Dec, David's AI: the trace's day 0 is placed on a stand-in date by
+    data/prepare_burstgpt.py, so trace day = date - day0; day0 is needed and given by main())."""
     s = str(test_day).strip()
+    if day0 is not None and len(s) == 10 and s[4] == "-" and s[7] == "-":
+        n = (pd.Timestamp(s) - pd.Timestamp(str(day0))).days
+        if n < 0:
+            raise ValueError(f"BurstGPT test_day {test_day!r} is before trace day 0 ({day0}); stop")
+        return n
     s = s[1:] if s.startswith("d") else s
     if not s.isdigit():
-        raise ValueError(f"BurstGPT test_day {test_day!r} is not a trace day (dNNN or a number); stop")
+        raise ValueError(f"BurstGPT test_day {test_day!r} is not a trace day (dNNN, a number, or an ISO date with "
+                         "a known day 0); stop")
     return int(s)
 
 
-def _check_test_day(runs: pd.DataFrame, hourly: pd.DataFrame):
+def _check_test_day(runs: pd.DataFrame, hourly: pd.DataFrame, trace_day0=None):
     """Stops if any hourly row of a run is not on the run's test day: the UTC calendar date for clock utc (Azure
     test days are UTC days, v0.6 §5.1.2) and the trace day for clock trace (BurstGPT, v0.6 §5.2.1)."""
     day = runs.set_index("run_id")["test_day"]
@@ -180,7 +188,7 @@ def _check_test_day(runs: pd.DataFrame, hourly: pd.DataFrame):
         if clock == "utc":
             ok = pd.Timestamp(hs).tz_convert("UTC").date() == pd.Timestamp(str(day[rid])).date()
         elif clock == "trace":
-            ok = int(str(hs)[1:].split("-")[0]) == _trace_day(day[rid])
+            ok = int(str(hs)[1:].split("-")[0]) == _trace_day(day[rid], trace_day0)
         else:
             raise ValueError(f"Unknown clock {clock}")
         if not ok:
@@ -452,6 +460,8 @@ def main(argv=None):
     ap.add_argument("--hourly", default=str(ROOT / "results/runs_hourly.csv"))
     ap.add_argument("--profiles", default=str(ROOT / "data/carbon/profiles.csv"))
     ap.add_argument("--day-types", default=None, help="BurstGPT: CSV trace_day,day_type")
+    ap.add_argument("--trace-day0", default=None, help="BurstGPT: stand-in date of trace day 0 (default: the first "
+                    "date in data/processed/<series>_5min.csv, as written by data/prepare_burstgpt.py)")
     ap.add_argument("--single-day-type", default=None, help="BurstGPT when day type is not used (V18): profile to use")
     ap.add_argument("--like-days", default=None, help="comma-separated test days; default: Azure chat folds 1-2, "
                     "BurstGPT all test days; required for Azure coding")
@@ -494,7 +504,11 @@ def main(argv=None):
         like = sorted(runs[runs["fold"].isin(LIKE_FOLDS[a.series])]["test_day"].unique())
     if len(like) < 2:
         raise SystemExit(f"Fewer than 2 like test days ({len(like)}); stop (protocol v0.6 §8)")
-    runs = run_carbon(runs, hourly, profiles, grids, day_types)
+    day0 = a.trace_day0
+    if a.dataset == "burstgpt" and day0 is None:
+        first = pd.read_csv(ROOT / f"data/processed/{a.series}_5min.csv", nrows=1)["interval_start_utc"].iloc[0]
+        day0 = str(first)[:10]
+    runs = run_carbon(runs, hourly, profiles, grids, day_types, trace_day0=day0)
     lv = levels(runs, grids, a.dataset, like)
     st = steps(lv, runs, grids)
     step_status = {(tuple(r[k] for k in CURVE_KEYS), r["from"], r["to"]): r["status"] for _, r in st.iterrows()}

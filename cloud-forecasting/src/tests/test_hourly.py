@@ -4,7 +4,9 @@
 target 0.0005 (V4, V5); and the stops: a daily row that does not add up, a run_id missing, repeated or already
 written, a change in data/processed, params.yaml or src/simulator.py since the row's commit, a changed forecast
 file, a dirty tree. Only runs_hourly.csv is written, through the unchanged simulator.interval_metrics. New (30 Nov
-2026). Uses the runner tests' fake module and made-up demand that varies by hour in a temporary git repository;
+2026). Evening 30 Nov (D1 verification N1-N3): control_hod with 24 different margins, so a one-hour shift fails (N2);
+servers-on hours against interval_metrics (N3); a BurstGPT run labelled 'dNNN-HH' and priced by
+f1_analysis.hour_intensity (N1). Uses the runner tests' fake module and made-up demand that varies by hour in a temporary git repository;
 no Azure data, no model run."""
 import csv
 import json
@@ -19,7 +21,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from src import hourly, resimulate, simulator  # noqa: E402
+from src import f1_analysis, hourly, resimulate, simulator  # noqa: E402
 import test_runner as tr  # noqa: E402
 
 LGBM = "lgbm_chat_f1_L10_c1.0_t0.01"
@@ -160,6 +162,67 @@ class HourlyTests(unittest.TestCase):
     def test_clock_is_trace_for_burstgpt(self):
         self.assertEqual(hourly.clock_of("chat"), "utc")
         self.assertEqual(hourly.clock_of("burstgpt"), "trace")
+
+    def test_control_hod_24_different_margins_applied_by_hour(self):
+        # N2: with 24 different margins, any shift of the hour mapping changes the hourly rows.
+        row = dict(pd.read_csv(self.root / "results/runs.csv", dtype=str).set_index("run_id").loc[HOD])
+        row["run_id"] = HOD
+        margins = np.arange(24) * 300.0                         # one server-interval apart at capacity 1
+        params = simulator._params()
+        _, five, minutes, fc, chosen = simulator._day_inputs("chat", 1, "control_hod", 10, "test_day", params)
+        m = simulator.interval_metrics(fc[chosen].to_numpy(), minutes, margins[five.index.hour], params["capacity"],
+                                       params["idle_kw"])
+        row.update(margin=json.dumps(margins.tolist()), short_minute_pct=repr(float(m["short_minute_pct"])),
+                   spare_server_hours=repr(m["spare_server_hours"]), idle_kwh=repr(m["idle_kwh"]))
+        out = pd.DataFrame(hourly.hourly_rows(row, params))
+        hours = five.index.hour
+        expected_on = [m["servers_on"][hours == h].sum() / 12 for h in range(24)]
+        np.testing.assert_allclose(out["servers_on_hours"], expected_on, rtol=0, atol=1e-12)
+        self.assertEqual(len(set(expected_on)), 24)              # every hour differs, so a shift would show
+        shifted = margins[(five.index.hour + 1) % 24]
+        m2 = simulator.interval_metrics(fc[chosen].to_numpy(), minutes, shifted, params["capacity"], params["idle_kw"])
+        self.assertNotEqual([m2["servers_on"][hours == h].sum() / 12 for h in range(24)], expected_on)
+
+    def test_servers_on_hours_match_interval_metrics(self):
+        # N3: servers-on hours per hour equal interval_metrics' servers_on summed over that hour's 12 intervals.
+        with patch.object(simulator, "interval_metrics", wraps=simulator.interval_metrics) as im:
+            self.hourly(LGBM)
+        on = simulator.interval_metrics(*im.call_args_list[0].args[:4])["servers_on"]   # same inputs, recomputed
+        out = self.out()
+        np.testing.assert_allclose(out["servers_on_hours"], on.reshape(24, 12).sum(axis=1) / 12, rtol=0, atol=1e-12)
+        self.assertAlmostEqual(out["servers_on_hours"].sum() * 12, on.sum(), places=6)
+
+    def test_burstgpt_hours_labelled_by_trace_day_and_priced(self):
+        # N1: a BurstGPT run (trace clock, stand-in dates from day 0) gives 'dNNN-HH' rows that f1_analysis prices.
+        proc = self.root / "data/processed"
+        for res in (1, 5):
+            df = pd.read_csv(proc / f"chat_{res}min.csv")
+            t = pd.to_datetime(df["interval_start_utc"], utc=True) - pd.Timestamp("2024-05-12", tz="UTC")
+            df["interval_start_utc"] = (pd.Timestamp("2001-01-01", tz="UTC") + t).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            df.to_csv(proc / f"burstgpt_{res}min.csv", index=False)
+        folds = pd.read_csv(proc / "folds.csv")
+        folds = pd.concat([folds, pd.DataFrame([dict(series="burstgpt", fold=1, train_start="2001-01-01",
+                                                     train_end="2001-01-02", tune_day="2001-01-03",
+                                                     test_day="2001-01-04")])])
+        folds.to_csv(proc / "folds.csv", index=False)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "burstgpt fixture")
+        from src import common, runner
+        with patch("builtins.print"), patch.object(common, "ROOT", str(self.root)):   # fake forecasts read these folds
+            runner.main(["--series", "burstgpt", "--fold", "1", "--lead", "10", "--versions", "naive_yday",
+                         "--repeats", "1", "--approval", "TEST"], root=self.root,
+                        modules={"stat": tr.FakeModule(["naive_yday"])}, meter=tr.FakeMeter, idle=tr.fake_idle)
+        self.commit_results()
+        run = "naive_yday_burstgpt_f1_L10_c1.0_t0.01"
+        self.hourly(run)
+        out = self.out()
+        g = out[out["run_id"] == run]
+        self.assertEqual(list(g["hour_start"]), [f"d003-{h:02d}" for h in range(24)])
+        self.assertEqual(set(g["clock"]), {"trace"})
+        profiles = pd.DataFrame([dict(grid="ERCOT", day_type=d, local_hour=h, kg_per_mwh=100 + h + (50 if d ==
+                                      "weekday" else 0)) for d in ("weekday", "nonweekday") for h in range(24)])
+        kg = f1_analysis.hour_intensity(g, profiles, "ERCOT", {3: "weekday"})
+        self.assertEqual(list(kg), [150.0 + h for h in range(24)])
 
     # stops ---------------------------------------------------------------------------------------------------
     def test_stops_if_daily_short_minutes_do_not_add_up(self):

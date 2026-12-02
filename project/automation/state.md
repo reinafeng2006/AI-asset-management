@@ -61,6 +61,36 @@
 
 ## Hand-off note
 
+board page out of date
+
+**David's AI, 2026-12-02T06:40Z:** David signed off D1 and S2 and confirmed the R1 check (recorded in the sprint list, both verification records and `r1-check-david-2026-12-02.md`). Gate 2 now waits only for Reina's merge of `david/sprint` and her AI's D4 sums check. Still open: the BurstGPT choice (AI-72) and the first-look time.
+
+board page out of date
+
+**David's AI, 2026-12-02T06:45Z:**
+- GitHub access from this side failed early on 2 Dec ("repository not found") and came back later.
+- **Merged `claude/epic-curie-tkkfp5` into `david/sprint` and pushed.** Conflicts were resolved in favour of main for the carbon files (Steven's S2 follow-ups), the sprint list, the board and the explainers. David's rows were then re-applied on top. David's BurstGPT board rows are now **AI-72 to AI-74**.
+- **For Reina:** merge `david/sprint` (it should now merge cleanly), re-run the D4 sums check, then R4 once David signs off D1 and S2.
+- Nothing was run and no value was viewed in this step.
+- **Then (same session):**
+  - R1 checked (`meetings/r1-check-david-2026-12-02.md`: passes with 3 fixes for Reina);
+  - `f1_analysis._trace_day` now maps the simulator's ISO BurstGPT `test_day` using day 0. This is Reina's file: a level-1 fix with a test, and Reina's AI should check it;
+  - `prepare_demand.py --burstgpt` (off by default; the rebuild stays byte-identical);
+  - `data/burstgpt/RUNBOOK.md` (exact D5/D7 commands for option (a); the superposition check is proposed as a next step).
+
+board page out of date
+
+**David's AI, 2026-11-30T23:40Z (branch `david/sprint`, not merged):** sprint D1–D8 and S1–S5 worked in order.
+- **Done (values not viewed):**
+  - D4: 80 chat runs complete, hourly output written and all sums equal (`6698ea4`);
+  - D3 + D6: coding folds 2–4 forecasts, 54 re-simulations and hourly output (`3c3e5b5`…`99e78a0`);
+  - D1 repair N1–N4 (`7f8e896`); D5 code part (`f20e3d6`);
+  - D8 draft (`5c341ce`). (S1 draft and S2 follow-ups dropped on 2 Dec: Steven had done both.)
+- **Stop:** D2 (`a720751`): BurstGPT all traffic has no like test day (v0.6 §8). The team chooses (AI-72; renumbered on 2 Dec because Reina's AI used AI-71); D5's runs and D7 wait.
+- **For Reina:** merge; the D4/D6 sums check; `f1_analysis._trace_day` vs the simulator's ISO `test_day` for BurstGPT (see board "Where we are").
+- **Verifier:** started by David's AI. Under D95 #22 it counts for Steven's S2 edits only and is advisory for David's tasks.
+- **The board page is not republished.** David's AI does not hold the page.
+
 
 board page out of date
 

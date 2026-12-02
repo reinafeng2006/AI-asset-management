@@ -16,6 +16,11 @@ Model (both families, the same inputs):
   earlier (T - 1 day), each minus `last`; plus the target's time of day as sin/cos. Output: demand(T) - last.
   Working in differences from `last` lets a model follow a level it never saw in training; T - 1 day carries
   the daily cycle, so fold 1 (2 training days) has 288 training targets (the second training day only).
+- Frozen BurstGPT model (sprint D5, D92, protocol v0.6 §5.2.4; 30 Nov): for the series in FROZEN_TRAIN_DAYS the
+  training window is the first 28 days of the fold's train_start (days 0-27), whatever the fold's train_end, so
+  every fold of a cycle fits the same model (deterministic settings below: identical trees). The fold calendar
+  keeps train_end = tune_day - 1 because the simulator requires consecutive days; folds whose train_end is
+  before the frozen window's end are refused.
 - Fit once on the training days only (T2, T4): every input and target of a training row lies in
   [train_start, train_end + 1 day). After that, forecasting only builds inputs from observed values before
   each decision time ("filter forward"); parameters, trees and scaling constants never change.
@@ -72,6 +77,7 @@ LGBM_PARAMS = dict(learning_rate=0.05, num_leaves=15, min_data_in_leaf=20, baggi
 NN_HIDDEN, NN_EPOCHS, NN_LR = 64, 500, 1e-3
 FEATURES = [f"lag{k}_minus_last" for k in range(2, N_LAGS + 1)] + ["yesterday_minus_last", "tod_sin", "tod_cos"]
 
+FROZEN_TRAIN_DAYS = {"burstgpt": 28, "burstgpt_conv": 28}   # D92 / v0.6 §5.2.4: train on days 0-27, then freeze
 ALLOW_CPU_ENV = "CF_ALLOW_CPU_FOR_GPU_VERSIONS"   # R56: set by runner --allow-cpu-for-gpu-versions (debug)
 _FITTED: dict = {}               # (model, goal, series, fold, lead_min) -> fitted model; never refit (section 4)
 
@@ -101,6 +107,12 @@ def training_rows(series: str, fold: int, lead_min: int, y: pd.Series | None = N
     """(X, target, last) from the training days only (T2, T4); rows needing earlier data are dropped."""
     d = fold_days(series, fold)
     start, end = d["train_start"], d["train_end"] + pd.Timedelta(days=1)
+    if series in FROZEN_TRAIN_DAYS:                                   # sprint D5: one frozen 28-day model
+        frozen_end = start + pd.Timedelta(days=FROZEN_TRAIN_DAYS[series])
+        if end < frozen_end:
+            raise ValueError(f"{series} fold {fold}: train_end is before the frozen {FROZEN_TRAIN_DAYS[series]}-day "
+                             "training window ends; the tune day would be a training day")
+        end = frozen_end
     y = load_demand(series) if y is None else y
     train = y[(y.index >= start) & (y.index < end)]                    # nothing after train_end is visible
     targets = train.index
