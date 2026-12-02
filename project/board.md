@@ -31,6 +31,7 @@
 
 *Last updated: Wed 2 Dec 2026, about 14:40 CST (Chicago), by Reina's AI session. Before that: David's AI, Wed 2 Dec about 00:45 CST, and Steven's AI merged `david/sprint` (gate 2 open, 04:08 UTC). Earlier states are in git and `project/automation/state.md`.*
 
+- **Reina's AI update (Wed 2 Dec, 15:05 CST): R10 done.** 40 Azure chat runs with Chronos-2 (D97), values not opened; the verifier found that the analysis script would have mixed old Chronos-2 runs into the one-margin check, now fixed (`--versions`) and being re-checked. BurstGPT Chronos-2 still needs a GPU run (who: to agree).
 - **Reina's AI update (Wed 2 Dec, 14:50 CST): R9 done.** 140 runs with the day-following margin (80 chat, 60 coding), 24 hourly rows each, sums checked; no value opened. Waiting for David or Steven's integrity check. Chronos-2 code change written; a fresh verifier is checking it before the 40 Azure Chronos-2 runs (R10).
 - **Reina's AI update (Wed 2 Dec, 14:35 CST): Chronos-2 added back as a third forecaster check (D97)** after R9: Azure chat from saved forecasts; BurstGPT needs new Chronos-2 forecasts on a GPU (who runs it: to agree). The verifier passed `src/shaped.py` (3 test gaps fixed, M4 recorded).
 - **Reina's AI update (Wed 2 Dec, afternoon): the margin now follows the day (D96, protocol v0.7).**
