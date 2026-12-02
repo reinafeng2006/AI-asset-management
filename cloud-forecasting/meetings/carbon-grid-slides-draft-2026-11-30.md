@@ -22,6 +22,7 @@
 - **ERCOT** is cleanest from 9:00 to 14:00 (midday solar, about 270 kg/MWh on weekdays) and dirtiest 19:00–22:00 (about 365), roughly 1.35× apart.
 - **PJM** is flatter (about 330–370 on weekdays, 1.11× apart), dirtiest 17:00–22:00.
 - Monthly means: ERCOT 316, PJM 340 kg CO₂/MWh. Both are within 30% of EPA's eGRID2022 values (ERCOT 350; PJM's subregions 298–454).
+- **Cross-checked against Electricity Maps (direct):** about 6% lower on both grids, same dirtiest hours on ERCOT, 5 of 6 on PJM (`data/carbon/em_crosscheck/`). Slide footnote: "Data: EIA-930; cross-check: Electricity Maps (2026), 2024 hourly carbon intensity, version 9 Feb 2026."
 
 **Speaker note (about 30 s):** "The two grids differ less in their average than in their timing. Texas gets much cleaner at midday because of solar, then dirtier after sunset. PJM barely changes during the day. So the same extra servers cost more carbon in the evening in Texas, and about the same at any hour in PJM."
 
@@ -35,9 +36,9 @@
 
 ## Slide D (or bullets on C): Limits
 
-- **Average, not marginal, intensity.** *Inference, not measured here:* extra load is usually met by gas, so we likely **understate** carbon in clean hours.
+- **Average, not marginal, intensity.** *Inference, not measured:* extra load is usually met by gas, so we likely **understate** carbon in clean hours (v0.6 §2, V13).
 - **Idle power only:** no cooling overhead (PUE ×1.0), start-up, network or storage energy. 2.7 kW is shown as an upper range (×1.45).
-- **Grid placement is hypothetical:** the trace's region is unknown. The intensity is generation-based (imports excluded), uses national fuel factors, and is a typical May day.
+- **Grid placement is hypothetical:** the trace's region is unknown. The intensity is generation-based (imports excluded), uses national fuel factors, and is a typical May day. An independent source (Electricity Maps) is about 6% lower; the comparisons don't change.
 - **No embodied carbon:** we look at electricity only, as Chien asked.
 
 ## Numbers used here (all grid input data)
@@ -47,3 +48,15 @@
 | ERCOT 270 / 365 weekday min/max, 316 mean; PJM 330 / 368, 340 mean (kg CO₂/MWh) | `data/carbon/profiles.csv`, `egrid_sanity_check.csv` (EIA-930 × EIA FAQ 74) |
 | eGRID2022: ERCT 349.8; RFCE 298.2; RFCW 453.6 | eGRID2022 summary tables, table 1 |
 | Cleanest and dirtiest hours | Top and bottom 6 hours per profile in `profiles.csv` |
+
+## Page 6 script (talk outline page 6, 6:15–7:45, 1:30 at 140 words per minute; 205 words)
+
+*(After David's simulator page.)*
+
+"Thanks, David. Professor Chien told us that energy is not the same as sustainability impact. So my part turns the simulator's idle electricity into grid carbon.
+
+Every hour of the test day, the simulator tells us how many server-hours were spare. Each spare server draws about 1.86 kilowatts doing nothing, so spare server-hours times 1.86 gives idle kilowatt-hours. Then we multiply by that hour's carbon intensity, the kilograms of CO₂ per megawatt-hour on the grid, to get kilograms of CO₂.
+
+We don't know where Azure's servers are, so we ask: what if this service ran on Texas's grid, ERCOT, or on PJM, the Mid-Atlantic grid? For each grid we built a typical May 2024 day from EIA's hourly generation mix and EIA's emission factors per fuel, one profile for weekdays and one for weekends, in local time.
+
+The two grids have similar averages, about 316 and 340 kilograms per megawatt-hour, which match EPA's yearly figures within our 30% check. Their timing is very different. Texas gets much cleaner at midday thanks to solar and dirtier after sunset. PJM is nearly flat. So the same extra server can cost different carbon depending on the hour. Reina will now show what reliability costs."

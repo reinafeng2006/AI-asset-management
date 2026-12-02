@@ -105,7 +105,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Are your results reproducible?" → Yes. Each row records its code version, rows are only written from committed code, and a non-author reruns one fold per model.
 
 ### BurstGPT is a second, separate test case
-*Status: go for a first look (D92); like-day stop on all traffic, variant to decide (AI-71). Source: D88; D92; data/burstgpt/README.md.*
+*Status: go for a first look (D92); like-day stop on all traffic, what to do is open (AI-72). Source: D88; D92; data/burstgpt/README.md.*
 
 - **What we decided:** BurstGPT (about 121 days of another service's traffic) becomes a formal test case with its own table. It is never pooled with Azure, and Azure stays as is.
 - **Why:** Azure gives only four test days per service, because each trace is one week. BurstGPT is long enough for many more, and it shows whether our conclusions hold on a very different service.
@@ -128,13 +128,13 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** kWh at this scale belong to the 10× fleet; divide by 10 to compare with the original size. Results are reported per 1,000 servers or as shares.
 - **Likely question:** "Are your kWh for one-tenth-size servers?" → No. It is the same server serving ten times the demand, a larger version of the same service.
 
-### Why BurstGPT uses conversation traffic only (if the team agrees)
-*Status: proposed (AI-71; needs a decision ID). Source: data/burstgpt/README.md; data/burstgpt/conversation/like_days.csv.*
+### Why BurstGPT would use conversation traffic only (if the team agrees)
+*Status: proposed (AI-72; needs a decision ID and a v0.6 amendment). Source: data/burstgpt/README.md; data/burstgpt/conversation/like_days.csv.*
 
 - **What we decided:** On BurstGPT's full traffic no test day looks like the day before, so a margin tuned on one day cannot be tested fairly on the next. Conversation traffic alone has a stable daily shape and gives 4 like test days in the first cycle.
 - **Why:** The like-day rule protects the test from comparing a quiet day with a burst of API calls. Our question is about an AI chatbot service, which conversation traffic matches.
 - **Rejected or limit:** Only 4 like days (8 with a second cycle), fewer than the 8-10 hoped for; scaled up about 2,200x, so it is an upper bound on the cost of reliability.
-- **Likely question:** "Why not use all of BurstGPT's traffic?" → 88% of it is API calls that jump up to six-fold from one day to the next, so no test day resembles its tuning day; the conversations do, and they are the chatbot part.
+- **Likely question:** "Why not use all of BurstGPT's traffic?" → 88% of it is API calls whose daily totals jump several-fold from one day to the next, so no test day resembles its tuning day; the conversations do, and they are the chatbot part.
 
 ## Steven: outside numbers, energy, statistical models (slide 4)
 
@@ -371,3 +371,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** The professor asked for the grid and sustainability; Rajini Wijayawardana suggested reliability percentiles (SLOs), one or two metrics and one simple model. From the abstracts we read, DynamoLLM, SageServe, EcoServe and PRISM keep reliability fixed, so treating it as a carbon lever looks new.
 - **Rejected or limit:** The gap is checked at abstract level only; the full papers still need reading. Grid carbon uses the generation mix of an assumed grid, because the Azure trace's region is not published.
 - **Likely question:** "What is new compared with DynamoLLM or EcoServe?" → They optimise the serving system at a fixed reliability. We ask what each extra 'nine' of reliability costs in grid carbon, and how that depends on the grid and the hour.
+
+### What the study means for an AI service provider
+*Status: proposed (AI-71; to confirm after Rajini's answers, 1 Dec). Source: board AI-71; meetings/rajini-meeting-2026-12-01-checklist.md; talk outline pages 2 and 10.*
+
+- **What we decided:** Our working answer to Rajini's "bigger picture" question: the people who set SLAs are the likeliest users of a cost per extra level of reliability. Core paid service keeps its reliability; tiered service (free users, batch API, requests that can wait) could run at a lower level. If the extra carbon falls in each grid's dirtiest hours, a margin that follows the grid's hours is a second lever (F2).
+- **Why:** Rajini (30 Nov email) asked what the question means for a chatbot or inference provider; a price curve alone invites "so what?".
+- **Rejected or limit:** A hypothesis, written before any result was viewed; page 10 states only what the results support. Providers may treat reliability as fixed, in which case place and time are the levers.
+- **Likely question:** "Why would a provider care about your price curve?" → The reliability target decides how many servers sit idle. Our cost per level tells whoever sets it what the last nine costs and in which hours, which supports tiered reliability or grid-aware margins.

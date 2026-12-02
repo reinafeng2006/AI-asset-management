@@ -1,0 +1,145 @@
+<!-- What this file is for: a one-page diagram of the F1 study structure (demand data, five pipeline stations, outputs, gates to Thursday, retired parts), made on 1 Dec 2026 so the team and Rajini can see how protocol v0.6 fits together; structure only, no result values. Published at https://claude.ai/artifact/2uQgi8B1i4g2iD81NH9ZDm -->
+<title>F1 Research Structure</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE work: a one-page map of the study for the team and for Rajini
+   IDEA an engineering flow sheet: demand goes in at the left, grid carbon per reliability level comes out at the right
+   PICTURE the pipeline itself, five stations joined by one bold route, each tagged with its check status
+   COLOUR ice ground, ink, hot pink for the route and what is still open, green for verified
+   TYPE Space Grotesk for titles and stations, Inter for text
+   LAYOUT laptop: title and question across the top, pipeline full width, then results / gates / retired in three columns; phone: everything stacks in reading order */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0d3141);--ink:light-dark(#06222e,#e4f4fa);--mute:light-dark(#3d5a66,#9fbfcc);--line:light-dark(#b7d9e5,#1f4b5c);--hot:light-dark(#d81b66,#ff5c98);--ok:light-dark(#147a4a,#6fd8a3);--okbg:light-dark(#dcf3e7,#123b2b);--wait:light-dark(#9a5a00,#f3bd6a);--waitbg:light-dark(#fbeed6,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:28px}
+h1,h2,h3,.st b{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0}
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.q{font-size:19px;line-height:1.45;margin:12px 0 0}
+.q b{color:var(--hot)}
+.meta{font-size:14px;color:var(--mute);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{background:var(--okbg);color:var(--ok)}
+.wait{background:var(--waitbg);color:var(--wait)}
+.open{background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot)}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.chip p,.st p,.col p,.col li{margin:0;font-size:14px;color:var(--mute)}
+.chip .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
+.chip strong{font-family:"Space Grotesk",sans-serif;font-size:16px}
+.feed{height:22px;margin:-6px 0;display:grid;grid-template-columns:repeat(3,1fr)}
+.feed i{justify-self:center;width:3px;background:var(--hot);border-radius:2px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.st{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 14px 16px;margin-right:26px;display:grid;gap:8px;align-content:start}
+.st:last-child{margin-right:0;border-color:var(--hot)}
+.st:not(:last-child)::after{content:"";position:absolute;right:-28px;top:38px;width:26px;height:4px;background:var(--hot)}
+.st:not(:last-child)::before{content:"";position:absolute;right:-30px;top:32px;border:8px solid transparent;border-left:10px solid var(--hot);transform:translateX(10px)}
+.st .n{font:600 13px "Space Grotesk",sans-serif;color:var(--hot)}
+.st b{font-size:18px;line-height:1.15}
+.st ul{margin:0;padding-left:16px;font-size:14px;color:var(--mute);display:grid;gap:3px}
+.st .tags{display:flex;flex-wrap:wrap;gap:6px}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font:600 13px "Space Grotesk",sans-serif;text-align:center}
+.levels span{background:var(--bg);border-radius:6px;padding:4px 0}
+.levels span.lim{outline:2px dashed var(--hot);outline-offset:-2px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.col ol,.col ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.col li b{color:var(--ink);font-weight:600}
+.gate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;align-items:baseline}
+.gate .t{font:600 14px "Space Grotesk",sans-serif;white-space:nowrap}
+.gate p{color:var(--mute);margin:0}
+.gate .row{display:contents}
+.ret li{text-decoration:line-through;text-decoration-color:var(--hot)}
+.ret li span{text-decoration:none;display:inline}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--hot);padding-left:12px;margin:0}
+@media(max-width:900px){.top{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:820px){.pipe{grid-template-columns:1fr;gap:28px}.st{margin-right:0}.st:not(:last-child)::after{right:auto;left:40px;top:auto;bottom:-28px;width:4px;height:26px}.st:not(:last-child)::before{right:auto;left:34px;top:auto;bottom:-36px;border:8px solid transparent;border-top:10px solid var(--hot);transform:none}.src{grid-template-columns:1fr}.feed{display:none}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>The carbon cost of reliability: how the study fits together</h1>
+      <p class="q">How much electricity and grid carbon does <b>each extra level of reliability</b> cost an AI chatbot service, and how does that cost change with <b>the grid</b> and <b>the hour of day</b>?</p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <p class="meta">Protocol v0.6 (approved 30 Nov, D91) and sprint extras (D92). State on Tue 1 Dec, 14:25 Chicago. No energy, carbon or savings result has been viewed yet; this page shows structure only.</p>
+      <div class="legend"><span class="tag ok">verified</span><span class="tag wait">waiting for a check or sign-off</span><span class="tag open">not started or open</span></div>
+    </div>
+  </div>
+
+  <section aria-label="Demand data">
+    <h2>Demand data going in</h2>
+    <div class="src">
+      <div class="chip"><div class="h"><strong>Azure chat 2024</strong><span class="tag ok">80 runs done</span></div><p>Microsoft's chat service, one week. Only 2 test days resemble their tuning day, so Azure speaks for 90–99% only. Main result for the 3 Dec talk.</p></div>
+      <div class="chip"><div class="h"><strong>BurstGPT</strong><span class="tag open">cut-off Wed 18:00</span></div><p>ChatGPT and GPT-4 on Azure (chat + API), about 121 days. Covers the whole curve up to 100%, read as an upper bound (a small, bursty service scaled up).</p></div>
+      <div class="chip"><div class="h"><strong>Azure coding</strong><span class="tag open">backup page</span></div><p>Coding assistant, folds 2–4 (D92). Shown only if ready by the second look.</p></div>
+    </div>
+  </section>
+  <div class="feed" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section aria-label="Pipeline">
+    <div class="pipe">
+      <div class="st"><span class="n">1 Forecast</span><b>Predict demand 10 min ahead</b>
+        <ul><li>LightGBM (main)</li><li>Copy yesterday (reference)</li><li>A decision every 5 minutes</li></ul>
+        <div class="tags"><span class="tag ok">saved forecasts reused</span></div></div>
+      <div class="st"><span class="n">2 Reliability target</span><b>Tune a safety margin on a separate day</b>
+        <div class="levels"><span>90</span><span>95</span><span>99</span><span class="lim">99.9</span><span class="lim">100</span></div>
+        <p>% of minutes with enough servers (SLO percentiles). 100% is run as target 0.05%. Dashed: Azure has too few minutes here.</p></div>
+      <div class="st"><span class="n">3 Simulated fleet</span><b>Switch whole servers on and off</b>
+        <ul><li>10× Azure chat demand on the same servers (20–76 servers); 1× as a check</li><li>Counts short minutes and spare server-hours, hour by hour</li></ul>
+        <div class="tags"><span class="tag ok">hourly.py (Azure)</span><span class="tag wait">D4 hourly + integrity</span></div></div>
+      <div class="st"><span class="n">4 Electricity → carbon</span><b>Price each spare hour on the grid</b>
+        <ul><li>Idle kWh = spare server-hours × 1.86 kW (2.7 kW as the upper end)</li><li>× hourly average carbon intensity, ERCOT and PJM, May 2024, local time</li><li>EIA-930 × EIA factors; Electricity Maps as cross-check</li></ul>
+        <div class="tags"><span class="tag ok">profiles verified</span><span class="tag open">#48 main source</span></div></div>
+      <div class="st"><span class="n">5 Read the results</span><b>Cost of each step up in reliability</b>
+        <ul><li>Read at the reliability actually reached (interpolated, never extrapolated)</li><li>Each step: ok, not reached, not separable, or too few minutes</li><li>Holds only in total and on both Azure like days (BurstGPT: 75% of days)</li><li>Share of extra carbon in each grid's dirtiest 25% of hours</li></ul>
+        <div class="tags"><span class="tag ok">f1_analysis.py</span><span class="tag open">R4 runs tonight</span></div></div>
+    </div>
+  </section>
+
+  <section class="cols" aria-label="Outputs, gates and retired parts">
+    <div class="col">
+      <h2>What comes out (talk pages)</h2>
+      <ol>
+        <li><b>Result 1, the price curve:</b> kWh and kg CO₂ per level, Azure chat at 90–99% (page 7).</li>
+        <li><b>Result 2, grid and hour:</b> the same extra electricity on ERCOT vs PJM, and how much lands in dirty hours (page 8).</li>
+        <li><b>Result 3, the high end:</b> BurstGPT up to 100% as an upper bound, if ready (page 9).</li>
+        <li><b>For a provider:</b> would it trade reliability for carbon, or move where and when it runs? Who would use a "cost per extra level"? Rajini's view (page 10).</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h2>Gates to Thursday</h2>
+      <div class="gate">
+        <span class="t">Mon</span><p><span class="tag ok">passed</span> hourly module verified, then the 64 new Azure runs</p>
+        <span class="t">Tue 12:00</span><p><span class="tag wait">open</span> D4 integrity check and David's sign-off on hourly + carbon</p>
+        <span class="t">Tue &lt;20:00</span><p><span class="tag open">team</span> decide #48 (main carbon source)</p>
+        <span class="t">Tue 20:00</span><p>First look, Azure, all three together</p>
+        <span class="t">Wed 18:00</span><p>BurstGPT done, or it becomes "next step"</p>
+        <span class="t">Wed 20:00</span><p>Second look: BurstGPT and coding</p>
+        <span class="t">Wed 21:00</span><p>Rehearsal</p>
+        <span class="t">Thu 3 Dec</span><p>Talk; report 10 Dec</p>
+      </div>
+    </div>
+    <div class="col">
+      <h2>Retired after the feedback</h2>
+      <ul class="ret">
+        <li>Three options compared (bigger forecaster, 99% goal, sharing servers)</li>
+        <li>"Headroom" as a metric</li>
+        <li>Forecaster's own energy as a result</li>
+        <li>The 2 × 2 × 2 combination table</li>
+        <li>Contract check C3 (the pause)</li>
+      </ul>
+      <p class="note" style="margin-top:14px">Replaced on 25–30 Nov (D90, D91) after the professor and Rajini asked for the grid, sustainability and a simpler study, before anyone viewed an energy result.</p>
+    </div>
+  </section>
+
+  <p class="note">Limits we say out loud: 2 Azure test days; average, not marginal, carbon (likely understates extra load in clean hours); no cooling (PUE) or start-up energy; a simulated fleet, not a real datacenter. Source: <code>cloud-forecasting/protocol.md</code> (v0.6 amendment) and <code>meetings/sprint-2026-11-30.md</code>.</p>
+</div></div>

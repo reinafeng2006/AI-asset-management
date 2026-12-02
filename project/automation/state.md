@@ -63,17 +63,29 @@
 
 board page out of date
 
+**David's AI, 2026-12-02T06:45Z:**
+- GitHub access from this side failed early on 2 Dec ("repository not found") and came back later.
+- **Merged `claude/epic-curie-tkkfp5` into `david/sprint` and pushed.** Conflicts were resolved in favour of main for the carbon files (Steven's S2 follow-ups), the sprint list, the board and the explainers. David's rows were then re-applied on top. David's BurstGPT board rows are now **AI-72 to AI-74**.
+- **For Reina:** merge `david/sprint` (it should now merge cleanly), re-run the D4 sums check, then R4 once David signs off D1 and S2.
+- Nothing was run and no value was viewed in this step.
+
+board page out of date
+
 **David's AI, 2026-11-30T23:40Z (branch `david/sprint`, not merged):** sprint D1–D8 and S1–S5 worked in order.
 - **Done (values not viewed):**
   - D4: 80 chat runs complete, hourly output written and all sums equal (`6698ea4`);
   - D3 + D6: coding folds 2–4 forecasts, 54 re-simulations and hourly output (`3c3e5b5`…`99e78a0`);
   - D1 repair N1–N4 (`7f8e896`); D5 code part (`f20e3d6`);
-  - D8 draft (`5c341ce`); S1 draft (not sent); S2 follow-ups (`bd6f770`, `7c16d25`).
-- **Stop:** D2 (`a720751`): BurstGPT all traffic has no like test day (v0.6 §8). The team chooses (AI-71); D5's runs and D7 wait.
+  - D8 draft (`5c341ce`). (S1 draft and S2 follow-ups dropped on 2 Dec: Steven had done both.)
+- **Stop:** D2 (`a720751`): BurstGPT all traffic has no like test day (v0.6 §8). The team chooses (AI-72; renumbered on 2 Dec because Reina's AI used AI-71); D5's runs and D7 wait.
 - **For Reina:** merge; the D4/D6 sums check; `f1_analysis._trace_day` vs the simulator's ISO `test_day` for BurstGPT (see board "Where we are").
 - **Verifier:** started by David's AI. Under D95 #22 it counts for Steven's S2 edits only and is advisory for David's tasks.
 - **The board page is not republished.** David's AI does not hold the page.
 
+
+board page out of date
+
+**Reina's AI, 2026-11-30T23:21:20Z:** merged steven/s2-followups (S2 rebuilt from raw EIA-930, byte-identical; follow-ups; S4 page 6 script), steven/r2-check (Steven's R2 check passes), steven/stage1-review and steven/f1-review (already in, no change). Gate 2 waits for David's sign-off on S2 and D4.
 
 board page out of date
 
@@ -229,3 +241,14 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 1. **Done:** R103 (re-simulate command, src/resimulate.py; its narrowed provenance rule is a level-2 notice to David, #29; all 7 Phase A forecasts pass it) and R109 (matched analysis, src/matched.py), both verified by fresh agents. New: R114 (level 3, Reina, #30: which copy-yesterday baseline the matched net saving uses), R115 (level-2 notice to Reina, #31), R111, R112, R116 (level 1), R113 (level 2, David).
 2. **Half done:** nothing.
 3. **Start the next leg with:** batch 3 of this scope: R108 (dated protocol amendment §5/§10, contract C3, checks registry), R104 (verify freeze_record and human_authorization match D70/D71), R106/R107 (results/phase-a-note.md with the Phase A run facts listed in the leg-12 prompt). Then R110 (re-simulate chat fold 1 at 0.005, 0.015, 0.02, 0.03, 0.05 with approval D72, run matched.py, integrity-only check) — only after R108 is verified and Reina has answered #30. Keep the D72 viewing rule in every prompt.
+
+**Reina's AI, Tue 1 Dec 2026, 20:25 UTC (14:25 Chicago), records only, not a leg.** Board page republished (version 80).
+1. **Done:** status check before the Rajini meeting; tick-off checklist `cloud-forecasting/meetings/rajini-meeting-2026-12-01-checklist.md`; structure diagram `cloud-forecasting/meetings/research-structure-2026-12-01.html` (published at https://claude.ai/artifact/2uQgi8B1i4g2iD81NH9ZDm; structure only, no result values); board "Where we are" rewritten; board page rebuilt with AI-69 and AI-70 (they were missing from the page) and backed up to `project/pages/board.html`. No decision made, no result viewed, nothing run.
+2. **Not merged:** Steven's `steven/s3-em-crosscheck` and `steven/sprint-update` (S3 Electricity Maps cross-check, #48). They need a non-author check before merging; #48 must be decided by the team before the 20:00 first look.
+3. **Next:** write up Rajini's answers (to #48 and talk page 10); David's D4 and sign-offs on D1/S2; then R4 (outputs unopened) and the 20:00 first look.
+
+**Reina's AI, Tue 1 Dec 2026, 20:40 UTC, records only.** Board page republished (version 81); study page republished (version 13).
+1. **Done:** the Rajini checklist gained "Our own view on the big picture" (a provider hypothesis to test, not a finding); board row AI-71 (proposed) and study card `r-provider-framing` (Reina) added; a copy of the checklist for notes is a private page in Reina's Notion. No decision made, no result viewed.
+2. **Next:** after the meeting, copy Rajini's answers from the Notion page into the repo (#48, talk page 10); Reina confirms, changes or reverses AI-71.
+
+**Reina's AI, Tue 1 Dec 2026, about 21:00 UTC, check and merge.** S3 (Steven's Electricity Maps cross-check) checked by Reina's AI as its named checker: method follows S2; the EIA column equals `profiles.csv` on all 96 rows; summary means, ranges, correlations and dirtiest-6 overlaps recompute from `profile_comparison.csv`. The lag and exact-hour figures were not re-run (licensed raw files are not in the repo). `steven/sprint-update` (d1814e8, includes S3) merged. S3 ticked (S6 was already ticked by Steven). The one-line cross-check and citation are on talk page 6. #48 stays open for the team before 20:00. Board page republished.
