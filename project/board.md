@@ -31,6 +31,7 @@
 
 *Last updated: Wed 2 Dec 2026, about 14:40 CST (Chicago), by Reina's AI session. Before that: David's AI, Wed 2 Dec about 00:45 CST, and Steven's AI merged `david/sprint` (gate 2 open, 04:08 UTC). Earlier states are in git and `project/automation/state.md`.*
 
+- **Reina's AI update (Wed 2 Dec, 14:50 CST): R9 done.** 140 runs with the day-following margin (80 chat, 60 coding), 24 hourly rows each, sums checked; no value opened. Waiting for David or Steven's integrity check. Chronos-2 code change written; a fresh verifier is checking it before the 40 Azure Chronos-2 runs (R10).
 - **Reina's AI update (Wed 2 Dec, 14:35 CST): Chronos-2 added back as a third forecaster check (D97)** after R9: Azure chat from saved forecasts; BurstGPT needs new Chronos-2 forecasts on a GPU (who runs it: to agree). The verifier passed `src/shaped.py` (3 test gaps fixed, M4 recorded).
 - **Reina's AI update (Wed 2 Dec, afternoon): the margin now follows the day (D96, protocol v0.7).**
   - **Decision (Reina, before any result was viewed):** the main F1 runs use a margin that varies within the day instead of one margin all day. **Azure:** the buffer is a share of the forecast, (1 + c) × forecast. **BurstGPT:** an hour-of-day error shape (copy-yesterday training errors, the `control_hod` method). The 80 one-margin chat runs stay as a check. The AI had recommended keeping one margin and adding this only as a report check; Reina chose to make it the main method.
