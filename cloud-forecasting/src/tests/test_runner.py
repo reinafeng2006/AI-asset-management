@@ -12,6 +12,7 @@ unregistered version (ets) is refused before anything runs or is written (R81). 
 --shortage-target outside (0, 1) is refused before anything runs or is written (R96), and
 --allow-cpu-for-gpu-versions sets the environment variable that lets ml.py and chronos.py use the CPU (R56),
 and main() restores its earlier value (unset, or the old value) when it exits, also after an error (R100).
+New (2 Dec, David's AI): a CodeCarbon stop() that gives no data or raises ends in MissingEnergy, not a crash.
 Uses a fake model module, fake energy meters and made-up demand in a temporary git repository; no Azure data,
 no Colab, no model run."""
 import json
@@ -425,6 +426,49 @@ class EnergyRuleTests(unittest.TestCase):
 
     def test_no_nvml_means_no_baseline(self):
         self.assertIsNone(runner.idle_baseline(read_w=lambda: None, sleep=lambda s: None))
+
+
+class MeterStopTests(unittest.TestCase):
+    """The real Meter.__exit__ with fake CodeCarbon trackers (2 Dec, BurstGPT fold 13): a stop() that gives no
+    data, or raises, leaves CPU and RAM unmeasured, so energy_rows stops with MissingEnergy instead of the meter
+    crashing with AttributeError."""
+
+    BASE = {"version": "lgbm", "series": "s", "fold": 1, "lead_min": 10, "note": "n"}
+
+    def exit_with(self, tracker):
+        m = runner.Meter(False)
+        m.nv, m.cc, m.cc_version, m.t0 = None, tracker, "3.0.7", 0.0
+        self.assertFalse(m.__exit__(None, None, None))
+        return m.result
+
+    def test_good_stop_gives_cpu_and_ram(self):
+        class Good:
+            _conf = {"cpu_model": "x", "cpu_count": 4, "ram_total_size": 8}
+            def stop(self):
+                self.final_emissions_data = type("E", (), {"cpu_energy": 1e-4, "ram_energy": 2e-5})()
+        r = self.exit_with(Good())
+        self.assertEqual((r["cpu_kwh"], r["ram_kwh"]), (1e-4, 2e-5))
+        self.assertNotIn("warning", r)
+        self.assertEqual({x["component"] for x in runner.energy_rows(r, self.BASE, "train", 1, False)}, {"cpu", "ram"})
+
+    def test_stop_without_data_stops_with_missing_energy(self):
+        class Silent:                                              # CodeCarbon's @suppress swallowed an error
+            def stop(self):
+                return None
+        r = self.exit_with(Silent())
+        self.assertIsNone(r["cpu_kwh"])
+        self.assertIn("no emissions data", r["warning"])
+        with self.assertRaisesRegex(runner.MissingEnergy, r"\['cpu', 'ram'\].*no emissions data"):
+            runner.energy_rows(r, self.BASE, "train", 1, False)
+
+    def test_stop_that_raises_stops_with_missing_energy(self):
+        class Raises:
+            def stop(self):
+                raise OSError("lock file")
+        r = self.exit_with(Raises())
+        self.assertIn("lock file", r["warning"])
+        with self.assertRaisesRegex(runner.MissingEnergy, "lock file"):
+            runner.energy_rows(r, self.BASE, "train", 1, False)
 
 
 if __name__ == "__main__":

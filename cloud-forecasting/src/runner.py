@@ -19,7 +19,9 @@ leg 10): `--shortage-target` outside (0, 1) is refused right after argument pars
 energy file is written (R96); with --allow-cpu-for-gpu-versions the runner sets CF_ALLOW_CPU_FOR_GPU_VERSIONS=1,
 the only way ml.py and chronos.py accept a non-cuda device for a GPU version (decided, D52; R56). New (13 Nov,
 relay leg 10, R100): when main() exits, normally or by an error, that variable gets its earlier value back (unset
-if it was unset), so a later direct ml/chronos call in the same Colab kernel does not fall back to CPU silently.
+if it was unset), so a later direct ml/chronos call in the same Colab kernel does not fall back to CPU silently. New (2 Dec,
+David's AI): a CodeCarbon stop() that swallows its own error (no final_emissions_data) or raises now ends in
+MissingEnergy with the reason (R27, R34), instead of an AttributeError in the meter.
 
 It runs only what the team approved: it needs `--approval <decision ID>` (written into every energy row), it
 refuses a working tree with uncommitted changes outside results/ (review R07), and it never overwrites a
@@ -127,12 +129,21 @@ class Meter:
             self.nv.__exit__(None, None, None)
             r.update(gpu_kwh=self.nv.kwh, gpu_name=self.nv.name, gpu_mean_w=self.nv.mean_w)
         if self.cc is not None:
-            self.cc.stop()
-            e = self.cc.final_emissions_data
+            # CodeCarbon's stop() swallows its own errors (@suppress, logged below our "error" level) and then
+            # never sets final_emissions_data (seen on Windows, 2 Dec, BurstGPT fold 13). Treat that like a
+            # missing tool: no CPU/RAM reading, so energy_rows stops with MissingEnergy (R27, R34), not a crash.
+            try:
+                self.cc.stop()
+                e = getattr(self.cc, "final_emissions_data", None)
+                stop_error = None if e is not None else "stop() returned no emissions data"
+            except Exception as exc:                               # noqa: BLE001 - reported, not hidden
+                e, stop_error = None, f"stop() raised {exc!r}"
             conf = getattr(self.cc, "_conf", {})
             r.update(cpu_kwh=getattr(e, "cpu_energy", None), ram_kwh=getattr(e, "ram_energy", None),
                      cpu_name=conf.get("cpu_model"), cpu_threads=conf.get("cpu_count"),
                      ram_gb=conf.get("ram_total_size"), cc_version=self.cc_version)
+            if stop_error:
+                r["warning"] = f"CodeCarbon {self.cc_version}: {stop_error}; rerun the version"
         else:
             r["warning"] = getattr(self, "cc_error", "CodeCarbon not run")
         self.result = r
