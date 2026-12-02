@@ -387,3 +387,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** With one margin all day, quiet hours pay for the busiest hour's risk, which inflates idle servers and no provider would do. Azure has too few training days to learn an hourly error shape, so it uses the share-of-forecast form; BurstGPT has enough days for the error shape.
 - **Rejected or limit:** Decided before any result was viewed; the one-margin runs are reported as a check. Two forms on two datasets, so the Azure and BurstGPT curves are compared in shape, not number by number.
 - **Likely question:** "Why does your buffer change during the day, and why differently on the two datasets?" → Forecast errors are larger in busy, bursty hours, so a fixed buffer wastes servers at night. Azure has only one week, too little to learn hour-by-hour errors, so its buffer is a share of the forecast; BurstGPT has months, so it learns the hourly error pattern.
+
+### Why three forecasters, and why Chronos-2 came back
+*Status: decided (D97). Source: decisions D97; board AI-76.*
+
+- **What we decided:** F1 runs the same margin method with three forecasters: LightGBM (main), copy-yesterday (simple reference) and Chronos-2 (a large pre-trained model, median forecast). Azure chat uses Chronos-2 forecasts already saved in Block 2; BurstGPT needs new ones made on a GPU.
+- **Why:** The cost of each extra reliability level might depend on how good the forecast is. If the cost curve looks similar for a simple, a tuned and a pre-trained forecaster, the conclusion does not hinge on the model. Chronos-2 had been set aside on 30 Nov only to simplify (D91), not because of a result.
+- **Rejected or limit:** Chronos-2's own energy is not counted in F1 (it is the same at every level). It is a check, not a competition between models. BurstGPT Chronos-2 results depend on a GPU run that may land after the talk.
+- **Likely question:** "Why not just use the best model?" → F1 is not about which model is best; it asks what each level of reliability costs. Three forecasters show whether that answer changes with the model.

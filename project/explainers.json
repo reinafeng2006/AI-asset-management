@@ -570,6 +570,18 @@
    "q": "Why does your buffer change during the day, and why differently on the two datasets?",
    "a": "Forecast errors are larger in busy, bursty hours, so a fixed buffer wastes servers at night. Azure has only one week, too little to learn hour-by-hour errors, so its buffer is a share of the forecast; BurstGPT has months, so it learns the hourly error pattern.",
    "src": "board AI-75; protocol v0.7; decisions D96"
+  },
+  {
+   "id": "r-chronos-check",
+   "owner": "Reina",
+   "title": "Why three forecasters, and why Chronos-2 came back",
+   "status": "decided (D97)",
+   "what": "F1 runs the same margin method with three forecasters: LightGBM (main), copy-yesterday (simple reference) and Chronos-2 (a large pre-trained model, median forecast). Azure chat uses Chronos-2 forecasts already saved in Block 2; BurstGPT needs new ones made on a GPU.",
+   "why": "The cost of each extra reliability level might depend on how good the forecast is. If the cost curve looks similar for a simple, a tuned and a pre-trained forecaster, the conclusion does not hinge on the model. Chronos-2 had been set aside on 30 Nov only to simplify (D91), not because of a result.",
+   "limits": "Chronos-2's own energy is not counted in F1 (it is the same at every level). It is a check, not a competition between models. BurstGPT Chronos-2 results depend on a GPU run that may land after the talk.",
+   "q": "Why not just use the best model?",
+   "a": "F1 is not about which model is best; it asks what each level of reliability costs. Three forecasters show whether that answer changes with the model.",
+   "src": "decisions D97; board AI-76"
   }
  ]
 }

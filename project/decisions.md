@@ -73,6 +73,7 @@
 | D94 | 30 Nov | #38 (a): the submitted proposal v1.3 stays as submitted; the protocol carries later changes such as D87 (Reina) |
 | D95 | 30 Nov | #21 (b): no blind check; #22 (a): the owner-verification rule stays (Reina) |
 | D96 | 2 Dec | F1 margins follow the day: Azure percent of forecast, BurstGPT hour-of-day error shape; one-margin runs kept as a check; approval for the re-simulations (Reina) |
+| D97 | 2 Dec | Chronos-2 added to F1 as a third forecaster check, after R9: Azure chat from saved forecasts; BurstGPT needs new Chronos-2 forecasts on a GPU (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -648,5 +649,13 @@ D96 — 2026-12-02 (recorded 2026-12-02T20:20Z; Wed 2 Dec 2026, 14:20 CST). **F1
 - **Scope (all F1 runs) and approval for re-simulation from saved forecasts, no new forecasts:** Azure chat, 80 runs (`lgbm`, `naive_yday` × folds 1–4 × targets 0.10, 0.05, 0.01, 0.001, 0.0005 × capacity scales 0.1 and 1); Azure coding, 60 runs (folds 2–4, same grid); BurstGPT runs under D7 use the hour-of-day shape. New module `src/shaped.py` writes `results/runs_shaped.csv` and `results/runs_shaped_hourly.csv`; `src/simulator.py` is not edited (V3, R103).
 - **Budget:** 3 hours and 300,000 tokens across all agents, counted from 20:17 UTC; stop and report if exceeded. BurstGPT keeps its Wed 18:00 cut-off.
 - **Checks:** a fresh verifier checks `src/shaped.py` before any shaped run is analysed; the hourly sums must equal the daily rows (v0.6 §8). Viewing rule unchanged: no energy, carbon or spare-server value is opened before the first look.
+- **David and Steven may object** (one line each).
+
+D97 — 2026-12-02 (recorded 2026-12-02T20:35Z; Wed 2 Dec 2026, 14:35 CST). **Chronos-2 becomes a third forecaster check in F1** (Reina: "yes, after R9, but burstgpt should also be applied chronos 2"). Chosen **before any F1 result was viewed**.
+- **Why:** with only LightGBM and copy-yesterday, the cost of each reliability level could depend on the forecaster; a strong pre-trained model shows whether the conclusion holds. Chronos-2 was dropped for F1 by D91 (V6: one simple forecaster, forecaster energy set aside), not because of any result.
+- **Azure chat (after R9):** the saved `chronos2` (median) forecasts for folds 1–4, lead 10, re-simulated with the D96 percent-of-forecast margin: 40 runs (folds 1–4 × 5 targets × capacity scales 0.1 and 1). Needs a small change to `src/shaped.py` (allow `chronos2`), tests, and a check by a non-author before the runs; provenance via `resimulate.check_forecast`. Approval ID for these runs: **D97**.
+- **BurstGPT:** no Chronos-2 forecasts exist. New forecasts must be made with `src/models/chronos.py` on a GPU (Colab T4; this cloud container has no GPU and no `chronos` package), then re-simulated with the D96 hour-of-day margin. Waits for the BurstGPT design (D7, AI-72) and its own go (D88). Who runs it: to agree (Reina owns Chronos-2; David owns BurstGPT).
+- **Talk vs report:** in the 3 Dec talk only if run and checked in time; otherwise in the 10 Dec report. Azure coding is not included.
+- **Budget (proposed by the AI, to confirm):** Azure part inside the D96 envelope (3 h, 300,000 tokens from 20:17 UTC). The BurstGPT Colab run needs its own time estimate from the person who runs it.
 - **David and Steven may object** (one line each).
 
