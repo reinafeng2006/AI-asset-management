@@ -560,6 +560,17 @@ class TestDayCheck(unittest.TestCase):
         with self.assertRaises(ValueError):
             F.run_carbon(r.assign(test_day="2024-05-15"), h, profiles(), ["ERCOT"], day_types="weekday")
 
+    def test_trace_iso_test_day_with_day0(self):
+        # 2 Dec (David's AI): runs.csv holds the stand-in ISO date the simulator writes; with day 0 it maps to dNNN.
+        r, h = make_trace(30, 1)
+        iso = (pd.Timestamp("2001-01-03") + pd.Timedelta(days=30)).strftime("%Y-%m-%d")
+        F.run_carbon(r.assign(test_day=iso), h, profiles(), ["ERCOT"], day_types="weekday", trace_day0="2001-01-03")
+        with self.assertRaises(ValueError):                                # one day off
+            F.run_carbon(r.assign(test_day=iso), h, profiles(), ["ERCOT"], day_types="weekday",
+                         trace_day0="2001-01-04")
+        with self.assertRaises(ValueError):                                # no day 0: still stops
+            F.run_carbon(r.assign(test_day=iso), h, profiles(), ["ERCOT"], day_types="weekday")
+
 
 if __name__ == "__main__":
     unittest.main()

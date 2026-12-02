@@ -61,12 +61,29 @@ class PreparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             manifest = json.loads((DATA / "processed" / "manifest.json").read_text(encoding="utf-8"))
-            result = prep.prepare(output=out, measure=manifest["demand_measure"], weight=manifest["w"])
+            result = prep.prepare(output=out, measure=manifest["demand_measure"], weight=manifest["w"],
+                                  burstgpt=(manifest.get("burstgpt") or {}).get("variant"))
             for entry in result["artifacts"]:
                 self.assertEqual((out / entry["path"]).read_bytes(),
                                  (DATA / "processed" / entry["path"]).read_bytes())
             self.assertEqual((out / "manifest.json").read_bytes(),
                              (DATA / "processed" / "manifest.json").read_bytes())
+
+    def test_burstgpt_variant_is_added_only_when_asked(self):
+        # Sprint D5 prep (2 Dec): the staged variant is copied byte for byte and its folds appended; input data only.
+        staged = DATA / "burstgpt" / "conversation"
+        if not (staged / "SHA256SUMS").exists():
+            self.skipTest("no staged BurstGPT variant")
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            result = prep.prepare(output=out, measure="weighted", weight="0.47", burstgpt="conversation")
+            for name in ("burstgpt_conv_1min.csv", "burstgpt_conv_5min.csv"):
+                self.assertEqual((out / name).read_bytes(), (staged / name).read_bytes())
+            folds = (out / "folds.csv").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(folds) - 1, 10 + 27)
+            self.assertEqual(result["burstgpt"]["series"], "burstgpt_conv")
+            with self.assertRaises(ValueError):
+                prep.prepare(output=out, measure="input", burstgpt="conversation")
 
 
 if __name__ == "__main__":

@@ -68,6 +68,11 @@ board page out of date
 - **Merged `claude/epic-curie-tkkfp5` into `david/sprint` and pushed.** Conflicts were resolved in favour of main for the carbon files (Steven's S2 follow-ups), the sprint list, the board and the explainers. David's rows were then re-applied on top. David's BurstGPT board rows are now **AI-72 to AI-74**.
 - **For Reina:** merge `david/sprint` (it should now merge cleanly), re-run the D4 sums check, then R4 once David signs off D1 and S2.
 - Nothing was run and no value was viewed in this step.
+- **Then (same session):**
+  - R1 checked (`meetings/r1-check-david-2026-12-02.md`: passes with 3 fixes for Reina);
+  - `f1_analysis._trace_day` now maps the simulator's ISO BurstGPT `test_day` using day 0. This is Reina's file: a level-1 fix with a test, and Reina's AI should check it;
+  - `prepare_demand.py --burstgpt` (off by default; the rebuild stays byte-identical);
+  - `data/burstgpt/RUNBOOK.md` (exact D5/D7 commands for option (a); the superposition check is proposed as a next step).
 
 board page out of date
 
