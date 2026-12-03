@@ -33,6 +33,10 @@ header p.q{color:#fff;font-weight:600}
 .seg button small{display:block;font:500 12px "Red Hat Text",sans-serif;color:#cdd6ee}
 .seg button[aria-pressed=true]{background:#ff5c95;border-color:#ff5c95;color:#0b1f4b}
 .seg button[aria-pressed=true] small{color:#0b1f4b}
+.seg button.nm{border-style:dashed;border-color:#6b7898;color:#b9c2da;max-width:150px}
+.seg button.nm small{color:#9aa6c4;font-size:11px}
+.seg button.nm[aria-pressed=true]{background:#aab3cc;border-color:#aab3cc;color:#0b1f4b}
+.seg button.nm[aria-pressed=true] small{color:#0b1f4b}
 .seg button:focus-visible,.cell:focus-visible,.views button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 label.all{display:flex;gap:8px;align-items:center;font-size:14px;color:#cdd6ee;cursor:pointer}
 main{padding-block:24px 48px}
@@ -148,14 +152,14 @@ const ciUTC={};for(const g of ['ERCOT','PJM'])ciUTC[g]=[...Array(24)].map((_,h)=
 const dirty={};for(const g in ciUTC)dirty[g]=new Set(ciUTC[g].map((v,h)=>[v,h]).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1]));
 const FC=[{id:'lgbm',n:'LightGBM',s:'main'},{id:'naive_yday',n:'Copy-yesterday',s:'simple reference'},{id:'chronos2',n:'Chronos-2',s:'pre-trained check'}];
 const FM=[{id:'pct',n:'Follows the day',s:'share of forecast · main'},{id:'one',n:'One margin all day',s:'old rule · check'}];
-const L=[{n:'90%',t:0.1,a:144},{n:'95%',t:0.05,a:72},{n:'99%',t:0.01,a:14},{n:'99.9%',t:0.001,a:1},{n:'100%',t:0.0005,a:0}];
+const L=[{n:'90%',t:0.1,a:144},{n:'95%',t:0.05,a:72},{n:'99%',t:0.01,a:14},{n:'99.9%',t:0.001,a:1,m:1},{n:'100%',t:0.0005,a:0,m:1}];
 const VW=[{n:'Whole day',a:0,b:24},{n:'Busiest 6 h',a:-1,b:-1},{n:'Quietest 6 h',a:-2,b:-2}];
 let cur=2,fc='lgbm',fm='pct',vw=0,all=false,gr='ERCOT',day=DAYS[0];
 const fmt=(x,p=0)=>x.toLocaleString('en-US',{maximumFractionDigits:p,minimumFractionDigits:p});
 const $=id=>document.getElementById(id);
 const run=(v,f,i)=>DATA.days[day].runs[`${v}|${f}|${L[i].t}`];
-const seg=(el,items,html,on)=>{el.innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${html(x)}</button>`).join('');el.onclick=ev=>{const b=ev.target.closest('button');if(b&&!b.disabled)on(+b.dataset.i)}};
-seg($('lv'),L,x=>x.n,i=>{cur=i;upd()});
+const seg=(el,items,html,on)=>{el.innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false"${x&&x.m?' class="nm"':''}>${html(x)}</button>`).join('');el.onclick=ev=>{const b=ev.target.closest('button');if(b&&!b.disabled)on(+b.dataset.i)}};
+seg($('lv'),L,x=>x.m?`${x.n}<small>run, but level not measurable on one day</small>`:x.n,i=>{cur=i;upd()});
 seg($('fcb'),FC,x=>`${x.n}<small>${x.s}</small>`,i=>{fc=FC[i].id;if(!run(fc,fm,cur))fm='pct';upd()});
 seg($('fmb'),FM,x=>`${x.n}<small>${x.s}</small>`,i=>{fm=FM[i].id;upd()});
 seg($('dayb'),DAYS,x=>{const d=new Date(x+'T12:00:00Z');return d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+'<small>like day</small>'},i=>{day=DAYS[i];upd()});
@@ -173,7 +177,7 @@ function upd(){
 function side(){
   const l=L[cur],r=run(fc,fm,cur),fcn=FC.find(x=>x.id===fc).n,p=cur?run(fc,fm,cur-1):null;
   const dlab=new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'});
-  $('lvl').textContent=`One run tuned for ${l.n} (${dlab}) · ${fcn} · ${FM.find(x=>x.id===fm).n.toLowerCase()}`;
+  $('lvl').textContent=`One run tuned for ${l.n} (${dlab}) · ${fcn} · ${FM.find(x=>x.id===fm).n.toLowerCase()}`+(l.m?' · run, but level not measurable on one day':'');
   const buf=fm==='pct'?`${r.c>=0?'+':''}${fmt(100*r.c,1)}%`:`${r.c>=0?'+':''}${fmt(r.c,1)}`;
   const cells=[[buf,fm==='pct'?'buffer: share of the forecast, every 5 minutes':'buffer: servers, the same all day'],[`${r.short} of 1,440`,`short minutes on the test day: ${fmt(100*(1-r.short/1440),1)}% reached (target at most ${l.a}, set on the day before)`],
     [`${fmt(r.kwh)} kWh`,'idle electricity that day'],[`${fmt(r.kg[gr])} kg`,`CO₂ on ${gr}${p?`, ${r.kg[gr]>=p.kg[gr]?'+':''}${fmt(r.kg[gr]-p.kg[gr])} kg vs ${L[cur-1].n}`:''}`]];
