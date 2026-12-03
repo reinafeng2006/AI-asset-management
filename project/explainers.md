@@ -266,6 +266,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Average, not marginal, intensity (V13): it says where the extra carbon falls, not whether moving load would cut emissions. Exploration after the first look; 2 Azure like days.
 - **Likely question:** "Is splitting hours into dirty and clean too crude?" → We checked without any split: the extra electricity's carbon per kWh is within 1% of the day's average on every day, forecaster and step.
 
+### What "about 5 more cars" on slide 8 means
+*Status: proposed (AI-92, D110). Source: Canva deck slide 8 and notes; decisions D110; results/f1_shaped/levels_azure_chat_c0.1.csv; EPA Greenhouse Gas Equivalencies calculations and references page.*
+
+- **What we decided:** Going from 90% to 99% reliability on Azure chat adds 60–66 kg CO₂ a day (ERCOT 60.1, PJM 66.1). With US EPA factors (393 g CO₂e per mile for an average gasoline car, 4.29 t CO₂e per car a year, 2022 data), that is like driving 150–170 more miles a day, or about 5 more cars a year.
+- **Why:** Audiences cannot picture kilograms of CO₂; a car-equivalent turns the 99% target into an everyday quantity.
+- **Rejected or limit:** Assumes every day is like the two like days; EPA factors are CO₂e while ours are CO₂; average, not marginal, grid intensity; the fleet is about 46 servers, so the absolute number is small and scales with fleet size.
+- **Likely question:** "Is five cars a lot?" → For a fleet of about 46 servers, it is what the 99% target alone adds; a real provider runs thousands of times more servers, so the same choice scales up.
+
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
 ### Chronos-2 is 'the bigger forecaster', named in advance
@@ -503,7 +511,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 ### Why steady and bursty traffic use different margin rules
 *Status: proposed (AI-91, D109). Source: Canva deck slides 5, 8, 10, 13; decisions D96, D106, D109; cloud-forecasting/src/shaped.py.*
 
-- **What we decided:** Azure chat (steady) uses a margin that is a share of the forecast: servers = forecast × (1 + margin). BurstGPT (bursty) uses the forecast plus a margin set for each hour of the day. Slide 8 shows the steady result up to 99%, slide 10 the bursty result past 99%; the same pattern (each point costs more than the last) holds in both.
+- **What we decided:** Azure chat (steady) uses a margin that is a share of the forecast: servers = forecast × (1 + margin). BurstGPT (bursty) uses the forecast plus a margin set for each hour of the day. Slide 8 shows the steady result up to 99%, slide 9 the bursty result past 99% (slides reordered in D110); the same pattern (each point costs more than the last) holds in both.
 - **Why:** Decided before any result was viewed (D96): BurstGPT has enough training days to learn how forecast errors change by hour; Azure has too few. On BurstGPT the share-of-forecast rule costs 5 to 8.5 times more at 99% (exploration D106, backup slide 13).
 - **Rejected or limit:** BurstGPT is scaled up about 2,000 times to the same mean demand, so its costs are an upper bound; per-point costs are about 10 times those on Azure chat partly because of burstiness and partly because of the different rule. 99.9 to 100% is inconclusive with 4 like days. D106 is an exploration, not part of the main result.
 - **Likely question:** "Why not use one margin rule for both chatbots?" → We fixed the rules before seeing results: Azure has too few days to learn an hourly pattern, BurstGPT has enough. When we tried Azure's rule on BurstGPT afterwards, it cost 5 to 8.5 times more at 99%.

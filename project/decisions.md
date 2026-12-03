@@ -758,3 +758,12 @@ D106 — 2026-12-03 (recorded 2026-12-03T05:30Z; Wed 2 Dec 2026, about 23:30 CST
 - **Method unchanged:** D96's rules, the results and D106's status as an exploration stand; only the presentation changed.
 - **Open:** David checks the slide 5 and 10 wording on the two rules and the redrawn slide 10 and backup charts; Steven still checks D105 and slide 6.
 - **Ledger:** D109-01.
+
+## D110 — 2026-12-03 (recorded about 08:30Z by Reina's AI)
+
+**Results reordered (steady → bursty → carbon), a car-equivalent tile on slide 8, and the carbon slide rewritten** (Reina: "add a reference to carbon consumption on page 8 (like visualizing the impact)"; "we might also reevaluate the page order of the three results. page 9 is not explained clearly enough"; "commit" after the preview).
+- **Order:** slide 8 steady chatbot (Azure chat, to 99%), slide 9 bursty chatbot (BurstGPT, past 99%), slide 10 carbon (grid and hours). The two electricity results now sit together and the carbon slide follows slide 8's carbon tile. Slide 7's pointers updated ("Slides 8 and 9", "Slide 10").
+- **Slide 8 tile:** "90% → 99% adds 60–66 kg CO₂ a day: like driving another 150–170 miles every day, or about 5 more cars on the road all year." From `results/f1_shaped/levels_azure_chat_c0.1.csv` (LightGBM, in_main_result, mean of the 2 like days): +60.1 kg (ERCOT), +66.1 kg (PJM). Factors from the US EPA Greenhouse Gas Equivalencies calculations page (read 3 Dec, 2022 data): 3.93 × 10⁻⁴ t CO₂e per mile (average gasoline car) and 4.29 t CO₂e per car a year. Miles 153–168; cars 5.1–5.6 a year, assuming every day is like the two like days. EPA factors are CO₂e, ours CO₂ (a small mismatch, stated in the notes as an equivalence only). Fleet about 46 servers; a real provider is far larger.
+- **Carbon slide:** title "Carbon: the grid matters more than the hour"; headline "Same kWh: about 10% more CO₂ on PJM (weekdays)"; the two shares now say what they are compared with (ERCOT 27–29%, about the same as an even spread of 27.8%; PJM 19–23%, less than 26.3%). The unchecked D105 line ("each extra kWh about as dirty as the average hour") moved to the notes only. "They run when users are busy" is our explanation of the shares, not a measurement.
+- **Open:** Steven checks the carbon slide wording and the car arithmetic (his area: outside numbers, energy); D105 and slide 6 checks still open.
+- **Ledger:** D110-01.
