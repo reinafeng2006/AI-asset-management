@@ -271,8 +271,8 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 
 - **What we decided:** Going from 90% to 99% reliability on Azure chat adds 60–66 kg CO₂ a day (ERCOT 60.1, PJM 66.1). With US EPA factors (393 g CO₂e per mile for an average gasoline car, 4.29 t CO₂e per car a year, 2022 data), that is like driving 150–170 more miles a day, or about 5 more cars a year.
 - **Why:** Audiences cannot picture kilograms of CO₂; a car-equivalent turns the 99% target into an everyday quantity.
-- **Rejected or limit:** Assumes every day is like the two like days; EPA factors are CO₂e while ours are CO₂; average, not marginal, grid intensity; the fleet is about 46 servers, so the absolute number is small and scales with fleet size.
-- **Likely question:** "Is five cars a lot?" → For a fleet of about 46 servers, it is what the 99% target alone adds. We do not scale it up to a real provider's fleet.
+- **Rejected or limit:** Assumes every day is like the two like days; EPA factors are CO₂e while ours are CO₂; average, not marginal, grid intensity; the fleet has about 55–60 servers switched on (mean_servers_on; "about 46" was wrong), so the absolute number is small and scales with fleet size.
+- **Likely question:** "Is five cars a lot?" → For a fleet of about 55–60 servers switched on, it is what the 99% target alone adds. We do not scale it up to a real provider's fleet.
 
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
