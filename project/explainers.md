@@ -477,9 +477,17 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Would a better AI forecaster make high reliability cheap?" → Not on our data: a pretrained AI forecaster needed about the same electricity as LightGBM at each level up to 99%.
 
 ### Why BurstGPT uses an hour-of-day buffer, not a share of the forecast
-*Status: proposed (AI-88), David to check; exploration (D106). Source: results/exploration/; board AI-88; D106.*
+*Status: proposed (AI-88); David checked the slide 10 figures 3 Dec; exploration (D106). Source: results/exploration/; board AI-88; D106.*
 
 - **What we decided:** The Azure-style buffer (planned = forecast plus a fixed share) applied to BurstGPT for LightGBM and Chronos-2, from the saved forecasts.
 - **Why:** On bursty traffic a buffer proportional to the forecast is thin when a burst arrives, so it must be huge everywhere: 99% costs 28,700 to 48,100 kWh a day against about 5,670 with the hour-of-day buffer. Under it Chronos-2 is not cheaper; it is higher at 99% on all 4 days.
 - **Rejected or limit:** Exploration chosen after results were seen; 4 days; one LightGBM forecast below zero floored to 1 token.
 - **Likely question:** "Did your buffer rule hide a better forecaster?" → No. We tried the other rule: both got much more expensive and Chronos-2 did not come out ahead. What matters is how the buffer handles bursts, not small differences in average accuracy.
+
+### How we turn idle servers into a price per point of reliability
+*Status: proposed (AI-89); Steven to check slide 6. Source: src/f1_analysis.py; submission/f1-final-metrics.tex; decisions D107 addendum.*
+
+- **What we decided:** Three numbers per reliability level: idle kWh = spare server-hours × 1.86 kW; kg CO₂ = idle MWh × the grid's kg CO₂ per MWh at that local hour, summed over 24 hours; price per point = extra kWh (or kg CO₂) ÷ extra points of reliability.
+- **Why:** A price per point lets a provider compare a 90→95% step with a 95→99% step directly; on Azure chat it is about 13 then 31.5 kWh per point (LightGBM, mean of the like days).
+- **Rejected or limit:** Grid intensity is a typical May 2024 weekday or non-weekday hour, an average, not marginal. Levels are read between the two runs around them, never beyond the last run.
+- **Likely question:** "Why divide by MWh, not kWh?" → Grid intensity is given in kg CO₂ per MWh, so the idle kWh are divided by 1,000 first; the code always did this, only the slide wording was fixed.

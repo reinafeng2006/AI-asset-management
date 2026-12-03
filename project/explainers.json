@@ -707,13 +707,25 @@
    "id": "r-pct-burstgpt-d106",
    "owner": "Reina",
    "title": "Why BurstGPT uses an hour-of-day buffer, not a share of the forecast",
-   "status": "proposed (AI-88), David to check; exploration (D106)",
+   "status": "proposed (AI-88); David checked the slide 10 figures 3 Dec; exploration (D106)",
    "what": "The Azure-style buffer (planned = forecast plus a fixed share) applied to BurstGPT for LightGBM and Chronos-2, from the saved forecasts.",
    "why": "On bursty traffic a buffer proportional to the forecast is thin when a burst arrives, so it must be huge everywhere: 99% costs 28,700 to 48,100 kWh a day against about 5,670 with the hour-of-day buffer. Under it Chronos-2 is not cheaper; it is higher at 99% on all 4 days.",
    "limits": "Exploration chosen after results were seen; 4 days; one LightGBM forecast below zero floored to 1 token.",
    "q": "Did your buffer rule hide a better forecaster?",
    "a": "No. We tried the other rule: both got much more expensive and Chronos-2 did not come out ahead. What matters is how the buffer handles bursts, not small differences in average accuracy.",
    "src": "results/exploration/; board AI-88; D106"
+  },
+  {
+   "id": "r-metric-definitions",
+   "owner": "Reina",
+   "title": "How we turn idle servers into a price per point of reliability",
+   "status": "proposed (AI-89); Steven to check slide 6",
+   "what": "Three numbers per reliability level: idle kWh = spare server-hours × 1.86 kW; kg CO₂ = idle MWh × the grid's kg CO₂ per MWh at that local hour, summed over 24 hours; price per point = extra kWh (or kg CO₂) ÷ extra points of reliability.",
+   "why": "A price per point lets a provider compare a 90→95% step with a 95→99% step directly; on Azure chat it is about 13 then 31.5 kWh per point (LightGBM, mean of the like days).",
+   "limits": "Grid intensity is a typical May 2024 weekday or non-weekday hour, an average, not marginal. Levels are read between the two runs around them, never beyond the last run.",
+   "q": "Why divide by MWh, not kWh?",
+   "a": "Grid intensity is given in kg CO₂ per MWh, so the idle kWh are divided by 1,000 first; the code always did this, only the slide wording was fixed.",
+   "src": "src/f1_analysis.py; submission/f1-final-metrics.tex; decisions D107 addendum"
   }
  ]
 }
