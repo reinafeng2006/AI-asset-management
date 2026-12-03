@@ -443,3 +443,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** In the D52 sitting (12 Nov) the team followed 19 of 19 AI recommendations. When almost everything is accepted, the work can drift toward what the AI proposes without anyone deciding that. The watcher makes the drift visible and turns each gap into a question for the team.
 - **Rejected or limit:** Team level only, no per-person profiles (consent to effort records is still open). It sees only the repo, not chats or meetings. Revealed priority is an inference from records, marked as such.
 - **Likely question:** "Isn't an AI deciding your priorities now?" → No. It only reports gaps and asks us; it may reorder AI tasks but never people's tasks, never adds or cuts work, and any order we state overrides it.
+
+### The seven metrics our conclusions rest on
+*Status: proposed (AI-83). Source: cloud-forecasting/submission/f1-final-metrics.pdf; cloud-forecasting/meetings/talk-outline-2026-12-03.md page 6b.*
+
+- **What we decided:** M1 reliability reached (1 − short minutes ÷ 1,440); M2 idle electricity (spare server-hours × 1.86 kW); M3 carbon (each hour's idle kWh × the grid's intensity at that local hour); M4 the value read at a level between the two runs either side, never extrapolated, mean of the like days; M5 cost per point (step cost ÷ points); M6 robustness (each step costs more per point than the one before, in total and on every like day); M7 share of a step's extra carbon in the 6 dirtiest hours.
+- **Why:** These are the only quantities that feed the comparison across reliability levels; everything else is an input, a check, or the same at every level.
+- **Rejected or limit:** Robustness holds for LightGBM only; 2 Azure like days; average, not marginal, grid intensity; BurstGPT is an upper bound; idle electricity only, no PUE or embodied carbon.
+- **Likely question:** "Why don't you count the forecasting models' own energy?" → It is the same at every reliability level, so it cancels from every step, and it is tiny: about 0.08 Wh a day for Chronos-2 against 126 kWh for 95→99%.

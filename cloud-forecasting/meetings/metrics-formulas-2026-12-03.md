@@ -73,7 +73,7 @@ A run tuned for 99% does not land exactly on 99%, so each level is **read** from
 | Metric | Formula |
 | --- | --- |
 | Dirtiest hours | the 6 of 24 hours with the highest I_g (ties at the cut-off share the weight) |
-| **Dirtiest share** of a step | Σ_{dirty h} ΔCO2(h) / Σ_h ΔCO2(h), with ΔCO2(h) the hourly carbon difference between the **runs tuned for the two targets** (not interpolated). An even spread gives 25% |
+| **Dirtiest share** of a step | Σ_{dirty h} ΔCO2(h) / Σ_h ΔCO2(h), with ΔCO2(h) the hourly carbon difference between the **runs tuned for the two targets** (not interpolated). The dirtiest hours are 25% of the hours; flat extra kWh would give ERCOT 27.8%, PJM 26.3% (Steven's check, 3 Dec; benchmark awaits a team decision) |
 
 ## 7. "Average" views (not yet decided; computable from checked outputs)
 

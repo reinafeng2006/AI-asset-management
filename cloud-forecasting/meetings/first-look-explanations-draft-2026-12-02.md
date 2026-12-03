@@ -15,13 +15,14 @@ Source of every number: `meetings/first-look-2026-12-02.md` and the committed ru
 
 - **Arithmetic.** With the buffer a share of the forecast, extra servers are added in every hour roughly in proportion to demand, so the extra carbon falls where the demand is, not where the grid is dirty. And the grids' hourly intensity varies only moderately (weekday average: ERCOT 270–364, PJM 331–368 kg/MWh), so no small set of hours dominates.
 - **Hypothesis.** ERCOT's share slightly above 25% and PJM's below would come from how chat demand lines up with each grid's dirty evening hours under our assumed time zones. Not tested; the Azure region is not published, so this alignment is itself an assumption.
-- **Talk sentence:** "Reliability's carbon cost is spread across the day. Shifting it to clean hours would not help much, because the buffer has to be there whenever users are."
+- **Talk sentence (changed after Steven's check, 3 Dec):** "The extra carbon is spread across the day, roughly where the users are: the buffer has to be on whenever users are, so it can't be moved to cleaner hours. On average hourly intensity, ERCOT's hours differ by about a third and PJM's by about a tenth. What the marginal plant would emit is a different question we did not measure."
+- **Steven's check (`meetings/explanations-check-steven-2026-12-03.md`):** numbers pass (LightGBM alone: ERCOT 27.0–27.7%, PJM 21.5–23.2%). "Shifting would not help" was dropped: it is a marginal-intensity claim (V13). Steven also proposes a fairer "even" benchmark: if the extra kWh were flat over the day, the dirtiest 6 hours would hold 27.8% on ERCOT and 26.3% on PJM (more than 25%, because those hours are dirtier per kWh). On that benchmark ERCOT is about flat and PJM below flat. This is a new number from `profiles.csv`, so it needs the team's OK before the talk uses it; until then say "close to 25%" and not "evenly".
 - **Limit:** average, not marginal, intensity (protocol V13); marginal intensity could change this.
 
 ## 3. PJM carbon is about 10% above ERCOT for the same kWh
 
 - **Arithmetic.** PJM's weekday average intensity is about 346 kg/MWh, ERCOT's about 315: 10% higher. The kWh are identical (same runs); only the grid factor differs.
-- **Talk sentence:** "Same servers, same electricity; the grid it runs on changes the carbon by about 10%."
+- **Talk sentence (changed after Steven's check):** "Same servers, same electricity; on weekdays the grid it runs on changes the carbon by about 10%." Steven's check passes it (kg PJM ÷ kg ERCOT 1.100–1.111 on the 13 main LightGBM rows); over all of May the gap is 7.7%, and both test days are weekdays.
 
 ## 4. One margin all day costs about 4% less than the margin that follows the day (99%: 391 vs 407 kWh)
 

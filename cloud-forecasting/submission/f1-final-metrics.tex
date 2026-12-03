@@ -68,7 +68,8 @@ an exact hit is used as it is, nothing is extrapolated, and the result is the me
 \textbf{M6. Robustness verdict.} ``Holds'' if each step costs more per point than the step before, in total \emph{and} on both like days (Azure) or on at least 75\% of test days (BurstGPT); otherwise ``inconclusive''.
 
 \textbf{M7. Dirtiest share} (where the extra carbon falls). With $\mathcal{D}_g$ the 6 of 24 hours with the highest $I_g$, and $\Delta\text{CO}_2(h)$ the hourly carbon difference between the runs tuned for the two targets,
-\[ \text{share}_g = \frac{\sum_{h\in\mathcal{D}_g}\Delta\text{CO}_2(h)}{\sum_{h}\Delta\text{CO}_2(h)} \qquad (25\% = \text{even spread}). \]
+\[ \text{share}_g = \frac{\sum_{h\in\mathcal{D}_g}\Delta\text{CO}_2(h)}{\sum_{h}\Delta\text{CO}_2(h)} \qquad (\mathcal{D}_g = 25\%\text{ of the hours}). \]
+If the extra kWh were flat over the day, the share would be the dirtiest hours\' share of the day\'s intensity, ERCOT 27.8\%, PJM 26.3\% (Steven\'s check, 3 Dec; benchmark awaiting a team decision).
 
 \section*{3. What the metrics give, and the conclusion each supports}
 \begin{tabularx}{\linewidth}{@{}lccc Y@{}}
@@ -88,7 +89,7 @@ Metric & Value & Conclusion it supports \\
 \midrule
 M5 cost per point & $90\to95\%$: 11--15 kWh/pt; $95\to99\%$: about 31 kWh/pt (Azure). BurstGPT: 180--280, 480--600, 1{,}600--4{,}500 kWh/pt up to 99.9\% & Each extra point of reliability costs more than the one before. \\
 M6 robustness & Holds for LightGBM: Azure $95\to99\%$; BurstGPT $95\to99\%$ and $99\to99.9\%$. Other forecasters and BurstGPT $99.9\to100\%$: inconclusive & The rising cost is robust for the main forecaster only. \\
-M7 dirtiest share & Azure: ERCOT 27--29\%, PJM 19--23\%; BurstGPT: ERCOT 24--28\%, PJM 26--34\% & The extra carbon is spread over the day; timing does not avoid it. \\
+M7 dirtiest share & Azure: ERCOT 27--29\%, PJM 19--23\%; BurstGPT: ERCOT 24--28\%, PJM 26--34\% & The extra carbon falls where the users are, across the day; the buffer must be on whenever they are. (Whether shifting load would cut emissions is a marginal question, not measured.) \\
 M4 across forecasters & 99\%: Chronos-2 401 vs LightGBM 407 kWh/day; copy-yesterday not reached at 99\% & The cost of reliability does not hinge on the model; a forecaster that swings from day to day cannot hold a level (on our 2 days). \\
 \bottomrule
 \end{tabularx}

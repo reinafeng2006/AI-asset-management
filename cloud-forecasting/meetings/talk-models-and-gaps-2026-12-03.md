@@ -54,7 +54,7 @@ Sources: `src/models/ml.py` (David), `src/models/chronos.py` (Reina), `results/r
 
 **Bottom line:** a forecaster matters for carbon through the buffer it needs, not through its own computing.
 
-**Speaker notes (Steven):** Chronos-2 needs a GPU and uses over 100× LightGBM's energy (about 125–130×), which sounds large until you compare it with the buffer: about 0.02 g CO₂ a day versus tens of kilograms for one step up. Even a GPU kept on all day only for forecasting (about 0.7–0.8 kWh) is under 1% of one step. So leaving the model's cost out does not change any conclusion. Careful wording: the formal reason is that it is the same at every level; its small size is the extra reassurance, not the rule.
+**Speaker notes (Steven):** Chronos-2 runs on a GPU (our choice, D52; it can also run on a CPU) and uses over 100× LightGBM's energy (120–165×, depending on how LightGBM's training share is counted; Steven's check), which sounds large until you compare it with the buffer: about 0.02 g CO₂ a day versus tens of kilograms for one step up. Even a GPU kept on all day only for forecasting (about 0.7–0.8 kWh) is under 1% of one step. So leaving the model's cost out does not change any conclusion. Careful wording: the formal reason is that it is the same at every level; its small size is the extra reassurance, not the rule.
 
 ### Backup detail for slide C: what we count, and what the forecasters themselves cost
 
@@ -62,7 +62,7 @@ Sources: `src/models/ml.py` (David), `src/models/chronos.py` (Reina), `results/r
 
 **Is Chronos-2's GPU a big difference?** It costs over 100× more than LightGBM (about 125–130×), but both are tiny. Forecasting one test day (288 forecasts), median of 3 repeats, Azure chat folds 1–2 (`results/energy/`):
 
-| Forecaster | Energy per test day | CO₂ on ERCOT (~310 kg/MWh) | How measured |
+| Forecaster | Energy per test day | CO₂ on ERCOT (~315 kg/MWh, weekday mean) | How measured |
 | --- | --- | --- | --- |
 | Chronos-2 | about 0.08 Wh (7.7e-5 kWh) | about 0.02 g | GPU measured with NVML on a Colab T4, gross (includes the T4's idle draw); CPU and RAM estimated by CodeCarbon |
 | LightGBM | about 0.0006 Wh (0.00058 and 0.00063; forecasting + training ÷ 28 days, D87) | about 0.0002 g | CPU and RAM estimated by CodeCarbon |
