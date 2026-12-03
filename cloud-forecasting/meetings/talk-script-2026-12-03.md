@@ -29,7 +29,7 @@ When you ask a chatbot a question, the answer starts almost at once. That only w
 
 ## 2. Instant answers need servers standing by (Reina, 1:00)
 
-This chart is a two-hour close-up of one day of a real chatbot's traffic. The black line is how many servers the demand needs, minute by minute. The two step lines are how many servers are switched on in our simulation. The dots are minutes when there were not enough servers, so some requests had to wait.
+This chart is a two-hour close-up of one day of a real chatbot's traffic. The black line is how many servers the demand needs, minute by minute. The two step lines are how many servers are switched on in our simulation. The dots are minutes when there were not enough servers, so some requests would have to wait or be turned away.
 
 The red line aims to have enough servers in 99% of the minutes; the teal line, in 90% of the minutes. That percentage is what we call reliability.
 
@@ -40,6 +40,8 @@ Behind this chart is a decision every provider makes: how many servers to keep s
 ## 3. Where our question fits (Reina, 0:45)
 
 Providers already sell service levels in tiers: a cheap tier that can run out of capacity, a standard tier, a priority tier, and capacity reserved just for you. Every tier has a price in dollars. None of them tells the customer its carbon.
+
+Each tier is a promise about what happens when servers are busy: a cheap flexible request may be turned away, a standard one is best effort and can slow down, and a reserved customer has capacity held just for them. Keeping a stronger promise means holding enough capacity in more of the minutes. That share of minutes is what we call reliability, so a stronger service level needs a higher reliability.
 
 That is the label we add: the electricity and carbon behind each level of reliability. Earlier studies looked at carbon at one fixed service target. We put a price on each extra step up.
 
@@ -145,6 +147,7 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 | Why two margin rules? | David | We chose them before seeing results: the steady data is too short to learn an hourly pattern, the bursty data is long enough. Using the steady rule on bursty traffic costs five to eight and a half times more electricity at 99%. |
 | Is five cars a lot? | Steven | For a simulated fleet of about 55 to 60 servers, it is what the 99% target alone adds. We do not scale it up to a real provider. It uses US EPA averages and assumes every day is like our test days. |
 | Why average, not marginal, emissions? | Steven | Marginal emissions were outside our scope. Average emissions probably understate the carbon of extra demand in clean hours, so we report it as a limit. |
+| What happens to requests in a short minute? | Reina | In practice they wait or are rejected: OpenAI's flex tier, for example, can return "resource unavailable", and Azure's reserved capacity can pass overflow to the standard tier. We count those minutes but do not model what happens to the requests. |
 | Who actually makes this decision? | Reina | The provider's capacity planning. A customer influences it only indirectly, by paying for a higher tier. |
 | Does a better forecaster help? | Reina | Not here: both forecasters end up with about the same idle electricity, so the target, not the forecaster, sets the bill. |
 | What about the forecasters' own energy? | Reina | Forecasting a whole day uses about a million times less electricity than the step from 95 to 99%, and it is the same at every level, so we leave it out. |
@@ -159,6 +162,7 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 ## Precision pass (3 Dec): what changed and why
 
 - **Slide 1:** "nearly two kilowatts, around the clock" → "nearly two kilowatts even when idle": 1.86 kW is the idle draw of an 8-GPU server (Latif et al. 2024); it applies only while the server is on.
+- **Slides 2 and 3 (Reina, 3 Dec): one meaning of "reliability".** Reliability is only our measure (share of minutes with enough servers); the tiers are "service levels". Slide 3 now says each tier is a promise about busy times and that a stronger promise needs higher reliability (our reading). What the tiers do when busy was re-read on the providers' pages on 3 Dec: OpenAI Flex can return "429 Resource Unavailable"; Azure Standard is "best-effort" with latency that can vary; Azure Provisioned "holds a fixed amount of processing capacity exclusively" and can spill 429s over to Standard; Fast mode gives "more consistent latency". No page says priority requests are served ahead of others, so the script does not say it. Slide 2 now says requests "would have to wait or be turned away", because the simulator only counts short minutes.
 - **Slide 2 (added at Reina's request):** the question now names the provider's decision (how many servers to keep on, set by a reliability target through the margin); a matching likely question, "Who actually makes this decision?", was added.
 - **Slide 2:** the chart is a two-hour close-up of 15 May (`checks/deck_charts_3dec/s2.py`), not "one evening"; the black line is demand in servers needed, not people; reliability is a share of minutes.
 - **Slide 4:** Azure has one week but only two usable test days; BurstGPT has four months but four usable test days (protocol v0.6 §4). Scaling is to the same average demand.
