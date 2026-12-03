@@ -4,7 +4,7 @@
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 248 tests in 36.679s / OK (skipped=14) |
+| unit tests | pass | Ran 248 tests in 31.681s / OK (skipped=14) |
 | format cloud-forecasting/data/processed/burstgpt_conv_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/burstgpt_conv_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
@@ -100,7 +100,7 @@
 | format cloud-forecasting/results/energy/nn_q99_chat_fold4_lead10.csv | pass |  |
 | interface version references (current v0.7) | pass |  |
 | issue register rules (99 issues) | pass |  |
-| 'What this file is for' line on reference files added since 6 Nov (81) | **FAIL** | cloud-forecasting/meetings/r4-check-steven-2026-12-02.md |
+| 'What this file is for' line on reference files added since 6 Nov (85) | **FAIL** | cloud-forecasting/meetings/levels-page-check-steven-2026-12-02.md, cloud-forecasting/meetings/r4-check-steven-2026-12-02.md |
 | agent definition frontmatter (4 files) | pass |  |
 | archive folders at most 7 days old | **FAIL** | delete: 2026-11-13 |
 | model spec (models.md) matches code | pass |  |

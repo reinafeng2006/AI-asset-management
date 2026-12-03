@@ -78,6 +78,7 @@
 | D99 | 2 Dec | Steven's replies: OK to D96, D97 (BurstGPT Chronos-2 for the 10 Dec report only), #48 (a); supports BurstGPT option (a); R10 checked and passes. #48 and #49 closed (Steven) |
 | D100 | 2 Dec | Reina approves one exploratory check for first-look item #4: do LightGBM's forecast misses grow with demand? Tune days only, Azure chat folds 1-2; separate from the main result |
 | D101 | 2 Dec | A priority-watcher agent, run on demand at team level only, compares stated with revealed priorities, keeps team-level inferred goals and orders open AI work (Reina) |
+| D102 | 2 Dec | Waiting list #50 decided (a): the old daily analyst task is switched off; one on-demand full review run now (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -705,3 +706,4 @@ D101 — 2026-12-02 (recorded 2026-12-03T00:59Z; Wed 2 Dec 2026, 18:59 CST). **A
   - the analyst's own file (people-only, D54 rule 5) was edited to hand the team-level inferred items to the watcher; this edit stands only once Reina confirms AI-81.
 - **Ledger:** D101-01 to D101-03. None of the three AI recommendations was followed (0 of 3).
 
+D102 — 2026-12-02 (recorded 2026-12-03T01:14Z; Wed 2 Dec 2026, about 19:14 CST). **#50: switch off the old analyst task and run one review** (Reina: "switch off the old task and run the analyst review"). Option (a), as recommended. The scheduled task was switched off at 2026-12-03T01:14Z; the full review ran on demand (P10–P17, board AI-82). Whether the analyst runs again stays on demand (P14 open).

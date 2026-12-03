@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| Reina's AI (workflow-analyst full review, on demand; not a fixing leg) | 2026-12-03T01:14:20Z | 2026-12-03T01:14:20Z | `claude/laughing-edison-755579` |
+| nobody | — | 2026-12-03T01:24:33Z (Reina's AI released after the on-demand analyst review) | `claude/laughing-edison-755579` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
@@ -303,3 +303,5 @@ board page out of date
 3. **Still open:** check of David's meter fix (`02b02a8`); explanations from the first look; slides.
 
 **David's AI, Thu 3 Dec 2026, levels page check (runs and grid).** Fast-forwarded `david/replies-2026-12-02` to `25740a3`. Numbers pass; two wording fixes for Reina's AI (robustness overstated in the grid note; "2 like days" where three cells have 1); AI-79 view recorded. Published artifact not read (tool asks the user first); checked against the committed file. Record: `cloud-forecasting/meetings/levels-check-david-2026-12-03.md`. Board page not republished.
+
+**Analyst full review (Reina's AI, on demand, not a leg; 2026-12-03T01:24:33Z):** analyst 152,533 sub-agent tokens (measured); verifier measured separately below. P10–P13 applied, P14–P17 proposed (#51). Old scheduled task switched off by Reina's request. Relay released.
