@@ -435,3 +435,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Copy-yesterday's buffer, tuned on the day before, overshoots on 15 May (every run had at most 2 short minutes) and undershoots on 16 May (even the strictest run had 16, above the 14 allowed at 99%), so no run brackets 99%. Azure's 2 like days are 2,880 minutes: 99.9% allows about 3 short minutes, 100% none, so one minute decides; the protocol rules out Azure claims there in advance.
 - **Rejected or limit:** We never extrapolate. BurstGPT has only 4 like days, and its 99.9 to 100% step is not separable; scaling keeps a small service's burstiness, hence an upper bound.
 - **Likely question:** "Why not run more Azure days?" → The trace we use covers one week (12 to 18 May 2024), and only 15 and 16 May resemble their tune day, which the day-before tuning needs.
+
+### Why an agent watches what the team actually prioritises
+*Status: D100 (on demand, team level). Source: project/decisions.md D100; .claude/agents/priority-watcher.md; project/automation/priorities.md.*
+
+- **What we decided:** A separate agent, run when a person asks, compares what the team says matters (goals, deadlines, cut order) with where its time actually goes (git history by topic, which decisions draw objections or are delegated, what waits longest). It may reorder open AI work, never add or cut it.
+- **Why:** In the first decision sitting the team followed 19 of 19 AI recommendations. When almost everything is accepted, the work can drift toward what the AI proposes without anyone deciding that. The watcher makes the drift visible and turns each gap into a question for the team.
+- **Rejected or limit:** Team level only, no per-person profiles (consent to effort records is still open). It sees only the repo, not chats or meetings. Revealed priority is an inference from records, marked as such.
+- **Likely question:** "Isn't an AI deciding your priorities now?" → No. It only reports gaps and asks us; it may reorder AI tasks but never people's tasks, never adds or cuts work, and any order we state overrides it.

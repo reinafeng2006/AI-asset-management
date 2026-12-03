@@ -1,4 +1,4 @@
-> **What this file is for:** what each person wants from this project and what they can answer for, so the AIs can place each new decision at the right level and send it to the right person. **New (12 Nov 2026, D53):** seeded from the proposal, the schedule and Reina's own statements. Items marked *inferred* are the AI's reading of the decision ledger and stay so until the person confirms them; David's and Steven's own goals are still to be filled in by them. **13 Nov (analyst P04):** Reina's inferred items updated from 35 ledger rows: she follows recommendations, but decisions taken one at a time brought questions and new ideas, unlike the batch sitting.
+> **What this file is for:** what each person wants from this project and what they can answer for, so the AIs can place each new decision at the right level and send it to the right person. **New (12 Nov 2026, D53):** seeded from the proposal, the schedule and Reina's own statements. Items marked *inferred* are the AI's reading of the decision ledger and stay so until the person confirms them; David's and Steven's own goals are still to be filled in by them. **13 Nov (analyst P04):** Reina's inferred items updated from 35 ledger rows: she follows recommendations, but decisions taken one at a time brought questions and new ideas, unlike the batch sitting. **2 Dec (D100):** team-level inferred items are now kept by the priority watcher (on demand); per-person inferred items stay with the workflow analyst.
 
 # Goals and areas of responsibility
 
@@ -41,5 +41,7 @@
 - **Goals and preferences:** *to be filled in by Steven.*
 
 ## Risk tolerance (team, to confirm)
+
+*Team-level inferred items here and under "Shared goals" are kept by the priority watcher (D100, from 2 Dec), on demand; its evidence is in `priorities.md`. Per-person inferred items stay with the workflow analyst.*
 
 - *Inferred:* time matters more than completeness. The cut order is extensions → variations → NN → fold 1 (schedule.md), and Phase A was staged rather than delayed (D52).

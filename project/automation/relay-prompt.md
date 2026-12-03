@@ -1,4 +1,4 @@
-> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** the fixer, verifier and workflow analyst are active agents in `.claude/agents/` (D55). v0.2 (D53): issues are classed level 1/2/3 by who can answer for them, decisions go to one owner, and a decision ledger feeds the workflow analyst. **13 Nov (analyst P02, P03, P05):** the reply lists level-2 veto notices; shallow clones are deepened before `check_all.py`; issues in files the holder does not own are batched first.
+> **What this file is for:** the one prompt any team member pastes into their own Claude Code session to run (or continue) a relay leg of the automated process in `project/automation/README.md`. **New (12 Nov 2026):** the fixer, verifier and workflow analyst are active agents in `.claude/agents/` (D55). v0.2 (D53): issues are classed level 1/2/3 by who can answer for them, decisions go to one owner, and a decision ledger feeds the workflow analyst. **13 Nov (analyst P02, P03, P05):** the reply lists level-2 veto notices; shallow clones are deepened before `check_all.py`; issues in files the holder does not own are batched first. **2 Dec (D100):** batches follow the priority watcher's "Order for AI work" in `priorities.md`, within the owner order.
 
 # Relay prompt (copy everything in the box, then replace `<NAME>`)
 
@@ -24,7 +24,8 @@ Work loop (README steps 2-7)
    Add a decision-ledger.csv row when people decide or a veto window closes. The workflow analyst runs in its
    own scheduled session (D69); start it only in the fallback case the README describes.
 6. For level-1 issues and decided level-2 items: batches of at most 5, grouped by file, issues in files
-   you (<NAME>) do not own first (README step 4, "Owner order"). Per batch, start the
+   you (<NAME>) do not own first (README step 4, "Owner order"); within that, follow the "Order for AI work"
+   in project/automation/priorities.md if it has one (D100). Per batch, start the
    `fixer` agent with exact paths, the issue rows, the source of truth and the test command (model: README
    "Which model the fixer uses"). Then start a fresh `verifier` agent with only the diff command and the issue
    rows. You do not edit research files yourself. If the `fixer`/`verifier` agents are not offered in your

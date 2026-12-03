@@ -1,4 +1,4 @@
-> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D55:** the three roles are active agents in `.claude/agents/`. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch. **13 Nov (first ledger review, P02, P03, P05):** v0.1 terms replaced by levels (R59); batches put issues in files the leg holder does not own first, so verifications count; shallow clones are deepened before `check_all.py`.
+> **What this file is for:** how the project's AI work runs automatically. One person's AI coordinates fixer and verifier agents until its token budget for the session is used, then hands over to the next person's AI through files in the repo, and people decide only what they can be responsible for. **New in v0.2 (12 Nov 2026, D53):** decisions are assigned by who can be responsible for them, not by impact. Each human decision goes to the one person whose expertise covers it. The boundary between AI and human decisions is learned from a decision ledger, and a separate workflow-analyst agent reviews it at each gate. **D55:** the three roles are active agents in `.claude/agents/`. **D54:** the analyst may change or abolish rules directly, except five that only people change, archiving each old version for 7 days; the fixer's model is chosen per batch. **13 Nov (first ledger review, P02, P03, P05):** v0.1 terms replaced by levels (R59); batches put issues in files the leg holder does not own first, so verifications count; shallow clones are deepened before `check_all.py`. **2 Dec (D100):** a priority-watcher agent, run on demand, compares what the team says matters with where its time goes (team level only) and may set the order of open AI work within the owner order (step 4).
 
 # Automated relay (v0.2, adopted 12 Nov 2026, D53; v0.1: D51)
 
@@ -13,7 +13,7 @@ Most open issues are about internal consistency: code against spec, file formats
 
 ## Who does what
 
-The three sub-agent roles are **active Claude Code agents** in `.claude/agents/` (`fixer`, `verifier`, `workflow-analyst`; activated 12 Nov, D55). Any Claude Code session on this branch loads them; start them by name. `project/automation/agents/README.md` explains them.
+The sub-agent roles are **active Claude Code agents** in `.claude/agents/` (`fixer`, `verifier`, `workflow-analyst`, activated 12 Nov, D55; `priority-watcher`, added 2 Dec, D100). Any Claude Code session on this branch loads them; start them by name. `project/automation/agents/README.md` explains them.
 
 | Role | Who | Does | Never |
 | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ The three sub-agent roles are **active Claude Code agents** in `.claude/agents/`
 | **Verifier** | A **fresh** sub-agent with no fixer context | Checks each fix against the issue and the evidence: `verified` or `reopened` | Edits files |
 | **People** | Reina, David, Steven | Decide level-3 issues routed to them; may veto level-2 decisions; decide go/no-go, Phase B, interpretation and final claims; set budgets | Read every consistency fix (they may, but don't have to) |
 | **Workflow analyst** | Its own scheduled session (D69): a quick check every day, a full review at each gate (H2–H5) | Reads the ledger and logs; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Changes the rules only people may change (see "Changing the rules") |
+| **Priority watcher** | Any session, only when a person asks (D100) | Compares what the team says matters with where its time actually goes, at team level; keeps `priorities.md`, the team-level inferred items in `goals.md` and the order of open AI work | Profiles or compares individuals; adds, cuts or changes work; overrides gates, time rules, the owner rule or a person's stated order; changes any other rule |
 
 **Where it runs:**
 - **One machine at a time.** A relay leg needs no meeting.
@@ -81,14 +82,14 @@ A decision belongs to whoever has the information to make it and can answer for 
 
 ## Changing the rules (D54)
 
-The workflow analyst may change or abolish any rule that no longer helps. It works in the README, the relay prompt, the fixer and verifier files, the routing, batch sizes, the model rule, gates that only implement approved decisions, and inferred items in `goals.md`.
+The workflow analyst may change or abolish any rule that no longer helps. It works in the README, the relay prompt, the fixer and verifier files, the routing, batch sizes, the model rule, gates that only implement approved decisions, and the per-person inferred items in `goals.md`. The team-level inferred items in `goals.md` belong to the priority watcher (D100).
 
 **Only the people may change:**
 1. the level-3 list (goals, scope, conclusions, budget and time, consent and data ethics, real compute, interpreting results). The analyst may lower a leg budget, never raise it;
 2. independence: no agent verifies its own fix, and the verifier cannot edit files;
 3. research integrity: the protocol's time rules and the result-viewing rule;
 4. this procedure and the archive rule;
-5. the analyst's own file.
+5. the analyst's own file, and the priority watcher's (`.claude/agents/priority-watcher.md`, D100).
 
 **Procedure for every change:**
 1. Archive each affected file unchanged in `project/automation/archive/<YYYY-MM-DD>/<same path>`.
@@ -130,6 +131,7 @@ Evidence behind the rule (12 Nov):
 4. **Fix in batches.**
    - Group the open level-1 issues and decided level-2 items by file, at most 5 per batch.
    - **Owner order (13 Nov, analyst P03).** A fix to a person's file counts as verified only when another person's AI verifies it (AGENTS.md: every deliverable is checked by someone other than its author; applied this way since leg 6). So batch first the issues in files the leg holder does **not** own (owner column of the register). Leave issues in the holder's own files to the next leg held by someone else. Only when nothing else is open, fix them, mark them `fixed` and write "awaiting non-owner verification" in the register's "Verified by" column, for the next leg to verify in its first batch.
+   - **Priority order (2 Dec, D100).** Within the owner order, take the open items in the order given under "Order for AI work" in `priorities.md`, if it sets one. That order never overrides gates, dependencies, the protocol's time rules, the owner rule or an order a person has stated.
    - Start the `fixer` agent once per batch, giving it exact file paths, issue rows, the source of truth and the test command. Pick its model by "Which model the fixer uses".
 5. **Verify.** Start a fresh `verifier` agent for that batch with the diff command and the issue rows only. Mark each issue `verified` or `reopened`.
 6. **Save.**
