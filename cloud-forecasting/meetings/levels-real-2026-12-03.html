@@ -118,7 +118,7 @@ svg text.lab{font-weight:600}
       <span><i class="box" style="background:var(--dirty)"></i>The grid's 6 dirtiest hours</span>
     </div>
     <div class="fig mid"><svg id="co2" role="img" aria-label="Idle-server carbon per hour"></svg></div>
-    <p class="note">Hours on the UTC clock; each hour uses the grid's weekday average intensity at its local hour (ERCOT UTC−5, PJM UTC−4), EIA-930 × EIA 2023 factors, May 2024, cross-checked with Electricity Maps.</p>
+    <p class="note">Hours in the chosen grid's local time (ERCOT = UTC−5, PJM = UTC−4 in May; the panels above use UTC); each hour uses the grid's weekday average intensity at that local hour, EIA-930 × EIA 2023 factors, May 2024, cross-checked with Electricity Maps.</p>
   </section>
 
   <section class="two">
@@ -192,12 +192,12 @@ function side(){
   $('grid').innerHTML=g;
   $('grid').onclick=ev=>{const b=ev.target.closest('.cell[data-f]');if(b){fc=b.dataset.f;cur=+b.dataset.i;if(!run(fc,fm,cur))fm='pct';upd()}};
 }
-const axes=(svg,W0,W1,ml,mr,mt,mb,ymin,ymax,ystep,unit)=>{
+const axes=(svg,W0,W1,ml,mr,mt,mb,ymin,ymax,ystep,unit,hl)=>{
   const W=svg.clientWidth,H=svg.clientHeight,pw=W-ml-mr,ph=H-mt-mb;
   const X=m=>ml+(m-W0)/(W1-W0)*pw,Y=v=>mt+ph-((v-ymin)/(ymax-ymin))*ph;let o='';
   for(let v=ymin;v<=ymax+1e-9;v+=ystep)o+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
   const span=(W1-W0)/60,stepH=span>12?(W<600?6:3):1;
-  for(let h=Math.ceil(W0/60);h<=W1/60;h+=stepH)o+=`<text x="${X(h*60)}" y="${H-8}" text-anchor="middle">${h}:00</text>`;
+  for(let h=Math.ceil(W0/60);h<=W1/60;h+=stepH)o+=`<text x="${X(h*60)}" y="${H-8}" text-anchor="middle">${hl?hl(h):h+':00'}</text>`;
   if(unit)o+=`<text x="${ml}" y="${mt+12}">${unit}</text>`;
   return{W,H,pw,ph,X,Y,o};
 };
@@ -243,7 +243,7 @@ function drawCO2(){
   const kg=hr=>hr.map((v,h)=>v*ci[h]/1000),now=kg(r.hour_kwh),below=p?kg(p.hour_kwh):now.map(()=>0);
   const extra=now.map((v,h)=>v-below[h]);
   const mx=Math.max(...now,...below,.1),st=[.5,1,2,5,10,20,50].find(x=>mx/x<=6)||100,ymax=Math.ceil(mx/st)*st;
-  const A=axes(svg,0,1440,40,narrow?44:56,12,30,0,ymax,st,'kg CO₂ per hour');let o=A.o;
+  const A=axes(svg,0,1440,40,narrow?44:56,12,30,0,ymax,st,`kg CO₂ per hour · ${gr} local time`,h=>((h+DATA.offset[gr]+24)%24)+':00');let o=A.o;
   const bw=A.pw/24;
   for(let h=0;h<24;h++)if(dirty[gr].has(h))o=`<rect x="${A.X(h*60)}" y="12" width="${bw}" height="${A.ph}" fill="var(--dirty)"/>`+o;
   for(let h=0;h<24;h++){const x=A.X(h*60)+bw*.15,w=bw*.7,b=Math.max(0,Math.min(below[h],now[h]));
@@ -255,7 +255,7 @@ function drawCO2(){
   o+=`<path d="${pth}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
   svg.innerHTML=o;
   const tot=extra.reduce((a,b)=>a+b,0),inDirty=extra.reduce((a,v,h)=>a+(dirty[gr].has(h)?v:0),0);
-  $('cbig').innerHTML=cur&&tot>0?`On ${day}, stepping up from ${L[cur-1].n} to ${L[cur].n} adds <em>${fmt(tot,1)} kg CO₂</em> on ${gr}; <em>${fmt(100*inDirty/tot)}%</em> of it falls in the grid's 6 dirtiest hours (6 of 24 hours = 25%).`
+  $('cbig').innerHTML=cur&&tot>0?`On ${day}, stepping up from ${L[cur-1].n} to ${L[cur].n} adds <em>${fmt(tot,1)} kg CO₂</em> on ${gr}; <em>${fmt(100*inDirty/tot)}%</em> of it falls in the grid's 6 dirtiest hours (6 of 24 hours = 25%).<br><small style="font-size:.6em;color:var(--mute);font-weight:500">That is one run on one day. The study's result across the like days: 27–29% on ERCOT and 19–23% on PJM, close to the 25% of an even spread, so the extra carbon is not concentrated in dirty hours.</small>`
     :cur?`On ${day} this run used no more idle electricity than the level below (the two buffers landed close together on this day).`
     :`At 90% the idle servers emit <em>${fmt(now.reduce((a,b)=>a+b,0),1)} kg CO₂</em> on ${gr} that day. Pick a higher level to see what each step adds.`;
 }
