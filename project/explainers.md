@@ -499,3 +499,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** A 12-minute audience cannot hold several names for one idea; the daily totals make the per-point result (about 13, then 31.5 kWh per point) easy to see.
 - **Rejected or limit:** Two Azure like days only; the per-point values differ by day (11 then 32; 15 then 31).
 - **Likely question:** "Why does each step cost more if one rule sets the margin?" → The margin has to cover rarer and bigger surprises as the target rises, so each extra point needs more spare servers than the last.
+
+### Why steady and bursty traffic use different margin rules
+*Status: proposed (AI-91, D109). Source: Canva deck slides 5, 8, 10, 13; decisions D96, D106, D109; cloud-forecasting/src/shaped.py.*
+
+- **What we decided:** Azure chat (steady) uses a margin that is a share of the forecast: servers = forecast × (1 + margin). BurstGPT (bursty) uses the forecast plus a margin set for each hour of the day. Slide 8 shows the steady result up to 99%, slide 10 the bursty result past 99%; the same pattern (each point costs more than the last) holds in both.
+- **Why:** Decided before any result was viewed (D96): BurstGPT has enough training days to learn how forecast errors change by hour; Azure has too few. On BurstGPT the share-of-forecast rule costs 5 to 8.5 times more at 99% (exploration D106, backup slide 13).
+- **Rejected or limit:** BurstGPT is scaled up about 2,000 times to the same mean demand, so its costs are an upper bound; per-point costs are about 10 times those on Azure chat partly because of burstiness and partly because of the different rule. 99.9 to 100% is inconclusive with 4 like days. D106 is an exploration, not part of the main result.
+- **Likely question:** "Why not use one margin rule for both chatbots?" → We fixed the rules before seeing results: Azure has too few days to learn an hourly pattern, BurstGPT has enough. When we tried Azure's rule on BurstGPT afterwards, it cost 5 to 8.5 times more at 99%.
