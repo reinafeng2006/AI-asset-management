@@ -717,5 +717,5 @@ D103 — 2026-12-03 (recorded 2026-12-03T01:35Z; Wed 2 Dec 2026 evening CST). **
 - **Ledger:** D103-01, D103-02. Both followed the AI's proposal.
 
 D104 — 2026-12-03 (recorded 2026-12-03T01:44Z; Wed 2 Dec 2026 evening CST). **Steven runs the BurstGPT Chronos-2 forecasts** (Reina: "give me the colab steps for chronos-2 on burstgpt. I'll let steven do it"). This changes who runs the forecasts (D97 and D98 had Reina); scope, approval (D97) and use (10 Dec report only, D99) are unchanged. Steps: `cloud-forecasting/meetings/burstgpt-chronos2-colab-steps.md`.
-- **Proposed by Reina's AI, for Reina to confirm:** Colab budget of 45 minutes expected and 90 hard, with a stop at 72. Reina's AI runs the simulation, and David checks it (neither Steven nor Reina's AI checks its own part).
+- **Approved by Reina (3 Dec, "approve the budget"):** Colab budget of 45 minutes expected and 90 hard, with a stop at 72. Reina's AI runs the simulation, and David checks it (neither Steven nor Reina's AI checks its own part).
 - **Ledger:** D104-01.

@@ -9,7 +9,7 @@
 - Run only the commands below: `chronos2` only (the median), folds 4, 8, 13, 16, lead 10.
 - Do not look at or compare any result while the run is going. Nothing about the method changes (Step 4 rules).
 
-**Budget (proposed, Reina to confirm):** expected 45 Colab minutes, hard limit 90. Setup takes about 15 minutes, and each fold about 5–10 minutes on a T4. Stop and report at 72 minutes.
+**Budget (approved by Reina, D104):** expected 45 Colab minutes, hard limit 90. Setup takes about 15 minutes, and each fold about 5–10 minutes on a T4. Stop and report at 72 minutes.
 
 ## 1. Setup (once)
 
