@@ -1,4 +1,4 @@
-> **What this file is for:** slide text and speaker notes for the 3 Dec talk on the two forecasting models (LightGBM, Chronos-2, with copy-yesterday as reference) and on the gaps in the results grid (no copy-yesterday 99% on Azure; no Azure 99.9% or 100%). The gaps are explained from the committed runs, not new analysis: copy-yesterday's buffer, tuned on the day before, overshoots on 15 May and undershoots on 16 May, so no run lands near 99%; Azure's 2 like days are too few minutes for 99.9/100% (protocol v0.6). Written by Reina's AI, 2 Dec 2026 ~19:10 CST, at Reina's request; not yet checked by David or Steven. Added ~19:30 CST: slide C, what F1 counts and the forecasters' own energy (Block 2 measurements).
+> **What this file is for:** slide text and speaker notes for the 3 Dec talk on the two forecasting models (LightGBM, Chronos-2, with copy-yesterday as reference) and on the gaps in the results grid (no copy-yesterday 99% on Azure; no Azure 99.9% or 100%). The gaps are explained from the committed runs, not new analysis: copy-yesterday's buffer, tuned on the day before, overshoots on 15 May and undershoots on 16 May, so no run lands near 99%; Azure's 2 like days are too few minutes for 99.9/100% (protocol v0.6). Written by Reina's AI, 2 Dec 2026 ~19:10 CST, at Reina's request; not yet checked by David or Steven. Added ~19:30 CST: slide C, why F1 no longer counts the models' own cost (same at every level, and about a million times smaller than one step; Block 2 measurements).
 
 # Talk material: the forecasters and the gaps in the grid
 
@@ -43,7 +43,20 @@ Sources: `src/models/ml.py` (David), `src/models/chronos.py` (Reina), `results/r
 - "Why not just run more Azure days?" → the Azure trace we use covers one week (12–18 May 2024). A test day counts only if it resembles its tune day (same day type, hourly pattern correlation at least 0.9, total within 15%), because the buffer is tuned on the day before; only 15 and 16 May pass.
 - "Why not extrapolate copy-yesterday to 99%?" → our rule never extrapolates; a level is read only between two runs that bracket it.
 
-## Slide C (or one line on slide A): what we count, and what the forecasters themselves cost
+## Slide C: why we no longer count the models' own cost
+
+**Title:** Running the forecaster is not where the carbon is
+
+**On the slide (three lines):**
+1. **Block 2 asked a different question:** does a better forecast save more energy than it costs to run? There the model's own energy mattered (the "net saving").
+2. **F1 asks what each extra level of reliability costs.** One forecaster's energy is the same at every level, so it cancels out of every step (decided in advance, protocol v0.6, V6).
+3. **And it is tiny:** forecasting a whole day takes about 0.08 Wh with Chronos-2 on a GPU and 0.0005 Wh with LightGBM, while going from 95% to 99% costs about **126,000 Wh** of idle servers a day, over a million times more.
+
+**Bottom line:** a forecaster matters for carbon through the buffer it needs, not through its own computing.
+
+**Speaker notes (Steven):** Chronos-2 needs a GPU and uses about 160× LightGBM's energy, which sounds large until you compare it with the buffer: about 0.02 g CO₂ a day versus tens of kilograms for one step up. Even a GPU kept on all day only for forecasting (about 0.8 kWh) is under 1% of one step. So leaving the model's cost out does not change any conclusion. Careful wording: the formal reason is that it is the same at every level; its small size is the extra reassurance, not the rule.
+
+### Backup detail for slide C: what we count, and what the forecasters themselves cost
 
 **What F1 counts:** only the electricity of the **idle spare servers** that the buffer keeps on (spare server-hours × 1.86 kW), and its carbon by grid hour. It is a **cost of reliability**, not a net saving. The forecasters' own energy was dropped from F1 in advance (protocol v0.6, V6): it is the same at every level, so it cancels out of every step cost. Block 2's "net saving" (saved minus forecaster energy) and "headroom" are retired (V9).
 
