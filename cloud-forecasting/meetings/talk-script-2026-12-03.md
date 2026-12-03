@@ -1,150 +1,152 @@
-> **What this file is for:** the spoken script for rehearsing the 12-minute talk on Thu 3 Dec 2026, slide by slide, with who speaks, a time budget and the hand-off lines. New: it fixes the running order after D109 and D110 (steady → bursty → carbon) and keeps every number to the ones on the saved slides. It is a draft by Reina's AI; each speaker should put it into their own words.
+> **What this file is for:** the spoken script for rehearsing the 12-minute talk on Thu 3 Dec 2026, slide by slide, with who speaks, a time budget and the hand-off lines. New (3 Dec, second draft): rewritten in plain words for a sustainability audience, keeping only the numbers that carry the story (about six); the rest stay on the slides and in the speaker notes. Running order follows D109 and D110 (steady → bursty → carbon). It is a draft by Reina's AI; each speaker should put it into their own words.
 
 # Talk script: "The carbon price of reliability"
 
-**Total: 12:00** at about 140 words a minute. Speakers follow each slide's footer: Reina 6 slides, David 4, Steven 2, plus slide 12 shared. The clock column is where you should be when the slide **ends**; if you are more than 20 seconds behind at slide 8, cut the *[optional]* sentences.
+**Total: 12:00.** The script is about 1,230 spoken words, roughly 9 minutes at a calm pace; the rest is for pauses, pointing at charts and changing speakers. Speakers follow each slide's footer. The clock column is where you should be when the slide **ends**.
+
+**The numbers we say out loud** (everything else is on the slides): idle electricity roughly **doubles** from 90% to 99%; above 95% each point costs **2–3 times** more; 90% → 99% adds about **60 kg of CO₂ a day**, like **five more cars** on the road; past 99% it gets **steeper still**; the same electricity emits about **10% more** on one grid than the other.
 
 | Slide | Speaker | Budget | Clock at end |
 |---|---|---|---|
 | 1 Title | Reina | 0:30 | 0:30 |
 | 2 Instant answers | Reina | 1:00 | 1:30 |
 | 3 Where our question fits | Reina | 0:45 | 2:15 |
-| 4 Two chatbots | David | 1:00 | 3:15 |
-| 5 Forecasting workflow | David | 1:15 | 4:30 |
-| 6 Idle servers into carbon | Steven | 0:50 | 5:20 |
-| 7 What we measure | Reina | 0:40 | 6:00 |
-| 8 Steady chatbot | Reina | 1:30 | 7:30 |
-| 9 Bursty chatbot | David | 1:15 | 8:45 |
-| 10 Carbon | Steven | 1:15 | 10:00 |
-| 11 What it means, limits | David | 1:00 | 11:00 |
+| 4 Two chatbots | David | 0:50 | 3:05 |
+| 5 Forecasting workflow | David | 1:15 | 4:20 |
+| 6 Idle servers into carbon | Steven | 0:50 | 5:10 |
+| 7 What we measure | Reina | 0:40 | 5:50 |
+| 8 Steady chatbot | Reina | 1:30 | 7:20 |
+| 9 Bursty chatbot | David | 1:15 | 8:35 |
+| 10 Carbon | Steven | 1:15 | 9:50 |
+| 11 What it means, limits | David | 1:10 | 11:00 |
 | 12 What we learned | all three | 1:00 | 12:00 |
 
 ---
 
 ## 1. Title (Reina, 0:30)
 
-When you ask a chatbot a question, the answer starts almost instantly. That only works because servers are already switched on and waiting for you. And a waiting server is not free: one idle 8-GPU H100 server still draws about 1.86 kilowatts. We are team The Chili, I'm Reina, with David and Steven, and we measured what that waiting costs in electricity and carbon.
+When you ask a chatbot a question, the answer starts almost at once. That only works because servers are already switched on and waiting. A waiting server still draws power: nearly two kilowatts each, around the clock. We are team The Chili, I'm Reina, with David and Steven, and we asked what that waiting costs the climate.
 
 ## 2. Instant answers need servers standing by (Reina, 1:00)
 
-Here is one evening on a real chatbot. The black line is demand, minute by minute. The two step lines are how many servers are on. Red aims for 99% reliability, teal for 90%. Every dot is a minute with too few servers.
+This chart is one evening on a real chatbot. The black line is how many people are asking questions, minute by minute. The two step lines are how many servers the provider keeps switched on. The dots are minutes when there were not enough, and someone waited.
 
-By reliability we mean the share of the day's minutes with enough servers on. Over this whole day, the 90% setting was short 144 minutes; the 99% setting only 8.
+The red line aims to have enough servers 99% of the time; the teal line, 90% of the time. That percentage is what we call reliability.
 
-But look at the gap between the lines. Going from 90% to 99% took about twice the idle electricity: 423 kilowatt-hours a day instead of 222.
+Notice the gap between the lines. Demand is the same; only the number of servers switched on changes. Aiming for 99% instead of 90% roughly **doubles** the electricity spent on servers sitting idle.
 
-So our question is simple, and it is a decision a provider makes every day: **what does each extra point of reliability cost in idle electricity and carbon?**
+So our question is: **every time a provider raises reliability by one point, how much more electricity and carbon does it cost?**
 
 ## 3. Where our question fits (Reina, 0:45)
 
-Providers already sell service levels in tiers. OpenAI has Flex, which is cheaper but can run out of capacity, Standard, and a priority tier now called Fast mode. Microsoft Azure adds provisioned throughput: capacity reserved just for you. Every tier has a dollar price. None of these tier pages says anything about energy or carbon.
+Providers already sell service levels in tiers: a cheap tier that can run out of capacity, a standard tier, a priority tier, and capacity reserved just for you. Every tier has a price in dollars. None of them tells the customer its carbon.
 
-That is the tag we add: the electricity and carbon of each reliability level. Earlier work studied carbon at one fixed speed target. We put a price on each extra level of reliability.
+That is the label we add: the electricity and carbon behind each level of reliability. Earlier studies looked at carbon at one fixed service target. We put a price on each extra step up.
 
-*Hand-off:* "To price reliability, we needed real traffic. David."
+*Hand-off:* "To do that, we needed real chatbot traffic. David."
 
-## 4. Two real chatbots, side by side (David, 1:00)
+## 4. Two real chatbots, side by side (David, 0:50)
 
-We used two public traces of real chatbot traffic, because reliability behaves differently on steady and bursty demand.
+We used public records of real chatbot traffic from two services, because demand comes in two shapes.
 
-The first is Microsoft's Azure chat trace from May 2024: a large, steady chatbot. It covers one week, which is enough to measure 90, 95 and 99%.
+Microsoft's Azure chatbot is large and steady. One week of it lets us measure up to 99%.
 
-The second is BurstGPT: a smaller, bursty chatbot, with four months of data. That is long enough to reach 99.9 and even 100%. It is much smaller, so we scaled it up to the same fleet. Its bursts stay big, so its costs are an upper bound.
+BurstGPT is smaller and bursty: quiet, then sudden spikes. Four months of it let us go past 99%. Because it is small, we scaled it up to the same size, which keeps the spikes large, so its results are an upper bound.
 
 ## 5. Forecasting workflow (David, 1:15)
 
-Every five minutes we do the same four steps. We predict demand. We add a safety margin. We switch that many servers on. Then we count two things: minutes short, and idle server-hours.
+Think of this as stocking a shop. Every five minutes we forecast how many people will arrive, add some safety stock, and switch on that many servers. Then we count two things: minutes when we fell short, and servers that sat idle.
 
-We use two forecasters. LightGBM is our main one; it learns from our own training days. Chronos-2, from Amazon, is a pre-trained cross-check that we use as is.
+The safety stock is what we call the margin. A bigger margin means fewer people wait, but more servers sit idle all day. We tune the margin until each reliability target is just met: 90, 95, 99 and 99.9%.
 
-There are two margin rules. On steady traffic, the margin is a share of the forecast. On bursty traffic, we add a margin for each hour of the day, because bursts do not grow with the forecast. Either way, we tune the margin on training days until each target is hit.
+For steady traffic, the margin is a fixed share on top of the forecast. For bursty traffic, the margin changes with the hour of the day, because spikes do not grow with the forecast.
 
-On the right is what a margin buys. On one Azure day, a 7% margin left 144 minutes short and used 222 kilowatt-hours. A 16% margin left only 8 minutes short, but used 423.
+We forecast with two methods, a standard machine-learning model and a large pre-trained model from Amazon, to check that the result does not depend on the forecaster. It does not.
 
-*Hand-off:* "That is electricity. To get carbon, Steven."
+*Hand-off:* "That gives us electricity. Steven turns it into carbon."
 
 ## 6. Turning idle servers into carbon (Steven, 0:50)
 
-Idle electricity is spare server-hours times 1.86 kilowatts. Carbon is that electricity times how dirty the grid is in that hour.
+The idea is simple. Idle servers times their standby power gives idle electricity. Idle electricity times how carbon-intensive the grid is in that hour gives carbon.
 
-We used two US grids. ERCOT in Texas and PJM in the Mid-Atlantic, hourly, for May 2024, from the US Energy Information Administration, and we cross-checked PJM with Electricity Maps. This is average, not marginal, intensity.
+We used two US grids: Texas, and the Mid-Atlantic region called PJM, hour by hour, from US government data. We use average emissions per kilowatt-hour, not the marginal plant that switches on, and we come back to that as a limit.
 
-One thing to keep in mind: the grid only weights the electricity. It never changes how many servers are on.
+The grid only decides how dirty each kilowatt-hour is. It never changes how many servers are on.
 
 ## 7. What we measure (Reina, 0:40)
 
-For each step up the reliability ladder, from 90 to 95 to 99 to 99.9%, we ask three questions.
+For each step up in reliability, we ask three questions.
 
-How much more: the extra kilowatt-hours and kilograms of CO₂ per point of reliability. Does it keep climbing: does each step cost more than the one before. And when does the CO₂ land: how much of the extra falls in the grid's six dirtiest hours.
+How much more: the extra electricity and carbon for each extra point. Does it keep climbing: does each step cost more than the one before? And when does the carbon land: in the grid's dirtiest hours, or spread across the day?
 
-The first two are slides 8 and 9; the third is slide 10.
+The first two are the next two slides; the third is slide 10.
 
 ## 8. Steady chatbot: the last few points cost the most (Reina, 1:30)
 
-Start with the steady chatbot. Idle electricity goes from 215 to 281 to 407 kilowatt-hours a day, at 90, 95 and 99%.
+Start with the steady chatbot. As we raise reliability, idle electricity climbs, and it climbs faster near the top. Above 95%, each extra point costs **two to three times** as much as a point below 95%. The last few points are the expensive ones.
 
-Look at the steps. Going from 90 to 95 adds 66 kilowatt-hours for five points, about 13 per point. Going from 95 to 99 adds 126 for only four points, about 31 per point. So above 95%, each point costs two to three times more. And both forecasters needed about the same margin.
+Both forecasters needed about the same safety margin, so this is not a quirk of one model.
 
-The chart shows the carbon on both grids. What does that mean in everyday terms? Going from 90 to 99% adds 60 to 66 kilograms of CO₂ a day. That is like driving another 150 to 170 miles every day, or about five more cars on the road all year, for a fleet of only about 46 servers.
+What does that mean in carbon? Going from 90% to 99% on this small fleet adds about **60 kilograms of CO₂ a day**. That is like putting about **five more cars** on the road for a whole year.
 
-*[optional]* Those car figures use the US EPA's averages, and assume every day looks like our test days.
+The chart shows the same electricity on our two grids: the bars differ only because the grids differ, which Steven will come back to.
 
-*Hand-off:* "That is up to 99%. What happens past it? David."
+*Hand-off:* "That stops at 99%. What happens beyond it? David."
 
 ## 9. Bursty chatbot: past 99%, even steeper (David, 1:15)
 
-On the bursty chatbot we can go past 99%. Same pattern, steeper: each point costs about 180 to 280 kilowatt-hours from 90 to 95, 480 to 600 from 95 to 99, and 1,600 to 4,500 from 99 to 99.9.
+With bursty traffic we can go further, to 99.9%. The same pattern appears, and it gets **steeper**: every step costs more per point than the one before, and the step from 99 to 99.9% is the most expensive of all.
 
-These numbers are about ten times slide 8's, for three reasons: bursty traffic needs a much bigger margin; it uses the hourly margin rule; and because we scaled it up, it is an upper bound.
+The amounts are much larger than on the steady chatbot, for two reasons: bursty demand needs far more safety margin, and our scaling makes this an upper bound. So read this slide for its shape, not its size.
 
-Both forecasters land in the same place. And from 99.9 to 100%, four test days are too few to tell, so we call that inconclusive.
+Again, both forecasters land in the same place. Beyond 99.9%, four days of data are too few to say anything, so we leave 100% open.
 
-*[optional]* We also tried the steady chatbot's margin rule here. It costs 5 to 8.5 times more at 99%; that is on our backup slide.
-
-*Hand-off:* "So where does all this carbon end up? Steven."
+*Hand-off:* "So where does this carbon end up? Steven."
 
 ## 10. Carbon: the grid matters more than the hour (Steven, 1:15)
 
-First, the grid. The same kilowatt-hours produce about 10% more CO₂ on PJM than on ERCOT on weekdays. If the same service ran on PJM instead of ERCOT, its carbon would be about 10% higher.
+Two findings.
 
-Second, the hour. You might worry that the extra servers pile up in the grid's dirtiest hours. They don't: they run when users are busy, not when the grid is dirtiest.
+First, the grid. The very same electricity emits about **10% more** CO₂ on the Mid-Atlantic grid than in Texas. Where a provider runs its service matters.
 
-On the right: if the extra electricity were spread evenly over the day, ERCOT's six dirtiest hours would carry 27.8% of the extra CO₂. We measured 27 to 29%, about the same. On PJM, an even spread gives 26.3%; we measured 19 to 23%, less.
+Second, the timing. A natural worry is that the extra servers pile up in the grid's dirtiest hours. They don't. The extra servers run when people use the chatbot, and that is not when the grid is dirtiest.
 
-So the grid sets the size of the carbon bill much more than the timing does. Again, these are average, not marginal, grid intensities.
+The two numbers on the right test this. If the extra electricity were spread evenly over the day, a certain share of its carbon would fall in the six dirtiest hours. In Texas we see about that share; in the Mid-Atlantic, less.
 
-## 11. What it means, and where it stops (David, 1:00)
+So the choice of grid shapes the carbon bill more than the time of day does.
 
-For a provider, three things. The last points of reliability cost the most electricity and carbon, so a 99% target should be a deliberate choice, with its carbon shown, like the dollar price. Both forecasters need about the same margin, so a better forecaster alone did not change the bill here. And the grid changes the carbon by about 10%, while the extra carbon simply follows the users.
+## 11. What it means, and where it stops (David, 1:10)
 
-The limits. Azure gave us only two test days, so 99.9 and 100% are not measurable there. We use average, not marginal, carbon. We leave out cooling overhead and start-up energy. And this is a simulated fleet, not a real datacenter.
+For a provider, three things. The last points of reliability are the most expensive in electricity and carbon, so a 99% target should be a deliberate choice, with its carbon shown next to its price. A better forecaster alone did not change the bill. And the grid matters more than the hour.
+
+Our limits. The steady chatbot gave us only two test days, so we cannot speak about 99.9% there. We use average, not marginal, emissions, which probably understates the carbon of extra demand in clean hours. We leave out cooling and start-up energy. And this is a simulated fleet, not a real datacenter.
 
 ## 12. What we learned (Reina → Steven → David, 1:00)
 
-**Reina (technical):** A day has 1,440 minutes, and 99.9% allows only 1.44 short minutes. So one test day cannot tell 99.9% from 100%: you need more days to claim higher levels.
+**Reina (technical):** A day has 1,440 minutes, so 99.9% allows less than two short minutes. One day of data cannot tell 99.9% from 100%; higher claims need many more days.
 
-**Steven:** We fixed the question, the metrics and the rules before seeing any results, so a surprise could not quietly change the method.
+**Steven:** We fixed our question, our measures and our rules before seeing any results, so a surprise could not quietly change the method.
 
-**David:** Every result was checked by someone who did not make it, and one check caught a carbon formula written a thousand times too big. And anything we tried after seeing results, like the other margin rule, stays labelled as exploration, apart from the main result.
+**David:** Every result was checked by someone who did not produce it, and one check caught a carbon formula that was a thousand times too big. And anything we tried after seeing results is labelled as exploration, kept apart from the main finding.
 
 **Reina:** Thank you. We're happy to take questions.
 
 ---
 
-## Likely questions (30 seconds each)
+## Likely questions (30 seconds each; exact numbers are in the speaker notes)
 
 | Question | Who | Short answer |
 |---|---|---|
-| Why two margin rules? | David | Fixed before results (D96): Azure has too few days to learn an hourly pattern; BurstGPT has enough. The other rule on BurstGPT costs 5–8.5× more at 99% (backup slide 13). |
-| Why are slide 9's numbers so much bigger? | David | Burstier traffic, a different rule, and BurstGPT scaled about 2,000× to the same mean demand, so an upper bound. |
-| Is five cars a lot? | Steven | For a simulated fleet of about 46 servers, it is what the 99% target alone adds. A real provider runs many more servers, but we do not scale our totals up to one. EPA averages, CO₂e, assuming every day is like our test days. |
-| Why average, not marginal, carbon? | Steven | Marginal intensity was set out of scope in our protocol (V13). Average intensity probably understates the carbon of extra load in clean hours, so we report it as a limit. |
-| Does a better forecaster help? | Reina | Not here: LightGBM and Chronos-2 need about the same margin, so the bill is set by the target, not the forecaster. |
-| Hasn't someone done this already? | Reina | Close work exists: Topcu et al. 2026 route requests over a fixed fleet at fixed latency targets; FREESH (2025) sizes GPU pools from a forecast, but at one fixed target. None prices each reliability level from 90% to 100% on real multi-day traces. |
-| What about the forecasters' own energy? | Reina | About a million times less than one step of reliability, so we leave it out. |
+| Hasn't someone done this already? | Reina | Close work studies carbon at one fixed service target, by routing requests or sizing servers. None puts a price on each reliability level on real traffic. |
+| Why two margin rules? | David | We chose them before seeing results: the steady data is too short to learn an hourly pattern, the bursty data is long enough. Using the steady rule on bursty traffic costs five to eight and a half times more. |
+| Is five cars a lot? | Steven | For a simulated fleet of about 46 servers, it is what the 99% target alone adds. We do not scale it up to a real provider. It uses US EPA averages and assumes every day is like our test days. |
+| Why average, not marginal, emissions? | Steven | Marginal emissions were outside our scope. Average emissions probably understate the carbon of extra demand in clean hours, so we report it as a limit. |
+| Does a better forecaster help? | Reina | Not here: both forecasters need about the same margin, so the target, not the forecaster, sets the bill. |
+| What about the forecasters' own energy? | Reina | About a million times smaller than one step of reliability, so we leave it out. |
+| Why are the bursty numbers so much bigger? | David | Bursty demand needs a much larger safety margin, and scaling a small service up keeps its spikes, so those numbers are an upper bound. |
 
 ## Rehearsal notes
 
-- Run it once with a timer and write the actual clock at the end of slides 5, 8 and 10 here; the targets are 4:30, 7:30 and 10:00.
-- The hand-off lines are there to avoid dead air between speakers; keep them even if you reword the rest.
-- If short of time, cut the *[optional]* lines on slides 8 and 9 first, then the second paragraph of slide 3.
+- Time one full run and write the clock at the end of slides 5, 8 and 10 here; targets 4:20, 7:20 and 9:50.
+- Keep the hand-off lines even if you reword the rest; they prevent dead air.
+- Words to avoid on stage: "SLO", "quantile", "LightGBM", "interpolated", "like days". Say "service target", "forecasting model", "test days".
