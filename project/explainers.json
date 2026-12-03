@@ -678,6 +678,18 @@
    "q": "Is splitting hours into dirty and clean too crude?",
    "a": "We checked without any split: the extra electricity's carbon per kWh is within 1% of the day's average on every day, forecaster and step.",
    "src": "cloud-forecasting/checks/extra_intensity.py; results/exploration/extra_intensity_d105.csv; decisions D105"
+  },
+  {
+   "id": "r-idle-margin",
+   "owner": "Reina",
+   "title": "Why reliability costs electricity: the safety margin is idle servers",
+   "status": "proposed (AI-86); chart to be checked by David",
+   "what": "To miss fewer minutes, the provider switches on more servers than the forecast says, like a grid operator holding reserve above the load forecast. The extra servers sit idle but still draw about 1.86 kW each (8×H100). On 15 May (Azure chat, LightGBM), going from 90% to 99% raises idle electricity from about 222 to 423 kWh.",
+   "why": "It is the mechanism behind every result: reliability is bought with idle capacity, and idle capacity is electricity, which the grid turns into carbon.",
+   "limits": "Simulated fleet at scale 0.1; idle power from one recorded value; no PUE or start-up energy.",
+   "q": "Why not just switch servers on when demand arrives?",
+   "a": "Our simulator decides every 5 minutes from a forecast 10 minutes ahead, so the servers must already be on when demand arrives; the margin covers the forecast's errors.",
+   "src": "cloud-forecasting/checks/deck_input_charts.py (problem); results/runs_shaped_hourly.csv; board AI-86"
   }
  ]
 }

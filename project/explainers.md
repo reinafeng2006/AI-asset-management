@@ -459,3 +459,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** These are the only quantities that feed the comparison across reliability levels; everything else is an input, a check, or the same at every level.
 - **Rejected or limit:** Robustness holds for LightGBM only; 2 Azure like days; average, not marginal, grid intensity; BurstGPT is an upper bound; idle electricity only, no PUE or embodied carbon.
 - **Likely question:** "Why don't you count the forecasting models' own energy?" → It is the same at every reliability level, so it cancels from every step, and it is tiny: about 0.08 Wh a day for Chronos-2 against 126 kWh for 95→99%.
+
+### Why reliability costs electricity: the safety margin is idle servers
+*Status: proposed (AI-86); chart to be checked by David. Source: cloud-forecasting/checks/deck_input_charts.py (problem); results/runs_shaped_hourly.csv; board AI-86.*
+
+- **What we decided:** To miss fewer minutes, the provider switches on more servers than the forecast says, like a grid operator holding reserve above the load forecast. The extra servers sit idle but still draw about 1.86 kW each (8×H100). On 15 May (Azure chat, LightGBM), going from 90% to 99% raises idle electricity from about 222 to 423 kWh.
+- **Why:** It is the mechanism behind every result: reliability is bought with idle capacity, and idle capacity is electricity, which the grid turns into carbon.
+- **Rejected or limit:** Simulated fleet at scale 0.1; idle power from one recorded value; no PUE or start-up energy.
+- **Likely question:** "Why not just switch servers on when demand arrives?" → Our simulator decides every 5 minutes from a forecast 10 minutes ahead, so the servers must already be on when demand arrives; the margin covers the forecast's errors.
