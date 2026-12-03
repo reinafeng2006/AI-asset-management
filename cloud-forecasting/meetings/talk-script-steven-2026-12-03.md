@@ -9,9 +9,9 @@
 
 ## Slide 6: Turning idle servers into carbon (0:50, ends at 5:10)¹
 
-**First, electricity.** A server that's switched on but idle still draws about 1.86 kilowatts. That's one large AI server with eight GPUs. So idle server-hours × 1.86 gives idle electricity.
+**First, electricity.** A server that's switched on but idle still draws about 1.86 kilowatts. So idle server-hours × 1.86 gives idle electricity.
 
-**Second, carbon.** We multiply that by how dirty the grid is in that same hour, on two US grids:
+**Second, carbon.** We multiply that by how dirty the grid is in that same hour. By *dirty* I mean how much CO₂ comes with each kilowatt-hour: more gas and coal in the mix means dirtier. We used two US grids:
 - **ERCOT, on the left,** runs most of Texas: lots of wind and solar, so it's cleanest at midday and dirtiest in the evening.
 - **PJM, on the right,** runs 13 states from New Jersey to Illinois: dirtier on average, and flatter.
 
@@ -34,15 +34,15 @@ The next two slides answer the first two, and I'll come back to the third on sli
 
 Two findings.
 
-**First, the grid.** On weekdays, the very same electricity emits about **10% more** CO₂ in the Mid-Atlantic than in Texas, because PJM's power is about 10% dirtier on average. So where a provider runs its service matters.
+**First, the grid.** On weekdays, the very same electricity emits about **10% more** CO₂ in the Mid-Atlantic than in Texas, because PJM's power is about 10% dirtier on average.
 
 **Second, the timing,** our third question. A natural worry is that the extra carbon piles up in the grid's dirtiest hours. In our data, it doesn't.
 
-Here's the test, on the right. Take the grid's six dirtiest hours, a quarter of the day. If the extra electricity were spread perfectly evenly, those hours would still get a bit more than a quarter of its carbon, because they're dirtier: about 28% in Texas and 26% on PJM. For the steady chatbot, here's what we see:
+Here's the test, on the right. The dirtiest hours are the six hours of a typical day when each kilowatt-hour carries the most CO₂, mostly the evening: a quarter of the day. If the extra electricity were spread perfectly evenly, those hours would still get a bit more than a quarter of its carbon, because they're dirtier: about 28% in Texas and 26% on PJM. For the steady chatbot, here's what we see:
 - **In Texas, 27 to 29%:** the same as an even spread.
 - **On PJM, 19 to 23%:** less than an even spread.
 
-Our reading is that the extra servers follow when people use the chatbot, and that doesn't line up with the dirtiest hours.
+Our reading: the extra servers follow the users, not the dirty hours.
 
 So in our results, which grid you run on changes the carbon more than which hours the extra servers run.
 
