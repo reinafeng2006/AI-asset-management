@@ -152,6 +152,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Only as good as its training days (few on Azure). Squared-error loss aims at the expected value, so the buffer, not the model, provides reliability.
 - **Likely question:** "Why LightGBM and not a neural network?" → It is fast on a CPU, deterministic, and strong on short tabular inputs; Block 2 compared it with a small network and Chronos-2, and F1 keeps Chronos-2 as the check.
 
+### The margin rule depends on the service, and what we test next (slide 11)
+*Status: proposed (AI-96). Source: Canva deck slides 11 and 13 and notes; cloud-forecasting/meetings/talk-script-2026-12-03.md; decisions D96, D106; protocol v0.6.*
+
+- **What we decided:** Slide 11 says the best margin rule depends on the kind of service, adds the limit that only days like the day before were tested, and lists next steps: test all days, longer data for 99.9%, and a margin that follows the grid's carbon.
+- **Why:** In the D106 side test, the steady chatbot's rule (a margin as a share of the forecast) cost 5.1–8.5× more at 99% on BurstGPT than BurstGPT's own hour-of-day margin. Our protocol (v0.6) makes claims only about test days that resemble the previous day, and real traffic also has unusual days.
+- **Rejected or limit:** D106 was chosen after the main results were viewed, so it is exploration, not a main result. The next steps are proposals; none is approved or run. What unusual days would do is unknown.
+- **Likely question:** "What would change on unusual days?" → We don't know yet; that is our first next step. Our untested guess: forecasts miss by more on unusual days, so the same target needs a bigger margin and each point of reliability costs more.
+
 ## Steven: outside numbers, energy, statistical models (slide 4)
 
 ### The outside numbers: capacity and idle power
