@@ -6,7 +6,7 @@
 
 | Holder | Since (UTC, from `date -u`) | Last update (UTC) | Branch |
 | --- | --- | --- | --- |
-| nobody | — | 2026-11-18T23:37:27Z (Reina's AI released after leg 15; held from 2026-11-18T23:19:26Z) | `claude/epic-curie-tkkfp5` |
+| Reina's AI (workflow-analyst full review, on demand; not a fixing leg) | 2026-12-03T01:14:20Z | 2026-12-03T01:14:20Z | `claude/laughing-edison-755579` |
 
 ## Budget per leg (proposed defaults in force since 12 Nov, D51, until the people set others)
 
