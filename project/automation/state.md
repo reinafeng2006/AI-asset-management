@@ -303,3 +303,5 @@ board page out of date
 3. **Still open:** check of David's meter fix (`02b02a8`); explanations from the first look; slides.
 
 **David's AI, Thu 3 Dec 2026, levels page check (runs and grid).** Fast-forwarded `david/replies-2026-12-02` to `25740a3`. Numbers pass; two wording fixes for Reina's AI (robustness overstated in the grid note; "2 like days" where three cells have 1); AI-79 view recorded. Published artifact not read (tool asks the user first); checked against the committed file. Record: `cloud-forecasting/meetings/levels-check-david-2026-12-03.md`. Board page not republished.
+
+**David's AI, Thu 3 Dec 2026, talk material check.** Fast-forwarded to `57638f1`; checked `talk-models-and-gaps-2026-12-03.md` (slides A-C): one false statement, three wording fixes, one number (LightGBM energy, 160x ratio); the rest verified against code, runs, energy files and protocol. Record: `cloud-forecasting/meetings/talk-models-check-david-2026-12-03.md`. Board page not republished.
