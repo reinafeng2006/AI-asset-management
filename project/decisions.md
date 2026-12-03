@@ -80,6 +80,7 @@
 | D101 | 2 Dec | A priority-watcher agent, run on demand at team level only, compares stated with revealed priorities, keeps team-level inferred goals and orders open AI work (Reina) |
 | D102 | 2 Dec | Waiting list #50 decided (a): the old daily analyst task is switched off; one on-demand full review run now (Reina) |
 | D103 | 3 Dec | Reina approves the talk's one-sentence takeaway (AI-83) and Steven's flat benchmark for the dirtiest-hours share (ERCOT 27.8%, PJM 26.3%, instead of 25%) |
+| D104 | 3 Dec | Steven runs the BurstGPT Chronos-2 forecasts on Colab instead of Reina (Reina); approval stays D97, report only (D99) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -714,3 +715,7 @@ D103 — 2026-12-03 (recorded 2026-12-03T01:35Z; Wed 2 Dec 2026 evening CST). **
 - **Flat benchmark (Steven's check, `cloud-forecasting/meetings/explanations-check-steven-2026-12-03.md`):** the dirtiest-hours share is compared with what flat extra electricity would give, the dirtiest 6 hours' share of the day's average intensity: ERCOT 27.8%, PJM 26.3% (arithmetic on `data/carbon/profiles.csv`; no result file involved). Reading: ERCOT 27–29% is about flat; PJM 19–23% is below flat. This changes the wording of a reading, not a metric, method or result.
 - **Also applied:** David's check of explanations #1, #4, #5, #6 (`cloud-forecasting/meetings/explanations-check-david-2026-12-03.md`), wording only; checks by non-authors, so AI-80's explanations are now checked.
 - **Ledger:** D103-01, D103-02. Both followed the AI's proposal.
+
+D104 — 2026-12-03 (recorded 2026-12-03T01:44Z; Wed 2 Dec 2026 evening CST). **Steven runs the BurstGPT Chronos-2 forecasts** (Reina: "give me the colab steps for chronos-2 on burstgpt. I'll let steven do it"). This changes who runs the forecasts (D97 and D98 had Reina); scope, approval (D97) and use (10 Dec report only, D99) are unchanged. Steps: `cloud-forecasting/meetings/burstgpt-chronos2-colab-steps.md`.
+- **Proposed by Reina's AI, for Reina to confirm:** Colab budget of 45 minutes expected and 90 hard, with a stop at 72. Reina's AI runs the simulation, and David checks it (neither Steven nor Reina's AI checks its own part).
+- **Ledger:** D104-01.

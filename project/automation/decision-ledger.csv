@@ -68,3 +68,4 @@ D101-03,2026-12-02,Priority watcher: how often it runs,budget,3,Reina,daily to 1
 D102-01,2026-12-02,#50: the stopped workflow analyst,workflow,3,Reina,"(a) one review now, then on demand / (b) daily again / (c) stop","(a), and switch off the old task","(a), and switch off the old task",yes,none,no,not measured,no (as of 2 Dec),Review ran as AI-82
 D103-01,2026-12-03,Talk one-sentence takeaway,presentation,2,Reina,approve / change,approve,approve,yes,none,no,not measured,no (as of 3 Dec),AI-83
 D103-02,2026-12-03,Flat benchmark for the dirtiest-hours share,method wording,2,Reina,flat benchmark / keep 25%,flat benchmark (Steven's check),flat benchmark,yes,none,no,not measured,no (as of 3 Dec),Steven proposed; no result changed
+D104-01,2026-12-03,Who runs the BurstGPT Chronos-2 forecasts,assignment,2,Reina,Reina / Steven,Reina (D98),Steven,no,none,no,not measured,no (as of 3 Dec),Budget and checker proposed by the AI
