@@ -35,7 +35,7 @@ The red line aims to have enough servers in 99% of the minutes; the teal line, i
 
 Notice the gap between the lines. Demand is the same; only the number of servers switched on changes. Over that day, aiming for 99% instead of 90% roughly **doubles** the electricity used by servers sitting idle.
 
-So our question is: **each time a provider raises reliability by one percentage point, how much more electricity and carbon does it cost?**
+Behind this chart is a decision every provider makes: how many servers to keep switched on before the demand arrives. They can't know demand exactly, so they forecast it and add a safety margin. How big that margin is depends on the reliability they aim for: the share of minutes with enough servers. So our question is: **each time a provider raises that target by one percentage point, how much more electricity and carbon does it cost?**
 
 ## 3. Where our question fits (Reina, 0:45)
 
@@ -145,6 +145,7 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 | Why two margin rules? | David | We chose them before seeing results: the steady data is too short to learn an hourly pattern, the bursty data is long enough. Using the steady rule on bursty traffic costs five to eight and a half times more electricity at 99%. |
 | Is five cars a lot? | Steven | For a simulated fleet of about 55 to 60 servers, it is what the 99% target alone adds. We do not scale it up to a real provider. It uses US EPA averages and assumes every day is like our test days. |
 | Why average, not marginal, emissions? | Steven | Marginal emissions were outside our scope. Average emissions probably understate the carbon of extra demand in clean hours, so we report it as a limit. |
+| Who actually makes this decision? | Reina | The provider's capacity planning. A customer influences it only indirectly, by paying for a higher tier. |
 | Does a better forecaster help? | Reina | Not here: both forecasters end up with about the same idle electricity, so the target, not the forecaster, sets the bill. |
 | What about the forecasters' own energy? | Reina | Forecasting a whole day uses about a million times less electricity than the step from 95 to 99%, and it is the same at every level, so we leave it out. |
 | Why are the bursty numbers so much bigger? | David | Bursty demand needs a much larger safety margin, and scaling a small service up keeps its spikes, so those numbers are an upper bound. |
@@ -158,6 +159,7 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 ## Precision pass (3 Dec): what changed and why
 
 - **Slide 1:** "nearly two kilowatts, around the clock" → "nearly two kilowatts even when idle": 1.86 kW is the idle draw of an 8-GPU server (Latif et al. 2024); it applies only while the server is on.
+- **Slide 2 (added at Reina's request):** the question now names the provider's decision (how many servers to keep on, set by a reliability target through the margin); a matching likely question, "Who actually makes this decision?", was added.
 - **Slide 2:** the chart is a two-hour close-up of 15 May (`checks/deck_charts_3dec/s2.py`), not "one evening"; the black line is demand in servers needed, not people; reliability is a share of minutes.
 - **Slide 4:** Azure has one week but only two usable test days; BurstGPT has four months but four usable test days (protocol v0.6 §4). Scaling is to the same average demand.
 - **Slide 5:** forecasts are made every 5 minutes for 10 minutes ahead; margins are tuned on an earlier day and reliability is measured on separate test days (they are not "just met"); the BurstGPT margin follows the daily pattern of forecast errors (D96); the forecaster check is shown on the steady chatbot.
