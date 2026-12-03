@@ -690,6 +690,18 @@
    "q": "Why not just switch servers on when demand arrives?",
    "a": "Our simulator decides every 5 minutes from a forecast 10 minutes ahead, so the servers must already be on when demand arrives; the margin covers the forecast's errors.",
    "src": "cloud-forecasting/checks/deck_input_charts.py (problem); results/runs_shaped_hourly.csv; board AI-86"
+  },
+  {
+   "id": "r-chronos2-burstgpt",
+   "owner": "Reina",
+   "title": "Chronos-2 on BurstGPT: the forecaster does not change the price up to 99%",
+   "status": "proposed (AI-87), David to check",
+   "what": "Steven's Chronos-2 forecasts for the 4 BurstGPT like days, run through the same buffer rule and analysis as LightGBM and copy-yesterday.",
+   "why": "Shows the steepening up to 99% comes from the demand, not from one model: idle electricity within about 5% of LightGBM on the same day at every level; 95→99% costs more per point on 3 of 3 usable days.",
+   "limits": "99→99.9% has only 1 usable day for Chronos-2 (inconclusive); BurstGPT is an upper bound; report only (D99).",
+   "q": "Would a better AI forecaster make high reliability cheap?",
+   "a": "Not on our data: a pretrained AI forecaster needed about the same electricity as LightGBM at each level up to 99%.",
+   "src": "results/f1_shaped/*burstgpt*; board AI-87"
   }
  ]
 }

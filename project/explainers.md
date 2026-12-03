@@ -467,3 +467,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** It is the mechanism behind every result: reliability is bought with idle capacity, and idle capacity is electricity, which the grid turns into carbon.
 - **Rejected or limit:** Simulated fleet at scale 0.1; idle power from one recorded value; no PUE or start-up energy.
 - **Likely question:** "Why not just switch servers on when demand arrives?" → Our simulator decides every 5 minutes from a forecast 10 minutes ahead, so the servers must already be on when demand arrives; the margin covers the forecast's errors.
+
+### Chronos-2 on BurstGPT: the forecaster does not change the price up to 99%
+*Status: proposed (AI-87), David to check. Source: results/f1_shaped/*burstgpt*; board AI-87.*
+
+- **What we decided:** Steven's Chronos-2 forecasts for the 4 BurstGPT like days, run through the same buffer rule and analysis as LightGBM and copy-yesterday.
+- **Why:** Shows the steepening up to 99% comes from the demand, not from one model: idle electricity within about 5% of LightGBM on the same day at every level; 95→99% costs more per point on 3 of 3 usable days.
+- **Rejected or limit:** 99→99.9% has only 1 usable day for Chronos-2 (inconclusive); BurstGPT is an upper bound; report only (D99).
+- **Likely question:** "Would a better AI forecaster make high reliability cheap?" → Not on our data: a pretrained AI forecaster needed about the same electricity as LightGBM at each level up to 99%.
