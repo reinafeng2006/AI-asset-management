@@ -29,6 +29,6 @@
 
 ## What this means for the talk and report
 
-- Keep EIA-930 × EIA factors as the main source (v0.6 §5.4).
+- EIA-930 × EIA factors is the main source: #48 closed 2 Dec (D98, D99), a recorded departure from v0.6 §5.4's "Electricity Maps if it arrives by 1 Dec" (the data came through Steven's own licence, which forbids sharing the raw files).
 - One line on the carbon slide or under limits: "Cross-checked against Electricity Maps (direct): about 6% lower on both grids, same dirtiest hours on ERCOT, 5 of 6 on PJM."
 - For the report: note the PJM one-hour offset as unresolved, and cite Electricity Maps.

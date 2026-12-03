@@ -28,6 +28,7 @@
 
 ## Slide C: When does reliability cost the most carbon?
 
+- **Which runs (updated 2 Dec, D96–D99):** the main runs use the margin that follows the day (a share of the forecast, D96), LightGBM main, with copy-yesterday and Chronos-2 as checks (D97). The old single-margin runs are a check. Carbon source: EIA-930 (main; #48 closed), Electricity Maps cross-check. Read figures from `results/f1_shaped/`, not `results/f1/` (that folder holds the single-margin check).
 - Share of each reliability step's extra carbon that falls in the grid's dirtiest 25% of hours: **[after first look]**
 - ERCOT vs PJM for the same electricity: **[after first look]**
 - The bridge to future work: a margin that follows the grid's carbon (F2)
@@ -36,6 +37,7 @@
 
 ## Slide D (or bullets on C): Limits
 
+- **Margin form:** Azure's buffer is a share of the forecast (D96); BurstGPT's follows an hour-of-day error shape, so their costs aren't compared head to head (D98).
 - **Average, not marginal, intensity.** *Inference, not measured:* extra load is usually met by gas, so we likely **understate** carbon in clean hours (v0.6 §2, V13).
 - **Idle power only:** no cooling overhead (PUE ×1.0), start-up, network or storage energy. 2.7 kW is shown as an upper range (×1.45).
 - **Grid placement is hypothetical:** the trace's region is unknown. The intensity is generation-based (imports excluded), uses national fuel factors, and is a typical May day. An independent source (Electricity Maps) is about 6% lower; the comparisons don't change.
