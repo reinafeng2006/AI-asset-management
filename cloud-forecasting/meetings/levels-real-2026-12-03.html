@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070f26);--card:light-dark(#ffffff,#0e1a3a);--ink:light-dark(#111a33,#e8ecf7);--mute:light-dark(#4b5675,#a3aecb);--line:light-dark(#d6dcea,#22305a);--band:#0b1f4b;--hot:light-dark(#d10f58,#ff5c95);--short:light-dark(#d9480f,#ff8a4c);--fc:light-dark(#5b6b8c,#9fb0d4);--dirty:light-dark(#fbe7cf,#3a2a14)}
 :root{--ercot:light-dark(#d10f58,#ff5c95);--pjm:light-dark(#2f5fd0,#7ea2ff);--v1:light-dark(#d10f58,#ff5c95);--v2:light-dark(#b8590b,#ffa45c);--v3:light-dark(#5b45c9,#a897ff)}
 .cres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px 28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.cres .stat{margin:8px 0 0;padding:10px 12px;border-left:4px solid var(--ink);background:var(--bg);font-size:15px}
 .cres h3{font:700 16px "Red Hat Display",sans-serif;margin:0 0 4px}
 .cres .fig{height:clamp(250px,26vw,300px)}
 @media (max-width:760px){.cres{grid-template-columns:1fr}}
@@ -139,6 +140,7 @@ svg text.lab{font-weight:600}
         <h3 id="cres2h">Where each step's extra carbon falls</h3>
         <div class="legend" id="cres2l"></div>
         <div class="fig"><svg id="cres2" role="img" aria-label="Share of each step's extra carbon in the grid's 6 dirtiest hours, every like day and forecaster"></svg></div>
+        <p class="stat" id="cres2s"></p>
         <p class="note" id="cres2n"></p>
       </div>
     </div>
@@ -218,6 +220,7 @@ function side(){
   $('grid').onclick=ev=>{const b=ev.target.closest('.cell[data-f]');if(b){fc=b.dataset.f;cur=+b.dataset.i;if(!run(fc,fm,cur))fm='pct';upd()}};
 }
 
+const EXI={"ERCOT":{"azure_chat":{"lo":313.5,"hi":314.8,"mean":314.8,"rlo":0.996,"rhi":1.0001},"burstgpt":{"lo":313.5,"hi":319.8,"mean":null,"rlo":0.9927,"rhi":1.0001}},"PJM":{"azure_chat":{"lo":344.9,"hi":345.2,"mean":346.2,"rlo":0.9964,"rhi":0.9974},"burstgpt":{"lo":326.3,"hi":346.6,"mean":null,"rlo":1.0,"rhi":1.0053}}};
 const VC={lgbm:['var(--v1)','LightGBM'],chronos2:['var(--v3)','Chronos-2'],naive_yday:['var(--v2)','Copy-yesterday']};
 function drawCRes(){
   // M3: kg CO2 per day by level, both grids (LightGBM, Azure chat, like-day mean)
@@ -248,6 +251,8 @@ function drawCRes(){
     pts.forEach((x,k)=>{const vs=Object.keys(VC).indexOf(x.version),dy=(vs-1)*Math.min(7,rh*.22);
       q+=`<circle cx="${X(Math.min(Math.max(x.share,x0),x1))}" cy="${cy+dy}" r="5" fill="${VC[x.version][0]}" fill-opacity=".85" stroke="var(--card)" stroke-width="1"><title>${VC[x.version][1]}, ${x.test_day}: ${(x.share*100).toFixed(1)}%</title></circle>`})});
   s2.innerHTML=q;
+  {const e=EXI[gr].azure_chat,b=EXI[gr].burstgpt;
+   $('cres2s').innerHTML=`<b>Each extra kWh is as dirty as an average hour.</b> On ${gr}, a step's extra electricity emits ${e.lo.toFixed(1)}–${e.hi.toFixed(1)} kg CO₂/MWh against a day average of ${e.mean.toFixed(1)} (ratio ${e.rlo.toFixed(3)}–${e.rhi.toFixed(3)} on every like day, forecaster and step; BurstGPT ${b.rlo.toFixed(3)}–${b.rhi.toFixed(3)}). Extra kg ÷ extra kWh at each level; exploration approved in D105, not yet checked.`}
   $('cres2h').textContent=`Where each step's extra carbon falls on ${gr}: share in its 6 dirtiest hours`;
   $('cres2l').innerHTML=Object.values(VC).map(([c,n])=>`<span><i class="box" style="background:${c};border-radius:50%"></i>${n}</span>`).join('')+`<span><i style="border-color:var(--ink)"></i>flat benchmark</span>`;
   $('cres2n').textContent=`One dot per like test day and forecaster (Azure chat: 15 and 16 May; BurstGPT: 4 days). Flat benchmark: the share if the extra electricity were spread evenly over the day, ${gr} ${(CRES.flat[gr].weekday*100).toFixed(1)}% on weekdays (${(CRES.flat[gr].nonweekday*100).toFixed(1)}% on other days; D103). ${gr==='ERCOT'?'ERCOT sits about at flat: the extra carbon follows the users, not the dirty hours.':'Azure on PJM sits below flat, so less of chat’s extra electricity falls in PJM’s dirty evening hours (local 17:00–22:00); why is a hypothesis (the Azure region is not published). BurstGPT’s higher steps sit at flat, likely because its buffer is then nearly the same all day (not tested).'} Average intensity, not marginal (V13).`;

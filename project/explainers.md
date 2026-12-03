@@ -258,6 +258,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Chronos-2 pre-training is not counted (D87). CPU and RAM energy are CodeCarbon estimates. Even a GPU left on all day for forecasting (about 0.7 to 0.8 kWh) stays under 1% of one step.
 - **Likely question:** "Chronos-2 needs a GPU; doesn't that cancel its benefit?" → No. Its forecasting uses about 0.08 Wh a day; the buffer it needs is what matters, and at 99% that costs about the same as LightGBM's (401 vs 407 kWh a day).
 
+### Why the dirtiest-hours split is backed by a number with no cut-off
+*Status: exploration (D105), to be checked. Source: cloud-forecasting/checks/extra_intensity.py; results/exploration/extra_intensity_d105.csv; decisions D105.*
+
+- **What we decided:** For each reliability step: extra kg CO₂ ÷ extra idle kWh, compared with the grid's average over the 24 hours. Ratio 1 means the extra electricity is as dirty as an evenly spread kWh.
+- **Why:** The dirtiest-share metric splits the day at the 6 dirtiest hours, a cut we chose. This number uses every hour's intensity, so it shows the result is not made by the cut: ERCOT 313.5–314.8 vs 314.8 kg/MWh, PJM 344.9–345.2 vs 346.2.
+- **Rejected or limit:** Average, not marginal, intensity (V13): it says where the extra carbon falls, not whether moving load would cut emissions. Exploration after the first look; 2 Azure like days.
+- **Likely question:** "Is splitting hours into dirty and clean too crude?" → We checked without any split: the extra electricity's carbon per kWh is within 1% of the day's average on every day, forecaster and step.
+
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
 ### Chronos-2 is 'the bigger forecaster', named in advance

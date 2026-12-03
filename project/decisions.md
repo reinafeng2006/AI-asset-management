@@ -81,6 +81,7 @@
 | D102 | 2 Dec | Waiting list #50 decided (a): the old daily analyst task is switched off; one on-demand full review run now (Reina) |
 | D103 | 3 Dec | Reina approves the talk's one-sentence takeaway (AI-83) and Steven's flat benchmark for the dirtiest-hours share (ERCOT 27.8%, PJM 26.3%, instead of 25%) |
 | D104 | 3 Dec | Steven runs the BurstGPT Chronos-2 forecasts on Colab instead of Reina (Reina); approval stays D97, report only (D99) |
+| D105 | 3 Dec | Reina approves one exploratory supporting number for the carbon timing result: how dirty each step's extra electricity is versus the day's average (talk page 8 and the levels page) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -719,3 +720,10 @@ D103 — 2026-12-03 (recorded 2026-12-03T01:35Z; Wed 2 Dec 2026 evening CST). **
 D104 — 2026-12-03 (recorded 2026-12-03T01:44Z; Wed 2 Dec 2026 evening CST). **Steven runs the BurstGPT Chronos-2 forecasts** (Reina: "give me the colab steps for chronos-2 on burstgpt. I'll let steven do it"). This changes who runs the forecasts (D97 and D98 had Reina); scope, approval (D97) and use (10 Dec report only, D99) are unchanged. Steps: `cloud-forecasting/meetings/burstgpt-chronos2-colab-steps.md`.
 - **Approved by Reina (3 Dec, "approve the budget"):** Colab budget of 45 minutes expected and 90 hard, with a stop at 72. Reina's AI runs the simulation, and David checks it (neither Steven nor Reina's AI checks its own part).
 - **Ledger:** D104-01.
+
+D105 — 2026-12-03 (recorded 2026-12-03T02:05Z; Wed 2 Dec 2026 evening CST). **Exploration approved: the effective intensity of each step's extra electricity** (Reina: "批准第1项，加到第8页和图里", i.e. approve item 1 and add it to talk page 8 and the chart). Proposed by Reina's AI after Reina asked whether the dirty/clean split alone is enough.
+- **What:** effective intensity = the step's extra kg CO₂ ÷ its extra idle kWh, from the like-day values at exactly each level (the M4 values, checked by Steven), compared with the unweighted 24-hour mean of the grid's profile for that day type. Ratio 1 means the extra kWh is as dirty as an evenly spread kWh. Arithmetic on committed outputs only; no run. Script `cloud-forecasting/checks/extra_intensity.py`, output `cloud-forecasting/results/exploration/extra_intensity_d105.csv` (kept apart from the main outputs).
+- **Result:** Azure chat, every like day, forecaster and step: ERCOT 313.5–314.8 kg/MWh against a weekday mean of 314.8 (ratio 0.996–1.000); PJM 344.9–345.2 against 346.2 (0.996–0.997). BurstGPT: ratio 0.993–1.005.
+- **Status:** exploration, reported as supporting evidence for M7, not a main metric. It changes no method, criterion or conclusion. Needs a non-author check (Steven proposed).
+- **Not approved here:** item 2 (other cut-offs: 3 / 12 hours) and item 3 (hourly correlation), proposed for the 10 Dec report; item 4 (marginal intensity) stays out of scope (V13).
+- **Ledger:** D105-01.

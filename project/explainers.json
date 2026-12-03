@@ -666,6 +666,18 @@
    "q": "Why don't you count the forecasting models' own energy?",
    "a": "It is the same at every reliability level, so it cancels from every step, and it is tiny: about 0.08 Wh a day for Chronos-2 against 126 kWh for 95→99%.",
    "src": "cloud-forecasting/submission/f1-final-metrics.pdf; cloud-forecasting/meetings/talk-outline-2026-12-03.md page 6b"
+  },
+  {
+   "id": "s-extra-intensity",
+   "owner": "Steven",
+   "title": "Why the dirtiest-hours split is backed by a number with no cut-off",
+   "status": "exploration (D105), to be checked",
+   "what": "For each reliability step: extra kg CO₂ ÷ extra idle kWh, compared with the grid's average over the 24 hours. Ratio 1 means the extra electricity is as dirty as an evenly spread kWh.",
+   "why": "The dirtiest-share metric splits the day at the 6 dirtiest hours, a cut we chose. This number uses every hour's intensity, so it shows the result is not made by the cut: ERCOT 313.5–314.8 vs 314.8 kg/MWh, PJM 344.9–345.2 vs 346.2.",
+   "limits": "Average, not marginal, intensity (V13): it says where the extra carbon falls, not whether moving load would cut emissions. Exploration after the first look; 2 Azure like days.",
+   "q": "Is splitting hours into dirty and clean too crude?",
+   "a": "We checked without any split: the extra electricity's carbon per kWh is within 1% of the day's average on every day, forecaster and step.",
+   "src": "cloud-forecasting/checks/extra_intensity.py; results/exploration/extra_intensity_d105.csv; decisions D105"
   }
  ]
 }
