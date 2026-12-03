@@ -1,6 +1,6 @@
-"""What this file is for: draws the two input-data charts for the final talk deck (slide 4, Azure chat demand over the
+"""What this file is for: draws the input and problem charts for the final talk deck (slide 4, Azure chat demand over the
 week with the two like test days marked; slide 6, the hourly carbon-intensity profiles of ERCOT and PJM; slide 2, servers busy vs servers kept on at 90% and 99% on 15 May, to show the problem), asked for by
-Reina on 3 Dec 2026. Input data only, no results; colours match the deck (ERCOT #d10f58, PJM #2f5fd0).
+Reina on 3 Dec 2026. Slides 4 and 6 use input data only; slide 2 uses two checked fold-1 runs. Colours match the deck (ERCOT #d10f58, PJM #2f5fd0).
 
 python checks/deck_input_charts.py OUT_DIR
 """
