@@ -22,7 +22,8 @@ Providers could charge extra in some hours so that requests that can wait move e
 | Services | Azure chat (steady) and BurstGPT (bursty), each with its own margin rule (D96) | Same as the main study, so the baseline is our existing results |
 | Days | The same like days as the main study (protocol v0.6) | Keeps comparisons fair. Unusual days stay a separate next step |
 | Forecaster | LightGBM only; Chronos-2 only if time allows | Both forecasters behaved alike in the main study |
-| Which hours | The 25% of hours (6 of 24) that are busiest (P1) or dirtiest on that grid and day (P2). Demand is moved to the 6 cleanest hours of the same day, spread evenly over their minutes | Same 25% cut as our dirtiest-hours measure. Same-day moves avoid carrying work past midnight |
+| Which hours | The 25% of hours (6 of 24), **fixed in advance like a price list**: P1 = the 6 hours with the highest average demand on the training days; P2 = the grid's 6 dirtiest hours on its typical day. Demand is moved to the grid's 6 cleanest hours, spread evenly over their minutes | A surcharge is announced before the day, so it cannot use the test day's own demand. Same 25% cut as our dirtiest-hours measure |
+| Direction in time | Requests can only wait, never run earlier. Work from an evening source hour lands in the **next** morning's clean hours. Because each test day resembles the day before (like days), we treat the day as a loop: what today's clean hours receive equals what today's source hours send. A maximum wait (e.g. 12 h) is a choice to confirm | A deferred request cannot travel back in time; the loop uses the like-day assumption we already rely on |
 | How much | 10% and 20% of demand in the source hours, plus 0% (no shift, the baseline) | A small and a larger flexible share. The real share is unknown; we ask the professor |
 | Grids | Texas (ERCOT) and Mid-Atlantic (PJM). P2 is run per grid, because their dirty hours differ | The same two grids as the main study |
 | Forecast of shifted demand | In source hours: the forecast × (1 − share). In target hours: the original forecast plus the moved amount, known exactly, because it is already queued | A deferred request is known before it runs. This favours shifting a little; we say so |
@@ -41,11 +42,13 @@ Our study counts only **idle** electricity: servers on but not needed. Moving re
 - **A. Idle only (as now):** answers "does shifting change the carbon price of reliability?" No new number is needed, but it misses most of the carbon a shift saves.
 - **B. Idle plus serving energy:** also counts the moved requests' electricity at the cleaner hours' intensity. This needs a sourced figure for a busy server's power (Steven, from the same kind of source as the 1.86 kW idle figure). It is a method addition, so it must be clearly separated from the main results.
 
-**Recommendation:** B, reported as two separate lines (idle carbon and serving carbon), so the main study's measure stays as it was. A good question for the professor.
+**Recommendation:** B, reported as two separate lines (idle carbon and serving carbon), so the main study's measure stays as it was.
+
+**Reina's choice (3 Dec): B, idle plus serving.** Overall approval is still pending: Reina wants to understand the method step by step first and then decide whether to consult Prof. Andrew Chien.
 
 ## 4. Questions for the professor (if Reina books a meeting)
 
-1. Is moving a share of demand within the same day a fair model of flexible requests, and what share is realistic: 10%? 20%?
+1. Is moving a share of demand to the next clean hours a fair model of flexible requests? What share is realistic (10%? 20%?), and how long may a request wait?
 2. Should we count serving energy (choice B), or keep to idle energy as in the main study?
 3. Is "busy-hour charge versus carbon-aware charge" the comparison worth making, or would a price signal tied to the grid's carbon in real time be expected?
 
