@@ -395,3 +395,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** The cost of each extra reliability level might depend on how good the forecast is. If the cost curve looks similar for a simple, a tuned and a pre-trained forecaster, the conclusion does not hinge on the model. Chronos-2 had been set aside on 30 Nov only to simplify (D91), not because of a result.
 - **Rejected or limit:** Chronos-2's own energy is not counted in F1 (it is the same at every level). It is a check, not a competition between models. BurstGPT Chronos-2 results depend on a GPU run that may land after the talk.
 - **Likely question:** "Why not just use the best model?" → F1 is not about which model is best; it asks what each level of reliability costs. Three forecasters show whether that answer changes with the model.
+
+### How to read the real levels page
+*Status: proposed (AI-79). Source: cloud-forecasting/meetings/levels-real-2026-12-03.html.*
+
+- **What we decided:** The page shows the study's own Azure chat runs: real demand per minute, the forecast, the servers switched on at the chosen level, the short minutes, the idle spare servers, and the hourly carbon on ERCOT and PJM. The grid at the bottom gives idle kWh per day by forecaster and level.
+- **Why:** One picture of a real day makes the chain (forecast, buffer, idle servers, kWh, carbon by grid hour) concrete; the grid holds the actual result.
+- **Rejected or limit:** Top panels are single runs tuned on the day before, so a test day can land above or below its target. The grid is the mean of the like days, read at exactly each level. Azure cannot measure 99.9% or 100% on single days; BurstGPT is the upper bound there. Average, not marginal, grid intensity.
+- **Likely question:** "Is the 99% panel exactly 99%?" → No, it is one tuned run on one test day. The result is the grid, read at exactly 99% across the like days.

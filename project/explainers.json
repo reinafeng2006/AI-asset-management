@@ -582,6 +582,18 @@
    "q": "Why not just use the best model?",
    "a": "F1 is not about which model is best; it asks what each level of reliability costs. Three forecasters show whether that answer changes with the model.",
    "src": "decisions D97; board AI-76"
+  },
+  {
+   "id": "r-levels-real",
+   "owner": "Reina",
+   "title": "How to read the real levels page",
+   "status": "proposed (AI-79)",
+   "what": "The page shows the study's own Azure chat runs: real demand per minute, the forecast, the servers switched on at the chosen level, the short minutes, the idle spare servers, and the hourly carbon on ERCOT and PJM. The grid at the bottom gives idle kWh per day by forecaster and level.",
+   "why": "One picture of a real day makes the chain (forecast, buffer, idle servers, kWh, carbon by grid hour) concrete; the grid holds the actual result.",
+   "limits": "Top panels are single runs tuned on the day before, so a test day can land above or below its target. The grid is the mean of the like days, read at exactly each level. Azure cannot measure 99.9% or 100% on single days; BurstGPT is the upper bound there. Average, not marginal, grid intensity.",
+   "q": "Is the 99% panel exactly 99%?",
+   "a": "No, it is one tuned run on one test day. The result is the grid, read at exactly 99% across the like days.",
+   "src": "cloud-forecasting/meetings/levels-real-2026-12-03.html"
   }
  ]
 }
