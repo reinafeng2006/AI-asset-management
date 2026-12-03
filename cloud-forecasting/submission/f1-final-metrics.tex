@@ -1,0 +1,111 @@
+% What this file is for: the LaTeX sheet of the F1 metrics that the final comparison and conclusions rest on
+% (Reina asked, 3 Dec 2026): each with its definition, exact formula (as in src/simulator.py, src/shaped.py and
+% src/f1_analysis.py), the checked value it gives, and the conclusion it supports. Inputs and checks are listed
+% separately; metrics that do not affect the conclusions are named at the end with the reason. Values from
+% results/f1_shaped (checked by Steven) and the like-day runs; no new analysis. Written by Reina's AI.
+\documentclass[10pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\title{F1: the carbon cost of reliability\\[2pt]\large Metrics behind the final comparison}
+\author{Team THE CHILI (Reina, David, Steven)}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Scope.} Simulated fleet serving Azure LLM chat demand (scale 0.1, i.e.\ $10\times$ the trace's demand on the same servers), like test days 15 and 16 May 2024; BurstGPT conversation traffic (4 like days) as the upper bound for 99.9\% and 100\%. Main forecaster LightGBM; buffer that follows the day (D96). Only the metrics below feed the comparison across reliability levels and the conclusions.
+
+\section*{Symbols}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+$t$, $j$ & 5-minute interval (288 a day); minute $j\in\{1,\dots,5\}$ inside it \\
+$d_{t,j}$, $D_t$ & observed demand in minute $j$; $D_t=\sum_j d_{t,j}$ (tokens, weighted measure) \\
+$F_t$ & forecast for interval $t$, made 10 minutes before it starts \\
+$C$ & capacity of one server (tokens/s) $\times$ fleet scale \\
+$P_{\text{idle}}$ & idle power of one 8$\times$H100 server: 1.86\,kW (Latif et al.\ 2024; 2.7\,kW as upper range) \\
+$I_g(h)$ & average carbon intensity of grid $g\in\{\text{ERCOT},\text{PJM}\}$ in hour $h$ (kg\,CO$_2$/MWh) \\
+$L$ & reliability level: 90, 95, 99, 99.9, 100\% \\
+\bottomrule
+\end{tabularx}
+
+\section*{1. Inputs that every result depends on}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}Y@{}}
+\toprule
+Buffer (main rule) & Azure: $M_t=c\,F_t$; BurstGPT: $M_t=e_{h(t)}+c$, with $e_h$ the 99th percentile of copy-yesterday's errors in hour $h$ on the training days. \\
+Tuning $c$ & smallest $c$ on a 0.001 grid with at most $\lfloor \text{target}\times1440\rfloor$ short minutes on the \emph{tune day} (the day before the test day); targets 0.10, 0.05, 0.01, 0.001, 0.0005. \\
+Servers on & $S_t=\left\lceil \max(F_t+M_t,0)\,/\,(300\,C)\right\rceil$ \\
+Servers needed & $N_t=\left\lceil D_t/(300\,C)\right\rceil$ \\
+Spare servers & $\text{Spare}_t=\max(S_t-N_t,0)$ \\
+Short minute & minute $j$ of interval $t$ is short if $d_{t,j}>60\,C\,S_t$ \\
+Grid intensity & $I_g(h)=\sum_f \text{MWh}_f(h)\,\varepsilon_f\,/\sum_f \text{MWh}_f(h)$ per hour of May 2024 (EIA-930 generation by fuel $f$, EIA 2023 factors $\varepsilon_f$); averaged by local hour into a weekday and a non-weekday profile. \\
+\bottomrule
+\end{tabularx}
+
+\section*{2. Final metrics}
+
+\textbf{M1. Achieved reliability} (the x-axis of every comparison)
+\[ R = 1-\frac{\#\{\text{short minutes on the test day}\}}{1440}, \qquad s = 1-R \ \text{(short-minute share).} \]
+
+\textbf{M2. Idle electricity} (per test day)
+\[ E_{\text{idle}} = P_{\text{idle}}\cdot \frac{1}{12}\sum_{t=1}^{288}\text{Spare}_t \quad\text{[kWh]}, \qquad E_{\text{idle}}(h) = P_{\text{idle}}\cdot\frac{1}{12}\sum_{t\in h}\text{Spare}_t . \]
+
+\textbf{M3. Carbon} (per test day and grid; Azure hours shifted to local time, ERCOT UTC$-5$, PJM UTC$-4$)
+\[ \text{CO}_{2,g} = \sum_{h=0}^{23} \frac{E_{\text{idle}}(h)}{1000}\; I_g\big(\text{local}(h)\big) \quad\text{[kg]}. \]
+
+\textbf{M4. Value at a level} (the result). For one forecaster and test day, sort runs by $s$; with $s^*=1-L$ and the two runs that bracket it,
+\[ V(L) = V_{\text{lo}} + \frac{s^*-s_{\text{lo}}}{s_{\text{hi}}-s_{\text{lo}}}\,\big(V_{\text{hi}}-V_{\text{lo}}\big), \qquad V\in\{E_{\text{idle}},\text{CO}_{2,g}\}, \]
+an exact hit is used as it is, nothing is extrapolated, and the result is the mean over the like days where $L$ could be read. Azure 99.9\% and 100\%: ``too few minutes to estimate'' (decided in advance).
+
+\textbf{M5. Step cost and cost per point}
+\[ \Delta V = V(L_2)-V(L_1), \qquad \text{cost per point} = \frac{\Delta V}{100\,(L_2-L_1)} . \]
+
+\textbf{M6. Robustness verdict.} ``Holds'' if each step costs more per point than the step before, in total \emph{and} on both like days (Azure) or on at least 75\% of test days (BurstGPT); otherwise ``inconclusive''.
+
+\textbf{M7. Dirtiest share} (where the extra carbon falls). With $\mathcal{D}_g$ the 6 of 24 hours with the highest $I_g$, and $\Delta\text{CO}_2(h)$ the hourly carbon difference between the runs tuned for the two targets,
+\[ \text{share}_g = \frac{\sum_{h\in\mathcal{D}_g}\Delta\text{CO}_2(h)}{\sum_{h}\Delta\text{CO}_2(h)} \qquad (25\% = \text{even spread}). \]
+
+\section*{3. What the metrics give, and the conclusion each supports}
+\begin{tabularx}{\linewidth}{@{}lccc Y@{}}
+\toprule
+LightGBM, Azure chat & 90\% & 95\% & 99\% & \\
+\midrule
+M4 idle electricity (kWh/day) & 215 & 281 & 407 & \\
+M4 carbon, ERCOT (kg/day) & 67 & 88 & 127 & \\
+M4 carbon, PJM (kg/day) & 74 & 97 & 140 & PJM about 10\% above ERCOT for the same kWh \\
+\bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}p{5.2cm}Y@{}}
+\toprule
+Metric & Value & Conclusion it supports \\
+\midrule
+M5 cost per point & $90\to95\%$: 11--15 kWh/pt; $95\to99\%$: about 31 kWh/pt (Azure). BurstGPT: 180--280, 480--600, 1{,}600--4{,}500 kWh/pt up to 99.9\% & Each extra point of reliability costs more than the one before. \\
+M6 robustness & Holds for LightGBM: Azure $95\to99\%$; BurstGPT $95\to99\%$ and $99\to99.9\%$. Other forecasters and BurstGPT $99.9\to100\%$: inconclusive & The rising cost is robust for the main forecaster only. \\
+M7 dirtiest share & Azure: ERCOT 27--29\%, PJM 19--23\%; BurstGPT: ERCOT 24--28\%, PJM 26--34\% & The extra carbon is spread over the day; timing does not avoid it. \\
+M4 across forecasters & 99\%: Chronos-2 401 vs LightGBM 407 kWh/day; copy-yesterday not reached at 99\% & The cost of reliability does not hinge on the model; a forecaster that swings from day to day cannot hold a level (on our 2 days). \\
+\bottomrule
+\end{tabularx}
+
+\section*{4. Checks (support the reading; do not change the conclusions)}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{One margin all day} ($M_t=c$): 391 vs 407 kWh/day at 99\%. Explained by D100 (exploration): LightGBM's 90th-percentile miss grows $1.04$--$1.08\times$ while demand grows $1.44\times$, i.e.\ misses are about constant in size.
+\item \textbf{Scale 1} and \textbf{coding} traffic: the same rising pattern; robustness inconclusive.
+\item \textbf{2.7\,kW idle power}: scales every kWh and kg by $\times1.45$; shown as an absolute range, not a different conclusion.
+\end{itemize}
+
+\section*{5. Not used for the comparison, and why}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Forecasters' own energy}: the same at every level, so it cancels from every step (protocol v0.6, V6); also tiny (about 0.08\,Wh per test day for Chronos-2, 0.0006\,Wh for LightGBM, vs 126\,kWh for $95\to99\%$).
+\item \textbf{Electricity of the servers needed}: the same at every level (same demand served).
+\item \textbf{Idle share of server-hours} and \textbf{total electricity per tier}: not yet decided; total needs a sourced busy-server power.
+\item \textbf{PUE, start-up, network, storage, embodied carbon; marginal intensity}: out of scope (V13); the real cost per tier is higher.
+\end{itemize}
+
+\end{document}
