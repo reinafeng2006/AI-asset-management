@@ -475,3 +475,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Shows the steepening up to 99% comes from the demand, not from one model: idle electricity within about 5% of LightGBM on the same day at every level; 95→99% costs more per point on 3 of 3 usable days.
 - **Rejected or limit:** 99→99.9% has only 1 usable day for Chronos-2 (inconclusive); BurstGPT is an upper bound; report only (D99).
 - **Likely question:** "Would a better AI forecaster make high reliability cheap?" → Not on our data: a pretrained AI forecaster needed about the same electricity as LightGBM at each level up to 99%.
+
+### Why BurstGPT uses an hour-of-day buffer, not a share of the forecast
+*Status: proposed (AI-88), David to check; exploration (D106). Source: results/exploration/; board AI-88; D106.*
+
+- **What we decided:** The Azure-style buffer (planned = forecast plus a fixed share) applied to BurstGPT for LightGBM and Chronos-2, from the saved forecasts.
+- **Why:** On bursty traffic a buffer proportional to the forecast is thin when a burst arrives, so it must be huge everywhere: 99% costs 28,700 to 48,100 kWh a day against about 5,670 with the hour-of-day buffer. Under it Chronos-2 is not cheaper; it is higher at 99% on all 4 days.
+- **Rejected or limit:** Exploration chosen after results were seen; 4 days; one LightGBM forecast below zero floored to 1 token.
+- **Likely question:** "Did your buffer rule hide a better forecaster?" → No. We tried the other rule: both got much more expensive and Chronos-2 did not come out ahead. What matters is how the buffer handles bursts, not small differences in average accuracy.
