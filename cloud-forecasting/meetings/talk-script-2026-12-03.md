@@ -123,9 +123,11 @@ So in our results, which grid you run on changes the carbon more than which hour
 
 ## 11. What it means, and where it stops (David, 1:10)
 
-For a provider, three things. The last points of reliability are the most expensive in electricity and carbon, so a 99% target should be a deliberate choice, with its carbon shown next to its price. Switching to a different forecaster did not change the bill. And the grid matters more than the hour.
+For a provider, four things. The last points of reliability are the most expensive in electricity and carbon, so a 99% target should be a deliberate choice, with its carbon shown next to its price. Switching to a different forecaster did not change the bill. The grid matters more than the hour. And the best margin rule depends on the kind of service: in a side test after our main results, the rule that suits the steady chatbot cost five to eight and a half times more on the bursty one at 99%. So a provider should set its margin rule for each kind of traffic, not copy one rule across services.
 
-Our limits. The steady chatbot gave us only two test days, so we cannot speak about 99.9% there. We leave out cooling and start-up energy. And this is a simulated fleet of about 55 to 60 servers, not a real datacenter.
+Our limits. The steady chatbot gave us only two test days, so we cannot speak about 99.9% there. We tested only days that look like the day before. We leave out cooling and start-up energy. And this is a simulated fleet of about 55 to 60 servers, not a real datacenter.
+
+Next steps. Real traffic also has unusual days, such as a holiday or a product launch. First, we would test every day, not only the similar ones, and see whether the price of reliability changes. Second, longer data to measure 99.9%, and a margin that also follows the grid's carbon.
 
 ## 12. What we learned (Reina → David → Steven, 1:00)
 
@@ -146,6 +148,7 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 | Hasn't someone done this already? | Reina | Close work studies carbon at one fixed service target, by routing requests or sizing servers. None puts a price on each reliability level on real traffic. |
 | Why two margin rules? | David | We chose them before seeing results: the steady data is too short to learn an hourly pattern, the bursty data is long enough. Using the steady rule on bursty traffic costs five to eight and a half times more electricity at 99%. |
 | Is five cars a lot? | Steven | For a simulated fleet of about 55 to 60 servers, it is what the 99% target alone adds. We do not scale it up to a real provider. It uses US EPA averages and assumes every day is like our test days. |
+| What would change on unusual days? | David | We don't know yet; that is our first next step. Our guess, untested: forecasts miss by more on unusual days, so the same target needs a bigger margin and each point costs more. |
 | Why average, not marginal, emissions? | Steven | Marginal emissions were outside our scope. Average emissions probably understate the carbon of extra demand in clean hours, so we report it as a limit. |
 | What happens to requests in a short minute? | Reina | In practice they wait or are rejected: OpenAI's flex tier, for example, can return "resource unavailable", and Azure's reserved capacity can pass overflow to the standard tier. We count those minutes but do not model what happens to the requests. |
 | Who actually makes this decision? | Reina | The provider's capacity planning. A customer influences it only indirectly, by paying for a higher tier. |
@@ -174,3 +177,4 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 - **Slide 10:** "they run when people use the chatbot" is our reading of the shares, now said as a reading.
 - **Slide 11 and Q&A:** "about 46 servers" did not match the results file, where 54–59 servers are on on average (`results/f1_shaped/levels_azure_chat_c0.1.csv`, `mean_servers_on`); now "about 55 to 60". **The slide 8 tile in the deck still says "about 46 servers"; it needs the same fix.**
 - **Slide 12:** 99.9% of 1,440 minutes allows 1 short minute (protocol §5), not "less than two"; the thousand-fold error was in a slide formula, not the code (AI-89).
+- **Slide 11 (Reina, 3 Dec): implication and next steps added.** A fourth implication: the best margin rule depends on the kind of service (D106 exploration: on BurstGPT, Azure chat's share-of-forecast rule cost 5.1–8.5× more at 99% than the hour-of-day rule; shown as a side test, not a main result). A new limit: only days that resemble the previous day were tested (protocol v0.6). A Next steps block: test all days and see whether the price of reliability changes; longer data for 99.9%; a carbon-aware margin (protocol future work). Slide 11 now runs about 190 words, roughly 80 s against its 70 s budget.
