@@ -1,4 +1,4 @@
-> **What this file is for:** slide text and speaker notes for the 3 Dec talk on the two forecasting models (LightGBM, Chronos-2, with copy-yesterday as reference) and on the gaps in the results grid (no copy-yesterday 99% on Azure; no Azure 99.9% or 100%). The gaps are explained from the committed runs, not new analysis: copy-yesterday's buffer, tuned on the day before, overshoots on 15 May and undershoots on 16 May, so no run lands near 99%; Azure's 2 like days are too few minutes for 99.9/100% (protocol v0.6). Written by Reina's AI, 2 Dec 2026 ~19:10 CST, at Reina's request; not yet checked by David or Steven. Added ~19:30 CST: slide C, why F1 no longer counts the models' own cost (same at every level, and about a million times smaller than one step; Block 2 measurements).
+> **What this file is for:** slide text and speaker notes for the 3 Dec talk on the two forecasting models (LightGBM, Chronos-2, with copy-yesterday as reference) and on the gaps in the results grid (no copy-yesterday 99% on Azure; no Azure 99.9% or 100%). The gaps are explained from the committed runs, not new analysis: copy-yesterday's buffer, tuned on the day before, overshoots on 15 May and undershoots on 16 May, so no run lands near 99%; Azure's 2 like days are too few minutes for 99.9/100% (protocol v0.6). Written by Reina's AI, 2 Dec 2026 ~19:10 CST, at Reina's request; not yet checked by David or Steven. Added 3 Dec: slide D, how carbon is calculated (grid hourly data only weights the electricity). Added ~19:30 CST: slide C, why F1 no longer counts the models' own cost (same at every level, and about a million times smaller than one step; Block 2 measurements).
 
 # Talk material: the forecasters and the gaps in the grid
 
@@ -73,3 +73,18 @@ For scale: going from 95% to 99% costs about **126 kWh a day** of idle servers (
 **Message:** the choice of forecaster matters for carbon only through how big a buffer it needs, not through its own computing.
 
 **Limits:** Chronos-2's pre-training is not counted (D87). The CPU and RAM figures are CodeCarbon estimates, not measurements, and the T4 idle check did not settle below 15 W (flagged in the energy files). Our fleet is simulated at scale 0.1, so the comparison is per this fleet; a much smaller fleet would make the forecaster's share larger, but it would still be small.
+
+## Slide D: how carbon is calculated (and when the grid's hourly data comes in)
+
+**Title:** Same electricity, weighted by the grid's hour
+
+**On the slide (three steps):**
+1. **Grid side, built once (Steven):** for every hour of May 2024, EIA-930 gives ERCOT's and PJM's generation by fuel; × EIA 2023 emission factors (coal 1,048, gas 435, oil 1,116 kg/MWh; nuclear, wind, solar, hydro 0) → kg CO₂ per MWh in that hour → averaged by local hour into a typical weekday and non-weekday (24 numbers each). Cross-checked with Electricity Maps.
+2. **Server side (simulator):** idle electricity in each hour of the test day = spare server-hours in that hour × 1.86 kW. The simulator knows nothing about the grid.
+3. **Where they meet:** kg CO₂ = Σ over 24 hours of (idle kWh in that hour ÷ 1000 × intensity at that hour's local time; ERCOT UTC−5, PJM UTC−4).
+
+**Worked example (LightGBM, run tuned for 99%, 15 May, ERCOT):** 00:00 UTC = 19:00 Texas: 13.8 kWh × 347 kg/MWh = 4.8 kg; 14:00 UTC = 09:00 Texas: 27.4 kWh × 282 = 7.7 kg; … the day: 423 kWh → 132 kg on ERCOT, 146 kg on PJM.
+
+**Message:** the grid data only weights the electricity; it never changes the buffer or the kWh. So the extra carbon falls where the demand is (dirtiest share 19–29%, close to an even 25%), and PJM is about 10% higher simply because its average weight is higher.
+
+**Speaker notes (Steven):** the profile is a typical May weekday, not the exact hours of 15–16 May (an exact-hours file exists as a check). It is average intensity, not marginal (the plant that switches on for extra load), which could change the size and the timing result. The Azure region is not published, so each grid means "if it ran there".
