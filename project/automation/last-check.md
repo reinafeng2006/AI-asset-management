@@ -4,7 +4,7 @@
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| unit tests | pass | Ran 248 tests in 35.932s / OK (skipped=14) |
+| unit tests | pass | Ran 248 tests in 36.679s / OK (skipped=14) |
 | format cloud-forecasting/data/processed/burstgpt_conv_1min.csv | pass |  |
 | format cloud-forecasting/data/processed/burstgpt_conv_5min.csv | pass |  |
 | format cloud-forecasting/data/processed/chat_1min.csv | pass |  |
