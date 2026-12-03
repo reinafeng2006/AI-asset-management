@@ -83,4 +83,4 @@ Planned for the 10 Dec report; run tonight only after steps 0–5 are done. Resu
 - Step 1 R9: **passes** (David's AI, `meetings/r9-check-david-2026-12-02.md`).
 - Step 2 D5/D7: run by David's AI 17:13–17:31 CST; **integrity check passes** (Reina's AI, 17:58 CST, `meetings/d7-check-reina-2026-12-02.md`; line-ending hashes accepted with proof, proposed).
 - Step 3 R4 and step 4 R5: **run by Reina's AI ~18:05 CST**, outputs in `results/f1_shaped/` (shaped runs, Chronos-2 included for chat) and `results/f1/` (one-margin check), committed unopened. Printed counts: shaped chat 60 runs per scale, coding 30, BurstGPT 40; one-margin chat 40 per scale (32 D77-target rows skipped at scale 1), coding 30. **Waiting for Steven's check**, then the first look.
-
+- Step 3–4 check: **Steven's AI: passes** (`meetings/r4-check-steven-2026-12-02.md`). Ready for the first look (step 5).
