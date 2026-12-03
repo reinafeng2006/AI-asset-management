@@ -77,6 +77,7 @@
 | D98 | 2 Dec | David's replies to Reina's five points: OK to D96, D97, #48 (a) and the R9/R10 checks; BurstGPT (AI-72) is option (a), conversation traffic, cycle 1, 4 like test days; superposition check a next step (David; choice delegated to his AI) |
 | D99 | 2 Dec | Steven's replies: OK to D96, D97 (BurstGPT Chronos-2 for the 10 Dec report only), #48 (a); supports BurstGPT option (a); R10 checked and passes. #48 and #49 closed (Steven) |
 | D100 | 2 Dec | Reina approves one exploratory check for first-look item #4: do LightGBM's forecast misses grow with demand? Tune days only, Azure chat folds 1-2; separate from the main result |
+| D101 | 2 Dec | A priority-watcher agent, run on demand at team level only, compares stated with revealed priorities, keeps team-level inferred goals and orders open AI work (Reina) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -690,4 +691,17 @@ D100 — 2026-12-02 (recorded 2026-12-03T02:20Z; Wed 2 Dec 2026, about 20:20 CST
 - **Outputs:** the relation between miss size and demand level (by demand band and by hour), with a plain verdict: proportional, constant, or in between. A script in `cloud-forecasting/checks/` and a record in `cloud-forecasting/meetings/`.
 - **Budget:** about 15k tokens and 20 minutes (estimate), within the current 200k extension.
 - **Check:** Reina waived a second check for this session's applied wording; for this new analysis, a non-author check by David or Steven is still the default and is requested, not required before the talk.
+D101 — 2026-12-02 (recorded 2026-12-03T00:59Z; Wed 2 Dec 2026, 18:59 CST). **A priority watcher: is the work going where the people want it?** (Reina: "we need a subagent constantly keeping an eye on what humans are actually prioritizing, as an individual and as a team"). Reina's AI asked three questions; Reina chose:
+1. **Scope: team level only.** No profile of any one person's priorities or effort, and no comparison between people (recommended: track Reina and the team now, David and Steven after their consent; not chosen). Consent to effort records (decisions-waiting #5) stays open.
+2. **Authority: report, update goals, and reorder AI work** (recommended: report and update goals; Reina added reordering). The agent keeps `project/automation/priorities.md` and the team-level inferred items in `goals.md`, and sets the "Order for AI work", which coordinators follow within the owner order (relay README step 4). It never adds, cuts or changes work, never orders people's tasks, and never overrides gates, dependencies, the protocol's time and result-viewing rules, the owner rule or an order a person has stated.
+3. **Cadence: on demand only** (recommended: daily until 10 Dec; not chosen).
+- **Carried out by Reina's AI (its choices, proposed, board AI-81):**
+  - the agent file `.claude/agents/priority-watcher.md` (opus; Bash for reading git history only; about 40k tokens per run);
+  - its signals: where the team's time went by topic, stated against revealed priorities, how much work started from a person's request versus an AI proposal, and engagement by category of decision;
+  - gaps go to the team as one plain question with options, never as a change;
+  - a fresh verifier checks any change it makes to `goals.md` or the order;
+  - the per-person inferred items in `goals.md` stay with the workflow analyst;
+  - only people change the watcher's file, as with the analyst (D54 rule 5);
+  - the analyst's own file (people-only, D54 rule 5) was edited to hand the team-level inferred items to the watcher; this edit stands only once Reina confirms AI-81.
+- **Ledger:** D101-01 to D101-03. None of the three AI recommendations was followed (0 of 3).
 

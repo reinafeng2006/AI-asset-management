@@ -1,4 +1,4 @@
-> **What this file is for:** the field log that links this project to Reina's research-workflow project. It records how each workflow practice actually performed here (who did what, human or AI, cost, what it caught or missed), so that only practices with evidence move into the next workflow version. **New (10 Nov 2026):** first entries, backfilled from the H1-day session. The independent AI walkthrough found 8 blocking gaps for 182k tokens in 6 minutes. Two errors made by the coordinating AI were caught by its own checks before commit. One of its errors reached the user, who was given a wrong account of an error, and is logged as a miss. FL-07 records a gap in how AI work was handed to the humans, and the decision list added to the board to close it. FL-09 records the first automated relay leg: 325k measured agent tokens for 4 fixes and an independent check of David's code, with two coordinator slips caught in the same leg.
+> **What this file is for:** the field log that links this project to Reina's research-workflow project. It records how each workflow practice actually performed here (who did what, human or AI, cost, what it caught or missed), so that only practices with evidence move into the next workflow version. **New (10 Nov 2026):** first entries, backfilled from the H1-day session. The independent AI walkthrough found 8 blocking gaps for 182k tokens in 6 minutes. Two errors made by the coordinating AI were caught by its own checks before commit. One of its errors reached the user, who was given a wrong account of an error, and is logged as a miss. FL-07 records a gap in how AI work was handed to the humans, and the decision list added to the board to close it. FL-09 records the first automated relay leg: 325k measured agent tokens for 4 fixes and an independent check of David's code, with two coordinator slips caught in the same leg. **2 Dec (FL-12):** a priority watcher (D101), and the finding that the daily analyst task never ran after 13 Nov.
 
 # Workflow field log (cloud-forecasting → research-workflow)
 
@@ -219,3 +219,16 @@
   - Give agents an inventory instead of the repo.
   - Candidate for research-workflow v0.9: a Step 6-style "archive by citation" check usable mid-project.
 - **Tier:** tried here once. Whether agent start-up cost actually fell will be measured on the next legs. The coordinator's tokens were not measured.
+
+### FL-12 · 2026-12-02 · F1 sprint · Watching revealed priorities, and a scheduled agent that silently never ran
+
+- **Practice:** keeping people in charge of the agenda, not only of individual decisions. Reina asked for an agent that watches what the people actually prioritise. Her reason: when almost every AI recommendation is accepted, the work can drift toward what the AI proposes without anyone deciding it. The result is D101: a priority watcher that compares stated with revealed priorities at team level and turns each gap into a question for the team.
+- **Evidence:**
+  - The AI recommended an option for each of Reina's three D101 choices; she followed 0 of 3. She narrowed the scope to team level, widened the authority (reordering AI work) and chose on-demand runs over daily ones. At D52 she followed 19 of 19.
+  - So a decision about the workflow itself drew more of her own judgment than a batch of method choices. One case only.
+- **Found at the same time:** the daily workflow-analyst task (D69) ran on schedule from 14 to 30 Nov and reported success each time. Every run (the 30 Nov transcript was read) stopped within seconds, because the cloud session had no copy of the repo. The analyst's last real review is 13 Nov (P02–P09). Nobody noticed for 17 days. The task was set to the old `h1-review` branch, the README kept describing it as running, and "succeeded" meant only that the session ended cleanly.
+- **Generalisation:**
+  - A scheduled agent needs a liveness check that people see, such as a dated line in a file people read. "Run succeeded" is not evidence that it did its job.
+  - Agents that watch the people (priorities, effort) need the people's consent first. Team level is a workable default while consent is open.
+  - Candidates for research-workflow v0.9: a "revealed versus stated priorities" check at gates, and liveness checks for scheduled agents.
+- **Tier:** tried here (agent created 2 Dec, not yet run).
