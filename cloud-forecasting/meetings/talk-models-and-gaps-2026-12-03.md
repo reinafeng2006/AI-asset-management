@@ -16,7 +16,7 @@ Sources: `src/models/ml.py` (David), `src/models/chronos.py` (Reina), `results/r
 | Runs on | laptop CPU, seconds | GPU (our rule D52) | anything |
 | Own energy per test day (Block 2, measured or estimated) | about 0.0006 Wh | about 0.08 Wh | about 0.0004 Wh |
 
-**Message:** every forecaster predicts demand 10 minutes ahead every 5 minutes; the reliability level only sets the buffer on top. If the cost curve looks the same across them, the result is not about the model.
+**Message:** every forecaster predicts demand 10 minutes ahead every 5 minutes; the reliability level only sets the buffer on top. If the cost curve looks the same across them, the result is not about the model. **What we found (after David's check, 3 Dec):** the two learned forecasters, LightGBM and Chronos-2, need about the same buffer; copy-yesterday could not hold a level on our two days, so we say "two very different learned forecasters", not "any model".
 
 **Speaker notes (LightGBM, David):** 200 small decision trees, each correcting the ones before (gradient boosting). Inputs at each decision time: the last complete 5 minutes ("last"), the 11 intervals before it, the same interval yesterday, all as differences from "last", plus time of day as sine and cosine. It predicts the change from "last", so it can follow a level it never saw. Fitted once per fold on that fold's training days (one model per fold) with fixed settings (learning rate 0.05, 15 leaves, seed 0), then frozen.
 

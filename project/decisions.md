@@ -79,6 +79,7 @@
 | D100 | 2 Dec | Reina approves one exploratory check for first-look item #4: do LightGBM's forecast misses grow with demand? Tune days only, Azure chat folds 1-2; separate from the main result |
 | D101 | 2 Dec | A priority-watcher agent, run on demand at team level only, compares stated with revealed priorities, keeps team-level inferred goals and orders open AI work (Reina) |
 | D102 | 2 Dec | Waiting list #50 decided (a): the old daily analyst task is switched off; one on-demand full review run now (Reina) |
+| D103 | 3 Dec | Reina approves the talk's one-sentence takeaway (AI-83) and Steven's flat benchmark for the dirtiest-hours share (ERCOT 27.8%, PJM 26.3%, instead of 25%) |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -707,3 +708,9 @@ D101 — 2026-12-02 (recorded 2026-12-03T00:59Z; Wed 2 Dec 2026, 18:59 CST). **A
 - **Ledger:** D101-01 to D101-03. None of the three AI recommendations was followed (0 of 3).
 
 D102 — 2026-12-02 (recorded 2026-12-03T01:14Z; Wed 2 Dec 2026, about 19:14 CST). **#50: switch off the old analyst task and run one review** (Reina: "switch off the old task and run the analyst review"). Option (a), as recommended. The scheduled task was switched off at 2026-12-03T01:14Z; the full review ran on demand (P10–P17, board AI-82). Whether the analyst runs again stays on demand (P14 open).
+
+D103 — 2026-12-03 (recorded 2026-12-03T01:35Z; Wed 2 Dec 2026 evening CST). **Takeaway and flat benchmark approved** (Reina: "approve the flat benchmark and the takeaway").
+- **Takeaway (AI-83):** "For an AI chatbot service, each point of reliability from 95% to 99% costs 2–3 times more idle electricity than each point from 90% to 95%, and the extra carbon falls wherever the users are, across the whole day." Wording as changed after Steven's check (no claim that timing would not help, V13).
+- **Flat benchmark (Steven's check, `cloud-forecasting/meetings/explanations-check-steven-2026-12-03.md`):** the dirtiest-hours share is compared with what flat extra electricity would give, the dirtiest 6 hours' share of the day's average intensity: ERCOT 27.8%, PJM 26.3% (arithmetic on `data/carbon/profiles.csv`; no result file involved). Reading: ERCOT 27–29% is about flat; PJM 19–23% is below flat. This changes the wording of a reading, not a metric, method or result.
+- **Also applied:** David's check of explanations #1, #4, #5, #6 (`cloud-forecasting/meetings/explanations-check-david-2026-12-03.md`), wording only; checks by non-authors, so AI-80's explanations are now checked.
+- **Ledger:** D103-01, D103-02. Both followed the AI's proposal.
