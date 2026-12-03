@@ -272,7 +272,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **What we decided:** Going from 90% to 99% reliability on Azure chat adds 60–66 kg CO₂ a day (ERCOT 60.1, PJM 66.1). With US EPA factors (393 g CO₂e per mile for an average gasoline car, 4.29 t CO₂e per car a year, 2022 data), that is like driving 150–170 more miles a day, or about 5 more cars a year.
 - **Why:** Audiences cannot picture kilograms of CO₂; a car-equivalent turns the 99% target into an everyday quantity.
 - **Rejected or limit:** Assumes every day is like the two like days; EPA factors are CO₂e while ours are CO₂; average, not marginal, grid intensity; the fleet is about 46 servers, so the absolute number is small and scales with fleet size.
-- **Likely question:** "Is five cars a lot?" → For a fleet of about 46 servers, it is what the 99% target alone adds; a real provider runs thousands of times more servers, so the same choice scales up.
+- **Likely question:** "Is five cars a lot?" → For a fleet of about 46 servers, it is what the 99% target alone adds. We do not scale it up to a real provider's fleet.
 
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
@@ -515,3 +515,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Decided before any result was viewed (D96): BurstGPT has enough training days to learn how forecast errors change by hour; Azure has too few. On BurstGPT the share-of-forecast rule costs 5 to 8.5 times more at 99% (exploration D106, backup slide 13).
 - **Rejected or limit:** BurstGPT is scaled up about 2,000 times to the same mean demand, so its costs are an upper bound; per-point costs are about 10 times those on Azure chat partly because of burstiness and partly because of the different rule. 99.9 to 100% is inconclusive with 4 like days. D106 is an exploration, not part of the main result.
 - **Likely question:** "Why not use one margin rule for both chatbots?" → We fixed the rules before seeing results: Azure has too few days to learn an hourly pattern, BurstGPT has enough. When we tried Azure's rule on BurstGPT afterwards, it cost 5 to 8.5 times more at 99%.
+
+### Hasn't someone done this already? (slide 3)
+*Status: proposed (AI-93). Source: Canva deck slide 3; cloud-forecasting/meetings/topcu-novelty-check-2026-11-30.md; cloud-forecasting/meetings/talk-script-2026-12-03.md.*
+
+- **What we decided:** Slide 3 says earlier work studied carbon at one fixed speed target, not across reliability levels (Topcu et al. 2026; Qi et al. 2024). Providers sell tiers (OpenAI Flex, Standard, Fast mode; Azure Standard, Provisioned throughput) with dollar prices; their pages, read 3 Dec, mention no energy or carbon.
+- **Why:** Our contribution is the electricity and carbon price of each extra reliability level, which neither the tiers nor the earlier studies give.
+- **Rejected or limit:** The closest work, FREESH (2025), provisions from a forecast with marginal emissions, but at one fixed service target. "Sell reliability" is our reading of the tiers; the providers describe them by capacity and latency.
+- **Likely question:** "Hasn't someone done this already?" → Close work studies carbon at one fixed service target, by routing requests or sizing servers. None puts a price on each reliability level on real traffic.

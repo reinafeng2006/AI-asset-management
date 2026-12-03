@@ -760,8 +760,20 @@
    "why": "Audiences cannot picture kilograms of CO₂; a car-equivalent turns the 99% target into an everyday quantity.",
    "limits": "Assumes every day is like the two like days; EPA factors are CO₂e while ours are CO₂; average, not marginal, grid intensity; the fleet is about 46 servers, so the absolute number is small and scales with fleet size.",
    "q": "Is five cars a lot?",
-   "a": "For a fleet of about 46 servers, it is what the 99% target alone adds; a real provider runs thousands of times more servers, so the same choice scales up.",
+   "a": "For a fleet of about 46 servers, it is what the 99% target alone adds. We do not scale it up to a real provider's fleet.",
    "src": "Canva deck slide 8 and notes; decisions D110; results/f1_shaped/levels_azure_chat_c0.1.csv; EPA Greenhouse Gas Equivalencies calculations and references page"
+  },
+  {
+   "id": "r-related-work-ai93",
+   "owner": "Reina",
+   "title": "Hasn't someone done this already? (slide 3)",
+   "status": "proposed (AI-93)",
+   "what": "Slide 3 says earlier work studied carbon at one fixed speed target, not across reliability levels (Topcu et al. 2026; Qi et al. 2024). Providers sell tiers (OpenAI Flex, Standard, Fast mode; Azure Standard, Provisioned throughput) with dollar prices; their pages, read 3 Dec, mention no energy or carbon.",
+   "why": "Our contribution is the electricity and carbon price of each extra reliability level, which neither the tiers nor the earlier studies give.",
+   "limits": "The closest work, FREESH (2025), provisions from a forecast with marginal emissions, but at one fixed service target. \"Sell reliability\" is our reading of the tiers; the providers describe them by capacity and latency.",
+   "q": "Hasn't someone done this already?",
+   "a": "Close work studies carbon at one fixed service target, by routing requests or sizing servers. None puts a price on each reliability level on real traffic.",
+   "src": "Canva deck slide 3; cloud-forecasting/meetings/topcu-novelty-check-2026-11-30.md; cloud-forecasting/meetings/talk-script-2026-12-03.md"
   }
  ]
 }
