@@ -735,3 +735,6 @@ D106 — 2026-12-03 (recorded 2026-12-03T05:30Z; Wed 2 Dec 2026, about 23:30 CST
 - **Outputs:** `cloud-forecasting/checks/pct_burstgpt_d106.py`; runs and hourly rows in `cloud-forecasting/results/exploration/` (kept apart from `results/runs_shaped*.csv`); level values from the unchanged `src.f1_analysis`, written to `results/exploration/f1_pct_burstgpt/`.
 - **Budget:** 30 minutes and 60,000 tokens (estimated) for build, run and write-up; the check by a non-author (David) is extra.
 - **Ledger:** D106-01.
+
+## D107 — 2026-12-03 (recorded about 06:10Z by Reina's AI)
+**Chronos-2 on BurstGPT and the D106 exploration go into the talk** (Reina: "I want chronos-2 on the slide anyway"; on D106: "include it in the talk"). Slide 10 shows both, labelled as being checked by David; the D106 result is shown as a test, not a change of method (D96 stands). This overrides D99 ("report only") for these two items. Same session, Reina also asked for slides 2–5 to be reworked (real demand line on slide 2; real-world reliability tiers on slide 3; the two services as parallel tests on slide 4; the two forecasters and the forecaster-energy point on slide 5). Chart scripts: `cloud-forecasting/checks/deck_charts_3dec/`. Canva saves still need Reina's approval of the preview.
