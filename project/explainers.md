@@ -440,6 +440,6 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 *Status: D100 (on demand, team level). Source: project/decisions.md D100; .claude/agents/priority-watcher.md; project/automation/priorities.md.*
 
 - **What we decided:** A separate agent, run when a person asks, compares what the team says matters (goals, deadlines, cut order) with where its time actually goes (git history by topic, which decisions draw objections or are delegated, what waits longest). It may reorder open AI work, never add or cut it.
-- **Why:** In the first decision sitting the team followed 19 of 19 AI recommendations. When almost everything is accepted, the work can drift toward what the AI proposes without anyone deciding that. The watcher makes the drift visible and turns each gap into a question for the team.
+- **Why:** In the D52 sitting (12 Nov) the team followed 19 of 19 AI recommendations. When almost everything is accepted, the work can drift toward what the AI proposes without anyone deciding that. The watcher makes the drift visible and turns each gap into a question for the team.
 - **Rejected or limit:** Team level only, no per-person profiles (consent to effort records is still open). It sees only the repo, not chats or meetings. Revealed priority is an inference from records, marked as such.
 - **Likely question:** "Isn't an AI deciding your priorities now?" → No. It only reports gaps and asks us; it may reorder AI tasks but never people's tasks, never adds or cuts work, and any order we state overrides it.

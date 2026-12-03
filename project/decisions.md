@@ -694,6 +694,7 @@ D100 — 2026-12-02 (recorded 2026-12-03T00:59Z; Wed 2 Dec 2026, 18:59 CST). **A
   - gaps go to the team as one plain question with options, never as a change;
   - a fresh verifier checks any change it makes to `goals.md` or the order;
   - the per-person inferred items in `goals.md` stay with the workflow analyst;
-  - only people change the watcher's file, as with the analyst (D54 rule 5).
+  - only people change the watcher's file, as with the analyst (D54 rule 5);
+  - the analyst's own file (people-only, D54 rule 5) was edited to hand the team-level inferred items to the watcher; this edit stands only once Reina confirms AI-80.
 - **Ledger:** D100-01 to D100-03. None of the three AI recommendations was followed (0 of 3).
 

@@ -22,7 +22,7 @@ The sub-agent roles are **active Claude Code agents** in `.claude/agents/` (`fix
 | **Verifier** | A **fresh** sub-agent with no fixer context | Checks each fix against the issue and the evidence: `verified` or `reopened` | Edits files |
 | **People** | Reina, David, Steven | Decide level-3 issues routed to them; may veto level-2 decisions; decide go/no-go, Phase B, interpretation and final claims; set budgets | Read every consistency fix (they may, but don't have to) |
 | **Workflow analyst** | Its own scheduled session (D69): a quick check every day, a full review at each gate (H2–H5) | Reads the ledger and logs; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Changes the rules only people may change (see "Changing the rules") |
-| **Priority watcher** | Any session, only when a person asks (D100) | Compares what the team says matters with where its time actually goes, at team level; keeps `priorities.md`, the team-level inferred items in `goals.md` and the order of open AI work | Profiles or compares individuals; adds, cuts or changes work; overrides gates, time rules, the owner rule or a person's stated order; changes any other rule |
+| **Priority watcher** | Any session, only when a person asks (D100) | Compares what the team says matters with where its time actually goes, at team level; keeps `priorities.md`, the team-level inferred items in `goals.md` and the order of open AI work | Profiles or compares individuals; adds, cuts or changes work; overrides gates, dependencies, the protocol's time and result-viewing rules, the owner rule or a person's stated order; changes any other rule |
 
 **Where it runs:**
 - **One machine at a time.** A relay leg needs no meeting.
@@ -131,7 +131,7 @@ Evidence behind the rule (12 Nov):
 4. **Fix in batches.**
    - Group the open level-1 issues and decided level-2 items by file, at most 5 per batch.
    - **Owner order (13 Nov, analyst P03).** A fix to a person's file counts as verified only when another person's AI verifies it (AGENTS.md: every deliverable is checked by someone other than its author; applied this way since leg 6). So batch first the issues in files the leg holder does **not** own (owner column of the register). Leave issues in the holder's own files to the next leg held by someone else. Only when nothing else is open, fix them, mark them `fixed` and write "awaiting non-owner verification" in the register's "Verified by" column, for the next leg to verify in its first batch.
-   - **Priority order (2 Dec, D100).** Within the owner order, take the open items in the order given under "Order for AI work" in `priorities.md`, if it sets one. That order never overrides gates, dependencies, the protocol's time rules, the owner rule or an order a person has stated.
+   - **Priority order (2 Dec, D100).** Within the owner order, take the open items in the order given under "Order for AI work" in `priorities.md`, if it sets one. That order never overrides gates, dependencies, the protocol's time and result-viewing rules, the owner rule or an order a person has stated.
    - Start the `fixer` agent once per batch, giving it exact file paths, issue rows, the source of truth and the test command. Pick its model by "Which model the fixer uses".
 5. **Verify.** Start a fresh `verifier` agent for that batch with the diff command and the issue rows only. Mark each issue `verified` or `reopened`.
 6. **Save.**
