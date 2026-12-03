@@ -6,11 +6,13 @@
 
 Thanks, David. The simulator tells us how many spare servers sit switched on but idle. This slide turns that into carbon, in two steps.
 
-**First, electricity.** An idle 8×H100 server still draws about 1.86 kilowatts. So spare server-hours × 1.86 gives idle kilowatt-hours.
+**First, electricity.** An idle 8×H100 server still draws about 1.86 kilowatts, so spare server-hours × 1.86 gives idle kilowatt-hours.
 
-**Second, carbon.** We multiply each hour's kilowatt-hours by how dirty the grid is in that hour, in local time. We used two very different grids: ERCOT in Texas and PJM in the Mid-Atlantic. Each profile is May 2024 from EIA-930's hourly fuel mix times EIA's emission factors. We cross-checked it against Electricity Maps, and the dirtiest hours line up.
+**Second, carbon.** We multiply each hour's kilowatt-hours by how dirty the grid is in that hour, in local time. We compare two grid operators:
+- **ERCOT** runs most of Texas's grid. It's mostly gas and wind, with a lot of solar, so it swings: clean at midday, dirty in the evening.
+- **PJM** runs the grid across 13 states, from New Jersey to Illinois. It's mostly gas, nuclear and coal, so it's dirtier on average but flatter.
 
-ERCOT swings a lot: clean at midday, dirty in the evening. PJM is higher on average but flatter.
+Both profiles are May 2024 averages from the government's EIA hourly data, cross-checked with Electricity Maps.
 
 Two things to keep in mind:
 - **The grid only weights the electricity.** It never changes how many servers are on.
@@ -22,17 +24,16 @@ Over to Reina.
 
 **First, where you run it.** Same servers, same kilowatt-hours, but on weekdays PJM's carbon is about 10% higher, because its average intensity is about 10% above ERCOT's. That's real, but small next to the cost of climbing in reliability.
 
-**Second, when it happens.** For each step up, we asked how much of the *extra* carbon lands in the grid's six dirtiest hours. That's a quarter of the day, but because those hours are the dirtiest, even perfectly flat extra electricity would put about 28% there on ERCOT and 26% on PJM. That's the black line. The dots are our steps:
-- **ERCOT:** they sit right on it, 27 to 29%.
-- **PJM:** they sit below it, 19 to 23%.
+**Second, when it happens.** For each step up we asked how much of the *extra* carbon lands in the grid's six dirtiest hours. If the extra electricity were spread perfectly evenly, that would be about 28% on ERCOT and 26% on PJM. That's the black line, and each dot is one test day:
+- **ERCOT:** the dots cluster around the line.
+- **PJM:** Azure chat sits to the left, so less of its extra load falls in PJM's evening peak. BurstGPT's first step leans right, up to 34%.
+- **The highest levels:** on both grids, the dots land right on the line.
 
-A second check, still being verified, agrees: each extra kilowatt-hour is about as dirty as the day's average hour.
+**So** the extra carbon follows the users, not the grid. The buffer has to be on whenever people are chatting, so you can't schedule it into clean hours.
 
-**Why?** The buffer follows the users, not the grid. It has to be on whenever people are chatting, so you can't schedule it into clean hours.
+**One caveat:** this is average intensity. What the marginal plant would emit is a question we didn't measure.
 
-**Caveat:** this uses average intensity. What the marginal plant would emit is a question we didn't measure.
-
-David, over to you.
+David?
 
 ## Slide 12: What we learned, the project line (about 15 seconds)¹
 
@@ -43,6 +44,6 @@ Fixing our question and our metrics *before* we looked at any result kept us hon
 ¹ Speaker: Steven.
 
 **Before you speak (not to read aloud):**
-- **Slide 9's second check (D105)** is still marked "being checked" on the slide. Steven's AI checks `checks/extra_intensity.py`. If it passes, drop "which is still being verified". If it doesn't, drop the sentence.
+- **Slide 9:** the D105 sentence ("each extra kWh is as dirty as the average hour") is left out until Steven's check passes. The new chart is `checks/deck_charts_3dec/s9.png`. Chronos-2 on BurstGPT is shown as "being checked by David" (D107).
 - **Slide 12** on the Canva deck currently shows only the "Technical" box. The "Projects" box with this line is missing. Ask Reina to add it, or say the line without it.
 - **Likely questions** are in `explanations-check-steven-2026-12-03.md` and the s-carbon-method and s-forecaster-energy cards. Use the safe marginal answer: "can differ; we didn't measure it". Do not say "our numbers are conservative".
