@@ -250,6 +250,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Average, not marginal, intensity (likely a low estimate in clean hours); the datacenter's region is unknown, so this is 'if it ran on grid X'; no PUE, start-up or embodied carbon.
 - **Likely question:** "Why average and not marginal emissions?" → Average intensity is available hourly for both grids and is what Rajini's example used; marginal is usually higher in clean hours, so our carbon numbers are conservative.
 
+### What F1 counts, and what the forecasters themselves cost
+*Status: protocol v0.6 (V6, V9) + Block 2 measurements. Source: cloud-forecasting/meetings/talk-models-and-gaps-2026-12-03.md; results/energy/; protocol v0.6 V6, V9.*
+
+- **What we decided:** F1 counts only the idle electricity of the spare servers the buffer keeps on, and its carbon by grid hour: a cost of reliability, not a net saving. The forecasters' own energy is left out because it is the same at every level and cancels out of every step.
+- **Why:** Measured in Block 2, forecasting one test day takes about 0.08 Wh with Chronos-2 on a GPU and about 0.0005 Wh with LightGBM on a CPU: about 160 times apart, but over a million times smaller than the 126 kWh a day that going from 95% to 99% costs.
+- **Rejected or limit:** Chronos-2 pre-training is not counted (D87). CPU and RAM energy are CodeCarbon estimates. Even a GPU left on all day for forecasting (about 0.8 kWh) stays under 1% of one step.
+- **Likely question:** "Chronos-2 needs a GPU; doesn't that cancel its benefit?" → No. Its forecasting uses about 0.08 Wh a day; the buffer it needs is what matters, and at 99% that costs about the same as LightGBM's (401 vs 407 kWh a day).
+
 ## Reina: question, rulebook, Chronos-2, results (slides 1, 2, 5)
 
 ### Chronos-2 is 'the bigger forecaster', named in advance

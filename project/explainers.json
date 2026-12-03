@@ -630,6 +630,18 @@
    "q": "Why not run more Azure days?",
    "a": "The trace we use covers one week (12 to 18 May 2024), and only 15 and 16 May resemble their tune day, which the day-before tuning needs.",
    "src": "cloud-forecasting/meetings/talk-models-and-gaps-2026-12-03.md; protocol v0.6 section 6.3"
+  },
+  {
+   "id": "s-forecaster-energy",
+   "owner": "Steven",
+   "title": "What F1 counts, and what the forecasters themselves cost",
+   "status": "protocol v0.6 (V6, V9) + Block 2 measurements",
+   "what": "F1 counts only the idle electricity of the spare servers the buffer keeps on, and its carbon by grid hour: a cost of reliability, not a net saving. The forecasters' own energy is left out because it is the same at every level and cancels out of every step.",
+   "why": "Measured in Block 2, forecasting one test day takes about 0.08 Wh with Chronos-2 on a GPU and about 0.0005 Wh with LightGBM on a CPU: about 160 times apart, but over a million times smaller than the 126 kWh a day that going from 95% to 99% costs.",
+   "limits": "Chronos-2 pre-training is not counted (D87). CPU and RAM energy are CodeCarbon estimates. Even a GPU left on all day for forecasting (about 0.8 kWh) stays under 1% of one step.",
+   "q": "Chronos-2 needs a GPU; doesn't that cancel its benefit?",
+   "a": "No. Its forecasting uses about 0.08 Wh a day; the buffer it needs is what matters, and at 99% that costs about the same as LightGBM's (401 vs 407 kWh a day).",
+   "src": "cloud-forecasting/meetings/talk-models-and-gaps-2026-12-03.md; results/energy/; protocol v0.6 V6, V9"
   }
  ]
 }

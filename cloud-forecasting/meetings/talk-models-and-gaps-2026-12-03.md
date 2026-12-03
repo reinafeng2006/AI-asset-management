@@ -1,4 +1,4 @@
-> **What this file is for:** slide text and speaker notes for the 3 Dec talk on the two forecasting models (LightGBM, Chronos-2, with copy-yesterday as reference) and on the gaps in the results grid (no copy-yesterday 99% on Azure; no Azure 99.9% or 100%). The gaps are explained from the committed runs, not new analysis: copy-yesterday's buffer, tuned on the day before, overshoots on 15 May and undershoots on 16 May, so no run lands near 99%; Azure's 2 like days are too few minutes for 99.9/100% (protocol v0.6). Written by Reina's AI, 2 Dec 2026 ~19:10 CST, at Reina's request; not yet checked by David or Steven.
+> **What this file is for:** slide text and speaker notes for the 3 Dec talk on the two forecasting models (LightGBM, Chronos-2, with copy-yesterday as reference) and on the gaps in the results grid (no copy-yesterday 99% on Azure; no Azure 99.9% or 100%). The gaps are explained from the committed runs, not new analysis: copy-yesterday's buffer, tuned on the day before, overshoots on 15 May and undershoots on 16 May, so no run lands near 99%; Azure's 2 like days are too few minutes for 99.9/100% (protocol v0.6). Written by Reina's AI, 2 Dec 2026 ~19:10 CST, at Reina's request; not yet checked by David or Steven. Added ~19:30 CST: slide C, what F1 counts and the forecasters' own energy (Block 2 measurements).
 
 # Talk material: the forecasters and the gaps in the grid
 
@@ -14,6 +14,7 @@ Sources: `src/models/ml.py` (David), `src/models/chronos.py` (Reina), `results/r
 | Sees | last hour, yesterday, time of day | the full raw history | yesterday, same 5 minutes |
 | Forecast used | expected value | median | yesterday's value |
 | Runs on | laptop CPU, seconds | GPU (our rule D52) | anything |
+| Own energy per test day (Block 2, measured or estimated) | about 0.0005 Wh | about 0.08 Wh | about 0.0004 Wh |
 
 **Message:** every forecaster predicts demand 10 minutes ahead every 5 minutes; the reliability level only sets the buffer on top. If the cost curve looks the same across them, the result is not about the model.
 
@@ -41,3 +42,21 @@ Sources: `src/models/ml.py` (David), `src/models/chronos.py` (Reina), `results/r
 **Likely questions:**
 - "Why not just run more Azure days?" → the Azure trace we use covers one week (12–18 May 2024). A test day counts only if it resembles its tune day (same day type, hourly pattern correlation at least 0.9, total within 15%), because the buffer is tuned on the day before; only 15 and 16 May pass.
 - "Why not extrapolate copy-yesterday to 99%?" → our rule never extrapolates; a level is read only between two runs that bracket it.
+
+## Slide C (or one line on slide A): what we count, and what the forecasters themselves cost
+
+**What F1 counts:** only the electricity of the **idle spare servers** that the buffer keeps on (spare server-hours × 1.86 kW), and its carbon by grid hour. It is a **cost of reliability**, not a net saving. The forecasters' own energy was dropped from F1 in advance (protocol v0.6, V6): it is the same at every level, so it cancels out of every step cost. Block 2's "net saving" (saved minus forecaster energy) and "headroom" are retired (V9).
+
+**Is Chronos-2's GPU a big difference?** It costs about 160× more than LightGBM, but both are tiny. Forecasting one test day (288 forecasts), median of 3 repeats, Azure chat folds 1–2 (`results/energy/`):
+
+| Forecaster | Energy per test day | CO₂ on ERCOT (~310 kg/MWh) | How measured |
+| --- | --- | --- | --- |
+| Chronos-2 | about 0.08 Wh (7.7e-5 kWh) | about 0.02 g | GPU measured with NVML on a Colab T4, gross (includes the T4's idle draw); CPU and RAM estimated by CodeCarbon |
+| LightGBM | about 0.0005 Wh (forecasting + training ÷ 28 days, D87) | about 0.0001 g | CPU and RAM estimated by CodeCarbon |
+| Copy-yesterday | about 0.0004 Wh | about 0.0001 g | CPU and RAM estimated by CodeCarbon |
+
+For scale: going from 95% to 99% costs about **126 kWh a day** of idle servers (LightGBM, scale 0.1), over a million times Chronos-2's forecasting energy. Even a T4 left on all day only for forecasting would draw about 0.8 kWh (its measured idle ~32 W × 24 h), under 1% of that step.
+
+**Message:** the choice of forecaster matters for carbon only through how big a buffer it needs, not through its own computing.
+
+**Limits:** Chronos-2's pre-training is not counted (D87). The CPU and RAM figures are CodeCarbon estimates, not measurements, and the T4 idle check did not settle below 15 W (flagged in the energy files). Our fleet is simulated at scale 0.1, so the comparison is per this fleet; a much smaller fleet would make the forecaster's share larger, but it would still be small.
