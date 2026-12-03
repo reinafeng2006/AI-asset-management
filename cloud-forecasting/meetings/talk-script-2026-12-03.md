@@ -2,7 +2,7 @@
 
 # Talk script: "The carbon price of reliability"
 
-**Total: 12:00.** The script is about 1,230 spoken words, roughly 9 minutes at a calm pace; the rest is for pauses, pointing at charts and changing speakers. Speakers follow each slide's footer (reassigned 3 Dec: slide 5 Reina, slide 11 David): Reina slides 1–3, 5, 7, 8; David 4, 9, 11; Steven 6, 10; all three on 12. The clock column is where you should be when the slide **ends**.
+**Total: 12:00.** The script is about 1,230 spoken words, roughly 9 minutes at a calm pace; the rest is for pauses, pointing at charts and changing speakers. Speakers follow each slide's footer (reassigned 3 Dec: slide 5 Reina, slide 11 David): Reina slides 1–3, 5, 8; David 4, 9, 11; Steven 6, 7, 10 (slide 7 moved to Steven to even out speaking time); all three on 12. The clock column is where you should be when the slide **ends**.
 
 **The numbers we say out loud** (everything else is on the slides): idle electricity roughly **doubles** from 90% to 99%; above 95% each point costs **2–3 times** more; 90% → 99% adds about **60 kg of CO₂ a day**, like **five more cars** on the road; past 99% it gets **steeper still**; the same electricity emits about **10% more** on one grid than the other.
 
@@ -14,7 +14,7 @@
 | 4 Two chatbots | David | 0:50 | 3:05 |
 | 5 Forecasting workflow | Reina | 1:15 | 4:20 |
 | 6 Idle servers into carbon | Steven | 0:50 | 5:10 |
-| 7 What we measure | Reina | 0:40 | 5:50 |
+| 7 What we measure | Steven | 0:40 | 5:50 |
 | 8 Steady chatbot | Reina | 1:30 | 7:20 |
 | 9 Bursty chatbot | David | 1:15 | 8:35 |
 | 10 Carbon | Steven | 1:15 | 9:50 |
@@ -75,13 +75,15 @@ We used two US grids: Texas, and the Mid-Atlantic region called PJM, hour by hou
 
 The grid only decides how dirty each kilowatt-hour is. It never changes how many servers are on.
 
-## 7. What we measure (Reina, 0:40)
+## 7. What we measure (Steven, 0:40)
 
 For each step up in reliability, we ask three questions.
 
 How much more: the extra electricity and carbon for each extra point. Does it keep climbing: does each step cost more than the one before? And when does the carbon land: in the grid's dirtiest hours, or spread across the day?
 
-The first two are the next two slides; the third is slide 10.
+The first two are the next two slides; I'll come back to the third on slide 10.
+
+*Hand-off:* "Reina has the first answer."
 
 ## 8. Steady chatbot: the last few points cost the most (Reina, 1:30)
 
