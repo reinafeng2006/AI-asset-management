@@ -786,6 +786,18 @@
    "q": "How do service levels relate to your reliability?",
    "a": "A higher tier promises capacity in more of the busy minutes. Our reliability counts those minutes, so a higher service level needs a higher reliability, which costs more idle servers.",
    "src": "Canva deck slides 2–3; cloud-forecasting/meetings/talk-script-2026-12-03.md; OpenAI Flex and Fast mode guides; Azure provisioned-throughput and deployment-types pages (read 3 Dec)"
+  },
+  {
+   "id": "r-topic-switch-ai95",
+   "owner": "all",
+   "title": "Why we changed topic after the check-in (slide 12)",
+   "status": "proposed (AI-95)",
+   "what": "Before the 19 Nov check-in the study compared forecasters for energy savings: three research questions, three options (A/B/C), a 'headroom' measure and about ten extra checks or variations. On 25 Nov (D90) the team switched to the carbon cost of reliability.",
+   "why": "The first design started from the method, not the sustainability problem. Each check was added for fairness, but none was tested against whether it could change the answer, and the grid was left out because the Azure region is unknown (D65). The professor asked for the grid, more sustainability and fewer parameters; Rajini for one simple forecaster and one or two metrics.",
+   "limits": "Which parameters the professor meant was never recorded. 'Each reviewer adds a check' is our reading of why the list grew, not a measured cause. The switch was not steered by results: no energy result had been viewed.",
+   "q": "Why did you change topic halfway?",
+   "a": "Our first design asked which forecaster saves the most and kept adding checks, but it left out the grid. Feedback showed the sustainability question was the grid, so we kept only what could change that answer, before seeing any result.",
+   "src": "Canva deck slide 12 and notes; cloud-forecasting/proposal.md; cloud-forecasting/meetings/checkin-feedback-2026-11-19.md; cloud-forecasting/meetings/rajini-meeting-notes-2026-11-20.md; decisions D65, D90"
   }
  ]
 }

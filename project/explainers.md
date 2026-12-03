@@ -38,6 +38,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** No p-values or confidence intervals. Mixed results are reported as inconclusive, not hidden.
 - **Likely question:** "With only 4 test days, how do you know a difference is real?" → We make no significance claims. A win needs a better total and consistency across days; anything else is reported as inconclusive.
 
+### Why we changed topic after the check-in (slide 12)
+*Status: proposed (AI-95). Source: Canva deck slide 12 and notes; cloud-forecasting/proposal.md; cloud-forecasting/meetings/checkin-feedback-2026-11-19.md; cloud-forecasting/meetings/rajini-meeting-notes-2026-11-20.md; decisions D65, D90.*
+
+- **What we decided:** Before the 19 Nov check-in the study compared forecasters for energy savings: three research questions, three options (A/B/C), a 'headroom' measure and about ten extra checks or variations. On 25 Nov (D90) the team switched to the carbon cost of reliability.
+- **Why:** The first design started from the method, not the sustainability problem. Each check was added for fairness, but none was tested against whether it could change the answer, and the grid was left out because the Azure region is unknown (D65). The professor asked for the grid, more sustainability and fewer parameters; Rajini for one simple forecaster and one or two metrics.
+- **Rejected or limit:** Which parameters the professor meant was never recorded. 'Each reviewer adds a check' is our reading of why the list grew, not a measured cause. The switch was not steered by results: no energy result had been viewed.
+- **Likely question:** "Why did you change topic halfway?" → Our first design asked which forecaster saves the most and kept adding checks, but it left out the grid. Feedback showed the sustainability question was the grid, so we kept only what could change that answer, before seeing any result.
+
 ## David: data, simulator, ML models (check-in slide 3)
 
 ### Data, folds and test days
