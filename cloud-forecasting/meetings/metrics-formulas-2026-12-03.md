@@ -1,4 +1,4 @@
-> **What this file is for:** one organized list of every F1 metric and its exact formula, taken from the code (`src/simulator.py` interval_metrics, `src/shaped.py`, `src/f1_analysis.py`, `params.yaml`), so the three of us use the same definitions in the talk and report (Reina asked, 3 Dec 2026). It adds no new metric; section 7 lists two "average" views already computable from checked outputs, marked as not yet decided. Written by Reina's AI.
+> **What this file is for:** one organized list of every F1 metric and its exact formula, taken from the code (`src/simulator.py` interval_metrics, `src/shaped.py`, `src/f1_analysis.py`, `params.yaml`), so the three of us use the same definitions in the talk and report (Reina asked, 3 Dec 2026). The same content as a spreadsheet: https://claude.ai/artifact/7Bgq1Ga1KZuZjpbUeGPu7K ("F1 Metrics Sheet"). It adds no new metric; section 7 lists two "average" views already computable from checked outputs, marked as not yet decided. Written by Reina's AI.
 
 # F1 metrics: formulas
 
