@@ -125,7 +125,7 @@ So in our results, which grid you run on changes the carbon more than which hour
 
 For a provider, three things. The last points of reliability are the most expensive in electricity and carbon, so a 99% target should be a deliberate choice, with its carbon shown next to its price. Switching to a different forecaster did not change the bill. And the grid matters more than the hour.
 
-Our limits. The steady chatbot gave us only two test days, so we cannot speak about 99.9% there. We use average, not marginal, emissions, which probably understates the carbon of extra demand in clean hours. We leave out cooling and start-up energy. And this is a simulated fleet of about 55 to 60 servers, not a real datacenter.
+Our limits. The steady chatbot gave us only two test days, so we cannot speak about 99.9% there. We leave out cooling and start-up energy. And this is a simulated fleet of about 55 to 60 servers, not a real datacenter.
 
 ## 12. What we learned (Reina → Steven → David, 1:00)
 
