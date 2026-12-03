@@ -727,3 +727,11 @@ D105 — 2026-12-03 (recorded 2026-12-03T02:05Z; Wed 2 Dec 2026 evening CST). **
 - **Status:** exploration, reported as supporting evidence for M7, not a main metric. It changes no method, criterion or conclusion. Needs a non-author check (Steven proposed).
 - **Not approved here:** item 2 (other cut-offs: 3 / 12 hours) and item 3 (hourly correlation), proposed for the 10 Dec report; item 4 (marginal intensity) stays out of scope (V13).
 - **Ledger:** D105-01.
+
+D106 — 2026-12-03 (recorded 2026-12-03T05:30Z; Wed 2 Dec 2026, about 23:30 CST). **Exploration approved: the share-of-forecast margin on BurstGPT for LightGBM and Chronos-2** (Reina: "go with (b)", after asking why Chronos-2 is about even with LightGBM on BurstGPT but slightly better on Azure chat). Proposed by Reina's AI. Chosen **after** the F1 results were viewed, so it is exploration only: it does not replace D96 (the hour-of-day shape stays the main BurstGPT margin) and changes no main result, criterion or conclusion.
+- **Question:** does Chronos-2's edge on Azure chat come from the margin form? Re-run BurstGPT with the Azure form, (1 + c) × forecast, for both forecasters, and compare them at each level.
+- **Scope:** `burstgpt_conv`, folds 4, 8, 13, 16, lead 10, capacity scale 4.561e-05, targets 0.10, 0.05, 0.01, 0.001, 0.0005, versions `lgbm` and `chronos2` (40 runs). Copy-yesterday is left out: 386 of its 2,304 forecasts are zero. Re-simulation from the saved forecasts only; no new forecast, `src/simulator.py` not edited; c tuned on the tune day only (T5).
+- **Floor rule (chosen by the AI before any exploration value was seen):** a forecast of zero or below is treated as 1 token, so at least one server stays on in that interval. It touches one interval: LightGBM, fold 8 test day (forecast −124.6 tokens); no tune day and no Chronos-2 interval is affected.
+- **Outputs:** `cloud-forecasting/checks/pct_burstgpt_d106.py`; runs and hourly rows in `cloud-forecasting/results/exploration/` (kept apart from `results/runs_shaped*.csv`); level values from the unchanged `src.f1_analysis`, written to `results/exploration/f1_pct_burstgpt/`.
+- **Budget:** 30 minutes and 60,000 tokens (estimated) for build, run and write-up; the check by a non-author (David) is extra.
+- **Ledger:** D106-01.
