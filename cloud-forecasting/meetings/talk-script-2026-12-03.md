@@ -37,9 +37,9 @@ So our question is simple, and it is a decision a provider makes every day: **wh
 
 ## 3. Where our question fits (Reina, 0:45)
 
-Providers already sell reliability in tiers. OpenAI and Microsoft offer a cheap flexible tier, a standard one, a priority tier, and reserved servers. Every tier has a dollar price. None of them shows its carbon.
+Providers already sell service levels in tiers. OpenAI has Flex, which is cheaper but can run out of capacity, Standard, and a priority tier now called Fast mode. Microsoft Azure adds provisioned throughput: capacity reserved just for you. Every tier has a dollar price. None of these tier pages says anything about energy or carbon.
 
-That is the tag we add: the electricity and carbon of each reliability level. Earlier work traded carbon against speed. We trade it against reliability.
+That is the tag we add: the electricity and carbon of each reliability level. Earlier work studied carbon at one fixed speed target. We put a price on each extra level of reliability.
 
 *Hand-off:* "To price reliability, we needed real traffic. David."
 
@@ -140,6 +140,7 @@ The limits. Azure gave us only two test days, so 99.9 and 100% are not measurabl
 | Is five cars a lot? | Steven | For a simulated fleet of about 46 servers, it is what the 99% target alone adds. A real provider runs many more servers, but we do not scale our totals up to one. EPA averages, CO₂e, assuming every day is like our test days. |
 | Why average, not marginal, carbon? | Steven | Marginal intensity was set out of scope in our protocol (V13). Average intensity probably understates the carbon of extra load in clean hours, so we report it as a limit. |
 | Does a better forecaster help? | Reina | Not here: LightGBM and Chronos-2 need about the same margin, so the bill is set by the target, not the forecaster. |
+| Hasn't someone done this already? | Reina | Close work exists: Topcu et al. 2026 route requests over a fixed fleet at fixed latency targets; FREESH (2025) sizes GPU pools from a forecast, but at one fixed target. None prices each reliability level from 90% to 100% on real multi-day traces. |
 | What about the forecasters' own energy? | Reina | About a million times less than one step of reliability, so we leave it out. |
 
 ## Rehearsal notes
