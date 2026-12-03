@@ -39,9 +39,9 @@ Behind this chart is a decision every provider makes: how many servers to keep s
 
 ## 3. Where our question fits (Reina, 0:45)
 
-Providers already sell service levels in tiers: a cheap tier that can run out of capacity, a standard tier, a priority tier, and capacity reserved just for you. Every tier has a price in dollars. None of them tells the customer its carbon.
+Different services need different reliability. A batch job that runs overnight can wait, so it can live with a few minutes short. A customer-facing chatbot cannot, and a mission-critical service even less.
 
-Each tier is a promise about what happens when servers are busy: a cheap flexible request may be turned away, a standard one is best effort and can slow down, and a reserved customer has capacity held just for them. Keeping a stronger promise means holding enough capacity in more of the minutes. That share of minutes is what we call reliability, so a stronger service level needs a higher reliability.
+Providers already sell exactly this, in tiers. Flex is for work that can wait: it is cheaper, slower, and may be turned away. Standard is best effort. Priority is for user-facing apps where speed matters. Provisioned holds capacity just for one customer. A stronger tier means capacity held ready in more of the minutes, which is what we call reliability. Every tier has a price in dollars. None of them tells the customer its carbon.
 
 That is the label we add: the electricity and carbon behind each level of reliability. Earlier studies looked at carbon at one fixed service target. We put a price on each extra step up.
 
@@ -73,7 +73,7 @@ We forecast with two methods, a standard machine-learning model and a large pre-
 
 The idea is simple. Idle servers times their standby power gives idle electricity. Idle electricity times how carbon-intensive the grid is in that hour gives carbon.
 
-We used two US grids: Texas, and the Mid-Atlantic region called PJM, with a typical May 2024 day, hour by hour, from the US Energy Information Administration. We use average emissions per kilowatt-hour, not the marginal plant that switches on, and we come back to that as a limit.
+We used two US grids: Texas, and the Mid-Atlantic region called PJM, with a typical May 2024 day, hour by hour, from the US Energy Information Administration. We use average emissions per kilowatt-hour, not the marginal plant that switches on.
 
 The grid only decides how dirty each kilowatt-hour is. It never changes how many servers are on.
 
@@ -178,3 +178,5 @@ Next steps. Real traffic also has unusual days, such as a holiday or a product l
 - **Slide 11 and Q&A:** "about 46 servers" did not match the results file, where 54–59 servers are on on average (`results/f1_shaped/levels_azure_chat_c0.1.csv`, `mean_servers_on`); now "about 55 to 60". **The slide 8 tile in the deck still says "about 46 servers"; it needs the same fix.**
 - **Slide 12:** 99.9% of 1,440 minutes allows 1 short minute (protocol §5), not "less than two"; the thousand-fold error was in a slide formula, not the code (AI-89).
 - **Slide 11 (Reina, 3 Dec): implication and next steps added.** A fourth implication: the best margin rule depends on the kind of service (D106 exploration: on BurstGPT, Azure chat's share-of-forecast rule cost 5.1–8.5× more at 99% than the hour-of-day rule; shown as a side test, not a main result). A new limit: only days that resemble the previous day were tested (protocol v0.6). A Next steps block: test all days and see whether the price of reliability changes; longer data for 99.9%; a carbon-aware margin (protocol future work). Slide 11 now runs about 190 words, roughly 80 s against its 70 s budget.
+- **Slide 3 (Reina, 3 Dec): leads with the link between service and reliability.** Headline now "Different services need different reliability. Providers sell it in tiers with a dollar price, but no carbon." Each card now says what kind of work its tier is for, in the providers' own terms (re-read 3 Dec): Flex for delay-tolerant work ("workloads that can tolerate delays"); Standard for general and bursty traffic ("low-to-medium volume workloads with high burstiness"); Priority / Fast mode "for user-facing applications with regular traffic where latency matters"; Provisioned for "mission-critical, high-scale production workloads". The batch-job and chatbot examples in the script are our illustration. The mapping from tier to a reliability level is our reading: no provider states a share of minutes. OpenAI says Flex is being wound down and will not be added to future models.
+- **Slide 6 (Reina, 3 Dec):** "and we come back to that as a limit" removed (the limit was cut from slide 11); the average-vs-marginal question stays in the likely questions.
