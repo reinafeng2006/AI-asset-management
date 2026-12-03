@@ -123,7 +123,7 @@ svg text.lab{font-weight:600}
 
   <section class="two">
     <div class="panel">
-      <h2 id="lvl">At 99%</h2>
+      <h2 id="lvl">One run tuned for 99%</h2>
       <div class="figs" id="figs"></div>
       <p class="note" id="tnote"></p>
     </div>
@@ -131,7 +131,7 @@ svg text.lab{font-weight:600}
       <h2>The result: idle electricity per day by level</h2>
       <p class="note" style="margin:0" id="gnote"></p>
       <div class="grid" id="grid"></div>
-      <p class="note"><b style="color:var(--ink)">Read across a row:</b> each step up costs more per point of reliability. Azure chat: mean of the 2 like days, at exactly each level (interpolated between runs), margin that follows the day. Azure cannot measure 99.9% or 100% on single days (1,440 minutes), so <b style="color:var(--ink)">BurstGPT</b> (conversation traffic, 4 like days, a much smaller and burstier service scaled up) is the <b style="color:var(--ink)">upper bound</b> there. <b style="color:var(--ink)">Copy-yesterday has no 99%:</b> its buffer, tuned on the day before, overshot on 15 May (every run had at most 2 short minutes) and undershot on 16 May (even the strictest run had 16, above the 14 that 99% allows), so no run lands near 99% and we never extrapolate. "—": not reached or not measurable on enough days.</p>
+      <p class="note"><b style="color:var(--ink)">Read across a row:</b> for LightGBM, each step up costs more per point of reliability (the protocol's test holds: Azure 95→99%, BurstGPT 95→99.9%). The other rows and BurstGPT's last step are inconclusive; the cells average different numbers of days, so the step test cannot be read off the grid. Azure chat: mean of the like days where the level could be read (1 or 2; shown as 1d/2d), at exactly each level (interpolated between runs), margin that follows the day. Azure cannot measure 99.9% or 100% on single days (1,440 minutes), so <b style="color:var(--ink)">BurstGPT</b> (conversation traffic, 4 like days, a much smaller and burstier service scaled up) is the <b style="color:var(--ink)">upper bound</b> there. <b style="color:var(--ink)">Copy-yesterday has no 99%:</b> its buffer, tuned on the day before, overshot on 15 May (every run had at most 2 short minutes) and undershot on 16 May (even the strictest run had 16, above the 14 that 99% allows), so no run lands near 99% and we never extrapolate. "—": not reached or not measurable on enough days.</p>
     </div>
   </section>
   <p class="note">Source: the study's runs (results/runs_shaped.csv, results/runs.csv) recomputed with the unchanged simulator for this page (checks/export_levels_page.py; all 50 runs equal to the committed rows) and the checked analysis outputs (results/f1_shaped, checked by Steven). The top panels show single runs, each tuned to its level on the day before; the test day can land above or below the target.</p>
@@ -171,13 +171,14 @@ function upd(){
 }
 function side(){
   const l=L[cur],r=run(fc,fm,cur),fcn=FC.find(x=>x.id===fc).n,p=cur?run(fc,fm,cur-1):null;
-  $('lvl').textContent=`${fcn} · ${l.n} · ${FM.find(x=>x.id===fm).n.toLowerCase()} · ${day}`;
+  const dlab=new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',timeZone:'UTC'});
+  $('lvl').textContent=`One run tuned for ${l.n} (${dlab}) · ${fcn} · ${FM.find(x=>x.id===fm).n.toLowerCase()}`;
   const buf=fm==='pct'?`${r.c>=0?'+':''}${fmt(100*r.c,1)}%`:`${r.c>=0?'+':''}${fmt(r.c,1)}`;
-  const cells=[[buf,fm==='pct'?'buffer: share of the forecast, every 5 minutes':'buffer: servers, the same all day'],[`${r.short} of 1,440`,`short minutes on the test day (target at most ${l.a}, set on the day before)`],
+  const cells=[[buf,fm==='pct'?'buffer: share of the forecast, every 5 minutes':'buffer: servers, the same all day'],[`${r.short} of 1,440`,`short minutes on the test day: ${fmt(100*(1-r.short/1440),1)}% reached (target at most ${l.a}, set on the day before)`],
     [`${fmt(r.kwh)} kWh`,'idle electricity that day'],[`${fmt(r.kg[gr])} kg`,`CO₂ on ${gr}${p?`, ${r.kg[gr]>=p.kg[gr]?'+':''}${fmt(r.kg[gr]-p.kg[gr])} kg vs ${L[cur-1].n}`:''}`]];
   $('figs').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
   $('tnote').textContent=cur>=3?'99.9% and 100% allow 1 and 0 short minutes in a day. One test day cannot show whether a level is met, so Azure makes no claim there; see BurstGPT in the grid.':(r.short>l.a?`This run missed its target on the test day (${r.short} short minutes, target ${l.a}); the analysis interpolates between runs to read the cost at exactly ${l.n}.`:'The buffer was tuned on the day before and applied unchanged to this test day.');
-  $('gnote').textContent=`kWh per day (small: kg CO₂ on ${gr}). Click an Azure cell to show that forecaster.`;
+  $('gnote').textContent=`kWh per day (small: kg CO₂ on ${gr}). Click an Azure cell to show one run tuned for that level (the cell is the result).`;
   const key=gr==='ERCOT'?'ercot':'pjm';
   const rows=[...FC.map(f=>({ds:'azure_chat',v:f.id,n:f.n,s:'Azure chat',click:f.id})),{ds:'burstgpt',v:'lgbm',n:'BurstGPT',s:'LightGBM · upper bound'},{ds:'burstgpt',v:'naive_yday',n:'BurstGPT',s:'copy-yesterday · upper bound'}];
   let mx=0;for(const x of DATA.levels)if(x.kwh)mx=Math.max(mx,x.kwh);
