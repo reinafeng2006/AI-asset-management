@@ -485,9 +485,17 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Did your buffer rule hide a better forecaster?" → No. We tried the other rule: both got much more expensive and Chronos-2 did not come out ahead. What matters is how the buffer handles bursts, not small differences in average accuracy.
 
 ### How we turn idle servers into a price per point of reliability
-*Status: proposed (AI-89); Steven to check slide 6. Source: src/f1_analysis.py; submission/f1-final-metrics.tex; decisions D107 addendum.*
+*Status: proposed (AI-89, AI-90); Steven to check slide 6. Source: src/f1_analysis.py; submission/f1-final-metrics.tex; decisions D107 addendum.*
 
-- **What we decided:** Three numbers per reliability level: idle kWh = spare server-hours × 1.86 kW; kg CO₂ = idle MWh × the grid's kg CO₂ per MWh at that local hour, summed over 24 hours; price per point = extra kWh (or kg CO₂) ÷ extra points of reliability.
+- **What we decided:** Three numbers per reliability level: idle kWh = spare server-hours × 1.86 kW; kg CO₂ = idle electricity (in MWh) × the grid's kg CO₂ per MWh at that local hour, summed over 24 hours; price per point = extra kWh (or kg CO₂) ÷ extra points of reliability.
 - **Why:** A price per point lets a provider compare a 90→95% step with a 95→99% step directly; on Azure chat it is about 13 then 31.5 kWh per point (LightGBM, mean of the like days).
 - **Rejected or limit:** Grid intensity is a typical May 2024 weekday or non-weekday hour, an average, not marginal. Levels are read between the two runs around them, never beyond the last run.
 - **Likely question:** "Why divide by MWh, not kWh?" → Grid intensity is given in kg CO₂ per MWh, so the idle kWh are divided by 1,000 first; the code always did this, only the slide wording was fixed.
+
+### Why the talk says "margin" and shows daily kWh
+*Status: proposed (AI-90, D108). Source: Canva deck slides 2, 5, 8; decisions D108.*
+
+- **What we decided:** The talk uses one word, margin, for the spare servers kept on, and one unit, kWh a day. On Azure chat (LightGBM), going from 90% to 95% adds 66 kWh a day; going from 95% to 99% adds 126 kWh a day, for one point fewer.
+- **Why:** A 12-minute audience cannot hold several names for one idea; the daily totals make the per-point result (about 13, then 31.5 kWh per point) easy to see.
+- **Rejected or limit:** Two Azure like days only; the per-point values differ by day (11 then 32; 15 then 31).
+- **Likely question:** "Why does each step cost more if one rule sets the margin?" → The margin has to cover rarer and bigger surprises as the target rises, so each extra point needs more spare servers than the last.

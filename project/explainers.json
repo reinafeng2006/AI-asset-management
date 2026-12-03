@@ -719,13 +719,25 @@
    "id": "r-metric-definitions",
    "owner": "Reina",
    "title": "How we turn idle servers into a price per point of reliability",
-   "status": "proposed (AI-89); Steven to check slide 6",
-   "what": "Three numbers per reliability level: idle kWh = spare server-hours × 1.86 kW; kg CO₂ = idle MWh × the grid's kg CO₂ per MWh at that local hour, summed over 24 hours; price per point = extra kWh (or kg CO₂) ÷ extra points of reliability.",
+   "status": "proposed (AI-89, AI-90); Steven to check slide 6",
+   "what": "Three numbers per reliability level: idle kWh = spare server-hours × 1.86 kW; kg CO₂ = idle electricity (in MWh) × the grid's kg CO₂ per MWh at that local hour, summed over 24 hours; price per point = extra kWh (or kg CO₂) ÷ extra points of reliability.",
    "why": "A price per point lets a provider compare a 90→95% step with a 95→99% step directly; on Azure chat it is about 13 then 31.5 kWh per point (LightGBM, mean of the like days).",
    "limits": "Grid intensity is a typical May 2024 weekday or non-weekday hour, an average, not marginal. Levels are read between the two runs around them, never beyond the last run.",
    "q": "Why divide by MWh, not kWh?",
    "a": "Grid intensity is given in kg CO₂ per MWh, so the idle kWh are divided by 1,000 first; the code always did this, only the slide wording was fixed.",
    "src": "src/f1_analysis.py; submission/f1-final-metrics.tex; decisions D107 addendum"
+  },
+  {
+   "id": "r-deck-simplified-d108",
+   "owner": "Reina",
+   "title": "Why the talk says \"margin\" and shows daily kWh",
+   "status": "proposed (AI-90, D108)",
+   "what": "The talk uses one word, margin, for the spare servers kept on, and one unit, kWh a day. On Azure chat (LightGBM), going from 90% to 95% adds 66 kWh a day; going from 95% to 99% adds 126 kWh a day, for one point fewer.",
+   "why": "A 12-minute audience cannot hold several names for one idea; the daily totals make the per-point result (about 13, then 31.5 kWh per point) easy to see.",
+   "limits": "Two Azure like days only; the per-point values differ by day (11 then 32; 15 then 31).",
+   "q": "Why does each step cost more if one rule sets the margin?",
+   "a": "The margin has to cover rarer and bigger surprises as the target rises, so each extra point needs more spare servers than the last.",
+   "src": "Canva deck slides 2, 5, 8; decisions D108"
   }
  ]
 }
