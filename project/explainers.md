@@ -523,3 +523,11 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** Our contribution is the electricity and carbon price of each extra reliability level, which neither the tiers nor the earlier studies give.
 - **Rejected or limit:** The closest work, FREESH (2025), provisions from a forecast with marginal emissions, but at one fixed service target. "Sell reliability" is our reading of the tiers; the providers describe them by capacity and latency.
 - **Likely question:** "Hasn't someone done this already?" → Close work studies carbon at one fixed service target, by routing requests or sizing servers. None puts a price on each reliability level on real traffic.
+
+### Reliability vs the providers' service levels (slides 2–3)
+*Status: proposed (AI-94). Source: Canva deck slides 2–3; cloud-forecasting/meetings/talk-script-2026-12-03.md; OpenAI Flex and Fast mode guides; Azure provisioned-throughput and deployment-types pages (read 3 Dec).*
+
+- **What we decided:** Reliability in our study is the share of minutes with enough servers switched on. The providers' tiers are service levels, described by speed and availability: OpenAI Flex can return 429 "Resource Unavailable"; Azure Standard is "best-effort"; Azure Provisioned holds capacity exclusively for one customer and can pass 429s to Standard; Fast mode gives "more consistent latency" (pages re-read 3 Dec).
+- **Why:** A stronger service level is a promise to have capacity ready in more of the busy minutes; our reliability counts exactly those minutes, so it is the capacity side of a service level.
+- **Rejected or limit:** The link is our reading: providers do not publish how they size tiers or whether they use forecasts. The simulator counts short minutes but does not model whether requests wait, fail or spill over. No provider page says priority requests are served first.
+- **Likely question:** "How do service levels relate to your reliability?" → A higher tier promises capacity in more of the busy minutes. Our reliability counts those minutes, so a higher service level needs a higher reliability, which costs more idle servers.
