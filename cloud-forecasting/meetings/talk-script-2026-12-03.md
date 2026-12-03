@@ -19,7 +19,7 @@
 | 9 Bursty chatbot | David | 1:15 | 8:35 |
 | 10 Carbon | Steven | 1:15 | 9:50 |
 | 11 What it means, limits | David | 1:10 | 11:00 |
-| 12 What we learned | all three | 1:00 | 12:00 |
+| 12 What we learned | Reina → David → Steven | 1:00 | 12:00 |
 
 ---
 
@@ -127,13 +127,13 @@ For a provider, three things. The last points of reliability are the most expens
 
 Our limits. The steady chatbot gave us only two test days, so we cannot speak about 99.9% there. We leave out cooling and start-up energy. And this is a simulated fleet of about 55 to 60 servers, not a real datacenter.
 
-## 12. What we learned (Reina → Steven → David, 1:00)
+## 12. What we learned (Reina → David → Steven, 1:00)
 
-**Reina (technical):** A day has 1,440 minutes, so 99.9% allows just one short minute a day. One day of data cannot tell 99.9% from 100%; higher claims need many more days.
+**Reina: research the market before choosing the question.** We started by comparing forecasters to save energy. Only after feedback from our professor and an energy expert, and after reading what providers actually sell, did we find the better question: what reliability costs. When you don't know a market's supply and demand, background research decides the question.
 
-**Steven:** We fixed our question, our measures and our rules before seeing any results, so a surprise could not quietly change the method.
+**David: let the data decide what you can claim.** Public traffic records are short. Azure's week gave us two usable test days, so we stop at 99%, and we needed a second dataset to go higher. Check what your data can answer before you promise an answer.
 
-**David:** Every result was checked by someone who did not produce it, and one check caught a carbon formula on a slide that was a thousand times too big; the code was right. And anything we tried after seeing results is labelled as exploration, kept apart from the main finding.
+**Steven: check every outside number with a second source.** Idle power, grid carbon and the car comparison come from other people's work. We checked the grid data against a second source, and teammates' checks caught a carbon formula a thousand times too big and a wrong fleet size.
 
 **Reina:** Thank you. We're happy to take questions.
 
@@ -162,6 +162,7 @@ Our limits. The steady chatbot gave us only two test days, so we cannot speak ab
 ## Precision pass (3 Dec): what changed and why
 
 - **Slide 1:** "nearly two kilowatts, around the clock" → "nearly two kilowatts even when idle": 1.86 kW is the idle draw of an 8-GPU server (Latif et al. 2024); it applies only while the server is on.
+- **Slide 12 (Reina, 3 Dec): three new lessons.** Replaced the old three (minutes in a day; rules fixed before results; independent checks) with: research the market before choosing the question (Reina's point; the focus changed on 25 Nov, D90, after the 19 Nov check-in and the 20 Nov meeting with Rajini); let the data decide what you can claim (Azure: 2 usable test days, protocol v0.6); check outside numbers with a second source (Electricity Maps cross-check; the slide formula error, AI-89; the fleet-size error, 3 Dec). Slide 11's average-vs-marginal sentence was deleted at Reina's request; the topic stays in the likely questions.
 - **Slides 2 and 3 (Reina, 3 Dec): one meaning of "reliability".** Reliability is only our measure (share of minutes with enough servers); the tiers are "service levels". Slide 3 now says each tier is a promise about busy times and that a stronger promise needs higher reliability (our reading). What the tiers do when busy was re-read on the providers' pages on 3 Dec: OpenAI Flex can return "429 Resource Unavailable"; Azure Standard is "best-effort" with latency that can vary; Azure Provisioned "holds a fixed amount of processing capacity exclusively" and can spill 429s over to Standard; Fast mode gives "more consistent latency". No page says priority requests are served ahead of others, so the script does not say it. Slide 2 now says requests "would have to wait or be turned away", because the simulator only counts short minutes.
 - **Slide 2 (added at Reina's request):** the question now names the provider's decision (how many servers to keep on, set by a reliability target through the margin); a matching likely question, "Who actually makes this decision?", was added.
 - **Slide 2:** the chart is a two-hour close-up of 15 May (`checks/deck_charts_3dec/s2.py`), not "one evening"; the black line is demand in servers needed, not people; reliability is a share of minutes.
