@@ -136,6 +136,14 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Rejected or limit:** Only 4 like days (8 with a second cycle), fewer than the 8-10 hoped for; scaled up about 2,200x, so it is an upper bound on the cost of reliability.
 - **Likely question:** "Why not use all of BurstGPT's traffic?" → 88% of it is API calls whose daily totals jump several-fold from one day to the next, so no test day resembles its tuning day; the conversations do, and they are the chatbot part.
 
+### How LightGBM forecasts demand
+*Status: as built (D52). Source: cloud-forecasting/meetings/talk-models-and-gaps-2026-12-03.md; src/models/ml.py.*
+
+- **What we decided:** 200 small decision trees fitted one after another, each correcting the errors of the ones before (gradient boosting). Inputs at each decision time: the last complete 5 minutes ('last'), the 11 intervals before it and the same interval yesterday, all as differences from 'last', plus time of day as sine and cosine. It predicts the change from 'last' 10 minutes ahead.
+- **Why:** Working in changes lets it follow a demand level it never saw in training; yesterday carries the daily cycle. Fixed settings (learning rate 0.05, 15 leaves, seed 0), fitted once on the training days and then frozen, so nothing from the test day leaks in.
+- **Rejected or limit:** Only as good as its training days (few on Azure). Squared-error loss aims at the expected value, so the buffer, not the model, provides reliability.
+- **Likely question:** "Why LightGBM and not a neural network?" → It is fast on a CPU, deterministic, and strong on short tabular inputs; Block 2 compared it with a small network and Chronos-2, and F1 keeps Chronos-2 as the check.
+
 ## Steven: outside numbers, energy, statistical models (slide 4)
 
 ### The outside numbers: capacity and idle power
@@ -403,3 +411,19 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Why:** One picture of a real day makes the chain (forecast, buffer, idle servers, kWh, carbon by grid hour) concrete; the grid holds the actual result.
 - **Rejected or limit:** Top panels are single runs tuned on the day before, so a test day can land above or below its target. The grid is the mean of the like days, read at exactly each level. Azure cannot measure 99.9% or 100% on single days; BurstGPT is the upper bound there. Average, not marginal, grid intensity.
 - **Likely question:** "Is the 99% panel exactly 99%?" → No, it is one tuned run on one test day. The result is the grid, read at exactly 99% across the like days.
+
+### How Chronos-2 forecasts demand
+*Status: as built (D52, D97). Source: cloud-forecasting/meetings/talk-models-and-gaps-2026-12-03.md; src/models/chronos.py.*
+
+- **What we decided:** A large transformer pre-trained by Amazon on many other time series. We use it zero-shot: no training on our data. It reads the raw demand history up to the decision time and returns forecast quantiles; F1 uses the median, 10 minutes ahead.
+- **Why:** It learns from something entirely different from LightGBM, so if the cost of reliability looks the same for both, the result does not depend on the model. At 99% on Azure chat it costs about the same as LightGBM (401 vs 407 kWh a day).
+- **Rejected or limit:** Needs a GPU (our rule D52: a CPU run is only a debug run, not a result). Its own 99% quantile is not used: every forecaster gets the same buffer rule, for a fair comparison.
+- **Likely question:** "Chronos-2 already gives a 99% quantile; why add a buffer?" → So all three forecasters are compared under one rule. Its quantile was tested in Block 2 (chronos2_q99); F1 asks what each level costs, not which model is best.
+
+### Why some cells in the results grid are empty
+*Status: protocol v0.6 + run data. Source: cloud-forecasting/meetings/talk-models-and-gaps-2026-12-03.md; protocol v0.6 section 6.3.*
+
+- **What we decided:** Copy-yesterday has no Azure 99% cost, and Azure has no 99.9% or 100%. BurstGPT gives 99.9% and 100% as an upper bound.
+- **Why:** Copy-yesterday's buffer, tuned on the day before, overshoots on 15 May (every run had at most 2 short minutes) and undershoots on 16 May (even the strictest run had 16, above the 14 allowed at 99%), so no run brackets 99%. Azure's 2 like days are 2,880 minutes: 99.9% allows about 3 short minutes, 100% none, so one minute decides; the protocol rules out Azure claims there in advance.
+- **Rejected or limit:** We never extrapolate. BurstGPT has only 4 like days, and its 99.9 to 100% step is not separable; scaling keeps a small service's burstiness, hence an upper bound.
+- **Likely question:** "Why not run more Azure days?" → The trace we use covers one week (12 to 18 May 2024), and only 15 and 16 May resemble their tune day, which the day-before tuning needs.
