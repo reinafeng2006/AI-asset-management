@@ -1,4 +1,4 @@
-> **What this file is for:** what the team as a whole is actually putting its time into, compared with what it says matters, and the order of open AI work that follows from it, kept by the priority-watcher agent (`.claude/agents/priority-watcher.md`) on demand, so drift toward AI-proposed work is visible to people. **New (2 Dec 2026, D100):** created by Reina's decision. Team level only, no per-person profiles; the agent runs only when a person asks; no run yet.
+> **What this file is for:** what the team as a whole is actually putting its time into, compared with what it says matters, and the order of open AI work that follows from it, kept by the priority-watcher agent (`.claude/agents/priority-watcher.md`) on demand, so drift toward AI-proposed work is visible to people. **New (2 Dec 2026, D101):** created by Reina's decision. Team level only, no per-person profiles; the agent runs only when a person asks; no run yet.
 
 # Team priorities: stated and revealed
 

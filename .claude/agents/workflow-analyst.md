@@ -26,7 +26,7 @@ You may change or abolish any rule in these files:
 - `project/automation/README.md`;
 - `project/automation/relay-prompt.md`;
 - `.claude/agents/fixer.md`, `.claude/agents/verifier.md` and `project/automation/agents/README.md`;
-- `project/automation/goals.md`: per-person inferred items only, and never what a person stated. The team-level inferred items belong to the priority watcher (D100, Reina, 2 Dec); read `project/automation/priorities.md` for them;
+- `project/automation/goals.md`: per-person inferred items only, and never what a person stated. The team-level inferred items belong to the priority watcher (D101, Reina, 2 Dec); read `project/automation/priorities.md` for them;
 - the routing table;
 - batch sizes;
 - when the analyst runs;

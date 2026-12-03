@@ -1,4 +1,4 @@
-> **What this file is for:** explains the relay agents (fixer, verifier, workflow analyst; since D100 the priority watcher), which live in `.claude/agents/` so every team member's Claude Code starts them with the same rules and tool limits. **New (12 Nov 2026, D55):** activated: the files moved from this folder to `.claude/agents/`, the only copy, so the two cannot drift apart. Earlier the same day (D54), the analyst was allowed to change or abolish workflow rules with an archive and roll-back, and the fixer's model became a per-batch choice. **2 Dec (D100):** a fourth agent, the priority watcher, runs on demand at team level only; only people change its file.
+> **What this file is for:** explains the relay agents (fixer, verifier, workflow analyst; since D101 the priority watcher), which live in `.claude/agents/` so every team member's Claude Code starts them with the same rules and tool limits. **New (12 Nov 2026, D55):** activated: the files moved from this folder to `.claude/agents/`, the only copy, so the two cannot drift apart. Earlier the same day (D54), the analyst was allowed to change or abolish workflow rules with an archive and roll-back, and the fixer's model became a per-batch choice. **2 Dec (D101):** a fourth agent, the priority watcher, runs on demand at team level only; only people change its file.
 
 # Relay agents (active since 12 Nov, D55)
 
@@ -7,7 +7,7 @@
 | `fixer.md` | Fixes one batch of at most 5 level-1 issues (or decided level-2 items) | Read, Edit, Write, Grep, Glob, Bash | sonnet by default; opus for code, repairs of reopened issues and text about code state (D54) | Yes, only the files the coordinator names |
 | `verifier.md` | Checks a batch it did not write: verified or reopened, with file:line evidence | Read, Grep, Glob, Bash | opus (strongest; correctness) | No. It has no edit tools; Bash is for reading, tests and `check_all.py` |
 | `workflow-analyst.md` | Reads the decision ledger and logs at each gate; changes or abolishes workflow rules with evidence, archiving the old version first (D54) | Read, Grep, Glob, Edit, Write | opus | Workflow files, except the rules only people may change |
-| `priority-watcher.md` | On demand only (D100): compares the team's stated priorities with where its time goes, at team level; orders open AI work | Read, Grep, Glob, Bash, Edit, Write | opus | Only `priorities.md` and the team-level inferred items in `goals.md`. Bash is for reading git history |
+| `priority-watcher.md` | On demand only (D101): compares the team's stated priorities with where its time goes, at team level; orders open AI work | Read, Grep, Glob, Bash, Edit, Write | opus | Only `priorities.md` and the team-level inferred items in `goals.md`. Bash is for reading git history |
 
 ## Why
 
@@ -27,4 +27,4 @@
 - **The coordinator starts them by name:** `fixer`, `verifier`, `workflow-analyst`. For a code batch, a repair or text about code state, it passes the strongest model as an override (D54).
 - **Changing them:**
   - the workflow analyst may change `fixer.md` and `verifier.md` within its authority (D54);
-  - only people change `workflow-analyst.md`, `priority-watcher.md` (D100) and the verifier's independence (no edit tools).
+  - only people change `workflow-analyst.md`, `priority-watcher.md` (D101) and the verifier's independence (no edit tools).

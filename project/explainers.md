@@ -437,7 +437,7 @@ Self-test page with shared progress: https://claude.ai/artifact/1QqKMBKYKgd2TTKe
 - **Likely question:** "Why not run more Azure days?" → The trace we use covers one week (12 to 18 May 2024), and only 15 and 16 May resemble their tune day, which the day-before tuning needs.
 
 ### Why an agent watches what the team actually prioritises
-*Status: D100 (on demand, team level). Source: project/decisions.md D100; .claude/agents/priority-watcher.md; project/automation/priorities.md.*
+*Status: D101 (on demand, team level). Source: project/decisions.md D101; .claude/agents/priority-watcher.md; project/automation/priorities.md.*
 
 - **What we decided:** A separate agent, run when a person asks, compares what the team says matters (goals, deadlines, cut order) with where its time actually goes (git history by topic, which decisions draw objections or are delegated, what waits longest). It may reorder open AI work, never add or cut it.
 - **Why:** In the D52 sitting (12 Nov) the team followed 19 of 19 AI recommendations. When almost everything is accepted, the work can drift toward what the AI proposes without anyone deciding that. The watcher makes the drift visible and turns each gap into a question for the team.
