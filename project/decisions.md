@@ -76,6 +76,7 @@
 | D97 | 2 Dec | Chronos-2 added to F1 as a third forecaster check, after R9: Azure chat from saved forecasts; BurstGPT needs new Chronos-2 forecasts on a GPU (Reina) |
 | D98 | 2 Dec | David's replies to Reina's five points: OK to D96, D97, #48 (a) and the R9/R10 checks; BurstGPT (AI-72) is option (a), conversation traffic, cycle 1, 4 like test days; superposition check a next step (David; choice delegated to his AI) |
 | D99 | 2 Dec | Steven's replies: OK to D96, D97 (BurstGPT Chronos-2 for the 10 Dec report only), #48 (a); supports BurstGPT option (a); R10 checked and passes. #48 and #49 closed (Steven) |
+| D100 | 2 Dec | Reina approves one exploratory check for first-look item #4: do LightGBM's forecast misses grow with demand? Tune days only, Azure chat folds 1-2; separate from the main result |
 
 ## Before the cloud study (D01–D24, 29 Oct–3 Nov)
 
@@ -682,4 +683,11 @@ D99 — 2026-12-02 (recorded 2026-12-02T23:20Z; Wed 2 Dec 2026, 17:20 CST). **St
 4. **AI-72 (BurstGPT test days):** David's call; Steven supports conversation traffic only, 4 like days, "for the report". David's D98 chose option (a); protocol v0.8 records it. Whether BurstGPT also appears in the talk depends on the D92 cut-off (18:00 CST).
 5. **Checks: OK.** R10 checked by Steven's AI: passes (40/40 runs, 24 hourly rows each, all sums equal, forecast files match; no values opened); `cloud-forecasting/meetings/r10-check-steven-2026-12-02.md`.
 - **#49 (D96 confirm or object) is closed:** both David (D98) and Steven confirmed.
+
+D100 — 2026-12-02 (recorded 2026-12-03T02:20Z; Wed 2 Dec 2026, about 20:20 CST). **Reina approves one exploratory check** (Step 4: exploration needs prior approval), for first-look observation #4 (one margin all day about 4% cheaper than the margin that follows the day; `cloud-forecasting/meetings/first-look-explanations-draft-2026-12-02.md`). Decided **after** the first look; it is exploration, reported apart from the main result, and cannot change any method, criterion or result.
+- **Question:** do LightGBM's forecast misses grow in proportion to demand (which suits a share-of-forecast buffer) or stay roughly constant (which suits one margin)?
+- **Scope:** LightGBM's saved forecasts for Azure chat folds 1 and 2, **tune days only** (14 and 15 May), against observed 5-minute demand; no test-day data beyond what fold 2's tune day already is (15 May, fold 1's test day, already viewed). No re-simulation, no new forecast, no model run.
+- **Outputs:** the relation between miss size and demand level (by demand band and by hour), with a plain verdict: proportional, constant, or in between. A script in `cloud-forecasting/checks/` and a record in `cloud-forecasting/meetings/`.
+- **Budget:** about 15k tokens and 20 minutes (estimate), within the current 200k extension.
+- **Check:** Reina waived a second check for this session's applied wording; for this new analysis, a non-author check by David or Steven is still the default and is requested, not required before the talk.
 

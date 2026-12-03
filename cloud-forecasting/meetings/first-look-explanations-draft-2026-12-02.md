@@ -27,7 +27,7 @@ Source of every number: `meetings/first-look-2026-12-02.md` and the committed ru
 
 - **Arithmetic.** On 15 May at 99%, the day-following buffer ranges about 5–12 spare servers (largest at the afternoon peak, smallest at night); the one margin is about 8–9 all day (buffer strip on the levels page).
 - **Hypothesis.** Azure chat's forecast misses do not grow in proportion to demand: a share-of-forecast buffer is generous at the peak and tight at night, and tuning to 99% has to cover the tight night hours, which inflates the peak. A fixed margin matches a roughly constant miss size better. This contradicts the reason for D96 (margins that follow the day), so it matters.
-- **What would test it (needs approval):** compare the size of LightGBM's misses with the demand level on the training and tune days (no test-day data).
+- **Checked (D100, exploration, `meetings/miss-vs-demand-check-2026-12-02.md`):** on the tune days, demand in the busiest third of intervals is 1.44× the quietest third, but LightGBM's 90th-percentile miss is only 1.04–1.08× larger. The misses are about constant in size, so the hypothesis is supported (2 days; not yet checked by David or Steven).
 - **Talk sentence (if kept):** "Surprisingly, a fixed margin was slightly cheaper on Azure chat: the misses don't grow with demand. This is one check on one day, so we report it, not a rule." Robustness for the one-margin rule is inconclusive (1 usable day).
 
 ## 5. Copy-yesterday cannot hold a level
@@ -47,4 +47,4 @@ Source of every number: `meetings/first-look-2026-12-02.md` and the committed ru
 
 ## For the team to decide
 
-For each of 1–6: keep, change or drop, and whether hypotheses 1, 2, 4 and 6 are said in the talk as "likely reason" or left out. Approve or decline the check for 4.
+For each of 1–6: keep, change or drop, and whether hypotheses 1, 2, 4 and 6 are said in the talk as "likely reason" or left out. The check for 4 was approved (D100) and supports the hypothesis.
