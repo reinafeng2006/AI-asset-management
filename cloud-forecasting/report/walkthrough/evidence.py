@@ -20,7 +20,7 @@ DEC = "project/decisions.md"
 
 E = {
  "b00": [
-  ("Abstract edits applied 11 Dec from Reina's page edit: 'requests arrived', 'Reliability going from…', 'Building on these results…'; the method sentence split in two; the extension called 'a tentative solution' (Reina, 11 Dec)", "Wording only. Reina dropped 'exploratory' in the abstract; §7 still says it was approved after the main results were viewed (D111). 'If demand moves' keeps the assumed response visible", "nr"),
+  ("Abstract edits applied 11 Dec from Reina's page edit: 'requests arrived', 'Reliability going from…', 'Building on these results…'; the method sentence split in two; 'measure its environmental impact as the carbon emitted by each hour's idle electricity'; the extension called 'a tentative solution' (Reina, 11 Dec)", "Wording only. Reina dropped 'exploratory' in the abstract; §7 still says it was approved after the main results were viewed (D111). 'If demand moves' keeps the assumed response visible", "nr"),
   ("Opening sentence (rewritten 11 Dec at Reina's request): servers switched on in advance; the spare ones sit idle, drawing power", "Spare servers are idle by definition (§5); idle power 1.86 kW (params.yaml:44–52). 'many of them' was avoided: at 99% the steady chatbot has about 9 spare of about 59 (407 kWh ÷ 1.86 kW ÷ 24 h)", "nr"),
   ("215 → 407 kWh a day, 90% → 99%", f"{LV} (LightGBM, 15 May 222.1 / 16 May 208.0 at 90%; 406.1 / 407.0 at 99%); {SHEET}:79", "v"),
   ("adds 60–66 kg CO₂ a day", f"{LV}: ERCOT 127.06 − 66.97; PJM 140.22 − 74.14", "v"),
@@ -202,8 +202,8 @@ E = {
   ("12 h: ERCOT evening and PJM daytime cannot reach clean hours; 24 h moves all", f"{PAR} unmoved hours (ERCOT 19–20 local; PJM 4, 8–12 local); none with 24 h", "v"),
   ("24-hour batch turnaround", "OpenAI Batch, Anthropic Message Batches pages re-fetched 11 Dec", "v"),
  ],
- "b51": [("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
- "b52": [("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
+ "b51": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
+ "b52": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
  "b53": [
   ("(1)–(3) from the main results", "§6 values above", "v"),
   ("(4) 5–8.5 times", "D106 outputs (5.1× LightGBM, 8.5× Chronos-2)", "v"),

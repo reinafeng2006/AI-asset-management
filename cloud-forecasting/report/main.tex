@@ -27,8 +27,8 @@ spare ones sit idle, drawing power, waiting for a burst that may never come. We 
 reliability---the share of minutes in which enough servers are on---costs in idle electricity and grid carbon.
 For each reliability level, we simulate a provider that decides how many servers to keep on from a demand forecast
 plus a safety margin. We run it on real traffic from a steady service (Azure chat) and a bursty one (BurstGPT),
-and convert each hour's idle electricity into carbon using the hourly carbon intensity of Texas (ERCOT) and the
-Mid-Atlantic (PJM). Reliability going from 90\% to 99\% almost doubles idle electricity (215 to 407\,kWh a day for
+and measure its environmental impact as the carbon emitted by each hour's idle electricity, using the hourly
+carbon intensity of the Texas (ERCOT) and Mid-Atlantic (PJM) grids. Reliability going from 90\% to 99\% almost doubles idle electricity (215 to 407\,kWh a day for
 a group of about 60 servers) and adds 60--66\,kg CO$_2$ a day; each point above 95\% costs two to three times as
 much as one below it, and past 99\% the cost rises faster still. A larger forecaster does not change this, and the
 grid matters more than the hour. Building on these results, we test a tentative solution: if demand moves from
