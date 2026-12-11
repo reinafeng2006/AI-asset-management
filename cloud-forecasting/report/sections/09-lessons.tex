@@ -1,26 +1,112 @@
 % What this file is for: report section 9, Limitations, what we learned (technical and about projects) and what we
-% would do better. Draft 11 Dec 2026, Reina's AI, from the talk's slide 12 lessons (each member's own) and the
-% decision log; all three members check it.
+% would do better. Rewritten 11 Dec 2026 by Reina's AI (Reina: "the written ones are far from enough"), from the
+% decision log (D51, D57, D72, D90, D96, D102, D106, D113, D114), the talk-script fixes and the team's report checks;
+% the personal and team lessons need each member's confirmation.
 \section{Limitations, lessons and what we would do better}\label{sec:lessons}
 
-\paragraph{Limitations.} The steady chatbot gives only two like test days, so we stop at 99\% there. We tested only days that resemble the day before, and even then the tuned margin missed its target by up to four points (Table~\ref{tab:hit}); on unusual days such as holidays or launches it would likely miss by more, and keeping the target may cost more. The demand-shift runs also treat each test day as repeating. We count idle electricity only and leave out cooling overhead, start-up energy and embodied carbon, so the steady chatbot's numbers likely understate the real cost. We use average, not marginal, grid intensity, which could err in either direction. The servers are
-simulated, and BurstGPT is a scaled upper bound. The demand-shift extension assumes how much demand moves; it does
-not model prices, behaviour or rebound.
+\subsection{Limitations}
 
-\paragraph{What we learned: technical.} (1) Find the bottleneck before upgrading a model: our proposal
-hoped a bigger forecaster would cut idle electricity, but the reliability target, not the forecaster, set the margin. (2) A metric can only be estimated where the data allow it:
-99.9\% needs about one short minute a day, so short traces cannot measure it, and reading values at a level needs
-interpolation rules fixed in advance. (3) Independent checking pays: separate checks caught a wrongly defined charging rule and
-a percentage computed over mismatched days before we looked at those results.
+\paragraph{Test days.} The steady chatbot gives only two like test days (15 and 16 May), and the bursty chatbot
+four, so every cost per point rests on a handful of days. Two days cannot measure 99.9\% (about one short minute a
+day), so we stop at 99\% for the steady chatbot. We tested only days that resemble the day before; even then the
+tuned margin missed its target by up to four points (Table~\ref{tab:hit}). On unusual days, such as holidays or
+product launches, the forecast would miss by more, and keeping the same target would likely cost more than we
+report.
 
-\paragraph{What we learned: about projects.} \emph{Research the market before choosing the question} (Reina): the
-better question came from reading what providers sell, not from our first plan (\S\ref{sec:intro}). \emph{Let the data decide what you can claim}
-(David): public traffic records are short, so check what your data can answer before promising an answer.
-\emph{Many parameters come from too little market study} (Steven): before the check-in we tested a long list of
-parameters because we did not know which mattered to providers; once the question was clear, it told us what to
-measure.
+\paragraph{What we count.} We count only the electricity of servers that are on but idle, because that is what the
+margin adds. We leave out cooling and power-delivery overhead, the energy of switching servers on, the embodied
+carbon of building them and the forecaster's own computing. Each of these would add to the cost of a margin, so
+the steady chatbot's numbers likely understate the real cost.
 
-\paragraph{What we would do better.} We would study the market and the data length in the first week, before
-building a pipeline; we changed focus on 25 November, after the check-in, eight days before the talk. We would fix fewer
-parameters and spend the time on more test days. For the pricing question, we would look for evidence of how AI
-customers respond to price and time windows before simulating a response. If we could continue, we would test unusual days and more grids, compare average with marginal grid intensity, and measure how many requests a clean-hour price actually moves, which our extension had to assume.
+\paragraph{Grid carbon.} Our intensities come from one month (May 2024) and are averaged into a typical weekday and a
+typical non-weekday per grid, so a run charges each hour its typical intensity, not the intensity of that actual
+day. They use EIA's emission factors for burning each fuel, with no life-cycle emissions. They are about 6\% above
+Electricity Maps' values, and the PJM series match best with a one-hour offset that we could not explain
+(\S\ref{sec:data}). We use average, not marginal, intensity: the plant that actually responds to an extra server may
+be cleaner or dirtier than the average, so our carbon could be off in either direction.
+
+\paragraph{Simulation.} The servers are simulated. Capacity per server comes from public benchmarks, servers start
+instantly, and the forecast is always made 10 minutes ahead. We count short minutes, not the waiting time or the
+requests users actually lose, so ``reliability'' here is a capacity measure, not a measure of user experience.
+BurstGPT is scaled up from a small service and keeps that service's spikes, so its results are an upper bound for
+a service of Azure chat's size.
+
+\paragraph{The extension.} The demand-shift runs (\S\ref{sec:shift}) assume how much demand moves and treat each
+test day as repeating. They do not model prices, customer behaviour or rebound, and we found no measured figure for
+how many AI requests a clean-hour price would move.
+
+\subsection{What we learned: technical}
+
+\paragraph{Compare at equal reliability.} Our first plan compared forecasters by the idle electricity they saved.
+On our first test day only one of eight forecaster versions reached its reliability target; most were more
+reliable than asked. A version that is more reliable also keeps more servers on, so its electricity cannot be
+compared fairly with one that is less reliable. We therefore read every version's electricity at the same achieved
+reliability. Doing so showed that the reliability level moved electricity far more than the choice of forecaster,
+which became the question of this report.
+
+\paragraph{Find the bottleneck before upgrading the model.} We had expected a larger forecaster to cut idle
+electricity. In our runs the margin, which the reliability target sets, decided the cost: Chronos-2 did not lower it
+compared with LightGBM. The forecast still matters, since the much simpler copy-yesterday forecast needed about a
+third more idle electricity, but past a basic learned model the target is where the cost is decided.
+
+\paragraph{The margin rule must suit the traffic.} A margin that is a share of the forecast works for the steady
+chatbot, but on the bursty chatbot it cost 5.1--8.5 times as much at 99\% as a margin set by the hour of the day
+(\S\ref{sec:results}). Bursts do not grow with the forecast, so a margin that does wastes servers in busy hours and
+still misses bursts in quiet ones. The rule has to be chosen for the shape of the traffic, before looking at results.
+
+\paragraph{The data decide which levels can be measured.} Each level needs enough short minutes to count:
+99.9\% allows about one a day and 100\% none, so a few test days cannot tell these levels apart: for the bursty
+chatbot, 100\% could not be separated from 99.9\%, and for the steady chatbot we stop at 99\%. Before
+promising a result at a level, we should have counted how many test days it needs.
+
+\paragraph{Write the rules before seeing the results.} We wrote down how to read values between runs, which test
+days count and which demand-shift policy is the main one before viewing the matching results. When results looked
+surprising, this kept us from adjusting the method to make them look better. The two analyses we added after seeing
+the main results are labelled as such.
+
+\paragraph{Check against the files, not the text.} Independent checks of our numbers and code caught real errors: the
+demand-shift code had charged the busiest hours among those that were not clean instead of the busiest hours; a
+talk slide said about 46 servers where the results file says 54--59; and drafts of this report misstated the
+step size of the margin grid and how copy-yesterday compared. Each was found by someone who had not written the
+part and who read the results files directly.
+
+\subsection{What we learned: about projects}
+
+\paragraph{Each member's lesson.} \emph{Research the market before choosing the question} (Reina): the better
+question came from reading what providers sell, not from our first plan (\S\ref{sec:intro}). \emph{Let the data
+decide what you can claim} (David): public traffic records are short, so check what your data can answer before
+promising an answer. \emph{Many parameters come from too little market study} (Steven): before the check-in we tested
+a long list of parameters because we did not know which mattered to providers; once the question was clear, it
+told us what to measure.
+
+\paragraph{Changing focus late.} We changed our main question on 25 November, after the check-in feedback and a meeting on
+20 November, eight days before the talk. The new question was better, and much of the earlier work (the data
+pipeline, the simulator and the forecasters) carried over. What did not carry over was the time spent on
+parameters that the new question did not need.
+
+\paragraph{Working with AI agents.} Each of us worked with an AI assistant, and from 12 November the assistants ran
+in turns, one fixing issues and a fresh one checking the fixes, while we decided only the questions about method and
+scope. We recorded more than 80 decisions, each with who made it and why. This made the work fast and traceable, and it
+gave us checks that we could not have afforded by hand. It also had costs. The rules for the process grew until we
+had to reorganize the repository to make it readable again, and we later switched off a scheduled review task that
+no longer paid for itself. AI-written text also tended to claim more than the results showed: one independent check
+of a report draft found 13 wrong and 13 overstated statements. We learned to treat every AI draft as a proposal to be
+checked against the results files.
+
+\paragraph{Dividing the work.} We split each block of work by person, with each person owning distinct files and
+every result checked by someone other than its author. This avoided conflicting edits, and the non-author checks
+caught most of the errors above. The cost was waiting: some results stayed unchecked until the checker was free.
+
+\subsection{What we would do better}
+
+\paragraph{If we started again.} We would study the market and the length of the available data in the first
+week, before building a pipeline, so that the question and the levels we could measure were set early. We would fix
+fewer parameters and spend the time on more test days. We would start with a lighter process and add rules only when
+a problem appeared. For the pricing question, we would look for evidence of how AI customers respond to price and
+time windows before simulating a response.
+
+\paragraph{If we could continue.} We would (1) test unusual days and more grids, and use longer traces to measure
+99.9\%; (2) use the actual hourly intensity of each day and compare average with marginal intensity; (3) add cooling,
+start-up and embodied carbon to the idle electricity; (4) measure how many requests a clean-hour price actually
+moves, which our extension had to assume; and (5) let the margin itself depend on the grid, keeping fewer spare
+servers in dirty hours, and measure what that costs in reliability.

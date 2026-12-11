@@ -71,9 +71,17 @@ def media(b):
     return ""
 
 # Who checks which PDF page (Reina chose this split, 11 Dec)
-ASSIGN = {1: "Reina", 2: "David", 3: "David", 4: "Steven", 5: "Reina", 6: "Reina", 7: "Reina", 8: "Steven"}
-def who_chip(n):
-    w = ASSIGN.get(n, "")
+ASSIGN = {1: "Reina", 2: "David", 3: "David", 4: "Steven", 5: "Reina", 6: "Reina", 7: "Reina", 8: "Steven", 9: "David", 10: "Steven"}
+# Section overrides: a section listed here goes to that checker on whatever pages it falls (Reina, 11 Dec:
+# "give steven the implications and business model section").
+SEC_ASSIGN = {"Implications and business model": "Steven"}
+def who_of(b):
+    for k, w in SEC_ASSIGN.items():
+        if b["section"].startswith(k) or k in b["section"]:
+            return w
+    return ASSIGN.get(b["page"], "")
+def who_chip(n, w=None):
+    w = ASSIGN.get(n, "") if w is None else w
     return f"<span class='who' data-who='{w}'>Checker: <b>{w}</b></span>" if w else ""
 
 LABEL = {"v": "Verified", "vf": "Fixed, fix verified", "nr": "Changed, not rechecked", "wait": "Waiting on teammate",
@@ -114,16 +122,19 @@ for b in blocks:
             body.append("</section>")
         cur_page = b["page"]
         img = pages[cur_page - 1]
-        body.append(f"<section class='page' id='p{cur_page}' data-who='{ASSIGN.get(cur_page, '')}'><header class='phead'><h2>Page {cur_page}</h2>{who_chip(cur_page)}"
+        _ws = sorted({who_of(x) for x in blocks if x["page"] == cur_page} - {""})
+        body.append(f"<section class='page' id='p{cur_page}' data-who='{' '.join(_ws)}'><header class='phead'><h2>Page {cur_page}</h2>{who_chip(cur_page, ' and '.join(_ws))}"
                     f"<details class='pimg'><summary>Show the PDF page</summary><img loading='lazy' alt='Page {cur_page} of the report PDF' "
                     f"src='data:image/jpeg;base64,{b64(img)}'></details></header>")
     if b["section"] != cur_sec or new_page:
         cont = " <span class='cont'>(continued)</span>" if b["section"] == cur_sec or b["section"] in seen else ""
         cur_sec = b["section"]
         seen.add(cur_sec)
-        body.append(f"<h3 class='sec'>{esc(cur_sec)}{cont}</h3>")
+        _w = who_of(b)
+        _chip = f" <span class='who'>Checker: <b>{_w}</b></span>" if _w != ASSIGN.get(b["page"], "") else ""
+        body.append(f"<h3 class='sec' data-who='{_w}'>{esc(cur_sec)}{cont}{_chip}</h3>")
     if b["kind"] == "heading":
-        body.append(f"<h4 class='sub'>{esc(b['text'])}</h4>")
+        body.append(f"<h4 class='sub' data-who='{who_of(b)}'>{esc(b['text'])}</h4>")
         continue
     w = worst(b["id"])
     text = esc(b["text"])
@@ -131,7 +142,7 @@ for b in blocks:
     text = re.sub(r"⟦([^⟧]*)⟧", r"<strong>\1</strong>", text)
     cls = "cap" if b["kind"] in ("Table", "Figure") else ""
     body.append(
-        f"<article class='blk' id='{b['id']}' data-st='{w}'><div class='art'>"
+        f"<article class='blk' id='{b['id']}' data-st='{w}' data-who='{who_of(b)}'><div class='art'>"
         f"<label class='tick'><input type='checkbox' data-id='{b['id']}'> <span>Checked</span></label>"
         f"<p class='{cls} etext' data-eid='{b['id']}' data-page='{b['page']}' data-sec='{esc(b['section'])}'>{text}</p><div class='ebar' data-for='{b['id']}' hidden></div>{media(b)}<p class='where'>{b['file']}.tex · {b['id']}</p></div>"
         f"<aside class='side'>{ev_html(b['id'])}</aside></article>")
@@ -178,12 +189,12 @@ body.append(f"<section class='page' id='p{len(pages)}' data-who='{ASSIGN.get(len
             f"<h3 class='sec'>References</h3>{rh}</section>")
 
 open_items = [(b, c, s) for b in blocks for c, src, s in E.get(b["id"], []) if s in ("wait", "nr", "me")]
-todo = "".join(f"<li data-who='{ASSIGN.get(b['page'], '')}'><a href='#{b['id']}'>p{b['page']} · {esc(b['section'])}</a> — {esc(c)} <span class='mini st-{s}'>{LABEL[s]}</span></li>" for b, c, s in open_items)
+todo = "".join(f"<li data-who='{who_of(b)}'><a href='#{b['id']}'>p{b['page']} · {esc(b['section'])}</a> — {esc(c)} <span class='mini st-{s}'>{LABEL[s]}</span></li>" for b, c, s in open_items)
 n_blocks = sum(1 for b in blocks if b["kind"] != "heading") + len(refs)
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{TODO}}", todo)
-        .replace("{{ASSIGN}}", " · ".join(f"{w}: pages {', '.join(str(k) for k, v in ASSIGN.items() if v == w)}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
+        .replace("{{ASSIGN}}", " · ".join(f"{w}: pages {', '.join(str(k) for k, v in ASSIGN.items() if v == w)}" + "".join(f" plus the section “{sec}”" for sec, sw in SEC_ASSIGN.items() if sw == w) for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
 print(out, len(page) // 1024, "KB;", n_blocks, "blocks;", counts)

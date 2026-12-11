@@ -113,7 +113,7 @@ body.hidedone .blk.done{display:none}
 .who{font-size:13px;color:var(--ink2);padding:1px 8px;border:1px solid var(--line);border-radius:999px}
 .me{font-size:13px;display:inline-flex;gap:6px;align-items:center}
 .me select{font:inherit;font-size:13px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
-.page.notmine{display:none}
+.page.notmine,.blk.notmine,.sec.notmine,.sub.notmine{display:none}
 .edcard{margin:0 0 8px}
 .hint{margin:0 0 6px;font-size:14px;color:var(--ink2)}
 .etext[contenteditable]{cursor:text;border-radius:4px;outline:none;transition:box-shadow .15s}
@@ -172,7 +172,8 @@ body.openonly .blk.hasedit{display:grid}
   tog('fOpen','openonly');tog('fDone','hidedone');
   var me=document.getElementById('meSel'), ME_KEY='wt-me-v1';
   try{me.value=localStorage.getItem(ME_KEY)||''}catch(e){}
-  function applyMe(){var v=me.value;[].forEach.call(document.querySelectorAll('.page'),function(s){s.classList.toggle('notmine',!!v&&s.dataset.who!==v)});
+  function applyMe(){var v=me.value;[].forEach.call(document.querySelectorAll('.page'),function(s){s.classList.toggle('notmine',!!v&&(' '+s.dataset.who+' ').indexOf(' '+v+' ')<0)});
+    [].forEach.call(document.querySelectorAll('.blk[data-who],.sec[data-who],.sub[data-who]'),function(e){e.classList.toggle('notmine',!!v&&!!e.dataset.who&&e.dataset.who!==v)});
     [].forEach.call(document.querySelectorAll('#pnav a'),function(a){var s=document.querySelector(a.getAttribute('href'));a.style.display=s&&s.classList.contains('notmine')?'none':''});
     [].forEach.call(document.querySelectorAll('.todo li[data-who]'),function(li){li.style.display=v&&li.dataset.who!==v?'none':''})}
   me.addEventListener('change',function(){try{localStorage.setItem(ME_KEY,me.value)}catch(e){}applyMe()});
