@@ -31,7 +31,8 @@ E = {
   ("roughly 1% idle carbon per 1% demand moved (exploration)", f"{SUM} + {PAR}: medians 0.75, 0.87, 1.02, 1.47", "v"),
  ],
  "b01": [("Reworded 11 Dec from Reina's page edit; 'LLM' spelled out on first use", "Wording only; the facts and sources below are unchanged", "nr"), ("Servers take minutes to start; providers forecast and keep a margin", "Context, written as background; mirrors " + V6 + " §1", "inf")],
- "b02": [("US data centers 4.7% of US electricity in 2024; may use 11.8% by 2030 (reference case) [Smith et al., LBNL 2026]", "LBNL-2001758 (doi 10.71468/P1RP4F), full text read 11 Dec: p.4 executive summary; p.5 Section 2. Added at Reina's request (motivation)", "nr"), ("AI servers sized for peak demand; outside the peak often waiting, perhaps busy only 10–20% of the time", "LBNL-2001758 §3.4.3 p.20–21: inference 'provisioned for peak usage… outside of those peak periods, servers may operate at relatively low utilization rates'; utilization similar to enterprise conventional servers, 10% (2014) to 20% (2030); report notes a lack of verifiable data. Added 11 Dec", "nr"), ("at Google, idle machines held ready ≈10% of the energy of a typical Gemini text prompt [Elsworth]", "project/decisions.md:99 (D27 full-text check: provisioned idle machines are 10% of the 0.24 Wh median Gemini Apps text prompt); number added 11 Dec in place of 'a recognized part'", "nr"), ("Reworded 11 Dec from Reina's page edit; citations [11, 10, 8] kept", "Wording only; the facts and sources below are unchanged", "nr"), 
+ "b02": [
+  ("'may use only 10–20% of their computing capacity, like ordinary enterprise servers' (was 'busy only 10–20% of the time')", "LBNL 2025 Update §3.4.3, full text: inference utilisation 'may be similar to … enterprise data centers', assumed 10% (2014) → 20% (2030); Steven's finding, meetings/report-check-steven-2026-12-11.md", 'nr'),("US data centers 4.7% of US electricity in 2024; may use 11.8% by 2030 (reference case) [Smith et al., LBNL 2026]", "LBNL-2001758 (doi 10.71468/P1RP4F), full text read 11 Dec: p.4 executive summary; p.5 Section 2. Added at Reina's request (motivation)", "nr"), ("AI servers sized for peak demand; outside the peak often waiting, perhaps busy only 10–20% of the time", "LBNL-2001758 §3.4.3 p.20–21: inference 'provisioned for peak usage… outside of those peak periods, servers may operate at relatively low utilization rates'; utilization similar to enterprise conventional servers, 10% (2014) to 20% (2030); report notes a lack of verifiable data. Added 11 Dec", "nr"), ("at Google, idle machines held ready ≈10% of the energy of a typical Gemini text prompt [Elsworth]", "project/decisions.md:99 (D27 full-text check: provisioned idle machines are 10% of the 0.24 Wh median Gemini Apps text prompt); number added 11 Dec in place of 'a recognized part'", "nr"), ("Reworded 11 Dec from Reina's page edit; citations [11, 10, 8] kept", "Wording only; the facts and sources below are unchanged", "nr"), 
   ("idle 8×H100 server ≈ 1.86 kW, measured on an idle node [Latif]", "params.yaml:44–52; checker asked for the 'idle node' wording, added", "vf"),
   ("reserved idle capacity is part of per-request energy [Elsworth]", "data-review-checklist.md:26 (§4.1, about 10%)", "v"),
   ("Rewritten 11 Dec (Reina): providers do not state reliability in our terms; tiers read as an inferred example. Flex: 'slower response times and occasional resource unavailability' (429 error); batch: results within 24 hours; Azure priority / provisioned: 'defined latency target per model'; provisioned: 'reserves that amount of compute and holds it for your deployment'", "provider pages re-fetched 11 Dec (OpenAI flex, OpenAI batch, Azure deployment types); quotes checked by Reina's AI against the saved pages", "nr"),
@@ -39,6 +40,7 @@ E = {
  ],
  "b03": [("Vision added 11 Dec (Reina): shifting some AI work toward cleaner hours, explored in §7", "Statement of aim; the evidence for the extension is in §7 (D111–D114)", "inf"), ("Grid mix differs by place and hour", "Background statement; the data for it are in §4 (profiles.csv)", "inf")],
  "b04": [
+  ("'the last two only for the bursty chatbot'", "Steven's finding; Azure stops at 99% (§5 Test design)", 'nr'),
   ("'defined as the target share'; 'on two US grids' (Reina's page edit, 11 Dec)", "wording only; same definition as abstract and §5 (target vs achieved reliability)", "nr"),("five levels; three questions", f"{V6} §3–5; {SHEET}:27–46", "v")],
  "b05": [
   ("tune day then test day; two traces; two grids", f"{V6} §3–5; {SHEET}:27–46; EIA-930", "v"),
@@ -48,6 +50,7 @@ E = {
   ("tentative extension, §7", f"{DEC} D111–D114", "nr"),
  ],
  "b06": [
+  ("steady chatbot likely understates; bursty one is an upper bound; 'servers switched on'", "David's finding, meetings/report-check-david-2026-12-11.md", 'nr'),
   ("scope cut to one sentence plus pointer to §9 (11 Dec); 'likely understate' kept", "same source as before; limits now listed in §9", "nr"),
   ("average intensity, no cooling / start-up / embodied → 'likely understate'", f"{V6}:15 ('likely understates'); first draft said 'lower bound', fixed", "vf"),
   ("about 55–60 servers on average", f"{LV} 54.4–58.8; {V6}:39", "v"),
@@ -58,7 +61,8 @@ E = {
   ("focus changed 25 Nov; simulator and forecasts reused; hourly carbon added", f"{DEC} D90; {V6} §3, §5.4; talk-script:134", "v"),
   ("(optional) the 20 Nov meeting with Rajini is not mentioned", "checker note; not a fault", "inf"),
  ],
- "b08": [("Four contributions", "Summary of §6–§8; each number is checked where it first appears", "inf")],
+ "b08": [
+  ('contribution (4) now says the shift is assumed', "Steven's finding, meetings/report-check-steven-2026-12-11.md", 'nr'),("Four contributions", "Summary of §6–§8; each number is checked where it first appears", "inf")],
  "b09": [("Roadmap", "Section numbers from main.aux", "v")],
  "b10": [
   ("Latif (idle power), Elsworth (per-request energy)", "data-review-checklist.md:26", "v"),
@@ -76,9 +80,9 @@ E = {
  ],
  "b13": [
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
-  ("Zheng 2020 (curtailed power across datacenters)", "references.bib zheng2020joule (Crossref DOI); no full text in the repo", "wait"),
-  ("Radovanovic 2023 (capacity limits in dirty hours)", "references.bib radovanovic2023 (Crossref DOI); description written from memory", "wait"),
-  ("Wiesner 2021 (delaying delay-tolerant jobs)", "references.bib wiesner2021 (Crossref DOI); no full text in the repo", "wait"),
+  ("Zheng 2020 (curtailed power across datacenters)", "Steven read the full text (S1, report/source-notes-steven.md): citation accurate", "vf"),
+  ("Radovanovic 2023 (capacity limits in dirty hours)", "Steven read the full text (S1, report/source-notes-steven.md): citation accurate; description from memory confirmed", "vf"),
+  ("Wiesner 2021 (delaying jobs that can wait)", "Steven read the full text (S1, report/source-notes-steven.md): citation accurate (slightly narrow: also moves scheduled jobs earlier)", "vf"),
   ("providers already price waiting", "OpenAI Batch, OpenAI flex, Anthropic batch pages re-fetched 11 Dec; D114", "v"),
  ],
  "b14": [
@@ -90,12 +94,13 @@ E = {
   ("trace clock; weekends inferred; scaled to Azure chat's server need; upper bound", f"{V6}:15, 45–47", "v"),
  ],
  "b16": [
+  ('PJM cleanest at night and in the morning; ERCOT also dirty early morning', 'David recomputed from data/carbon/profiles.csv, meetings/report-check-david-2026-12-11.md', 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("EIA-930 + 2023 EIA factors: coal 1,048, gas 435, petroleum 1,116, others 0", "data/carbon/README.md:18–20", "v"),
   ("weekday and non-weekday (weekends + Memorial Day) profiles", "data/carbon/README.md:22. First draft said 'weekend', fixed", "vf"),
   ("ERCOT 270–364, cleanest late morning; PJM 331–368, cleanest at night; both dirtiest in the evening", "data/carbon/profiles.csv weekday (min 10:00 and 03:00; max 20–21)", "v"),
   ("eGRID2022 check passed; average intensity", "data/carbon/README.md:31–36; data/carbon/egrid_sanity_check.csv", "v"),
-  ("David's sign-off on the carbon inputs", "data/carbon/README.md:50 notes it as pending", "wait"),
+  ("David's sign-off on the carbon inputs", "Signed off 2 Dec (project/board.md:104); files unchanged (sha256 all OK, meetings/signoff-prep-david-2026-12-11.md); README line 50 is stale", "v"),
  ],
  "b17": [("Pointer to Table 1", "—", "v")],
  "b18": [
@@ -112,11 +117,13 @@ E = {
   ("forecaster energy 0.08 Wh/test day, about a million times smaller", f"{SHEET}:106 (0.08 Wh vs 126 kWh ≈ 1.6 × 10⁶)", "v"),
  ],
  "b23": [
+  ("0.001 grid for Azure only; BurstGPT in steps of 1/100 of one server's 5-min capacity", "src/shaped.py:49; src/simulator.py:127; David's finding (was wrong)", 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("Azure M = cF; BurstGPT M = e_h + c (99th percentile of copy-yesterday errors); fixed before results", f"{SHEET}:40; {DEC} D96", "v"),
   ("smallest c on 0.001 grid; ≤10/5/1/0.1% short; none for 100%", f"{SHEET}:41; {V6}:40", "v"),
  ],
  "b24": [
+  ("'servers switched on on average'", "Table 2 mean servers on 54–59; David's finding", 'nr'),
   ("'learned' forecasters are trained (Chronos-2 is not)", "models.md:82. First draft said 'each forecaster', fixed", "vf"),
   ("like-day rule (r ≥ 0.9, total within 15%); 15 and 16 May; ≈3 short minutes at 99.9%", f"{V6}:28, 37", "v"),
   ("BurstGPT: 4 like days, 28-day training, run to 100% and left open", "data/processed/folds.csv; " + V6 + ":48. Fixed for consistency with §6", "vf"),
@@ -133,6 +140,7 @@ E = {
  ],
  "b27": [],
  "b28": [
+  ('Figure 3 now described as the minute-by-minute view', 'fig1_steady.py: two-hour close-up, not a cost curve', 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ('carbon per point 4–5 kg (90→95), 10–11 kg (95→99), either grid', 'results/f1_shaped/steps_azure_chat_c0.1.csv, LightGBM like days, cols d_kg_co2_ERCOT_per_point / d_kg_co2_PJM_per_point: ERCOT 3.6–4.7, 9.7–10.0; PJM 3.9–5.2, 10.7–11.0', 'nr'),
   ("215 → 407 kWh", f"{LV}; {SHEET}:79", "v"),
@@ -142,14 +150,17 @@ E = {
   ("22–24 tonnes a year 'if every day were like the two test days'", "derived: 60 × 365, 66 × 365; qualifier added after check 1", "vf"),
  ],
  "b29": [
+  ("'the two learned forecasters' (copy-yesterday costs more)", "Steven's finding (was wrong in §8): levels_*.csv copy-yesterday rows", 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("Chronos-2 401 vs LightGBM 407 kWh at 99%", f"{LV} Chronos-2 99%: 401.24 / 401.29", "v"),
   ("copy-yesterday 99% unreadable: 15 May all runs >99% (606–1,125 kWh); 16 May none reached 99%", f"results/runs_shaped.csv naive_yday folds 1–2; {SHEET}:93 corrected the same way. First draft was wrong", "vf"),
   ("'misses grow more slowly than demand' labelled exploratory", f"{SHEET}:99; {DEC} D100", "vf"),
  ],
  "b30": [("Table values 215/281/407 kWh; 67/88/127 and 74/97/140 kg; servers 54/56/59", f"{LV}; {SHEET}:79–81", "v")],
- "b31": [("Figure from David (fig1_steady.pdf)", "Placeholder: David's task D1, due before 5 pm Fri", "wait")],
+ "b31": [
+  ("Figure 3 merged from David's branch: demand vs servers on at 90% and 99%, 15 May, 22:00–24:00; 'far fewer such minutes'", 'figures/fig1_steady.py (prints 27 vs 3 short minutes in the window, per its docstring; not rerun here)', 'nr'),],
  "b32": [
+  ('bars average 2 and 2 (steady), 3, 4 and 3 (bursty)', "Steven's finding: five bars in fig_steps.pdf; steps_*.csv ok + like_day", 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("reads only LightGBM like-day 'ok' rows", "figures/fig_steps.py:19; checker re-ran it, PNG identical", "v"),
   ("means 13.1, 31.5 (Azure); 216.7, 521.0, 3,212.8 (BurstGPT)", f"{ST}; {STB}", "v"),
@@ -157,6 +168,7 @@ E = {
  ],
  "b33": [],
  "b34": [
+  ('100% value flagged as not separable', "Steven's finding; tables/burstgpt.tex †", 'nr'),
   ("open: completeness of Chronos-2 BurstGPT runs (moved here when §5 Verification was dropped)", "project/board.md AI-88", "wait"),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ('carbon per point about 60–90, 150–210, 510–1,560 kg', 'results/f1_shaped/steps_burstgpt_burstgpt_conv_c4.561e-05.csv, LightGBM like days, same cols: ERCOT 57.1–88.1, 151.1–189.6, 506.3–1,422.3; PJM 63.1–91.0, 162.9–208.6, 556.8–1,564.3', 'nr'),
@@ -172,9 +184,11 @@ E = {
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("5.1× LightGBM (28,704 vs 5,666); 8.5× Chronos-2 (48,072 vs 5,670); exploration", f"results/exploration/f1_pct_burstgpt/; {DEC} D106; board AI-88. First draft mixed the two, fixed", "vf")],
  "b36": [
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("Table 3 values and days read (3/4/4/3/3)", f"tables/make_tables.py from {LVB}; checker re-ran it: byte-identical", "v")],
- "b37": [("Figure from David (fig2_bursty.pdf)", "Placeholder: David's task D1, due before 5 pm Fri", "wait")],
+ "b37": [
+  ("Figure 5 merged from David's branch: LightGBM and Chronos-2 by level, lines = means, dots = days", 'figures/fig2_bursty.py; results/f1_shaped/levels_burstgpt_*.csv', 'nr'),],
  "b38": [],
  "b39": [
+  ("'does not concentrate in' (was 'line up with')", "Steven's finding", 'nr'),
   ("PJM ≈10% above ERCOT", f"{LV} ratio 1.10; {SHEET}:81", "v"),
   ("flat benchmark 27.8 / 26.3%", "data/carbon/profiles.csv; D103", "v"),
   ("LightGBM: Azure 27–28 / 22–23%; BurstGPT 24–28 / 26–34%", f"{DS} LightGBM rows: Azure 27.0–27.7 / 21.5–23.2; BurstGPT 23.8–27.9 / 26.2–33.5. First draft used all-forecaster ranges, fixed", "vf"),
@@ -193,6 +207,7 @@ E = {
  ],
  "b44": [],
  "b45": [
+  ('dirtiest-hour range is LightGBM only; PJM: less for steady, about even or more for bursty (26–34%)', 'Steven: dirtiest_share_*.csv lgbm; copy-yesterday Azure PJM 18.8%', 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("'in electricity and in carbon … (tested on electricity)'", 'carbon per point rises step to step in both step files; robustness verdict computed on kWh only; no carbon robustness test run', 'nr'),
   ("roughly doubles; 60–66 kg; about 60 servers", f"{LV}; {SHEET}:79–81", "v"),
@@ -208,6 +223,7 @@ E = {
   ("elasticity 'not measured or sourced'", "D114. First draft said 'did not find' with no search recorded, fixed", "vf"),
  ],
  "b48": [
+  ('day treated as repeating; destination = clean hours not charged; forecast lowered in charged hours, raised by the moved amount in clean hours', 'David: src/shift.py:13–18, 78, 85, 126–133; D111, D113', 'nr'),
   ("open: David's review of the D112 exception in the shift-run file check (moved here when §5 Verification was dropped)", f"{DEC} D112", "wait"),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("P3 chosen as main before any result was viewed", f"{DEC} D113 (Reina: 'both busyness and dirtiness should be taken into consideration')", "nr"),
@@ -243,11 +259,13 @@ E = {
  "b52": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
  "b53": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
  "b54": [
+  ('(2) Chronos-2 did not lower the bill vs LightGBM; copy-yesterday cost more where measured', "Steven's finding (was wrong): BurstGPT 6,120 vs 5,666 kWh at 99%; Azure 16 May 90/95%", 'nr'),
   ("trimmed 11 Dec: numbers dropped, points refer back to §6 (5–8.5× now only in 6.4)", "wording only", "nr"),
   ("(1)–(3) from the main results", "§6 values above", "v"),
   ("'should be a deliberate choice, with its carbon shown'", "Recommendation", "inf"),
  ],
  "b55": [
+  ("extension assumes how much demand moves; 'what such a link could save'", "Steven's finding", 'nr'),
   ("OpenAI Batch 50% / 24 h; async windows 30% (2 h), 40% (8 h); Anthropic 50% / 24 h", "provider pages re-fetched 11 Dec; D114", "v"),
   ("no page links windows to carbon", "four pages re-fetched; 0 hits", "v"),
  ],
@@ -261,10 +279,12 @@ E = {
   ("most realistic on solar-heavy grids", "Stated as an expectation; not tested", "inf"),
  ],
  "b60": [
+  ("'we expect a global user base to …' now labelled an expectation", "Steven's finding", 'nr'),
   ("rebound, new peaks, fairness; clean hours move to midday with solar", "Expectations, labelled as such", "inf"),
   ("'less idle margin was needed in our runs'", "First draft said 'a flatter load needs fewer servers', contradicted; fixed", "vf"),
  ],
  "b61": [
+  ('steady chatbot likely understates; average vs marginal could err either way', "David's finding", 'nr'),
   ("full list now here: average not marginal; cooling, start-up, embodied; 'likely understate' moved from §2", "wording moved from §2 Focus and scope", "nr"),("limitations", f"{V6}; D114", "v")],
  "b62": [
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
@@ -280,6 +300,6 @@ E = {
   ("ran the Chronos-2 forecasts for Azure chat on Colab", "D79 (fold 1, Phase A, Reina's Colab); folds 2–4 Reina's commits f7caee4, cedf257, 88a0a02. 'for Azure chat' added at 754c745", "nr"),
   ("designed the demand-shift extension", "Your own statement ('proposed no, designed yes'); D114 note", "me"),
  ],
- "b66": [("David's sentence", "Placeholder: report/contrib-david.md (task D2)", "wait")],
- "b67": [("Steven's sentence", "Placeholder: report/contrib-steven.md (task S2)", "wait")],
+ "b66": [("David's sentence", "Drafted in report/contrib-david.md; waiting for David's approval", "wait")],
+ "b67": [("Steven's sentence", "Drafted in report/contrib-steven.md; waiting for Steven's approval", "wait")],
 }

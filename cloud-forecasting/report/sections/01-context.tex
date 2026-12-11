@@ -10,8 +10,7 @@ keeps a reserve margin of generators ready for an unexpected rise in load.
 
 Those extra servers are not free, and their cost is environmental as well as financial. US data centers used
 4.7\% of the country's electricity in 2024 and may use 11.8\% by 2030~\cite{smith2026lbnl}. AI servers are sized for
-peak demand, so outside the peak they often sit waiting, perhaps busy only 10--20\% of the
-time~\cite{smith2026lbnl}. Waiting still draws power: an idle eight-GPU H100 server uses about
+peak demand, so outside the peak they often sit waiting; on average they may use only 10--20\% of their computing capacity, like ordinary enterprise servers~\cite{smith2026lbnl}. Waiting still draws power: an idle eight-GPU H100 server uses about
 1.86\,kW~\cite{latif2024}, and at Google, idle machines held ready account for about 10\% of the energy of a typical
 Gemini text prompt~\cite{elsworth2025}. These waiting servers are what a reliability margin keeps on. How many idle servers a provider keeps depends on how reliable it expects the service to
 be: holding enough capacity 99\% of the time requires a larger margin than holding it 90\% of the time. Providers do

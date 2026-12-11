@@ -4,7 +4,7 @@
 
 \paragraph{Objective.} We ask what each extra level of reliability costs an AI chatbot service in idle electricity
 and grid carbon. Reliability here is defined as the target share of minutes in a day in which the servers
-that are switched on can serve all demand. We measure the cost at five levels---90, 95, 99, 99.9 and 100\%---for
+that are switched on can serve all demand. We measure the cost at five levels---90, 95, 99, 99.9 and 100\%, the last two only for the bursty chatbot---for
 two real chatbot workloads on two US grids, asking three questions about it:
 \begin{enumerate}
 \item \textbf{How much more:} how much extra idle electricity and carbon each step up in reliability costs, per
@@ -25,8 +25,7 @@ a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec
 
 \paragraph{Focus and scope.} We count only the electricity of servers that are on but not needed, because it is
 the part that the reliability target changes; the electricity of serving demand is the same at every level. The
-servers are simulated (about 55--60 servers on average for the steady chatbot), not a real datacenter, and what we
-leave out makes our numbers likely understate the real cost (\S\ref{sec:lessons}).
+servers are simulated (about 55--60 servers switched on, on average, for the steady chatbot), not a real datacenter, and what we leave out makes the steady chatbot's numbers likely understate the real cost, while the bursty chatbot's are an upper bound (\S\ref{sec:lessons}).
 
 \paragraph{How the question changed.} We did not start here. Our proposal asked how a provider could waste
 less electricity on idle servers: with a bigger forecasting model, a smarter forecasting goal, or servers shared
@@ -38,8 +37,7 @@ focus on 25 November, reused the simulator and forecasts we had built, and added
 \paragraph{Contributions.} (1) A price list of reliability in electricity and carbon, level by level, on real
 traffic; (2) evidence that the last points of reliability cost the most, robustly for the main forecaster;
 (3) the finding that which grid a service runs on changes its carbon more than which hours the extra servers run;
-(4) an extension that tests whether a price signal moving some demand into the grid's clean hours would lower
-the carbon, and a discussion of how such pricing could reach developers and consumers.
+(4) a tentative extension that assumes some demand moves into the grid's clean hours and measures how much carbon that saves, and a discussion of how pricing could encourage such moves among developers and consumers.
 
 The rest of the report covers related work (\S\ref{sec:related}), data (\S\ref{sec:data}), methods
 (\S\ref{sec:methods}), results (\S\ref{sec:results}), the demand-shift extension (\S\ref{sec:shift}), implications

@@ -4,16 +4,14 @@
 \section{Implications and business model}\label{sec:implications}
 
 \paragraph{For providers.} Given these answers, four things follow. (1) A 99\% or higher target should be a
-deliberate choice, with its carbon shown next to its price, because the last points cost the most. (2) Upgrading the
-forecaster does not lower the bill. (3) Where a service runs matters more for its carbon than when its extra servers
+deliberate choice, with its carbon shown next to its price, because the last points cost the most. (2) A larger pre-trained forecaster (Chronos-2) did not lower the bill compared with LightGBM, and the simple copy-yesterday forecast cost more where it could be measured. (3) Where a service runs matters more for its carbon than when its extra servers
 run. (4) Margins should be sized for each kind of traffic, not copied from one service to another (\S\ref{sec:results}, Further checks).
 
 \paragraph{A price for waiting already exists.} Providers already pay customers to wait. OpenAI's Batch API costs
 50\% less in exchange for results within 24 hours~\cite{openaibatch}, and its asynchronous completion windows cost
 30\% less for a 2-hour window and 40\% less for an 8-hour window~\cite{openaiflex}; Anthropic's batch processing also
 costs 50\% of standard prices with a 24-hour window~\cite{anthropicbatch}. None of the pages we read links these
-windows to the grid's clean hours or to carbon. Our extension suggests what such a link would be worth: the idle
-saving grows with the amount of demand that moves, and the serving saving depends on moving it into hours that are
+windows to the grid's clean hours or to carbon. Our extension, which assumes how much demand moves rather than modelling prices, shows what such a link could save: the idle saving grows with the amount of demand that moves, and the serving saving depends on moving it into hours that are
 actually cleaner. Two customer groups need different mechanisms (Table~\ref{tab:mech}).
 
 \begin{table}[t]
@@ -54,7 +52,7 @@ the evening and read in the morning, as dishwashers are run overnight. Three ris
 cheaper clean hours may raise total use, which our runs, holding demand fixed, do not capture and which could cancel
 the saving. \emph{New peaks:} if everyone moves to the same clean hours, those hours become the new peak, so the
 charged hours must be updated as demand and the grid change; we expect clean hours to move toward midday as solar grows.
-\emph{Fairness:} people with deadlines or fixed schedules would pay more, although a global user base naturally
-fills one region's night with another region's day. The business case for the provider is that less idle margin
+\emph{Fairness:} people with deadlines or fixed schedules would pay more, although we expect a global user base to
+fill one region's night with another region's day. The business case for the provider is that less idle margin
 was needed in our runs, so part of the discount could be paid from capacity it no longer has to hold; pricing that case needs an
 hourly power price and server cost, which we leave to future work.

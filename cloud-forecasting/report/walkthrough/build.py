@@ -49,7 +49,7 @@ def table_html(src_file, label):
 
 TABLE_SRC = {"tab:params": "sections/04-data.tex", "tab:azure": "sections/06-results.tex",
              "tab:burst": "tables/burstgpt.tex", "tab:shift": "tables/shift.tex", "tab:mech": "sections/08-implications.tex"}
-FIG_SRC = {"fig:grid": "figures/fig3_grid.png", "fig:steps": "figures/fig_steps.png", "fig:shift": "figures/fig4_shift.png"}
+FIG_SRC = {"fig:steady": "figures/fig1_steady.png", "fig:bursty": "figures/fig2_bursty.png", "fig:grid": "figures/fig3_grid.png", "fig:steps": "figures/fig_steps.png", "fig:shift": "figures/fig4_shift.png"}
 
 def media(b):
     lab = b.get("label", "")
@@ -156,7 +156,9 @@ for m in re.finditer(r"@(\w+)\{([^,]+),(.*?)\n\}", bib, re.S):
     if key == "smith2026lbnl":
         st, note = "nr", "Added 11 Dec. Metadata from OSTI; full text (PDF from osti.gov) read by Reina's AI: p.4, p.5, p.19. Not yet independently checked."
     elif key in REF_WAIT:
-        st, note = "wait", "Metadata from Crossref. What the report says about it awaits Steven's full-text reading (task S1)."
+        st, note = "vf", "Full text read by Steven's AI (S1, 11 Dec, report/source-notes-steven.md): the citing sentence is accurate; optional more precise wordings there."
+    elif key in ("trtllm", "mlenergy"):
+        st, note = "nr", "Added 11 Dec from the source recorded in params.yaml (David's check D3); the page itself not re-read."
     elif key in PAGES:
         st, note = "v", "Provider page re-fetched on 11 Dec; the checker re-read it; saved in the session scratchpad."
     else:

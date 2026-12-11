@@ -5,14 +5,14 @@
 
 \subsection{Steady chatbot: the last points cost the most}
 
-Table~\ref{tab:azure} and Figure~\ref{fig:steady} show the Azure chat result for LightGBM. Going from 90\% to 99\%
+Table~\ref{tab:azure} shows the Azure chat result for LightGBM, and Figure~\ref{fig:steady} shows what the two targets mean minute by minute. Going from 90\% to 99\%
 reliability almost doubles the idle electricity, from 215 to 407\,kWh a day. The cost rises faster near the top:
 each point from 90 to 95\% costs 11--15\,kWh, each point from 95 to 99\% about 31\,kWh, two to three times as
 much (Figure~\ref{fig:steps}). The rise appears on both like days. Carbon climbs the same way: each point costs about
 4--5\,kg\,CO$_2$ from 90 to 95\% and 10--11\,kg from 95 to 99\%, on either grid. In all, 90\% to 99\% adds 60\,kg\,CO$_2$ a day on ERCOT and 66\,kg on
 PJM; if every day were like the two test days, that is 22--24 tonnes a year for this one group of about 60 servers.
 
-The forecaster made little difference. At 99\%, Chronos-2 needs 401\,kWh a day against LightGBM's 407; copy-yesterday's
+The choice between the two learned forecasters made little difference. At 99\%, Chronos-2 needs 401\,kWh a day against LightGBM's 407; copy-yesterday's
 99\% value could not be measured: on 15 May every one of its runs was already above 99\% (at 606--1,125\,kWh, far above
 LightGBM), and on 16 May none reached 99\%. Two very different learned forecasters thus need about the same margin.
 
@@ -33,22 +33,24 @@ Mean servers on & 54 & 56 & 59 \\
 
 \begin{figure}[t]
 \centering
-\placeholder{David's steady-chatbot figure (fig1\_steady.pdf): steady chatbot, idle electricity against reliability / two-hour close-up of servers on at 90\% and 99\%}
-\caption{Steady chatbot (Azure chat, LightGBM).}\label{fig:steady}
+\includegraphics[width=\linewidth]{figures/fig1_steady.pdf}
+\caption{Steady chatbot (Azure chat, LightGBM), two hours of 15 May 2024: real demand each minute against the
+servers switched on when aiming for 90\% and for 99\%. Dots mark minutes with too few servers; aiming for 99\%
+keeps a few more servers on and leaves far fewer such minutes.}\label{fig:steady}
 \end{figure}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_steps.pdf}
 \caption{Idle electricity per percentage point of reliability for each step up (LightGBM). Dots are like test
-days, bars their mean; steps that could not be measured on a day are left out, so the bars average 2, 3, 4 and 3 days. Note the different scales: the bursty
+days, bars their mean; steps that could not be measured on a day are left out, so the bars average 2 and 2 days (steady chatbot) and 3, 4 and 3 days (bursty chatbot). Note the different scales: the bursty
 chatbot is a scaled upper bound.}\label{fig:steps}
 \end{figure}
 
 \subsection{Bursty chatbot: past 99\%, steeper still}
 
 With BurstGPT's four like test days we can go past 99\% (Table~\ref{tab:burst}, Figure~\ref{fig:bursty}). LightGBM needs 2,564, 3,582,
-5,666, 8,589 and 10,063\,kWh a day at 90, 95, 99, 99.9 and 100\%. The cost per point rises at every step up to 99.9\% (Figure~\ref{fig:steps}): about
+5,666, 8,589 and 10,063\,kWh a day at 90, 95, 99, 99.9 and 100\% (100\% cannot be separated from 99.9\%; see below). The cost per point rises at every step up to 99.9\% (Figure~\ref{fig:steps}): about
 180--280\,kWh per point from 90 to 95\%, 480--600 from 95 to 99\%, and 1,600--4,500 from 99 to 99.9\%; in carbon, about 60--90, 150--210 and 510--1,560\,kg\,CO$_2$ per point (ERCOT and PJM). For LightGBM the rise appears from 95 to 99\% and from 99 to 99.9\% on at least three of the four days. Between 99.9 and 100\%
 the runs tuned for the two targets reach almost the same reliability on the test days, so we cannot separate them
 and leave 100\% open. Chronos-2 again lands next to LightGBM (5,670 against 5,666\,kWh at 99\%).
@@ -66,8 +68,10 @@ the level could be measured (3 days at 90\%, 99.9\% and 100\%, 4 otherwise). $^\
 
 \begin{figure}[t]
 \centering
-\placeholder{David's bursty-chatbot figure (fig2\_bursty.pdf): bursty chatbot, idle electricity against reliability up to 100\%, LightGBM and Chronos-2}
-\caption{Bursty chatbot (BurstGPT, scaled): idle electricity per day against achieved reliability.}\label{fig:bursty}
+\includegraphics[width=\linewidth]{figures/fig2_bursty.pdf}
+\caption{Bursty chatbot (BurstGPT, scaled): idle electricity per day at each level for LightGBM and Chronos-2.
+Lines are means over the like test days where the level could be measured; dots are single days. 100\% cannot be
+separated from 99.9\%.}\label{fig:bursty}
 \end{figure}
 
 \subsection{Carbon: the grid matters more than the hour}
@@ -76,7 +80,7 @@ The same idle electricity emits about 10\% more CO$_2$ on PJM than on ERCOT (Tab
 the extra carbon matters less. If the extra electricity of a step were spread evenly over the day, 27.8\% (ERCOT)
 or 26.3\% (PJM) of its carbon would fall in the grid's six dirtiest hours. For LightGBM on Azure chat we find 27--28\%
 on ERCOT and 22--23\% on PJM; on BurstGPT 24--28\% on ERCOT and 26--34\% on PJM. The extra servers follow when people use
-the service, and in our data that does not line up with the dirtiest hours. Which grid a service runs on changes
+the service, and in our data that does not concentrate in the dirtiest hours. Which grid a service runs on changes
 its carbon more than which hours its extra servers run.
 
 \subsection{Further checks}
@@ -99,8 +103,6 @@ than the hour-of-day margin for LightGBM (28,704 against 5,666\,kWh a day) and 8
 CO$_2$ a day for about 60 servers. \textbf{Does it keep climbing?} Yes: each step costs more per point than the one
 before, in electricity and in carbon---robustly, in the test we ran on electricity, for LightGBM from 95 to 99\% on both chatbots and from 99 to 99.9\% on the bursty one, and for
 Chronos-2 from 95 to 99\% on the bursty one; the other steps and forecasters are inconclusive, and 100\% cannot be separated from 99.9\%. \textbf{When does the carbon
-land?} Across the day, where the users are: the grid's six dirtiest hours receive 22--34\% of the extra carbon,
-never concentrated there: about what an even spread would give (26--28\%) on ERCOT, and less for the steady
-chatbot on PJM, so the grid a service runs on matters more than the hours its
+land?} Across the day, where the users are: for LightGBM the grid's six dirtiest hours receive 22--34\% of the extra carbon, never concentrated there: about what an even spread would give (26--28\%) on ERCOT, and on PJM less for the steady chatbot and about even or somewhat more for the bursty one, so the grid a service runs on matters more than the hours its
 extra servers run.
 

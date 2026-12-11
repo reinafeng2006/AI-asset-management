@@ -38,7 +38,7 @@ a million times smaller than the steps we measure, and the same at every reliabi
 is a share of the forecast, $M_t=c\,F_t$. For BurstGPT it follows the hour of day, $M_t=e_{h(t)}+c$, where $e_h$
 is the 99th percentile of copy-yesterday's errors in hour $h$ on the training days; the bursty trace is long
 enough to learn that hourly shape, the steady one is not. We chose both rules before looking at any results. For
-each target we choose the smallest $c$ (on a 0.001 grid) that keeps the short minutes on the \emph{tune day}, the
+each target we choose the smallest $c$ (on a 0.001 grid for Azure chat; for BurstGPT in steps of 1/100 of one server's five-minute capacity) that keeps the short minutes on the \emph{tune day}, the
 day before the test day, at or below the target: at most 10\%, 5\%, 1\% or 0.1\% of 1,440 minutes for 90, 95, 99
 and 99.9\%, and none for 100\%.
 
@@ -47,7 +47,7 @@ tested on the day after. We keep only \emph{like days}: test days of the same da
 hourly demand correlated at least 0.9 and a daily total within 15\%. Azure chat gives two like test days (15 and
 16 May 2024), so we report it up to 99\%; at 99.9\%, two days allow only about three short minutes, too few to
 estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\% (100\% is left open, \S\ref{sec:results}). Our
-group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers on average, so that rounding
+group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding
 to whole servers does not dominate.
 
 \paragraph{Electricity and carbon.} Idle electricity is the spare server-hours times idle power,

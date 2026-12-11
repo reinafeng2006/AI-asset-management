@@ -14,9 +14,7 @@ given price moves that much demand needs a price elasticity for AI services by h
 \paragraph{Design.} On each test day we put a charge on six hours, chosen in one of three ways from the training
 days: \textbf{P1}, the six busiest hours; \textbf{P2}, the six dirtiest hours that are not among the six cleanest;
 and \textbf{P3}, the six hours, other than the clean ones, where demand times carbon intensity is highest. A share of
-the demand in each charged hour (10\% or 20\%) then moves to the six cleanest hours, waiting at most 12 or 24 hours;
-demand that cannot reach a clean hour in time stays where it is, and none is lost. The forecast is adjusted, the
-margin re-tuned and the simulator left unchanged. All combinations of the three choices, two shares, two waiting
+the demand in each charged hour (10\% or 20\%) then moves to the six cleanest hours that are not charged, waiting at most 12 or 24 hours. Each test day is treated as repeating, as like days assume, so demand moved past midnight lands in the morning of the same simulated day; demand that cannot reach a clean hour in time stays where it is, and none is lost. The forecast is lowered by the moved share in charged hours and raised by the moved amount in clean hours, the margin is re-tuned and the simulator is left unchanged. All combinations of the three choices, two shares, two waiting
 limits and two grids, plus a run with no shift that reproduces the main results, give 750 LightGBM runs. We found no published figure for the power of a busy server, so we report the moved work's own carbon per kW of that power.
 We chose P3 as the main case before seeing any results. Because a fixed share of each charged hour moves, charging a
 busy, dirty hour moves more demand away from more carbon than charging a quiet one; P2 looks only at how dirty an
