@@ -34,17 +34,16 @@ every level, as well as cooling, start-up and embodied carbon, the delay users f
 and power. Because of what is left out, the steady chatbot's numbers likely understate the real cost, while the
 bursty chatbot's are an upper bound (\S\ref{sec:lessons}).
 
-\paragraph{How the question changed.} We did not start here. Our proposal asked how a provider could waste
-less electricity on idle servers: with a bigger forecasting model, a smarter forecasting goal, or servers shared
-between services. Feedback at the course check-in asked for a closer link to the power grid and to sustainability,
-and for fewer parameters. Reading what providers actually sell---service tiers that trade speed and capacity for
-price---showed a sharper question: not which forecaster saves the most, but what each level of reliability costs. We changed
-focus on 25 November, reused the simulator and forecasts we had built, and added hourly grid carbon.
-
-\paragraph{Contributions.} (1) A price list of reliability in electricity and carbon, level by level, on real
-traffic; (2) evidence that the last points of reliability cost the most, robustly for the main forecaster;
-(3) the finding that which grid a service runs on changes its carbon more than which hours the extra servers run;
-(4) a tentative extension that assumes some demand moves into the grid's clean hours and measures how much carbon that saves, and a discussion of how pricing could encourage such moves among developers and consumers.
+\paragraph{Contributions.} (1) A price list of reliability on real traffic: going from 90 to 99\% almost doubles the
+steady chatbot's idle electricity (215 to 407\,kWh a day) and adds 60--66\,kg CO$_2$ a day, about 22--24 tonnes a year
+for a group of about 55--60 servers. (2) Evidence that the last points cost the most: each point above 95\% costs two
+to three times as much as one below it, and on the bursty chatbot the cost per point keeps rising up to 99.9\%.
+(3) For carbon, the grid matters more than the hour: the same step emits about 10\% more on PJM than on ERCOT, while
+the share of its extra carbon that falls in the grid's six dirtiest hours (22--34\%) stays near the 26--28\% of an
+even spread over the day. (4) A tentative extension that assumes some demand moves into the grid's clean hours,
+which saves roughly 1\% of idle carbon for each 1\% of demand moved, and a discussion of how pricing could encourage
+such moves among developers and consumers. For a provider, this puts a carbon cost next to each reliability
+level it sells.
 
 The rest of the report covers related work (\S\ref{sec:related}), data (\S\ref{sec:data}), methods
 (\S\ref{sec:methods}), results (\S\ref{sec:results}), the demand-shift extension (\S\ref{sec:shift}), implications
