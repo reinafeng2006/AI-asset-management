@@ -12,7 +12,7 @@
 /* Plan: a reading desk for checking the report.
    Left: the article, page by page, in a serif text face like the PDF. Right: each paragraph's claims and sources.
    Status is shown with an icon and a word as well as a colour; open items are collected at the top.
-   A tick per paragraph (kept in this browser only) and a filter for open items make the walk-through quick.
+   A tick per paragraph (kept under your name) and a filter for open items make the walk-through quick.
    Two columns from 900px; one column below, with the evidence under each paragraph.
    Light and dark themes share the same structure; only the tokens change. */
 :root{
@@ -135,8 +135,8 @@ body.openonly .blk.hasedit{display:grid}
   <h1>The Carbon Cost of Reliability — evidence walkthrough</h1>
   <p>The report text, page by page as in the PDF (commit <code>{{COMMIT}}</code>, {{NPAGES}} pages), with each paragraph's claims and their sources beside it. The status comes from the three independent checks on 11 Dec; anything changed since then is marked <b>Changed, not rechecked</b>.</p>
   <p><b>Click any paragraph or caption to edit it.</b> Edits save when you click away and stay until Claude applies them to the LaTeX; Enter saves, Esc cancels.</p>
-  <p><b>Who checks what:</b> {{ASSIGN}}. Pick your name in the bar to see only your sections; ticks are kept per browser, so each of you has your own.</p>
-  <p>Paths are relative to <code>cloud-forecasting/</code> (<code>project/…</code> is at the repository root). Your ticks are kept in this browser only.</p>
+  <p><b>Who checks what:</b> {{ASSIGN}}. Pick your name in the bar to see only your sections; your ticks are then saved under your name and stay yours on any device and after every update of this page.</p>
+  <p>Paths are relative to <code>cloud-forecasting/</code> (<code>project/…</code> is at the repository root). Without a name picked, ticks are kept in this browser only.</p>
 </div>
 <div class="bar" role="toolbar" aria-label="Walkthrough controls">
   <span class="prog"><span id="nd">0</span> / {{NBLOCKS}} checked</span>
@@ -158,14 +158,25 @@ body.openonly .blk.hasedit{display:grid}
 </div>
 <script>
 (function(){
-  var KEY='wt-checked-v1', st={};
-  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
-  var boxes=[].slice.call(document.querySelectorAll('.tick input'));
-  function upd(){var n=0;boxes.forEach(function(b){var on=!!st[b.dataset.id];b.checked=on;
+  // Ticks are keyed by paragraph (file + opening words), not by position, so they survive republishing.
+  // They are kept in this browser and, once a name is picked, in the page's store under that name.
+  var boxes=[].slice.call(document.querySelectorAll('.tick input')), st={}, KEY='';
+  function keyFor(n){return 'wt-checked-v2'+(n?':'+n:'')}
+  function loadLocal(n){Object.keys(st).forEach(function(k){delete st[k]});KEY=keyFor(n);
+    try{var o=JSON.parse(localStorage.getItem(KEY)||'{}')||{};Object.keys(o).forEach(function(k){st[k]=1})}catch(e){}}
+  var me0='';try{me0=localStorage.getItem('wt-me-v1')||''}catch(e){}
+  loadLocal(me0);
+  try{var old=JSON.parse(localStorage.getItem('wt-checked-v1')||'{}')||{};
+    if(Object.keys(old).length){boxes.forEach(function(b){if(old[b.dataset.id])st[b.dataset.key]=1});
+      localStorage.setItem(KEY,JSON.stringify(st));localStorage.removeItem('wt-checked-v1')}}catch(e){}
+  function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function upd(){var n=0;boxes.forEach(function(b){var on=!!st[b.dataset.key];b.checked=on;
     document.getElementById(b.dataset.id).classList.toggle('done',on);if(on)n++});
     document.getElementById('nd').textContent=n;document.getElementById('mt').style.width=(100*n/boxes.length)+'%'}
-  boxes.forEach(function(b){b.addEventListener('change',function(){if(b.checked)st[b.dataset.id]=1;else delete st[b.dataset.id];
-    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()})});
+  var tickDb=null;
+  window.__wtTicks={st:st,upd:upd,saveLocal:saveLocal,loadLocal:loadLocal,setDb:function(f){tickDb=f}};
+  boxes.forEach(function(b){b.addEventListener('change',function(){var k=b.dataset.key;
+    if(b.checked)st[k]=1;else delete st[k];saveLocal();upd();if(tickDb)tickDb(k,b.checked)})});
   upd();
   function tog(id,cls){var b=document.getElementById(id);b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)})}
@@ -176,7 +187,7 @@ body.openonly .blk.hasedit{display:grid}
     [].forEach.call(document.querySelectorAll('.blk[data-who],.sec[data-who],.sub[data-who]'),function(e){e.classList.toggle('notmine',!!v&&!!e.dataset.who&&e.dataset.who!==v)});
     [].forEach.call(document.querySelectorAll('#pnav a'),function(a){a.style.display=v&&(' '+a.dataset.who+' ').indexOf(' '+v+' ')<0?'none':''});
     [].forEach.call(document.querySelectorAll('.todo li[data-who]'),function(li){li.style.display=v&&li.dataset.who!==v?'none':''})}
-  me.addEventListener('change',function(){try{localStorage.setItem(ME_KEY,me.value)}catch(e){}applyMe()});
+  me.addEventListener('change',function(){try{localStorage.setItem(ME_KEY,me.value)}catch(e){}loadLocal(me.value);upd();applyMe()});
 
   var nav=document.getElementById('pnav');
   [].forEach.call(document.querySelectorAll('.sec[data-nav]'),function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.nav;a.title=s.firstChild.textContent.trim();a.dataset.who=s.dataset.navwho||'';nav.appendChild(a)});
@@ -189,6 +200,15 @@ body.openonly .blk.hasedit{display:grid}
   function norm(s){return (s||'').replace(/\s+/g,' ').trim()}
   var db=null; try{db=await window.claude.use('db')}catch(e){db=null}
   if(!db){status.textContent='Editing is not available in this view (open the page on claude.ai while signed in).';return}
+  (function(){var T=window.__wtTicks, me=document.getElementById('meSel'), unsub=null, who='';
+    function col(){return db.collection('ticks/'+who+'/items')}
+    T.setDb(function(k,on){if(!who)return;var r=col().doc(k);(on?r.set({checked:true,at:new Date().toISOString()}):r.delete()).catch(function(){})});
+    function attach(){if(unsub){unsub();unsub=null}who=me.value;if(!who)return;var first=true;
+      unsub=col().onSnapshot(function(snap){var have={};snap.docs.forEach(function(d){have[d.id]=1;T.st[d.id]=1});
+        if(first&&!(snap.metadata&&snap.metadata.fromCache)){first=false;
+          Object.keys(T.st).forEach(function(k){if(!have[k])col().doc(k).set({checked:true,at:new Date().toISOString()}).catch(function(){})})}
+        T.saveLocal();T.upd()},function(){})}
+    me.addEventListener('change',attach);attach()})();
   var edits={}, busy={}, loaded=false;
   var timer=setTimeout(function(){if(!loaded)status.textContent='Saved edits cannot be reached yet; anything you type now may not save.'},10000);
   Object.keys(els).forEach(function(id){var p=els[id];p.setAttribute('contenteditable','plaintext-only');p.setAttribute('spellcheck','true');

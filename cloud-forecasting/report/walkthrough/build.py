@@ -71,10 +71,11 @@ def media(b):
     return ""
 
 # Who checks which PDF page (Reina chose this split, 11 Dec)
-# Checking is divided by section, not by page (Reina, 11 Dec). Reina chose hers; the rest follow each person's
+# Checking is divided by section, not by page (Reina, 11 Dec). Reina chose hers, and keeps what she already
+# checked (the Abstract: "the checked parts of mine should always stay mine"); the rest follow each person's
 # area: David data and the results he plotted, Steven outside sources and implications.
 FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": "Reina", "07-shift": "Reina",
-               "09-lessons": "Reina", "main": "David", "04-data": "David", "06-results": "David",
+               "09-lessons": "Reina", "main": "Reina", "04-data": "David", "06-results": "David",
                "03-related": "Steven", "08-implications": "Steven", "10-contributions": "Steven"}
 SEC_NAME = {"main": "Abstract", "01-context": "§1", "02-introduction": "§2", "03-related": "§3", "04-data": "§4",
             "05-methods": "§5", "06-results": "§6", "07-shift": "§7", "08-implications": "§8", "09-lessons": "§9",
@@ -91,6 +92,11 @@ for _b in sorted(blocks, key=lambda x: int(x["id"][1:])):
 NAV_LABEL = {"main": "Abstract", "01-context": "§1 Context", "02-introduction": "§2 Introduction", "03-related": "§3 Related work",
              "04-data": "§4 Data", "05-methods": "§5 Methods", "06-results": "§6 Results", "07-shift": "§7 Demand shift",
              "08-implications": "§8 Implications", "09-lessons": "§9 Lessons", "10-contributions": "§10 Team"}
+import hashlib
+def tick_key(b):
+    """Stable key for a paragraph's tick: its file plus a hash of its opening words, so ticks survive renumbering."""
+    t = re.sub(r"\s+", " ", b["text"]).strip()[:100]
+    return b["file"] + "-" + hashlib.sha1(t.encode()).hexdigest()[:10]
 def who_of(b):
     return SUB_ASSIGN.get(SUB_OF.get(b["id"]), FILE_ASSIGN.get(b["file"], ""))
 def who_chip(n, w=""):
@@ -161,7 +167,7 @@ for b in blocks:
     cls = "cap" if b["kind"] in ("Table", "Figure") else ""
     body.append(
         f"<article class='blk' id='{b['id']}' data-st='{w}' data-who='{who_of(b)}'><div class='art'>"
-        f"<label class='tick'><input type='checkbox' data-id='{b['id']}'> <span>Checked</span></label>"
+        f"<label class='tick'><input type='checkbox' data-id='{b['id']}' data-key='{tick_key(b)}'> <span>Checked</span></label>"
         f"<p class='{cls} etext' data-eid='{b['id']}' data-page='{b['page']}' data-sec='{esc(b['section'])}'>{text}</p><div class='ebar' data-for='{b['id']}' hidden></div>{media(b)}<p class='where'>{b['file']}.tex · {b['id']}</p></div>"
         f"<aside class='side'>{ev_html(b['id'])}</aside></article>")
 body.append("</section>")
