@@ -38,7 +38,8 @@ E = {
   ("no tier states electricity or carbon", "0 hits for carbon / emission / renewable on all four pages", "v"),
  ],
  "b03": [("Vision added 11 Dec (Reina): shifting some AI work toward cleaner hours, explored in §7", "Statement of aim; the evidence for the extension is in §7 (D111–D114)", "inf"), ("Grid mix differs by place and hour", "Background statement; the data for it are in §4 (profiles.csv)", "inf")],
- "b04": [("five levels; three questions", f"{V6} §3–5; {SHEET}:27–46", "v")],
+ "b04": [
+  ("'defined as the target share'; 'under two US grid conditions' (Reina's page edit, 11 Dec)", "wording only; same definition as abstract and §5 (target vs achieved reliability)", "nr"),("five levels; three questions", f"{V6} §3–5; {SHEET}:27–46", "v")],
  "b05": [
   ("tune day then test day; two traces; two grids", f"{V6} §3–5; {SHEET}:27–46; EIA-930", "v"),
   ("'Providers do not publish what each level of reliability costs' (rewritten 11 Dec)", "§1 provider pages: tiers state no reliability share or electricity; inference", "nr"),
