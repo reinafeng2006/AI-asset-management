@@ -24,10 +24,9 @@ electricity into carbon with hourly grid data for Texas (ERCOT) and the Mid-Atla
 a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec:shift}).
 
 \paragraph{Focus and scope.} We count only the electricity of servers that are on but not needed, because it is
-the part that the reliability target changes; the electricity of serving demand is the same at every level. We
-use average, not marginal, grid intensity, and leave out cooling overhead, start-up energy and embodied carbon, so
-our numbers likely understate the real cost. The servers are simulated (about 55--60 servers on average for the
-steady chatbot), not a real datacenter.
+the part that the reliability target changes; the electricity of serving demand is the same at every level. The
+servers are simulated (about 55--60 servers on average for the steady chatbot), not a real datacenter, and what we
+leave out makes our numbers likely understate the real cost (\S\ref{sec:lessons}).
 
 \paragraph{How the question changed.} We did not start here. Our proposal asked how a provider could waste
 less electricity on idle servers: with a bigger forecasting model, a smarter forecasting goal, or servers shared

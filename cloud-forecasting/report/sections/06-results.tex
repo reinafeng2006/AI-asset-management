@@ -14,9 +14,7 @@ PJM; if every day were like the two test days, that is 22--24 tonnes a year for 
 
 The forecaster made little difference. At 99\%, Chronos-2 needs 401\,kWh a day against LightGBM's 407; copy-yesterday's
 99\% value could not be read: on 15 May every one of its runs was already above 99\% (at 606--1,125\,kWh, far above
-LightGBM), and on 16 May none reached 99\%. Two very different learned forecasters thus need about the same margin. A
-single margin for the whole day ($M_t=c$) instead of a share of the forecast gives 391\,kWh at 99\%, consistent with
-the forecast misses growing much more slowly than demand through the day (an exploratory check).
+LightGBM), and on 16 May none reached 99\%. Two very different learned forecasters thus need about the same margin.
 
 \begin{table}[t]
 \caption{Azure chat, LightGBM: idle electricity and carbon per day at each level (mean of 2 like test days).}\label{tab:azure}
@@ -59,10 +57,6 @@ and leave 100\% open. Chronos-2 again lands next to LightGBM (5,670 against 5,66
 The amounts are far larger than on the steady chatbot because bursty demand needs a much larger margin, and
 because scaling a small service up keeps its bursts; the shape is the finding, the size an upper bound.
 
-\paragraph{The margin rule must suit the service.} In a side test run after the main results (exploration), we
-applied Azure chat's share-of-forecast margin to BurstGPT. At 99\% it cost 5.1 times more idle electricity
-than the hour-of-day margin for LightGBM (28,704 against 5,666\,kWh a day) and 8.5 times more for Chronos-2.
-
 \begin{table}[t]
 \caption{BurstGPT (scaled), idle electricity and carbon per day at each level: mean over the like test days where
 the level could be read (3 days at 90\%, 99.9\% and 100\%, 4 otherwise). $^\dagger$100\% cannot be separated from 99.9\% on the test days.}\label{tab:burst}
@@ -86,9 +80,19 @@ on ERCOT and 22--23\% on PJM; on BurstGPT 24--28\% on ERCOT and 26--34\% on PJM.
 the service, and in our data that does not line up with the dirtiest hours. Which grid a service runs on changes
 its carbon more than which hours its extra servers run.
 
+\subsection{Further checks}
+
 \paragraph{Sensitivity.} With 2.7\,kW instead of 1.86\,kW of idle power, every kWh and kg scales by 1.45; the
 pattern is unchanged. The unscaled Azure chat demand (one-tenth as many servers) and the Azure coding service show the same rising pattern, but
 with too few servers or days for the robustness verdict to hold.
+
+\paragraph{One margin for the whole day.} In an exploratory check on Azure chat, a
+single margin for the whole day ($M_t=c$) instead of a share of the forecast gives 391\,kWh at 99\% (against 407), consistent with
+the forecast misses growing much more slowly than demand through the day.
+
+\paragraph{The margin rule must suit the service.} In a side test run after the main results (exploration), we
+applied Azure chat's share-of-forecast margin to BurstGPT. At 99\% it cost 5.1 times more idle electricity
+than the hour-of-day margin for LightGBM (28,704 against 5,666\,kWh a day) and 8.5 times more for Chronos-2.
 
 \subsection{Answers to our three questions}
 

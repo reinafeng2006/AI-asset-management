@@ -5,7 +5,8 @@
 
 \paragraph{Limitations.} The steady chatbot gives only two like test days, so we stop at 99\% there. We tested only
 days that resemble the day before; unusual days such as holidays or launches may cost more. We count idle
-electricity only, with average grid intensity, and leave out cooling, start-up and embodied carbon. The servers are
+electricity only, with average, not marginal, grid intensity, and leave out cooling overhead, start-up energy and
+embodied carbon, so our numbers likely understate the real cost. The servers are
 simulated, and BurstGPT is a scaled upper bound. The demand-shift extension assumes how much demand moves; it does
 not model prices, behaviour or rebound.
 
@@ -15,9 +16,8 @@ very different forecasters needed about the same margin. (2) A metric can only b
 interpolation rules fixed in advance. (3) Independent checking pays: separate checks caught a misdefined policy and
 a percentage computed over mismatched days before anyone read those results.
 
-\paragraph{What we learned: about projects.} \emph{Research the market before choosing the question} (Reina): we
-started by comparing forecasters to save energy, and only after reading what providers sell and what earlier
-studies did we found the better question, what reliability costs. \emph{Let the data decide what you can claim}
+\paragraph{What we learned: about projects.} \emph{Research the market before choosing the question} (Reina): the
+better question came from reading what providers sell, not from our first plan (\S\ref{sec:intro}). \emph{Let the data decide what you can claim}
 (David): public traffic records are short, so check what your data can answer before promising an answer.
 \emph{Many parameters come from too little market study} (Steven): before the check-in we tested a long list of
 parameters because we did not know which mattered to providers; once the question was clear, it told us what to
