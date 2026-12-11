@@ -71,17 +71,17 @@ def media(b):
     return ""
 
 # Who checks which PDF page (Reina chose this split, 11 Dec)
-ASSIGN = {1: "Reina", 2: "David", 3: "David", 4: "Steven", 5: "Reina", 6: "Reina", 7: "Reina", 8: "Steven", 9: "David", 10: "Steven"}
-# Section overrides: a section listed here goes to that checker on whatever pages it falls (Reina, 11 Dec:
-# "give steven the implications and business model section").
-SEC_ASSIGN = {"Implications and business model": "Steven"}
+# Checking is divided by section, not by page (Reina, 11 Dec), following each person's area: Reina the question
+# and results, David data, methods and the demand-shift simulation, Steven outside work, implications and lessons.
+FILE_ASSIGN = {"main": "Reina", "01-context": "Reina", "02-introduction": "Reina", "06-results": "Reina",
+               "10-contributions": "Reina", "04-data": "David", "05-methods": "David", "07-shift": "David",
+               "03-related": "Steven", "08-implications": "Steven", "09-lessons": "Steven"}
+SEC_NAME = {"main": "Abstract", "01-context": "§1", "02-introduction": "§2", "03-related": "§3", "04-data": "§4",
+            "05-methods": "§5", "06-results": "§6", "07-shift": "§7", "08-implications": "§8", "09-lessons": "§9",
+            "10-contributions": "§10"}
 def who_of(b):
-    for k, w in SEC_ASSIGN.items():
-        if b["section"].startswith(k) or k in b["section"]:
-            return w
-    return ASSIGN.get(b["page"], "")
-def who_chip(n, w=None):
-    w = ASSIGN.get(n, "") if w is None else w
+    return FILE_ASSIGN.get(b["file"], "")
+def who_chip(n, w=""):
     return f"<span class='who' data-who='{w}'>Checker: <b>{w}</b></span>" if w else ""
 
 LABEL = {"v": "Verified", "vf": "Fixed, fix verified", "nr": "Changed, not rechecked", "wait": "Waiting on teammate",
@@ -131,7 +131,7 @@ for b in blocks:
         cur_sec = b["section"]
         seen.add(cur_sec)
         _w = who_of(b)
-        _chip = f" <span class='who'>Checker: <b>{_w}</b></span>" if _w != ASSIGN.get(b["page"], "") else ""
+        _chip = f" <span class='who'>Checker: <b>{_w}</b></span>" if _w else ""
         body.append(f"<h3 class='sec' data-who='{_w}'>{esc(cur_sec)}{cont}{_chip}</h3>")
     if b["kind"] == "heading":
         body.append(f"<h4 class='sub' data-who='{who_of(b)}'>{esc(b['text'])}</h4>")
@@ -157,7 +157,7 @@ n_blocks = sum(1 for b in blocks if b["kind"] != "heading")
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{TODO}}", todo)
-        .replace("{{ASSIGN}}", " · ".join(f"{w}: pages {', '.join(str(k) for k, v in ASSIGN.items() if v == w)}" + "".join(f" plus the section “{sec}”" for sec, sw in SEC_ASSIGN.items() if sw == w) for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
+        .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join(SEC_NAME[k] for k, v in FILE_ASSIGN.items() if v == w)}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
 print(out, len(page) // 1024, "KB;", n_blocks, "blocks;", counts)
