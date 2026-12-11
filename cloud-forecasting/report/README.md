@@ -14,4 +14,6 @@ Build from this folder (needs TeX Live with `texlive-publishers`, `texlive-latex
 | `references.bib` | Only sources read in full | Reina's AI, Steven's notes |
 | `figures/` | Figures 1–2 (David), 3–4 (Reina's AI) | as named |
 
+**Walkthrough page (Reina, 11 Dec).** After every change to the article, rebuild the evidence walkthrough and republish it at https://claude.ai/artifact/P7ZdgYA1kHeX5VRC7bDggd: update `walkthrough/evidence.py` for any changed claim (mark it `nr` until rechecked), rebuild the PDF, then run `python walkthrough/build.py <page.html>` and republish that page to the same link.
+
 To upload to Overleaf instead: zip this folder (without build files) and use New Project → Upload Project.
