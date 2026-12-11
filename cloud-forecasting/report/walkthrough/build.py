@@ -79,8 +79,17 @@ FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": 
 SEC_NAME = {"main": "Abstract", "01-context": "§1", "02-introduction": "§2", "03-related": "§3", "04-data": "§4",
             "05-methods": "§5", "06-results": "§6", "07-shift": "§7", "08-implications": "§8", "09-lessons": "§9",
             "10-contributions": "§10"}
+# Subsection overrides (Reina, 11 Dec: "give steven 9.3").
+SUB_ASSIGN = {("09-lessons", "What we learned: about projects"): "Steven"}
+_sub, _file, SUB_OF = None, None, {}
+for _b in sorted(blocks, key=lambda x: int(x["id"][1:])):
+    if _b["file"] != _file:
+        _sub, _file = None, _b["file"]
+    if _b["kind"] == "heading":
+        _sub = _b["text"]
+    SUB_OF[_b["id"]] = (_b["file"], _sub)
 def who_of(b):
-    return FILE_ASSIGN.get(b["file"], "")
+    return SUB_ASSIGN.get(SUB_OF.get(b["id"]), FILE_ASSIGN.get(b["file"], ""))
 def who_chip(n, w=""):
     return f"<span class='who' data-who='{w}'>Checker: <b>{w}</b></span>" if w else ""
 
@@ -134,7 +143,9 @@ for b in blocks:
         _chip = f" <span class='who'>Checker: <b>{_w}</b></span>" if _w else ""
         body.append(f"<h3 class='sec' data-who='{_w}'>{esc(cur_sec)}{cont}{_chip}</h3>")
     if b["kind"] == "heading":
-        body.append(f"<h4 class='sub' data-who='{who_of(b)}'>{esc(b['text'])}</h4>")
+        _hw = who_of(b)
+        _hc = f" <span class='who'>Checker: <b>{_hw}</b></span>" if _hw != FILE_ASSIGN.get(b["file"], "") else ""
+        body.append(f"<h4 class='sub' data-who='{_hw}'>{esc(b['text'])}{_hc}</h4>")
         continue
     w = worst(b["id"])
     text = esc(b["text"])
@@ -157,7 +168,7 @@ n_blocks = sum(1 for b in blocks if b["kind"] != "heading")
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{TODO}}", todo)
-        .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join(SEC_NAME[k] for k, v in FILE_ASSIGN.items() if v == w)}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
+        .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join([SEC_NAME[k] + (' (except §9.3)' if k == '09-lessons' else '') for k, v in FILE_ASSIGN.items() if v == w] + ['§9.3' for (f, t), v in SUB_ASSIGN.items() if v == w])}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
 print(out, len(page) // 1024, "KB;", n_blocks, "blocks;", counts)
