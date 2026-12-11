@@ -80,10 +80,10 @@ def media(b):
 FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": "Reina", "07-shift": "Reina",
                "09-lessons": "Reina", "main": "Reina", "04-data": "David", "06-results": "David",
                "03-related": "Steven", "08-implications": "Steven", "10-contributions": "Steven"}
-SEC_NAME = {"main": "Abstract", "01-context": "§1", "02-introduction": "§2", "03-related": "§3", "04-data": "§4",
-            "05-methods": "§5", "06-results": "§6", "07-shift": "§7", "08-implications": "§8", "09-lessons": "§9",
-            "10-contributions": "§10"}
-# Subsection overrides (Reina, 11 Dec: "give steven 9.3").
+SEC_NAME = {"main": "Abstract", "01-context": "§1 (motivation)", "02-introduction": "§1 (question)", "03-related": "§2",
+            "04-data": "§3", "05-methods": "§4", "06-results": "§5", "07-shift": "§6", "08-implications": "§7",
+            "09-lessons": "§7.3 Limitations, §8, §9", "10-contributions": "§10"}
+# Subsection overrides (Reina, 11 Dec: "give steven 9.3"; after the restructure that subsection is §9.2).
 SUB_ASSIGN = {("09-lessons", "What we learned: about projects"): "Steven"}
 _sub, _file, SUB_OF = None, None, {}
 for _b in sorted(blocks, key=lambda x: int(x["id"][1:])):
@@ -92,13 +92,18 @@ for _b in sorted(blocks, key=lambda x: int(x["id"][1:])):
     if _b["kind"] == "heading":
         _sub = _b["text"]
     SUB_OF[_b["id"]] = (_b["file"], _sub)
-NAV_LABEL = {"main": "Abstract", "01-context": "§1 Context", "02-introduction": "§2 Introduction", "03-related": "§3 Related work",
-             "04-data": "§4 Data", "05-methods": "§5 Methods", "06-results": "§6 Results", "07-shift": "§7 Demand shift",
-             "08-implications": "§8 Implications", "09-lessons": "§9 Lessons", "10-contributions": "§10 Team"}
+NAV_LABEL = {"main": "Abstract", "01-context": "§1 Intro: motivation", "02-introduction": "§1 Intro: question", "03-related": "§2 Related work",
+             "04-data": "§3 Data", "05-methods": "§4 Methods", "06-results": "§5 Results", "07-shift": "§6 Demand shift",
+             "08-implications": "§7 Discussion", "09-lessons": "§7.3–§9 Limits, conclusion, lessons", "10-contributions": "§10 Team"}
 import hashlib
 def tick_key(b):
     """Stable key for a paragraph's tick: its file plus a hash of its opening words, so ticks survive renumbering."""
-    t = re.sub(r"\s+", " ", b["text"]).strip()[:100]
+    # Whole paragraph, so any change to it clears its tick; citation, section, table and figure numbers are
+    # ignored, so renumbering alone does not (11 Dec restructure).
+    t = re.sub(r"\[\d+(?:[,–-] ?\d+)*\]", "[c]", b["text"])
+    t = re.sub(r"§ ?\d+(?:\.\d+)*", "§", t)
+    t = re.sub(r"\b(Table|Figure) \d+", r"\1", t)
+    t = re.sub(r"\s+", " ", t).strip()
     return b["file"] + "-" + hashlib.sha1(t.encode()).hexdigest()[:10]
 def who_of(b):
     return SUB_ASSIGN.get(SUB_OF.get(b["id"]), FILE_ASSIGN.get(b["file"], ""))
@@ -184,7 +189,7 @@ n_blocks = sum(1 for b in blocks if b["kind"] != "heading")
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{BUILD}}", BUILD).replace("{{TODO}}", todo)
-        .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join([SEC_NAME[k] + (' (except §9.3)' if k == '09-lessons' else '') for k, v in FILE_ASSIGN.items() if v == w] + ['§9.3' for (f, t), v in SUB_ASSIGN.items() if v == w])}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
+        .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join([SEC_NAME[k] + (' (except §9.2)' if k == '09-lessons' else '') for k, v in FILE_ASSIGN.items() if v == w] + ['§9.2' for (f, t), v in SUB_ASSIGN.items() if v == w])}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
 open(out + ".build", "w").write(BUILD)
