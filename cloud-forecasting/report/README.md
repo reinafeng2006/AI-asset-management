@@ -1,4 +1,4 @@
-> **What this file is for:** the final report (ACM conference format, due Sat 12 Dec 2026, 23:59), built here in the repo instead of Overleaf (Reina, 11 Dec); how to build it and which file holds which section. New: skeleton only; text follows `../meetings/report-plan-2026-12-11.md`.
+> **What this file is for:** the final report (ACM conference format, due Fri 11 Dec 2026, 23:59), built here in the repo instead of Overleaf (Reina, 11 Dec); how to build it and which file holds which section. New: skeleton only; text follows `../meetings/report-plan-2026-12-11.md`.
 
 # Final report
 
