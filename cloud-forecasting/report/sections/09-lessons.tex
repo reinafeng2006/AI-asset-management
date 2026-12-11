@@ -26,7 +26,7 @@ Electricity Maps' values, and the PJM series match best with a one-hour offset t
 (\S\ref{sec:data}). We use average, not marginal, intensity: the plant that actually responds to an extra server may
 be cleaner or dirtier than the average, so our carbon could be off in either direction.
 
-\paragraph{Simulation.} The servers are simulated. Capacity per server comes from public benchmarks, servers are ready
+\paragraph{Simulation.} The servers are simulated. Capacity per server comes from public benchmarks; servers are ready
 exactly when the 10-minute forecast lead ends, with no start-up energy or delay. We count short minutes, not the waiting time or the
 requests users actually lose, so ``reliability'' here is a capacity measure, not a measure of user experience.
 BurstGPT is scaled up from a small service and keeps that service's spikes, so its results are an upper bound for
@@ -64,8 +64,9 @@ promising a result at a level, we should have counted how many test days it need
 
 \paragraph{Write the rules before seeing the results.} We wrote down how to read values between runs, which test
 days count and which demand-shift policy is the main one before viewing the matching results. When results looked
-surprising, we could therefore not adjust the method after seeing them. The side tests and the extension that we
-added after seeing the main results are labelled as such.
+surprising, we kept the method as written. The side test and the extension that we added after seeing the main
+results are labelled as such; the flat benchmark for the dirtiest share was also added after a first look, and it
+changes no result, only how one is read.
 
 \paragraph{Check against the files, not the text.} Independent checks of our numbers and code caught real errors: the
 demand-shift code had charged the busiest hours among those that were not clean instead of the busiest hours; a
@@ -91,8 +92,8 @@ parameters that the new question did not need.
 in turns, one fixing issues and a fresh one checking the fixes, while we decided only the questions about method and
 scope. We recorded more than 80 decisions, each with who made it and why. This made the work fast and traceable, and it
 gave us checks that we could not have afforded by hand. It also had costs. The rules for the process grew until we
-had to reorganize the repository to make it readable again, and we later switched off a scheduled daily review task that,
-pointed at an old branch, had never run. AI-written text also tended to claim more than the results showed: one independent check
+had to reorganize the repository to make it readable again, and we later switched off a scheduled daily review task that had
+never run (its sessions had no copy of the repository and pointed at an old branch). AI-written text also tended to claim more than the results showed: one independent check
 of a report draft found 27 problems, including 13 wrong and 13 overstated
 statements. We learned to treat every AI draft as a proposal to be
 checked against the results files.

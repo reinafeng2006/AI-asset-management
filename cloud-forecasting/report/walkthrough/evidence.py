@@ -20,7 +20,7 @@ DEC = "project/decisions.md"
 
 E = {
  "b00": [
-  ("Fixed after the check: 'past 99% rises faster still' limited to the bursty chatbot", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: 'past 99% rises faster still' limited to the bursty chatbot", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("'in electricity and in carbon': carbon per point also 2–3× above 95% (Azure ERCOT 4.1→9.9, PJM 4.5→10.9 kg)", 'results/f1_shaped/steps_azure_chat_c0.1.csv, LightGBM like days, cols d_kg_co2_ERCOT_per_point / d_kg_co2_PJM_per_point', 'v'),
   ("Abstract edits applied 11 Dec from Reina's page edit: 'requests arrived', 'Reliability going from…', 'Building on these results…'; the method sentence split in two; 'the target share of minutes' (page edit); 'measure its environmental impact as the carbon emitted by each hour's idle electricity'; the extension called 'a tentative solution' (Reina, 11 Dec)", "Wording only. Reina dropped 'exploratory' in the abstract; §7 still says it was approved after the main results were viewed (D111). 'If demand moves' keeps the assumed response visible", 'v'),
   ("Opening sentence (rewritten 11 Dec at Reina's request): servers switched on in advance; the spare ones sit idle, drawing power", "Spare servers are idle by definition (§5); idle power 1.86 kW (params.yaml:44–52). 'many of them' was avoided: at 99% the steady chatbot has about 9 spare of about 59 (407 kWh ÷ 1.86 kW ÷ 24 h)", 'v'),
@@ -33,7 +33,7 @@ E = {
  ],
  "b01": [("Reworded 11 Dec from Reina's page edit; 'LLM' spelled out on first use", "Wording only; the facts and sources below are unchanged", 'v'), ("Servers take minutes to start; providers forecast and keep a margin", "Context, written as background; mirrors " + V6 + " §1", "inf")],
  "b02": [
-  ("Fixed after the check: LBNL 10–20% now stated as LBNL's assumption, with its note that data are lacking", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: LBNL 10–20% now stated as LBNL's assumption, with its note that data are lacking", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('Google: planned capacity about 18% and 33% above average demand in two clusters, because the load forecast is uncertain', 'Radovanović et al. §IV, read in full by Steven (report/source-notes-steven.md §2)', 'v'),
   ("'may use only 10–20% of their computing capacity, like ordinary enterprise servers' (was 'busy only 10–20% of the time')", "LBNL 2025 Update §3.4.3, full text: inference utilisation 'may be similar to … enterprise data centers', assumed 10% (2014) → 20% (2030); Steven's finding, meetings/report-check-steven-2026-12-11.md", 'v'),("US data centers 4.7% of US electricity in 2024; may use 11.8% by 2030 (reference case) [Smith et al., LBNL 2026]", "LBNL-2001758 (doi 10.71468/P1RP4F), full text read 11 Dec: p.4 executive summary; p.5 Section 2. Added at Reina's request (motivation)", 'v'), ("AI servers sized for peak demand; outside the peak often waiting, perhaps busy only 10–20% of the time", "LBNL-2001758 §3.4.3 p.20–21: inference 'provisioned for peak usage… outside of those peak periods, servers may operate at relatively low utilization rates'; utilization similar to enterprise conventional servers, 10% (2014) to 20% (2030); report notes a lack of verifiable data. Added 11 Dec", 'v'), ("at Google, idle machines held ready ≈10% of the energy of a typical Gemini text prompt [Elsworth]", "project/decisions.md:99 (D27 full-text check: provisioned idle machines are 10% of the 0.24 Wh median Gemini Apps text prompt); number added 11 Dec in place of 'a recognized part'", 'v'), ("Reworded 11 Dec from Reina's page edit; citations [11, 10, 8] kept", "Wording only; the facts and sources below are unchanged", 'v'), 
   ("idle 8×H100 server ≈ 1.86 kW, measured on an idle node [Latif]", "params.yaml:44–52; checker asked for the 'idle node' wording, added", "vf"),
@@ -46,7 +46,7 @@ E = {
   ("'the last two only for the bursty chatbot'", "Steven's finding; Azure stops at 99% (§5 Test design)", 'v'),
   ("'defined as the target share'; 'on two US grids' (Reina's page edit, 11 Dec)", "wording only; same definition as abstract and §5 (target vs achieved reliability)", 'v'),("five levels; three questions", f"{V6} §3–5; {SHEET}:27–46", "v")],
  "b05": [
-  ("Fixed after the check: copy-yesterday named as a simple reference", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: copy-yesterday named as a simple reference", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("tune day then test day; two traces; two grids", f"{V6} §3–5; {SHEET}:27–46; EIA-930", "v"),
   ("'Providers do not publish what each level of reliability costs' (rewritten 11 Dec)", "§1 provider pages: tiers state no reliability share or electricity; inference", 'v'),
   ("'Only the margin changes between reliability levels'", "§5 Figure 2 caption; params.yaml (margin is the only per-level setting)", 'v'),
@@ -95,12 +95,12 @@ E = {
   ("weight 0.47; input token costs about half", "params.yaml:36–42, 60–73 (3.39e-5 / 7.24e-5)", "v"),
  ],
  "b15": [
-  ("Fixed after the check: 5.29 million is both files; conversation log 235,279 requests; scaled on training days", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: 5.29 million is both files; conversation log 235,279 requests; scaled on training days", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("ChatGPT and GPT-4 traffic on Azure; first two files, 121 days, 5.29 M requests; conversation log only", "sources.md:10; " + V6 + ":45. First draft said 'over four months' and 'conversation traffic', fixed", "vf"),
   ("trace clock; weekends inferred; scaled to Azure chat's server need; upper bound", f"{V6}:15, 45–47", "v"),
  ],
  "b16": [
-  ("Fixed after the check: eGRID agreement restated as 'within 30%' (ERCOT 10% lower)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: eGRID agreement restated as 'within 30%' (ERCOT 10% lower)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('Electricity Maps cross-check: ours about 6% higher; ERCOT shape identical; 5 of 6 PJM dirtiest hours; PJM best at +1 h, unexplained', "data/carbon/em_crosscheck/README.md, summary.csv (Steven S3, 1 Dec; checker Reina's AI)", 'v'),
   ('average intensity, as Wiesner et al., who judge marginal too uncertain', 'Wiesner et al. §3.4, read in full by Steven (source notes §3)', 'v'),
   ('PJM cleanest at night and in the morning; ERCOT also dirty early morning', 'David recomputed from data/carbon/profiles.csv, meetings/report-check-david-2026-12-11.md', 'v'),
@@ -128,7 +128,7 @@ E = {
   ("forecaster energy 0.08 Wh/test day, about a million times smaller", f"{SHEET}:106 (0.08 Wh vs 126 kWh ≈ 1.6 × 10⁶)", "v"),
  ],
  "b23": [
-  ("Fixed after the check: 'before viewing any result of the reliability runs' (earlier results had been seen)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: 'before viewing any result of the reliability runs' (earlier results had been seen)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("0.001 grid for Azure only; BurstGPT in steps of 1/100 of one server's 5-min capacity", "src/shaped.py:49; src/simulator.py:127; David's finding (was wrong)", 'v'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
   ("Azure M = cF; BurstGPT M = e_h + c (99th percentile of copy-yesterday errors); fixed before results", f"{SHEET}:40; {DEC} D96", "v"),
@@ -149,7 +149,7 @@ E = {
   ('idle-electricity formula now displayed', 'layout only', 'v'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),("E formula; ERCOT UTC−5, PJM UTC−4; trace hour for BurstGPT", f"{SHEET}:56–59", "v")],
  "b27": [
-  ("Fixed after the check: robustness test run on electricity and on both grids' carbon, same verdicts (checked: robustness_*.csv)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: robustness test run on electricity and on both grids' carbon, same verdicts (checked: robustness_*.csv)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('displays cut to reliability, cost per point, dirtiest share, written in words; interpolation, carbon and robustness in prose', 'wording/layout; same definitions as meetings/metrics-formulas-2026-12-03.md', 'v'),
   ('formulas for R, CO2, interpolation, cost per point, not separable, robustness, dirtiest share', 'meetings/metrics-formulas-2026-12-03.md; src/f1_analysis.py:30–52 (carbon interpolated like kWh; dirtiest share from tuned runs)', 'v'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
@@ -191,7 +191,7 @@ E = {
  ],
  "b34": [],
  "b35": [
-  ("Fixed after the check: copy-yesterday 6,120 kWh at 99% added (checked: levels_burstgpt mean)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: copy-yesterday 6,120 kWh at 99% added (checked: levels_burstgpt mean)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('100% value flagged as not separable', "Steven's finding; tables/burstgpt.tex †", 'v'),
   ("open: completeness of Chronos-2 BurstGPT runs (moved here when §5 Verification was dropped)", "project/board.md AI-88", "wait"),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
@@ -234,7 +234,7 @@ E = {
  ],
  "b46": [],
  "b47": [
-  ("Fixed after the check: 'robustly in both' (electricity and carbon)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: 'robustly in both' (electricity and carbon)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('dirtiest-hour range is LightGBM only; PJM: less for steady, about even or more for bursty (26–34%)', 'Steven: dirtiest_share_*.csv lgbm; copy-yesterday Azure PJM 18.8%', 'v'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
   ("'in electricity and in carbon … (tested on electricity)'", 'carbon per point rises step to step in both step files; robustness verdict computed on kWh only; no carbon robustness test run', 'v'),
@@ -251,7 +251,7 @@ E = {
   ("elasticity 'not measured or sourced'", "D114. First draft said 'did not find' with no search recorded, fixed", "vf"),
  ],
  "b50": [
-  ("Fixed after the check: 'may also switch off idle servers' (mechanism not isolated)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: 'may also switch off idle servers' (mechanism not isolated)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('day treated as repeating; destination = clean hours not charged; forecast lowered in charged hours, raised by the moved amount in clean hours', 'David: src/shift.py:13–18, 78, 85, 126–133; D111, D113', 'v'),
   ("open: David's review of the D112 exception in the shift-run file check (moved here when §5 Verification was dropped)", f"{DEC} D112", "wait"),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
@@ -265,7 +265,7 @@ E = {
   ("serving carbon per kW of busy power", "D114; no sourced busy-power figure", "v"),
  ],
  "b51": [
-  ("Fixed after the check: mixed combinations 'all on PJM'", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: mixed combinations 'all on PJM'", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
   ("at most ~9% of day's demand on average (11% on one day)", f"{PAR}: highest scenario mean 9.3%; one BurstGPT day 10.7%", "vf"),
   ("idle carbon cut up to ~9%", f"{SUM}: largest cut 8.8%", "v"),
@@ -289,7 +289,7 @@ E = {
  "b54": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", 'v'), ("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
  "b55": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", 'v'), ("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
  "b56": [
-  ("Fixed after the check: (2) Chronos-2 within about 7% of LightGBM, about even at 99%; copy-yesterday 'on average'", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: (2) Chronos-2 within about 7% of LightGBM, about even at 99%; copy-yesterday 'on average'", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('(2) Chronos-2 did not lower the bill vs LightGBM; copy-yesterday cost more where measured', "Steven's finding (was wrong): BurstGPT 6,120 vs 5,666 kWh at 99%; Azure 16 May 90/95%", 'v'),
   ("trimmed 11 Dec: numbers dropped, points refer back to §6 (5–8.5× now only in 6.4)", "wording only", 'v'),
   ("(1)–(3) from the main results", "§6 values above", "v"),
@@ -304,40 +304,40 @@ E = {
  "b59": [("carbon-aware windows; surcharge on P3 hours", "Proposal, D114", "inf")],
  "b60": [("defaults, clean-hour allowances", "Proposal, D114; phone-plan analogy is illustrative", "inf")],
  "b61": [
-  ("Fixed after the check: PJM: 'the moved work itself saves little carbon' (idle carbon still falls)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: PJM: 'the moved work itself saves little carbon' (idle carbon still falls)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("trimmed 11 Dec: clean-hour times now by reference to Figure 1 and §7", "wording only", 'v'),
   ("ERCOT clean late morning, charge evening / early morning; PJM clean at night, charge daytime", f"{PAR} P3 charged hours: ERCOT local 20, 21, 3, 6, 7, 8; PJM 9–14 (+21)", "v"),
   ("PJM saves little because its profile is flat", "§7 and profiles.csv. First draft gave a different reason, fixed", "vf"),
   ("most realistic on solar-heavy grids", "Stated as an expectation; not tested", "inf"),
  ],
  "b62": [
-  ("Fixed after the check: discount paid from idle electricity, not capacity (peak did not always fall, §7)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: discount paid from idle electricity, not capacity (peak did not always fall, §7)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("'we expect a global user base to …' now labelled an expectation", "Steven's finding", 'v'),
   ("rebound, new peaks, fairness; clean hours move to midday with solar", "Expectations, labelled as such", "inf"),
   ("'less idle margin was needed in our runs'", "First draft said 'a flatter load needs fewer servers', contradicted; fixed", "vf"),
  ],
  "b64": [
-  ("Fixed after the check: 'would likely miss by more'", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: 'would likely miss by more'", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("two like test days for the steady chatbot, four for the bursty one; stop at 99%", "results/f1_shaped levels files; §5 Test design", 'v'),
   ("tuned margin missed by up to four points; unusual days would likely miss by more", "Table 2 (results/runs_shaped.csv); 'likely' is an expectation", 'v'),
  ],
- "b65": [  ("Fixed after the check: forecaster's computing does not grow with the margin", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+ "b65": [  ("Fixed after the check: forecaster's computing does not grow with the margin", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
 ("idle electricity only; cooling, power delivery, start-up, embodied carbon and the forecaster's computing left out; steady chatbot likely understates", "§9 rewritten 11 Dec (Reina: 'the written ones are far from enough'); earlier §9 text; David's finding", 'v')],
  "b66": [
   ("one month, typical weekday and non-weekday profiles; EIA combustion factors", "§4 Grid carbon; data/carbon/README.md", 'v'),
   ("about 6% above Electricity Maps; unexplained one-hour PJM offset; average vs marginal could err either way", "§4 (Steven's cross-check); earlier §9 text", 'v'),
  ],
- "b67": [  ("Fixed after the check: servers ready when the 10-minute lead ends (instead of 'start instantly')", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+ "b67": [  ("Fixed after the check: servers ready when the 10-minute lead ends (instead of 'start instantly')", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
 ("simulated servers; benchmark capacity; instant start; fixed 10-minute lead; short minutes, not waiting time; BurstGPT an upper bound", "§5 Simulated provider; §4 Traffic", 'v')],
  "b68": [("extension assumes how much demand moves; each day repeats; no measured price response found", "§7 Design", 'v')],
- "b70": [  ("Fixed after the check: origin of the question corrected to D90 (check-in, 20 Nov meeting); was unsupported", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+ "b70": [  ("Fixed after the check: origin of the question corrected to D90 (check-in, 20 Nov meeting); was unsupported", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
 ("first test day: 1 of 8 versions reached its target, most more reliable; compare at equal achieved reliability; this led to the question", "project/decisions.md D72; D90", 'v')],
- "b71": [  ("Fixed after the check: Chronos-2 'lowered it only slightly' (401 vs 407); copy-yesterday third more on one day, 8% more on BurstGPT at 99%", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+ "b71": [  ("Fixed after the check: Chronos-2 'lowered it only slightly' (401 vs 407); copy-yesterday third more on one day, 8% more on BurstGPT at 99%", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
 ("margin, not forecaster, set the cost; Chronos-2 no lower than LightGBM; copy-yesterday about a third more", "§6.1 and Table 3; proposal.md (bigger-model hope)", 'v')],
- "b72": [  ("Fixed after the check: explanation labelled untested (D107 addendum)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+ "b72": [  ("Fixed after the check: explanation labelled untested (D107 addendum)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
 ("share-of-forecast margin on BurstGPT cost 5.1–8.5× at 99%; 'bursts do not grow with the forecast' is our explanation, not tested", "project/decisions.md D106, D107 addendum; §6 Further checks", 'v')],
  "b73": [("99.9% ≈ one short minute a day; 100% not separable from 99.9% (bursty); steady stops at 99%", "0.001 × 1,440 = 1.44; §6", 'v')],
- "b74": [  ("Fixed after the check: no claim of an observed effect; side tests and extension labelled", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+ "b74": [  ("Reworded after the recheck: 'kept the method as written'; side test, extension and flat benchmark (D103) named as added after a first look", "second check 11 Dec; final wording by Reina's AI, not rechecked", "nr"),
 ("interpolation, like days and main shift policy written before viewing results; two later analyses labelled", "D72, D96, D113; §6.4 and §7 openings", 'v')],
  "b75": [
   ("code charged busiest non-clean hours for P1", "project/decisions.md D113", 'v'),
@@ -347,7 +347,7 @@ E = {
  "b77": [("each member's lesson", "meetings/talk-script-2026-12-03.md:134–138; board AI-95 — each member to confirm the wording", "v")],
  "b78": [("changed question 25 Nov after the check-in feedback and the 20 Nov meeting; pipeline, simulator, forecasters carried over", "project/decisions.md D90 — team to confirm", 'v')],
  "b79": [
-  ("Fixed after the check: analyst task had never run (board AI-82); 27 problems incl. 13 wrong, 13 overstated", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix wording by Reina's AI, not rechecked", "nr"),
+  ("Fixed after the check: analyst task had never run (board AI-82); 27 problems incl. 13 wrong, 13 overstated", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ("relay from 12 Nov; people decide method and scope questions", "project/decisions.md D51", 'v'),
   ("more than 80 decisions recorded (D25–D114)", "project/decisions.md", 'v'),
   ("repo reorganized; scheduled review switched off", "D57; D102", 'v'),
