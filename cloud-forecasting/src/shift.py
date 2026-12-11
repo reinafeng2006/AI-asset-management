@@ -34,6 +34,7 @@ It prints run counts only, never an energy or carbon value.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from datetime import datetime, timezone
@@ -288,10 +289,20 @@ def main(argv=None):
     day_types = _day_types(a.series)
     day0 = hourly.trace_day0(a.series) if hourly.clock_of(a.series) == "trace" else None
     folds = [int(x) for x in a.folds.split(",")]
+    # D112: instead of resimulate.check_forecast (R103, refused once any simulation input changed), each forecast
+    # must hash to the sha256 recorded with the main study's shaped runs, and the share-0 baseline must reproduce
+    # those runs exactly (checked below), which also catches any change in the series' own inputs.
+    main_runs = pd.read_csv(root / shaped.RUNS_FILE)
     shas = {}
     for fold in folds:
-        rec, _ = resimulate.check_forecast(root, VERSION, a.series, fold, LEAD_MIN, commit)
-        shas[fold] = rec.get("sha256")
+        path = root / f"results/forecasts/{VERSION}_{a.series}_fold{fold}_lead{LEAD_MIN}.csv"
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        rec = main_runs[(main_runs["series"] == a.series) & (main_runs["fold"] == fold)
+                        & (main_runs["version"] == VERSION)]["forecast_sha256"].dropna().unique()
+        if len(rec) != 1 or rec[0] != sha:
+            raise SystemExit(f"{path.name}: sha256 {sha[:12]} does not match the main study ({list(rec)}); "
+                             "nothing written")
+        shas[fold] = sha
     out = root / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
     tag = f"{a.series}_c{a.scale}"
@@ -308,7 +319,6 @@ def main(argv=None):
                 runs.append(r); hours.extend(h); moves.extend(mv)
     runs = pd.DataFrame(runs)
     # Baseline check: share 0 must reproduce the main study's runs exactly (same margin, same idle kWh).
-    main_runs = pd.read_csv(root / shaped.RUNS_FILE)
     base = runs[runs["scenario"] == "base"].copy()
     base["main_id"] = base["run_id"].str.replace("_base$", "", regex=True)
     ref = main_runs.set_index("run_id")
