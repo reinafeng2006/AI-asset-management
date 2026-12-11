@@ -3,12 +3,29 @@
 % ../../models.md, ../../protocol.md, ../../protocol-amendment-v0.6.md, ../../definitions.md.
 \section{Methods}\label{sec:methods}
 
-\paragraph{Simulated provider.} Time is cut into 5-minute intervals. Ten minutes before each interval, the
+\paragraph{Simulated provider.} Figure~\ref{fig:workflow} shows the workflow. Time is cut into 5-minute intervals. Ten minutes before each interval, the
 provider forecasts its demand $F_t$, adds a margin $M_t$, and switches on
 $S_t=\lceil \max(F_t+M_t,0)/(300\,C)\rceil$ servers, where $C$ is one server's capacity in weighted tokens per
 second. A minute is \emph{short} if its demand exceeds what the $S_t$ servers can serve in that minute.
 \emph{Achieved reliability} is the share of the day's 1,440 minutes that are not short. The servers the demand
 actually needs are $N_t=\lceil D_t/(300\,C)\rceil$, and the spare servers are $\max(S_t-N_t,0)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=3.2mm,
+  box/.style={draw=black!45, rounded corners=2pt, fill=black!4, align=center, text width=0.80\linewidth, inner sep=3pt},
+  arr/.style={-{Stealth[length=4pt]}, black!60}]
+\node[box] (d) {\textbf{Demand trace}, 1-minute weighted tokens (Azure chat; BurstGPT)};
+\node[box, below=of d] (f) {\textbf{Forecast} of the next 5-minute interval, made 10 minutes ahead (LightGBM; Chronos-2; copy-yesterday)};
+\node[box, below=of f] (m) {\textbf{+ Margin}, tuned on the day before to aim at 90 / 95 / 99 / 99.9 / 100\%};
+\node[box, below=of m] (s) {\textbf{Servers on} $=\lceil$(forecast + margin) / server capacity$\rceil$};
+\node[box, below=of s] (c) {\textbf{Compare with real demand} on the test day: short minutes $\rightarrow$ achieved reliability; spare servers $\times$ 1.86\,kW $\rightarrow$ idle kWh per hour};
+\node[box, below=of c] (g) {$\times$ \textbf{grid intensity} of that local hour (ERCOT, PJM) $\rightarrow$ kg CO$_2$; read at each level, compare steps};
+\foreach \a/\b in {d/f,f/m,m/s,s/c,c/g} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{The simulation workflow. Only the margin changes between reliability levels; the demand-shift extension
+(\S\ref{sec:shift}) changes the demand trace and re-tunes the margin.}\label{fig:workflow}
+\end{figure}
 
 \paragraph{Forecasters.} The main forecaster is LightGBM, a gradient-boosted tree model that predicts the change
 from the latest interval from the 11 previous intervals, the same interval a day earlier and the time of day. We

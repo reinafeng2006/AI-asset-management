@@ -2,6 +2,8 @@
 % abstract and section order. New 11 Dec 2026: skeleton; plan in ../meetings/report-plan-2026-12-11.md.
 \documentclass[sigconf,nonacm]{acmart}
 \usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \settopmatter{printacmref=false}
 \newcommand{\placeholder}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\small\textit{[To write: #1]}}}\par}
 
@@ -30,6 +32,18 @@ does not change this, and the grid matters more than the hour. In an exploratory
 busy, dirty hours to clean ones saves roughly 1\% of idle carbon per 1\% of the day's demand moved; we discuss how
 providers, who already discount waiting, could offer such a price signal to developers and consumers.
 \end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10003456.10003457.10003458.10010921</concept_id>
+<concept_desc>Social and professional topics~Sustainability</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010520.10010521.10010537.10003100</concept_id>
+<concept_desc>Computer systems organization~Cloud computing</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Social and professional topics~Sustainability}
+\ccsdesc[300]{Computer systems organization~Cloud computing}
+\keywords{AI inference, capacity provisioning, reliability, idle energy, grid carbon intensity, demand shifting}
 
 \maketitle
 

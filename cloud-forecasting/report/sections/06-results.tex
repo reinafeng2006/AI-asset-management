@@ -40,7 +40,7 @@ Mean servers on & 54 & 56 & 59 \\
 
 \subsection{Bursty chatbot: past 99\%, steeper still}
 
-With BurstGPT's four like test days we can go past 99\% (Figure~\ref{fig:bursty}). LightGBM needs 2,564, 3,582,
+With BurstGPT's four like test days we can go past 99\% (Table~\ref{tab:burst}, Figure~\ref{fig:bursty}). LightGBM needs 2,564, 3,582,
 5,666, 8,589 and 10,063\,kWh a day at 90, 95, 99, 99.9 and 100\%. The cost per point rises at every step up to 99.9\%: about
 180--280\,kWh per point from 90 to 95\%, 480--600 from 95 to 99\%, and 1,600--4,500 from 99 to 99.9\%. The rise
 holds for LightGBM from 95 to 99\% and from 99 to 99.9\% on at least three of the four days. Between 99.9 and 100\%
@@ -53,6 +53,14 @@ because scaling a small service up keeps its bursts; the shape is the finding, t
 \paragraph{The margin rule must suit the service.} In a side test run after the main results (exploration), we
 applied Azure chat's share-of-forecast margin to BurstGPT. At 99\% it cost 5.1 times more idle electricity
 than the hour-of-day margin for LightGBM (28,704 against 5,666\,kWh a day) and 8.5 times more for Chronos-2.
+
+\begin{table}[t]
+\caption{BurstGPT (scaled), idle electricity and carbon per day at each level: mean over the like test days where
+the level could be read. $^\dagger$100\% cannot be separated from 99.9\% on the test days.}\label{tab:burst}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/burstgpt}
+\end{table}
 
 \begin{figure}[t]
 \centering

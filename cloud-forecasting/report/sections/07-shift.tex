@@ -28,7 +28,7 @@ because we have no sourced figure for that power.
 
 \paragraph{Idle carbon falls with the amount moved.} Moving 10--20\% of charged-hour demand moves at most about 9\% of the
 day's demand on average over the like days (11\% on one day), because the charged hours are six of 24 and some cannot reach a clean hour within the wait. That cuts
-idle carbon at 95 and 99\% by up to about 9\% (Figure~\ref{fig:shift}); for P3 with 20\% moved and a 24-hour wait,
+idle carbon at 95 and 99\% by up to about 9\% (Figure~\ref{fig:shift}, Table~\ref{tab:shift}); for P3 with 20\% moved and a 24-hour wait,
 by 5--8\% on both chatbots (about 8\,kg and 120--130\,kg CO$_2$ a day at 99\%). The cut
 has the same sign on every like day in 81 of the 96 scenario-levels at 95 and 99\% (4 moved nothing; the mixed
 ones are mostly on PJM); at 90\% the value often cannot be read, because every run was more reliable, and above
@@ -49,6 +49,16 @@ moves work between clean hours. For the steady chatbot with P3 at 20\% and 24 ho
 ERCOT the evening hours cannot reach the late-morning clean hours, and on PJM the daytime peak cannot reach the
 night. A 24-hour window, the turnaround that batch services already offer~\cite{openaibatch,anthropicbatch}, lets
 all charged demand move.
+
+\begin{table*}[t]
+\caption{Demand shift (exploration), all scenarios at 99\% reliability, mean over like days. Moved: share of the
+day's demand moved (\%). Idle: change in idle carbon against no shift (\%). Serv.: change in the carbon of the moved
+work, kg CO$_2$ per day per kW of busy-server power (average intensity). Negative values mean less carbon. P1 busiest
+hours; P2 dirtiest hours; P3 busy $\times$ dirty (main).}\label{tab:shift}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\input{tables/shift}
+\end{table*}
 
 \begin{figure*}[t]
 \centering
