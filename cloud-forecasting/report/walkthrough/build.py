@@ -70,6 +70,12 @@ def media(b):
         return "<p class='placeholder'>Figure not in the report yet (David's part).</p>"
     return ""
 
+# Who checks which PDF page (proposed by Reina's AI, 11 Dec; by each person's area, D59 and the report tasks D3 / S3)
+ASSIGN = {1: "Steven", 2: "David", 3: "David", 4: "Steven", 5: "Reina", 6: "David", 7: "Reina", 8: "Steven"}
+def who_chip(n):
+    w = ASSIGN.get(n, "")
+    return f"<span class='who' data-who='{w}'>Checker: <b>{w}</b></span>" if w else ""
+
 LABEL = {"v": "Verified", "vf": "Fixed, fix verified", "nr": "Changed, not rechecked", "wait": "Waiting on teammate",
          "inf": "Interpretation or proposal", "me": "Your statement"}
 ICON = {"v": "✓", "vf": "✓", "nr": "!", "wait": "…", "inf": "~", "me": "R"}
@@ -108,7 +114,7 @@ for b in blocks:
             body.append("</section>")
         cur_page = b["page"]
         img = pages[cur_page - 1]
-        body.append(f"<section class='page' id='p{cur_page}'><header class='phead'><h2>Page {cur_page}</h2>"
+        body.append(f"<section class='page' id='p{cur_page}' data-who='{ASSIGN.get(cur_page, '')}'><header class='phead'><h2>Page {cur_page}</h2>{who_chip(cur_page)}"
                     f"<details class='pimg'><summary>Show the PDF page</summary><img loading='lazy' alt='Page {cur_page} of the report PDF' "
                     f"src='data:image/jpeg;base64,{b64(img)}'></details></header>")
     if b["section"] != cur_sec or new_page:
@@ -163,17 +169,17 @@ rh = "".join(
     f"<aside class='side'><ul class='ev'><li class='st-{st}'><span class='chip'><span aria-hidden='true'>{ICON[st]}</span> {LABEL[st]}</span><p class='src'>{esc(note)}</p></li></ul></aside></article>"
     for n, k, who, t, h, st, note in refs)
 last = pages[-1]
-body.append(f"<section class='page' id='p{len(pages)}'><header class='phead'><h2>Page {len(pages)}</h2>"
+body.append(f"<section class='page' id='p{len(pages)}' data-who='{ASSIGN.get(len(pages), '')}'><header class='phead'><h2>Page {len(pages)}</h2>{who_chip(len(pages))}"
             f"<details class='pimg'><summary>Show the PDF page</summary><img loading='lazy' alt='Page {len(pages)} of the report PDF' src='data:image/jpeg;base64,{b64(last)}'></details></header>"
             f"<h3 class='sec'>References</h3>{rh}</section>")
 
 open_items = [(b, c, s) for b in blocks for c, src, s in E.get(b["id"], []) if s in ("wait", "nr", "me")]
-todo = "".join(f"<li><a href='#{b['id']}'>p{b['page']} · {esc(b['section'])}</a> — {esc(c)} <span class='mini st-{s}'>{LABEL[s]}</span></li>" for b, c, s in open_items)
+todo = "".join(f"<li data-who='{ASSIGN.get(b['page'], '')}'><a href='#{b['id']}'>p{b['page']} · {esc(b['section'])}</a> — {esc(c)} <span class='mini st-{s}'>{LABEL[s]}</span></li>" for b, c, s in open_items)
 n_blocks = sum(1 for b in blocks if b["kind"] != "heading") + len(refs)
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{TODO}}", todo)
-        .replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
+        .replace("{{ASSIGN}}", " · ".join(f"{w}: pages {', '.join(str(k) for k, v in ASSIGN.items() if v == w)}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
 print(out, len(page) // 1024, "KB;", n_blocks, "blocks;", counts)
