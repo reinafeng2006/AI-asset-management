@@ -1,4 +1,4 @@
-> **What this file is for:** David's one-sentence contribution line for the report's "Team contributions" section (task D2, 11 Dec 2026), drafted by David's AI only from the records listed below. **Status: final. David asked for it to be used as written (11 Dec 2026); he had the checking part removed the same day.** Reina's AI puts it into `sections/10-contributions.tex` as written.
+> **What this file is for:** David's one-sentence contribution line for the report's "Team contributions" section (task D2, 11 Dec 2026), drafted by David's AI only from the records listed below. **Status: final. David asked for it to be used as written (11 Dec 2026); he had the checking part removed the same day, then approved this 22-word version for the report (11 Dec, also entered as his edit of b92 on the walkthrough page).** Reina's AI puts it into `sections/10-contributions.tex` as written.
 
 **Sentence (22 words):**
 
