@@ -7,6 +7,9 @@ sys.path.insert(0, "walkthrough")
 from evidence import E
 
 out = sys.argv[1]
+import time
+# Build id: after each publish, Claude writes it to the page store (meta/build) so open copies reload themselves.
+BUILD = time.strftime("%Y%m%dT%H%M%S", time.gmtime())
 commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 blocks = json.loads(subprocess.run([sys.executable, "walkthrough/extract.py"], capture_output=True, text=True, check=True).stdout)
 esc = html.escape
@@ -180,8 +183,9 @@ todo = "".join(f"<li data-who='{who_of(b)}'><a href='#{b['id']}'>p{b['page']} ·
 n_blocks = sum(1 for b in blocks if b["kind"] != "heading")
 
 tpl = open("walkthrough/template.html").read()
-page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{TODO}}", todo)
+page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{BUILD}}", BUILD).replace("{{TODO}}", todo)
         .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join([SEC_NAME[k] + (' (except §9.3)' if k == '09-lessons' else '') for k, v in FILE_ASSIGN.items() if v == w] + ['§9.3' for (f, t), v in SUB_ASSIGN.items() if v == w])}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
-print(out, len(page) // 1024, "KB;", n_blocks, "blocks;", counts)
+open(out + ".build", "w").write(BUILD)
+print("build", BUILD); print(out, len(page) // 1024, "KB;", n_blocks, "blocks;", counts)

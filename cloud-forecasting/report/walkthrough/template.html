@@ -139,7 +139,7 @@ body.openonly .blk.hasedit{display:grid}
   <p>Paths are relative to <code>cloud-forecasting/</code> (<code>project/…</code> is at the repository root). Without a name picked, ticks are kept in this browser only.</p>
 </div>
 <div class="bar" role="toolbar" aria-label="Walkthrough controls">
-  <span class="prog"><span id="nd">0</span> / <span id="nt">{{NBLOCKS}}</span> checked<span id="nw"></span></span>
+  <span id="newver" hidden style="color:var(--nr,#b45309)">A newer version is out: <button type="button" id="newverBtn" style="font:inherit;cursor:pointer">reload</button> · </span><span class="prog"><span id="nd">0</span> / <span id="nt">{{NBLOCKS}}</span> checked<span id="nw"></span></span>
   <span class="meter" aria-hidden="true"><i id="mt"></i></span>
   <button id="fOpen" aria-pressed="false">Open items only</button>
   <button id="fDone" aria-pressed="false">Hide checked</button>
@@ -203,6 +203,14 @@ body.openonly .blk.hasedit{display:grid}
   function norm(s){return (s||'').replace(/\s+/g,' ').trim()}
   var db=null; try{db=await window.claude.use('db')}catch(e){db=null}
   if(!db){status.textContent='Editing is not available in this view (open the page on claude.ai while signed in).';return}
+  // When a newer version is published, open copies reload (once per version), or show a notice while someone is typing.
+  (function(){var BUILD='{{BUILD}}', RK='wt-reloaded-for';
+    db.doc('meta/build').onSnapshot(function(snap){if(!snap.exists)return;var b=(snap.data()||{}).id;if(!b||b<=BUILD)return;
+      var done='';try{done=sessionStorage.getItem(RK)||''}catch(e){}
+      var typing=document.activeElement&&document.activeElement.isContentEditable;
+      if(!typing&&done!==b){try{sessionStorage.setItem(RK,b)}catch(e){}location.reload();return}
+      var n=document.getElementById('newver');if(n)n.hidden=false},function(){});
+    var nb=document.getElementById('newverBtn');if(nb)nb.addEventListener('click',function(){location.reload()})})();
   (function(){var T=window.__wtTicks, me=document.getElementById('meSel'), unsub=null, who='';
     function col(){return db.collection('ticks/'+who+'/items')}
     T.setDb(function(k,on){if(!who)return;var r=col().doc(k);(on?r.set({checked:true,at:new Date().toISOString()}):r.delete()).catch(function(){})});
