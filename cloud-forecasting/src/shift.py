@@ -300,7 +300,7 @@ def main(argv=None):
     # D112: instead of resimulate.check_forecast (R103, refused once any simulation input changed), each forecast
     # must hash to the sha256 recorded with the main study's shaped runs, and the share-0 baseline must reproduce
     # those runs exactly (checked below), which also catches any change in the series' own inputs.
-    main_runs = pd.read_csv(root / shaped.RUNS_FILE)
+    main_runs = pd.read_csv(root / shaped.RUNS_FILE, float_precision="round_trip")   # exact floats for the baseline check
     shas = {}
     for fold in folds:
         path = root / f"results/forecasts/{VERSION}_{a.series}_fold{fold}_lead{LEAD_MIN}.csv"
