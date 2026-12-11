@@ -3,15 +3,16 @@
 % ../../models.md, ../../protocol.md, ../../protocol-amendment-v0.6.md, ../../definitions.md.
 \section{Methods}\label{sec:methods}
 
-\paragraph{Simulated provider.} Figure~\ref{fig:workflow} shows the workflow. Time is cut into 5-minute intervals. Ten minutes before each interval, the
-provider forecasts its demand $F_t$, adds a margin $M_t$, and switches on
+\paragraph{Simulated provider.} Figure~\ref{fig:workflow} shows the workflow. Time is cut into 5-minute intervals.
+Ten minutes before each interval $t$, the provider forecasts the interval's demand $F_t$ (in weighted tokens), adds
+a margin $M_t$, and switches on just enough whole servers to cover the sum. With $K=300\,C$, what one server can
+serve in an interval ($C$ weighted tokens per second for 300 seconds), the number of servers switched on is
 \[
-S_t=\left\lceil \frac{\max(F_t+M_t,0)}{300\,C}\right\rceil
+S_t=\left\lceil \frac{F_t+M_t}{K}\right\rceil \quad\text{(zero if } F_t+M_t<0\text{)}.
 \]
-servers, where $C$ is one server's capacity in weighted tokens per
-second. A minute is \emph{short} if its demand exceeds what the $S_t$ servers can serve in that minute.
-Achieved reliability counts the minutes that are not short (below). The servers the demand
-actually needs are $N_t=\lceil D_t/(300\,C)\rceil$, and the spare servers are $\max(S_t-N_t,0)$.
+A minute is \emph{short} if its demand exceeds what the $S_t$ servers can serve in that minute; achieved reliability
+counts the minutes that are not short (below). With the interval's actual demand $D_t$, the servers really needed are
+$N_t=\lceil D_t/K\rceil$, and the spare servers are those switched on beyond that, $\max(S_t-N_t,0)$.
 
 \begin{figure}[t]
 \centering
