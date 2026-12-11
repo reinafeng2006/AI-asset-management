@@ -1,6 +1,7 @@
+> **What this file is for:** Reina's proposed report extension (3 Dec, "option 2"). It asks whether charging more in busy hours, or in dirty hours, so that flexible requests move to cleaner hours, cuts the carbon of reliability. It sets out the design, the choices people must make, the budget and who does what. Nothing runs until Reina approves the scope, budget and expected outcomes below. The professor may be consulted first.
+
 # Proposal: does moving flexible requests out of busy or dirty hours cut carbon? (draft, 3 Dec 2026)
 
-> What this file is for: Reina's proposed report extension (3 Dec, "option 2"). It asks whether charging more in busy hours, or in dirty hours, so that flexible requests move to cleaner hours, cuts the carbon of reliability. It sets out the design, the choices people must make, the budget and who does what. Nothing runs until Reina approves the scope, budget and expected outcomes below. The professor may be consulted first.
 
 **Status:** proposed by Reina's AI, not approved. This is an exploration chosen **after** the F1 results were viewed. It changes no main result, criterion or conclusion. The report must label it as exploration, as with D105 and D106.
 

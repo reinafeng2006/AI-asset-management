@@ -303,7 +303,8 @@ def main(argv=None):
         crlf = hashlib.sha256(raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
         rec = main_runs[(main_runs["series"] == a.series) & (main_runs["fold"] == fold)
                         & (main_runs["version"] == VERSION)]["forecast_sha256"].dropna().unique()
-        if len(rec) != 1 or rec[0] not in (sha, crlf):
+        accepted = (sha, crlf) if a.series.startswith("burstgpt") else (sha,)     # D112: CRLF exception, BurstGPT only
+        if len(rec) != 1 or rec[0] not in accepted:
             raise SystemExit(f"{path.name}: sha256 {sha[:12]} does not match the main study ({list(rec)}); "
                              "nothing written")
         shas[fold] = rec[0]
@@ -331,8 +332,8 @@ def main(argv=None):
         raise SystemExit(f"Baseline runs not in {shaped.RUNS_FILE}: {missing[:3]}; nothing written")
     for _, r in base.iterrows():
         q = ref.loc[r["main_id"]]
-        if not (math.isclose(float(q["idle_kwh"]), r["idle_kwh"], rel_tol=1e-9, abs_tol=1e-9)
-                and math.isclose(float(q["short_minute_pct"]), r["short_minute_pct"], abs_tol=1e-12)):
+        if not (float(q["idle_kwh"]) == r["idle_kwh"] and float(q["short_minute_pct"]) == r["short_minute_pct"]
+                and json.loads(q["margin"]) == json.loads(r["margin"])):
             raise SystemExit(f"Baseline {r['run_id']} does not reproduce the main study; stop, nothing written")
     runs.to_csv(paths["runs"], index=False)
     pd.DataFrame(hours).to_csv(paths["hourly"], index=False)
