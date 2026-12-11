@@ -28,6 +28,23 @@ SETS = {
 OK = ("exact", "exact (tie, mean)", "interpolated")
 
 
+def summarise(g):
+    """Summary of one scenario-grid-level group over like days. Changes, percentages and baseline means all use
+    only the days where both the scenario and the baseline are ok, so every number covers the same days."""
+    okg = g[g["status"] == "ok"]
+    v = okg["d_kg_co2"].astype(float)
+    e = okg["d_idle_kwh"].astype(float)
+    n = len(okg)
+    return pd.Series({"days": n, "days_total": len(g),
+                      "mean_idle_kwh_base": okg["idle_kwh_base"].astype(float).mean() if n else None,
+                      "mean_d_idle_kwh": e.mean() if n else None,
+                      "pct_d_idle_kwh": 100 * e.sum() / okg["idle_kwh_base"].astype(float).sum() if n else None,
+                      "mean_kg_co2_base": okg["kg_co2_base"].astype(float).mean() if n else None,
+                      "mean_d_kg_co2": v.mean() if n else None,
+                      "pct_d_kg_co2": 100 * v.sum() / okg["kg_co2_base"].astype(float).sum() if n else None,
+                      "same_sign_all_days": bool(n == len(g) and (np.all(v < 0) or np.all(v > 0)))})
+
+
 def analyse(series, cfg, profiles):
     runs = pd.read_csv(DIR / f"runs_{cfg['tag']}.csv")
     hrs = pd.read_csv(DIR / f"hourly_{cfg['tag']}.csv")
@@ -75,18 +92,8 @@ def analyse(series, cfg, profiles):
     cmp = pd.DataFrame(cmp_rows)
 
     # summary over like days: mean change and whether every like day has the same sign
-    def agg(g):
-        v = g["d_kg_co2"].dropna().astype(float)
-        e = g["d_idle_kwh"].dropna().astype(float)
-        return pd.Series({"days": len(v), "mean_idle_kwh_base": g["idle_kwh_base"].astype(float).mean(),
-                          "mean_d_idle_kwh": e.mean() if len(e) else None,
-                          "pct_d_idle_kwh": 100 * e.sum() / g["idle_kwh_base"].astype(float).sum() if len(e) else None,
-                          "mean_kg_co2_base": g["kg_co2_base"].astype(float).mean(),
-                          "mean_d_kg_co2": v.mean() if len(v) else None,
-                          "pct_d_kg_co2": 100 * v.sum() / g["kg_co2_base"].astype(float).sum() if len(v) else None,
-                          "same_sign_all_days": bool(len(v) == len(g) and (np.all(v < 0) or np.all(v > 0)))})
     keys = ["series", "scenario", "policy", "share", "max_wait", "grid", "reliability"]
-    summary = cmp.groupby(keys).apply(agg, include_groups=False).reset_index()
+    summary = cmp.groupby(keys).apply(summarise, include_groups=False).reset_index()
 
     # serving carbon of the moved work (per kW of busy power) and price-schedule parameters, per scenario and day
     per_day = runs[runs["scenario"] != "base"].groupby(["scenario", "test_day"]).agg(

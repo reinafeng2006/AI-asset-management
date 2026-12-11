@@ -98,5 +98,34 @@ class Move(unittest.TestCase):
         self.assertEqual(len({shift.scenario_id(s) for s in sc}), len(sc))
 
 
+class Summary(unittest.TestCase):
+    """Verifier issue A (11 Dec): a day where the scenario is not ok must leave the baseline means and the
+    percentage denominators as well as the change."""
+
+    def test_not_ok_day_excluded_everywhere(self):
+        import pandas as pd
+        from src import shift_analysis
+        g = pd.DataFrame({"status": ["ok", "not observed / ok"],
+                          "idle_kwh_base": [10.0, 1000.0], "d_idle_kwh": [-1.0, None],
+                          "kg_co2_base": [4.0, 400.0], "d_kg_co2": [-2.0, None]})
+        r = shift_analysis.summarise(g)
+        self.assertEqual(r["days"], 1)
+        self.assertEqual(r["days_total"], 2)
+        self.assertEqual(r["mean_idle_kwh_base"], 10.0)
+        self.assertAlmostEqual(r["pct_d_idle_kwh"], -10.0)
+        self.assertAlmostEqual(r["pct_d_kg_co2"], -50.0)
+        self.assertFalse(r["same_sign_all_days"])
+
+    def test_all_ok_same_sign(self):
+        import pandas as pd
+        from src import shift_analysis
+        g = pd.DataFrame({"status": ["ok", "ok"], "idle_kwh_base": [10.0, 30.0], "d_idle_kwh": [-1.0, -3.0],
+                          "kg_co2_base": [4.0, 6.0], "d_kg_co2": [-1.0, -1.5]})
+        r = shift_analysis.summarise(g)
+        self.assertAlmostEqual(r["pct_d_idle_kwh"], -10.0)
+        self.assertAlmostEqual(r["mean_d_kg_co2"], -1.25)
+        self.assertTrue(r["same_sign_all_days"])
+
+
 if __name__ == "__main__":
     unittest.main()

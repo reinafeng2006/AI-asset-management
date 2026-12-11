@@ -1,0 +1,1 @@
+> **What this file is for:** marks this folder as superseded: these are the first (v1) demand-shift runs, whose busy-hours policy charged only non-clean hours; D113 (11 Dec 2026) replaced them with `../shift_v2/`. Kept for the record only; do not use these numbers.
