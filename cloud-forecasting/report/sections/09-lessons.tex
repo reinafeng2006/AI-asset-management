@@ -3,8 +3,7 @@
 % decision log; all three members check it.
 \section{Limitations, lessons and what we would do better}\label{sec:lessons}
 
-\paragraph{Limitations.} The steady chatbot gives only two like test days, so we stop at 99\% there. We tested only
-days that resemble the day before; unusual days such as holidays or launches may cost more. We count idle electricity only and leave out cooling overhead, start-up energy and embodied carbon, so the steady chatbot's numbers likely understate the real cost. We use average, not marginal, grid intensity, which could err in either direction. The servers are
+\paragraph{Limitations.} The steady chatbot gives only two like test days, so we stop at 99\% there. We tested only days that resemble the day before, and even then the tuned margin missed its target by up to four points (Table~\ref{tab:hit}); on unusual days such as holidays or launches it would likely miss by more, and keeping the target may cost more. The demand-shift runs also treat each test day as repeating. We count idle electricity only and leave out cooling overhead, start-up energy and embodied carbon, so the steady chatbot's numbers likely understate the real cost. We use average, not marginal, grid intensity, which could err in either direction. The servers are
 simulated, and BurstGPT is a scaled upper bound. The demand-shift extension assumes how much demand moves; it does
 not model prices, behaviour or rebound.
 

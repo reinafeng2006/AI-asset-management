@@ -5,10 +5,16 @@
 
 \paragraph{Simulated provider.} Figure~\ref{fig:workflow} shows the workflow. Time is cut into 5-minute intervals. Ten minutes before each interval, the
 provider forecasts its demand $F_t$, adds a margin $M_t$, and switches on
-$S_t=\lceil \max(F_t+M_t,0)/(300\,C)\rceil$ servers, where $C$ is one server's capacity in weighted tokens per
+\[
+S_t=\left\lceil \frac{\max(F_t+M_t,0)}{300\,C}\right\rceil
+\]
+servers, where $C$ is one server's capacity in weighted tokens per
 second. A minute is \emph{short} if its demand exceeds what the $S_t$ servers can serve in that minute.
 \emph{Achieved reliability} is the share of the day's 1,440 minutes that are not short. The servers the demand
-actually needs are $N_t=\lceil D_t/(300\,C)\rceil$, and the spare servers are $\max(S_t-N_t,0)$.
+actually needs are $N_t=\lceil D_t/(300\,C)\rceil$, so
+\[
+\text{Spare}_t=\max(S_t-N_t,0).
+\]
 
 \begin{figure}[t]
 \centering
@@ -47,18 +53,62 @@ tested on the day after. We keep only \emph{like days}: test days of the same da
 hourly demand correlated at least 0.9 and a daily total within 15\%. Azure chat gives two like test days (15 and
 16 May 2024), so we report it up to 99\%; at 99.9\%, two days allow only about three short minutes, too few to
 estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\% (100\% is left open, \S\ref{sec:results}). Our
-group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding
-to whole servers does not dominate.
+group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding to whole servers does not dominate. A margin tuned on one day lands within about four points of its target on the next at 90 and 95\%, and within two at 99\% (Table~\ref{tab:hit}); the misses go both ways, which is why each level is read from the runs around it rather than from the run tuned for it.
+
+\begin{table}[t]
+\caption{Reliability reached on the test days by the LightGBM runs tuned for each target (\%, range over the like
+test days). The steady chatbot is reported only up to 99\%.}\label{tab:hit}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Target & 90 & 95 & 99 & 99.9 & 100 \\
+\midrule
+Azure chat (2 days) & 85.8--90.0 & 91.9--96.0 & 98.3--99.4 & -- & -- \\
+BurstGPT (4 days) & 88.1--92.5 & 93.0--96.7 & 97.5--99.5 & 98.8--100 & 99.5--100 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Electricity and carbon.} Idle electricity is the spare server-hours times idle power,
-$E=P_{\text{idle}}\sum_t \text{Spare}_t/12$ kWh per day, recorded for each hour. Carbon is each hour's idle kWh times
+\[
+E=P_{\text{idle}}\sum_t \frac{\text{Spare}_t}{12}\ \text{kWh per day},
+\]
+recorded for each hour. Carbon is each hour's idle kWh times
 the grid's intensity in that local hour (ERCOT UTC$-5$, PJM UTC$-4$ for Azure; the trace's own hour for
 BurstGPT).
 
-\paragraph{Metrics.} Achieved reliability falls between the targets, so the value at each level is read by linear
-interpolation between the two runs that bracket it, never extrapolated, and averaged over the like days. From the
-values we compute (i) the \emph{cost per point}, the extra kWh or kg between two levels divided by the percentage
-points between them; (ii) a \emph{robustness test}, run on idle electricity: we call a rising cost robust only if each step costs more per
-point than the step before, in total and on every Azure like day, or on at least 75\% of BurstGPT test days; and (iii) the
-\emph{dirtiest share}, the share of the extra carbon between two levels that falls in the grid's six dirtiest
-hours. If the extra electricity were flat over the day this share would be 27.8\% on ERCOT and 26.3\% on PJM; this benchmark uses only the grid profiles, not our runs.
+\paragraph{Metrics.} A run's \emph{achieved reliability} on its test day is
+\[
+R = 1-\frac{\text{short minutes}}{1{,}440},
+\]
+and its carbon on grid $g$ is
+\[
+\mathrm{CO}_2^{\,g}=\sum_{h} E_h\, I_g(h),
+\]
+where $E_h$ is the idle electricity in hour $h$ and $I_g(h)$ the grid's intensity in that local hour. A margin
+tuned for a level does not land exactly on it on the test day (Table~\ref{tab:hit}), so the value $V$ (kWh or kg)
+at level $L$ is read by linear interpolation between the two runs whose achieved reliability brackets it,
+\[
+V(L)=V_{\text{lo}}+\frac{L-R_{\text{lo}}}{R_{\text{hi}}-R_{\text{lo}}}\,\bigl(V_{\text{hi}}-V_{\text{lo}}\bigr),
+\]
+never extrapolated, and averaged over the like days where it can be measured. Between two levels $L_1<L_2$ the
+\emph{cost per point} is
+\[
+c(L_1,L_2)=\frac{V(L_2)-V(L_1)}{100\,(L_2-L_1)}.
+\]
+Two levels \emph{cannot be separated} when the runs tuned for them reach achieved reliabilities closer than half
+the gap between their targets. The \emph{robustness test}, run on idle electricity, calls a rising cost robust
+only if each step costs more per point than the step before,
+\[
+c(L_2,L_3)>c(L_1,L_2),
+\]
+both for the averaged values
+and on every Azure like day, or on at least 75\% of BurstGPT test days. The \emph{dirtiest share} of a step is
+\[
+D_g=\frac{\sum_{h\in\mathcal{H}_g}\Delta\mathrm{CO}_2(h)}{\sum_{h}\Delta\mathrm{CO}_2(h)},
+\]
+where $\Delta\mathrm{CO}_2(h)$ is the difference in hour $h$'s carbon between the runs tuned for the two levels
+(hourly data exist per run, not per interpolated level) and $\mathcal{H}_g$ is the grid's six dirtiest hours. If
+the extra electricity were flat over the day, $D_g$ would be 27.8\% on ERCOT and 26.3\% on PJM; this benchmark uses
+only the grid profiles, not our runs.
