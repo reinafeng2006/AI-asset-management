@@ -48,15 +48,16 @@ work. Short interactive chat would stay instant; the target is the heavy, delaya
 \paragraph{When the clean hours fall.} The same rule asks different things on different grids. On ERCOT the clean
 hours are the late morning, so the charge falls on the evening and early morning, and the ask is ``use AI at
 midday''---which fits a working day. On PJM the clean hours are at night and the charge falls on the daytime peak, so
-only work that can wait overnight, often automated, can follow it; this is also why PJM's serving savings were small.
-A clean-hour price is therefore most realistic on grids with a large solar share.
+only work that can wait overnight, often automated, can follow it. PJM's intensity also varies little over the
+day, so moving work there saves little. We expect a clean-hour price to be most realistic on grids whose clean
+hours fall in the working day, such as solar-heavy ones; we did not test other grids.
 
 \paragraph{Long-term consequences.} If such pricing worked, heavy AI work would become asynchronous---submitted in
 the evening and read in the morning, as dishwashers are run overnight. Three risks come with it. \emph{Rebound:}
 cheaper clean hours may raise total use, which our runs, holding demand fixed, do not capture and which could cancel
 the saving. \emph{New peaks:} if everyone moves to the same clean hours, those hours become the new peak, so the
-charged hours must be updated as demand and the grid change; as solar grows, clean hours move toward midday.
+charged hours must be updated as demand and the grid change; we expect clean hours to move toward midday as solar grows.
 \emph{Fairness:} people with deadlines or fixed schedules would pay more, although a global user base naturally
-fills one region's night with another region's day. The business case for the provider is that a flatter load
-needs fewer servers, so the discount can be paid from capacity it no longer has to hold; pricing that case needs an
+fills one region's night with another region's day. The business case for the provider is that less idle margin
+was needed in our runs, so part of the discount could be paid from capacity it no longer has to hold; pricing that case needs an
 hourly power price and server cost, which we leave to future work.

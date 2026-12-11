@@ -8,7 +8,7 @@ start, so it cannot be switched on when a burst of requests has already begun. P
 and keep a \emph{margin} of extra servers on top of the forecast, in the same way that a power grid keeps a reserve
 margin of generators ready for an unexpected rise in load.
 
-Those extra servers are not free. An idle eight-GPU H100 server still draws about 1.86\,kW~\cite{latif2024}, and
+Those extra servers are not free. An idle eight-GPU H100 server still draws about 1.86\,kW, as measured on an idle node~\cite{latif2024}, and
 reserved idle capacity is a recognised part of the energy behind each AI request~\cite{elsworth2025}. How many idle
 servers a provider keeps depends on how reliable it wants the service to be: holding enough capacity in 99\% of the
 minutes needs a larger margin than holding it in 90\%. Providers already sell reliability in tiers---cheaper

@@ -25,11 +25,11 @@ each target we choose the smallest $c$ (on a 0.001 grid) that keeps the short mi
 day before the test day, at or below the target: at most 10\%, 5\%, 1\% or 0.1\% of 1,440 minutes for 90, 95, 99
 and 99.9\%, and none for 100\%.
 
-\paragraph{Test design.} Each forecaster is trained on earlier days, its margin is tuned on the next day and it is
+\paragraph{Test design.} The learned forecasters are trained on earlier days, the margin is tuned on the next day and it is
 tested on the day after. We keep only \emph{like days}: test days of the same day type as their tune day, with
 hourly demand correlated at least 0.9 and a daily total within 15\%. Azure chat gives two like test days (15 and
 16 May 2024), so we report it up to 99\%; at 99.9\%, two days allow only about three short minutes, too few to
-estimate. BurstGPT gives four like test days after a 28-day training period, so we report it up to 100\%. Our
+estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\% (100\% is left open, \S\ref{sec:results}). Our
 fleet for Azure chat is scaled to ten times the trace's demand, about 55--60 servers on average, so that rounding
 to whole servers does not dominate.
 
@@ -42,12 +42,14 @@ BurstGPT).
 interpolation between the two runs that bracket it, never extrapolated, and averaged over the like days. From the
 values we compute (i) the \emph{cost per point}, the extra kWh or kg between two levels divided by the percentage
 points between them; (ii) a \emph{robustness verdict}: a rising cost ``holds'' only if each step costs more per
-point than the step before on every Azure like day, or on at least 75\% of BurstGPT test days; and (iii) the
+point than the step before, in total and on every Azure like day, or on at least 75\% of BurstGPT test days; and (iii) the
 \emph{dirtiest share}, the share of the extra carbon between two levels that falls in the grid's six dirtiest
-hours. If the extra electricity were flat over the day this share would be 27.8\% on ERCOT and 26.3\% on PJM, our
-benchmark.
+hours. If the extra electricity were flat over the day this share would be 27.8\% on ERCOT and 26.3\% on PJM; this
+benchmark, arithmetic on the grid profiles only, was added after our first look at the results.
 
-\paragraph{Verification.} Every code change and result file was checked by a person or AI session that did not
-produce it, before anyone looked at the results. The checks recompute outputs from the saved forecasts and
-compare hashes, totals and row counts; the reliability levels, metrics and the main stopping rules were decided
-in advance and recorded with an ID.
+\paragraph{Verification.} Each main code change and result file was checked by a person or AI session that did
+not produce it before the first look at the results. The checks recompute outputs from the saved forecasts and
+compare hashes, totals and row counts. The reliability levels, metrics and stopping rules were fixed in advance
+and recorded with a decision ID; the flat benchmark above and all side tests came later and are labelled. Two
+checks are still open: the completeness of the Chronos-2 runs on BurstGPT, and a team member's review of an
+exception in the forecast-file check for the demand-shift runs.
