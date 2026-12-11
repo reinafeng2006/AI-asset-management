@@ -1,0 +1,41 @@
+% What this file is for: the final report of team THE CHILI (CMSC 29520), ACM sigconf format; title, authors,
+% abstract and section order. New 11 Dec 2026: skeleton; plan in ../meetings/report-plan-2026-12-11.md.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}
+\settopmatter{printacmref=false}
+\newcommand{\placeholder}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\small\textit{[To write: #1]}}}\par}
+
+\begin{document}
+
+\title{The Carbon Cost of Reliability}
+\subtitle{How much idle electricity and carbon AI services spend to be ready for demand}
+
+\author{Reina Feng}
+\affiliation{\institution{University of Chicago}\city{Chicago}\state{IL}\country{USA}}
+\author{David Lee}
+\affiliation{\institution{University of Chicago}\city{Chicago}\state{IL}\country{USA}}
+\author{Steven Zhang}
+\affiliation{\institution{University of Chicago}\city{Chicago}\state{IL}\country{USA}}
+\renewcommand{\shortauthors}{Feng, Lee and Zhang (THE CHILI)}
+
+\begin{abstract}
+\placeholder{question, method, three numbers, one implication (about 150 words)}
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-context}
+\input{sections/02-introduction}
+\input{sections/03-related}
+\input{sections/04-data}
+\input{sections/05-methods}
+\input{sections/06-results}
+\input{sections/07-shift}
+\input{sections/08-implications}
+\input{sections/09-lessons}
+\input{sections/10-contributions}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

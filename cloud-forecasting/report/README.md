@@ -1,0 +1,17 @@
+> **What this file is for:** the final report (ACM conference format, due Sat 12 Dec 2026, 23:59), built here in the repo instead of Overleaf (Reina, 11 Dec); how to build it and which file holds which section. New: skeleton only; text follows `../meetings/report-plan-2026-12-11.md`.
+
+# Final report
+
+Build from this folder (needs TeX Live with `texlive-publishers`, `texlive-latex-extra`, `texlive-fonts-extra`):
+
+    pdflatex main && bibtex main && pdflatex main && pdflatex main
+
+| File | Content | Writer |
+| --- | --- | --- |
+| `main.tex` | Title, authors, abstract, section order | Reina's AI |
+| `sections/01-context.tex` … `08-lessons.tex` | §1a–§8 | Reina's AI |
+| `sections/09-contributions.tex` | §9, from `contrib-david.md`, `contrib-steven.md`, Reina's paragraph | each person |
+| `references.bib` | Only sources read in full | Reina's AI, Steven's notes |
+| `figures/` | Figures 1–2 (David), 3–4 (Reina's AI) | as named |
+
+To upload to Overleaf instead: zip this folder (without build files) and use New Project → Upload Project.

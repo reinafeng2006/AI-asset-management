@@ -1,4 +1,4 @@
-> **What this file is for:** the plan for the final report (ACM conference format, about 10 pages plus references), mapping each item the professor requires to a section, its sources in the repo, its writer and its checker. New (11 Dec 2026): due Sat 12 Dec 2026, 23:59; written in Reina's Overleaf project; a half-page problem context opens the report (Reina, 11 Dec); David's and Steven's parts and AI prompts are in `report-instructions-david-steven-2026-12-11.md`. The demand-shift exploration and the developer/consumer business discussion are included as a separate, clearly labelled extension; nothing is written yet and the plan awaits Reina's approval.
+> **What this file is for:** the plan for the final report (ACM conference format, about 10 pages plus references), mapping each item the professor requires to a section, its sources in the repo, its writer and its checker. New (11 Dec 2026): due Sat 12 Dec 2026, 23:59; written in the repo under `cloud-forecasting/report/` and built here (Reina chose this over Overleaf, 11 Dec); a half-page problem context opens the report (Reina, 11 Dec); David's and Steven's parts and AI prompts are in `report-instructions-david-steven-2026-12-11.md`. The demand-shift exploration and the developer/consumer business discussion are included as a separate, clearly labelled extension; nothing is written yet and the plan awaits Reina's approval.
 
 # Final report plan (11 Dec 2026; deadline Sat 12 Dec, 23:59)
 
@@ -69,11 +69,11 @@ Times, hand-offs and fallbacks: `report-instructions-david-steven-2026-12-11.md`
 
 | When | What | Who |
 | --- | --- | --- |
-| Fri 11 Dec evening | Overleaf connected; acmart skeleton with every section and figure placeholder | Reina's AI |
-| Sat 12 Dec 10:00 | First full draft of all text in Overleaf | Reina's AI |
+| Fri 11 Dec evening | acmart skeleton with every section placeholder, building in the repo (done) | Reina's AI |
+| Sat 12 Dec 10:00 | First full draft of all text pushed (`report/main.pdf`) | Reina's AI |
 | Sat 12 Dec 12:00 | Figures 1–2 (David); source notes (Steven, 14:00) | David, Steven |
 | Sat 12 Dec 15:00 | Contribution paragraphs | David, Steven, Reina |
 | Sat 12 Dec 18:00 | Section checks returned | David, Steven |
 | Sat 12 Dec 20:00 | Fixes done; numbers trace by the verifier | Reina's AI, verifier |
-| Sat 12 Dec 22:00 | Final PDF; Reina reads it | Reina |
+| Sat 12 Dec 22:00 | Final PDF; Reina reads it (zip for Overleaf if wanted) | Reina |
 | by 23:59 | Submission | Reina only |

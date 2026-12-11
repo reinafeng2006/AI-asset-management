@@ -1,4 +1,4 @@
-> **What this file is for:** David's and Steven's parts of the final report (due Sat 12 Dec 2026, 23:59), with times, hand-offs, fallbacks and a prompt each can paste into their own AI session. New (11 Dec 2026): Reina's AI drafts the text in Overleaf; David supplies two figures and checks data and methods; Steven reads the new sources in full and checks results and numbers; everyone writes their own contribution paragraph.
+> **What this file is for:** David's and Steven's parts of the final report (due Sat 12 Dec 2026, 23:59), with times, hand-offs, fallbacks and a prompt each can paste into their own AI session. New (11 Dec 2026): Reina's AI drafts the text in the repo (`cloud-forecasting/report/`, built to `main.pdf`; Reina chose the repo over Overleaf, 11 Dec); David supplies two figures and checks data and methods; Steven reads the new sources in full and checks results and numbers; everyone writes their own contribution paragraph.
 
 # Final report: David's and Steven's parts
 
@@ -12,14 +12,14 @@ Plan and outline: `cloud-forecasting/meetings/report-plan-2026-12-11.md`. Branch
 
 | Task | Owner | Due | Hand-off to | Fallback if late |
 | --- | --- | --- | --- | --- |
-| D1. Figures 1 and 2 as vector PDF | David | 12:00 | Reina's AI puts them in Overleaf | Reina's AI redraws from David's scripts; David checks them instead |
+| D1. Figures 1 and 2 as vector PDF | David | 12:00 | Reina's AI puts them in the report | Reina's AI redraws from David's scripts; David checks them instead |
 | D2. Contribution paragraph | David | 15:00 | Reina | Reina's AI drafts from the records, marked "not confirmed"; David must confirm before 22:00 |
 | D3. Check §3, §4, §6 method | David | 18:00 | Reina's AI fixes | The independent verifier agent checks; the gap is noted to Reina |
 | S1. Source notes for new citations | Steven | 14:00 | Reina's AI cites only what Steven confirms | The citation is dropped, not cited from memory |
 | S2. Contribution paragraph | Steven | 15:00 | Reina | as D2 |
 | S3. Check §1, §2, §5, §7 numbers and sources | Steven | 18:00 | Reina's AI fixes | as D3 |
 
-The first full draft is in Overleaf by 10:00. Reina shares the Overleaf link with you; the link stays out of the repo.
+The first full draft is pushed by 10:00: `cloud-forecasting/report/main.pdf` and the section files in `cloud-forecasting/report/sections/`. Reina tells you the commit to check.
 
 ## Rules for both
 
@@ -42,7 +42,7 @@ D1 (by 12:00). Make figures 1 and 2 for a two-column ACM paper as vector PDFs in
 
 D2 (by 15:00). Write cloud-forecasting/report/contrib-david.md: 80-120 words, third person ("David Lee ..."), saying what David actually did. Base it only on the records: git log --author=David, project/board.md rows that name David, and his check files in cloud-forecasting/meetings/ (r1-check-david, r9-check-david, levels-check-david, explanations-check-david, talk-models-check-david). David edits and approves the final wording himself.
 
-D3 (by 18:00, once Reina says the draft is ready). Check sections 3 (Data and setup), 4 (Methods) and the method part of 6 (Moving demand) in the Overleaf draft that Reina shares. Compare every statement and number with the repo: cloud-forecasting/sources.md, params.yaml, protocol.md, models.md, definitions.md, src/ (simulator, shaped, f1_analysis, shift), project/decisions.md (D111-D113 for section 6). Write findings to cloud-forecasting/meetings/report-check-david-2026-12-12.md as a table: place in the draft | what it says | what the repo says (file:line) | fix | severity (wrong / unclear / ok). Say at the top which draft version you checked.
+D3 (by 18:00, once Reina says the draft is ready). Check sections 3 (Data and setup), 4 (Methods) and the method part of 6 (Moving demand) in the draft cloud-forecasting/report/main.pdf (sections in cloud-forecasting/report/sections/) at the commit Reina names. Compare every statement and number with the repo: cloud-forecasting/sources.md, params.yaml, protocol.md, models.md, definitions.md, src/ (simulator, shaped, f1_analysis, shift), project/decisions.md (D111-D113 for section 6). Write findings to cloud-forecasting/meetings/report-check-david-2026-12-12.md as a table: place in the draft | what it says | what the repo says (file:line) | fix | severity (wrong / unclear / ok). Say at the top which commit you checked.
 
 Rules: edit only the files named above; never edit src/simulator.py or results; say "margin", never "buffer"; do not invent numbers or citations; report anything you could not check. When done, push david/report and give David a short summary to send Reina.
 ```
@@ -64,7 +64,7 @@ S1 (by 14:00). Read in full, and write notes on, the candidate sources below. Th
 
 S2 (by 15:00). Write cloud-forecasting/report/contrib-steven.md: 80-120 words, third person ("Steven ..."), saying what Steven actually did. Base it only on the records: git log, project/board.md rows that name Steven, and his files in cloud-forecasting/meetings/ (r2-steven-check, r4-check-steven, r10-check-steven, d4-recheck-steven, levels-page-check-steven, explanations-check-steven, burstgpt-chronos2-colab-steps). Steven edits and approves the final wording himself.
 
-S3 (by 18:00, once Reina says the draft is ready). Check sections 1, 2, 5 and 7 of the Overleaf draft that Reina shares. Trace every number to its checked source: cloud-forecasting/submission/f1-final-metrics.tex, cloud-forecasting/results/ (main results), cloud-forecasting/results/exploration/shift_v2/analysis_summary.csv and analysis_params.csv (section 6-7 numbers), cloud-forecasting/sources.md and your S1 notes (outside numbers and citations). Check that claims do not go beyond the evidence (the demand shift assumes how much demand moves; it does not model prices or behaviour). Write findings to cloud-forecasting/meetings/report-check-steven-2026-12-12.md as a table: place in the draft | what it says | source (file:line or page) | fix | severity (wrong / unclear / ok). Say at the top which draft version you checked.
+S3 (by 18:00, once Reina says the draft is ready). Check sections 1, 2, 5 and 7 of the draft cloud-forecasting/report/main.pdf (sections in cloud-forecasting/report/sections/) at the commit Reina names. Trace every number to its checked source: cloud-forecasting/submission/f1-final-metrics.tex, cloud-forecasting/results/ (main results), cloud-forecasting/results/exploration/shift_v2/analysis_summary.csv and analysis_params.csv (section 6-7 numbers), cloud-forecasting/sources.md and your S1 notes (outside numbers and citations). Check that claims do not go beyond the evidence (the demand shift assumes how much demand moves; it does not model prices or behaviour). Write findings to cloud-forecasting/meetings/report-check-steven-2026-12-12.md as a table: place in the draft | what it says | source (file:line or page) | fix | severity (wrong / unclear / ok). Say at the top which commit you checked.
 
 Rules: edit only the files named above; never edit code or results; say "margin", never "buffer"; do not invent numbers or citations; report anything you could not check. When done, push steven/report and give Steven a short summary to send Reina.
 ```
