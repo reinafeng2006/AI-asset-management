@@ -346,16 +346,17 @@ E = {
   ("drafts misstated the margin-grid step and copy-yesterday", "today's team checks (meetings/report-check-*-2026-12-11.md); D114 note", 'v'),
  ],
  "b76": [
-  ("Your lesson says the better question came from reading what providers sell; the records credit the check-in feedback (§9.3 'Changing focus late'). Please confirm the wording", "Reina to confirm", "me"),("each member's lesson", "meetings/talk-script-2026-12-03.md:134–138; board AI-95 — each member to confirm the wording", "v")],
+  ("Rewritten 11 Dec as a team lesson (Reina: lessons are not assigned to single members; the split by person was for the talk). Combines the three talk lessons: the question came from what providers sell and the check-in feedback; too many parameters before the question was clear; short public traces limit what can be answered", "talk lessons (meetings/talk-script-2026-12-03.md:134–138); check-in feedback; not rechecked", "nr"),
+ ],
  "b77": [
   ("proposal options (bigger model, smarter goal, shared servers) and check-in feedback moved here from §2, whose 'How the question changed' paragraph was dropped (Reina, 11 Dec)", "proposal.md; meetings/checkin-feedback-2026-11-19.md:7–11", "nr"),  ("Plain-wording pass for submission (Reina, 11 Dec): no internal records, no AI phrasing; same facts", "wording only; not rechecked", "nr"),
-  ("changed question after the check-in, about a week before the talk; pipeline, simulator, forecasters carried over", "checkin feedback; team to confirm", "inf")],
+  ("changed question after the check-in, about a week before the talk; pipeline, simulator, forecasters carried over", "checkin feedback; the assigned checker checks it", "inf")],
  "b78": [
   ("Plain-wording pass for submission (Reina, 11 Dec): no internal records, no AI phrasing; same facts", "wording only; not rechecked", "nr"),
-    ("team lessons about AI and process", "AI-drafted; each member to confirm", "inf"),
+    ("team lessons about AI and process", "AI-drafted; the assigned checker checks it", "inf"),
  ],
  "b79": [  ("Plain-wording pass for submission (Reina, 11 Dec): no internal records, no AI phrasing; same facts", "wording only; not rechecked", "nr"),
-("split by person, distinct files, non-author checks; cost was waiting", "AGENTS.md; schedule.md — team to confirm", "inf")],
+("split by person, distinct files, non-author checks; cost was waiting", "AGENTS.md; schedule.md; the assigned checker checks it", "inf")],
  "b81": [("market and data length in week one; fewer parameters; lighter process; price-response evidence first", "§9 rewritten 11 Dec (Reina: 'the written ones are far from enough'); earlier §9 text", 'v')],
  "b82": [("five next steps, incl. grid-dependent margin (F2) and actual hourly intensity", "§9 rewritten 11 Dec (Reina: 'the written ones are far from enough'); proposals, not results", "inf")],
  "b83": [

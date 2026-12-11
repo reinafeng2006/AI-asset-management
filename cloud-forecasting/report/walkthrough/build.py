@@ -72,8 +72,8 @@ def media(b):
 
 # Who checks which PDF page (Reina chose this split, 11 Dec)
 # Checking is divided by section, not by page (Reina, 11 Dec). Reina chose hers, and keeps what she already
-# checked (the Abstract: "the checked parts of mine should always stay mine"); the rest follow each person's
-# area: David data and the results he plotted, Steven outside sources and implications.
+# checked (the Abstract: "the checked parts of mine should always stay mine").
+# Each person is responsible for the paragraphs assigned here, whatever their earlier role (Reina, 11 Dec).
 FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": "Reina", "07-shift": "Reina",
                "09-lessons": "Reina", "main": "Reina", "04-data": "David", "06-results": "David",
                "03-related": "Steven", "08-implications": "Steven", "10-contributions": "Steven"}
