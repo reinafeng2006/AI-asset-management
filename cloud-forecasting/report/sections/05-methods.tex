@@ -58,7 +58,7 @@ BurstGPT).
 \paragraph{Metrics.} Achieved reliability falls between the targets, so the value at each level is read by linear
 interpolation between the two runs that bracket it, never extrapolated, and averaged over the like days. From the
 values we compute (i) the \emph{cost per point}, the extra kWh or kg between two levels divided by the percentage
-points between them; (ii) a \emph{robustness verdict}: a rising cost ``holds'' only if each step costs more per
+points between them; (ii) a \emph{robustness verdict}, tested on idle electricity: a rising cost ``holds'' only if each step costs more per
 point than the step before, in total and on every Azure like day, or on at least 75\% of BurstGPT test days; and (iii) the
 \emph{dirtiest share}, the share of the extra carbon between two levels that falls in the grid's six dirtiest
 hours. If the extra electricity were flat over the day this share would be 27.8\% on ERCOT and 26.3\% on PJM; this

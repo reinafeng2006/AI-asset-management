@@ -20,6 +20,7 @@ DEC = "project/decisions.md"
 
 E = {
  "b00": [
+  ("'in electricity and in carbon': carbon per point also 2–3× above 95% (Azure ERCOT 4.1→9.9, PJM 4.5→10.9 kg)", 'results/f1_shaped/steps_azure_chat_c0.1.csv, LightGBM like days, cols d_kg_co2_ERCOT_per_point / d_kg_co2_PJM_per_point', 'nr'),
   ("Abstract edits applied 11 Dec from Reina's page edit: 'requests arrived', 'Reliability going from…', 'Building on these results…'; the method sentence split in two; 'the target share of minutes' (page edit); 'measure its environmental impact as the carbon emitted by each hour's idle electricity'; the extension called 'a tentative solution' (Reina, 11 Dec)", "Wording only. Reina dropped 'exploratory' in the abstract; §7 still says it was approved after the main results were viewed (D111). 'If demand moves' keeps the assumed response visible", "nr"),
   ("Opening sentence (rewritten 11 Dec at Reina's request): servers switched on in advance; the spare ones sit idle, drawing power", "Spare servers are idle by definition (§5); idle power 1.86 kW (params.yaml:44–52). 'many of them' was avoided: at 99% the steady chatbot has about 9 spare of about 59 (407 kWh ÷ 1.86 kW ÷ 24 h)", "nr"),
   ("215 → 407 kWh a day, 90% → 99%", f"{LV} (LightGBM, 15 May 222.1 / 16 May 208.0 at 90%; 406.1 / 407.0 at 99%); {SHEET}:79", "v"),
@@ -112,6 +113,7 @@ E = {
  ],
  "b25": [("E formula; ERCOT UTC−5, PJM UTC−4; trace hour for BurstGPT", f"{SHEET}:56–59", "v")],
  "b26": [
+  ("robustness verdict 'tested on idle electricity'", "src/f1_analysis.py robustness(..., value='d_idle_kwh_per_point')", 'nr'),
   ("interpolation, never extrapolated, mean over like days", f"{SHEET}:61–63", "v"),
   ("robustness rule 'in total and on every Azure like day / ≥75% BurstGPT days'", f"{SHEET}:68. 'in total and' was missing, fixed", "vf"),
   ("flat benchmark 27.8% / 26.3%, added after the first look", f"data/carbon/profiles.csv weekday 0.2780 / 0.2626; {DEC} D103 (approved 3 Dec, after the 2 Dec first look)", "vf"),
@@ -124,6 +126,7 @@ E = {
  ],
  "b28": [],
  "b29": [
+  ('carbon per point 4–5 kg (90→95), 10–11 kg (95→99), either grid', 'results/f1_shaped/steps_azure_chat_c0.1.csv, LightGBM like days, cols d_kg_co2_ERCOT_per_point / d_kg_co2_PJM_per_point: ERCOT 3.6–4.7, 9.7–10.0; PJM 3.9–5.2, 10.7–11.0', 'nr'),
   ("215 → 407 kWh", f"{LV}; {SHEET}:79", "v"),
   ("11–15 kWh/pt (90→95), about 31 (95→99), 2–3×", f"{ST}: 11.3 / 15.0; 31.8 / 31.1", "v"),
   ("rise holds on both like days", "results/f1_shaped/robustness_azure_chat_c0.1.csv, LightGBM 95→99: holds, share 1.0", "v"),
@@ -145,6 +148,7 @@ E = {
  ],
  "b34": [],
  "b35": [
+  ('carbon per point about 60–90, 150–210, 510–1,560 kg', 'results/f1_shaped/steps_burstgpt_burstgpt_conv_c4.561e-05.csv, LightGBM like days, same cols: ERCOT 57.1–88.1, 151.1–189.6, 506.3–1,422.3; PJM 63.1–91.0, 162.9–208.6, 556.8–1,564.3', 'nr'),
   ("2,564 / 3,582 / 5,666 / 8,589 / 10,063 kWh", f"{LVB} LightGBM means", "v"),
   ("180–280, 480–600, 1,600–4,500 kWh/pt; rises 'up to 99.9%'", f"{STB}: 182–277, 480–603, 1,609–4,519; 99.9→100 not separable. 'every step' was fixed", "vf"),
   ("holds on ≥3 of 4 days (95→99, 99→99.9)", "results/f1_shaped/robustness_burstgpt_*.csv LightGBM, share 0.75", "v"),
@@ -168,6 +172,7 @@ E = {
  ],
  "b43": [],
  "b44": [
+  ("'in electricity and in carbon … (tested on electricity)'", 'carbon per point rises step to step in both step files; robustness verdict computed on kWh only; no carbon robustness test run', 'nr'),
   ("roughly doubles; 60–66 kg; about 60 servers", f"{LV}; {SHEET}:79–81", "v"),
   ("robust: LightGBM 95→99 both, 99→99.9 bursty; Chronos-2 95→99 bursty", "robustness_burstgpt_*.csv rows 0, 9, 18 (Chronos-2 share 0.75). Rewritten at 754c745 with the checker's wording; " + SHEET + ":91 fixed too", "nr"),
   ("22–34%, never concentrated; ≈ even on ERCOT, less for steady chatbot on PJM", f"{DS} LightGBM; flat 27.8 / 26.3. Rewritten at 754c745 with the checker's wording", "nr"),
