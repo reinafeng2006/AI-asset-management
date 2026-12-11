@@ -29,8 +29,8 @@ E = {
   ("larger forecaster does not change this; grid matters more than hour", f"{LV} Chronos-2 vs LightGBM; {DS}; {SHEET}:92–93", "v"),
   ("roughly 1% idle carbon per 1% demand moved (exploration)", f"{SUM} + {PAR}: medians 0.75, 0.87, 1.02, 1.47", "v"),
  ],
- "b01": [("Servers take minutes to start; providers forecast and keep a margin", "Context, written as background; mirrors " + V6 + " §1", "inf")],
- "b02": [
+ "b01": [("Reworded 11 Dec from Reina's page edit; 'LLM' spelled out on first use", "Wording only; the facts and sources below are unchanged", "nr"), ("Servers take minutes to start; providers forecast and keep a margin", "Context, written as background; mirrors " + V6 + " §1", "inf")],
+ "b02": [("Reworded 11 Dec from Reina's page edit; citations [11, 10, 8] kept", "Wording only; the facts and sources below are unchanged", "nr"), 
   ("idle 8×H100 server ≈ 1.86 kW, measured on an idle node [Latif]", "params.yaml:44–52; checker asked for the 'idle node' wording, added", "vf"),
   ("reserved idle capacity is part of per-request energy [Elsworth]", "data-review-checklist.md:26 (§4.1, about 10%)", "v"),
   ("Rewritten 11 Dec (Reina): providers do not state reliability in our terms; tiers read as an inferred example. Flex: 'slower response times and occasional resource unavailability' (429 error); batch: results within 24 hours; Azure priority / provisioned: 'defined latency target per model'; provisioned: 'reserves that amount of compute and holds it for your deployment'", "provider pages re-fetched 11 Dec (OpenAI flex, OpenAI batch, Azure deployment types); quotes checked by Reina's AI against the saved pages", "nr"),

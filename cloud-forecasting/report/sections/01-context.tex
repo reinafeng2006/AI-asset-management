@@ -2,21 +2,21 @@
 % and why the carbon of those idle servers depends on the grid and the hour. Draft 11 Dec 2026, Reina's AI.
 \section{Context}\label{sec:context}
 
-People expect an AI chatbot to answer at once, at any hour. To keep that promise, a provider must have enough
-GPU servers switched on before the requests arrive: a server that serves a large language model takes minutes to
-start, so it cannot be switched on when a burst of requests has already begun. Providers therefore forecast demand
-and keep a \emph{margin} of extra servers on top of the forecast, in the same way that a power grid keeps a reserve
-margin of generators ready for an unexpected rise in load.
+Users expect an AI chatbot to answer at once, anytime. To keep that promise, a provider must have enough GPU
+servers switched on before the requests arrive---a server that serves a large language model (LLM) takes minutes to
+start, so it would be too late to turn it on when a burst of requests has already begun. Providers therefore
+forecast demand and keep a \emph{margin} of extra servers on top of the forecast, in the same way that a power grid
+keeps a reserve margin of generators ready for an unexpected rise in load.
 
-Those extra servers are not free. An idle eight-GPU H100 server still draws about 1.86\,kW, as measured on an idle node~\cite{latif2024}, and
-reserved idle capacity is a recognised part of the energy behind each AI request~\cite{elsworth2025}. How many idle
-servers a provider keeps depends on how reliable it wants the service to be: holding enough capacity in 99\% of the
-minutes needs a larger margin than holding it in 90\%. Providers do not state reliability in these terms, but
-the service tiers they sell suggest that different work needs different reliability. Cheaper ``flex'' service warns
-of slower responses and occasional resource unavailability, batch service promises results within 24 hours, and
-priority or provisioned service has a defined latency target, provisioned capacity being reserved for one
-customer~\cite{openaiflex,openaibatch,azureptu}. Every tier has a price in dollars; none states its electricity or
-carbon.
+Those extra servers are not free. An idle eight-GPU H100 server draws about 1.86\,kW, as measured on an idle
+node~\cite{latif2024}, and reserved idle capacity is a recognized part of the energy behind each AI
+request~\cite{elsworth2025}. How many idle servers a provider keeps depends on how reliable it expects the service to
+be: holding enough capacity 99\% of the time requires a larger margin than holding it 90\% of the time. Providers do
+not explicitly reveal their reliability levels, but the service tiers they sell suggest that different work needs
+different reliability. For example, cheaper ``flex'' service warns of slower responses and occasional resource
+unavailability, batch service promises results within 24 hours, and priority or provisioned service has a defined
+latency target, provisioned capacity being reserved for one customer~\cite{openaiflex,openaibatch,azureptu}. Every
+tier has a price in dollars, yet none states its electricity or carbon.
 
 The carbon of the idle electricity also depends on where and when it is drawn. A kilowatt-hour from a grid with
 much coal and gas emits more than one from a grid with much nuclear or solar power, and within one grid the mix
