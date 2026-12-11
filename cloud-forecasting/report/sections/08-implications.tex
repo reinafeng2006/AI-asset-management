@@ -3,12 +3,10 @@
 % are proposals, not tested; the clean-hour timing is from data/carbon/profiles.csv and the shift runs.
 \section{Implications and business model}\label{sec:implications}
 
-\paragraph{For providers.} Four things follow from the main results. (1) The last points of reliability are the most
-expensive in electricity and carbon, so a 99\% or higher target should be a deliberate choice, with its carbon shown
-next to its price. (2) A bigger forecaster did not lower the bill: Chronos-2 and LightGBM needed about the same margin.
-(3) Where a service runs changes its carbon more than when its extra servers run. (4) The best margin rule depends on
-the kind of service---the steady chatbot's rule cost 5--8.5 times more on the bursty one---so a provider should size
-margins for each kind of traffic rather than copy one rule across services.
+\paragraph{For providers.} Given these answers, four things follow. (1) A 99\% or higher target should be a
+deliberate choice, with its carbon shown next to its price, because the last points cost the most. (2) Upgrading the
+forecaster does not lower the bill. (3) Where a service runs matters more for its carbon than when its extra servers
+run. (4) Margins should be sized for each kind of traffic, not copied from one service to another (\S\ref{sec:results}, Further checks).
 
 \paragraph{A price for waiting already exists.} Providers already pay customers to wait. OpenAI's Batch API costs
 50\% less in exchange for results within 24 hours~\cite{openaibatch}, and its asynchronous completion windows cost
@@ -45,12 +43,11 @@ morning'' as the pre-selected option, so the work moves unless the person opts o
 clean-hour messages for less, as phone plans once did with free nights, would reward people who can choose when to
 work. Short interactive chat would stay instant; the target is the heavy, delayable work.
 
-\paragraph{When the clean hours fall.} The same rule asks different things on different grids. On ERCOT the clean
-hours are the late morning, so the charge falls on the evening and early morning, and the ask is ``use AI at
-midday''---which fits a working day. On PJM the clean hours are at night and the charge falls on the daytime peak, so
-only work that can wait overnight, often automated, can follow it. PJM's intensity also varies little over the
-day, so moving work there saves little. We expect a clean-hour price to be most realistic on grids whose clean
-hours fall in the working day, such as solar-heavy ones; we did not test other grids.
+\paragraph{When the clean hours fall.} The same rule asks different things on different grids
+(Figure~\ref{fig:grid}, \S\ref{sec:shift}). On ERCOT the ask is ``use AI at midday'', which fits a working day; on
+PJM only work that can wait overnight, often automated, can follow it, and its flat intensity means moving work saves
+little. We expect a clean-hour price to be most realistic on grids whose clean hours fall in the working day, such
+as solar-heavy ones; we did not test other grids.
 
 \paragraph{Long-term consequences.} If such pricing worked, heavy AI work would become asynchronous---submitted in
 the evening and read in the morning, as dishwashers are run overnight. Three risks come with it. \emph{Rebound:}

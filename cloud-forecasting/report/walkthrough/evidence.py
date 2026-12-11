@@ -223,8 +223,8 @@ E = {
  "b53": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
  "b54": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
  "b55": [
+  ("trimmed 11 Dec: numbers dropped, points refer back to §6 (5–8.5× now only in 6.4)", "wording only", "nr"),
   ("(1)–(3) from the main results", "§6 values above", "v"),
-  ("(4) 5–8.5 times", "D106 outputs (5.1× LightGBM, 8.5× Chronos-2)", "v"),
   ("'should be a deliberate choice, with its carbon shown'", "Recommendation", "inf"),
  ],
  "b56": [
@@ -235,6 +235,7 @@ E = {
  "b58": [("carbon-aware windows; surcharge on P3 hours", "Proposal, D114", "inf")],
  "b59": [("defaults, clean-hour allowances", "Proposal, D114; phone-plan analogy is illustrative", "inf")],
  "b60": [
+  ("trimmed 11 Dec: clean-hour times now by reference to Figure 1 and §7", "wording only", "nr"),
   ("ERCOT clean late morning, charge evening / early morning; PJM clean at night, charge daytime", f"{PAR} P3 charged hours: ERCOT local 20, 21, 3, 6, 7, 8; PJM 9–14 (+21)", "v"),
   ("PJM saves little because its profile is flat", "§7 and profiles.csv. First draft gave a different reason, fixed", "vf"),
   ("most realistic on solar-heavy grids", "Stated as an expectation; not tested", "inf"),
@@ -246,6 +247,7 @@ E = {
  "b62": [
   ("full list now here: average not marginal; cooling, start-up, embodied; 'likely understate' moved from §2", "wording moved from §2 Focus and scope", "nr"),("limitations", f"{V6}; D114", "v")],
  "b63": [
+  ("(1) rewritten as a lesson: 'our proposal hoped a bigger forecaster would cut idle electricity'", "proposal.md (bigger-model option); §6.1 result", "nr"),
   ("same margin; one short minute a day at 99.9%", "0.001 × 1,440 = 1.44; 'about the same margin' fixed", "vf"),
   ("checks caught a misdefined policy and mismatched-day percentages", f"{DEC} D113; board", "v"),
  ],
