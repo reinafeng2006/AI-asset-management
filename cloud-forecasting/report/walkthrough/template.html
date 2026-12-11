@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="report walkthrough evidence carbon cost of reliability">
+<title>Report evidence walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Plan: a reading desk for checking the report.
+   Left: the article, page by page, in a serif text face like the PDF. Right: each paragraph's claims and sources.
+   Status is shown with an icon and a word as well as a colour; open items are collected at the top.
+   A tick per paragraph (kept in this browser only) and a filter for open items make the walk-through quick.
+   Two columns from 900px; one column below, with the evidence under each paragraph.
+   Light and dark themes share the same structure; only the tokens change. */
+:root{
+  --bg:#f6f4ef; --paper:#fffdf8; --ink:#1f1d1a; --ink2:#5b574f; --line:#e2ddd2; --side:#f1eee6;
+  --accent:#2f5d8a; --code:#efeadf;
+  --v:#2e7d4f; --vbg:#e5f2ea; --vf:#2e6d7d; --vfbg:#e3eff2; --nr:#a4560c; --nrbg:#fbeedd;
+  --wait:#8a2f5d; --waitbg:#f6e4ee; --inf:#5d5a8a; --infbg:#eae9f4; --me:#7a6a1f; --mebg:#f3eed6;
+  --gut:max(5vw,16px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161513; --paper:#1e1c19; --ink:#ece8e0; --ink2:#a8a297; --line:#36322c; --side:#23211d;
+    --accent:#8cb7e0; --code:#2b2823;
+    --v:#7fcf9c; --vbg:#1f3328; --vf:#7fc3d3; --vfbg:#1c2f34; --nr:#f0ad62; --nrbg:#3a2a17;
+    --wait:#e59cc1; --waitbg:#3a2130; --inf:#b5b2e6; --infbg:#28273a; --me:#e0cf7a; --mebg:#35301a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161513; --paper:#1e1c19; --ink:#ece8e0; --ink2:#a8a297; --line:#36322c; --side:#23211d;
+  --accent:#8cb7e0; --code:#2b2823;
+  --v:#7fcf9c; --vbg:#1f3328; --vf:#7fc3d3; --vfbg:#1c2f34; --nr:#f0ad62; --nrbg:#3a2a17;
+  --wait:#e59cc1; --waitbg:#3a2130; --inf:#b5b2e6; --infbg:#28273a; --me:#e0cf7a; --mebg:#35301a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;
+  padding:0 max(var(--gut),env(safe-area-inset-right)) 64px max(var(--gut),env(safe-area-inset-left))}
+.wrap{max-width:1240px;margin:0 auto}
+code{font:12px/1.4 "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.top{padding:36px 0 18px}
+.top h1{font:600 30px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.top p{margin:4px 0;color:var(--ink2);max-width:72ch}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar .prog{font-weight:600}
+.bar .meter{flex:1 1 120px;max-width:240px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .meter i{display:block;height:100%;width:0;background:var(--v);transition:width .2s}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px}
+.bar nav a{font-size:13px;text-decoration:none;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
+button{font:inherit;font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.summary{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0 8px}
+@media (min-width:900px){.summary{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.counts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.counts li{display:flex;justify-content:space-between;align-items:center}
+.todo{margin:0;padding-left:18px;font-size:14px}
+.todo li{margin:4px 0}
+.chip{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.mini{font-size:11px;font-weight:600;padding:0 6px;border-radius:999px;white-space:nowrap}
+.st-v .chip,.mini.st-v{color:var(--v);background:var(--vbg)}
+.st-vf .chip,.mini.st-vf{color:var(--vf);background:var(--vfbg)}
+.st-nr .chip,.mini.st-nr{color:var(--nr);background:var(--nrbg)}
+.st-wait .chip,.mini.st-wait{color:var(--wait);background:var(--waitbg)}
+.st-inf .chip,.mini.st-inf{color:var(--inf);background:var(--infbg)}
+.st-me .chip,.mini.st-me{color:var(--me);background:var(--mebg)}
+.page{margin-top:34px}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.phead h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0}
+.pimg summary{cursor:pointer;color:var(--accent);font-size:13px}
+.pimg img{display:block;max-width:100%;width:620px;margin:10px 0;border:1px solid var(--line);background:#fff}
+.sec{font:600 18px/1.3 "Source Serif 4",Georgia,serif;margin:22px 0 4px;color:var(--ink)}
+.cont{font:400 14px Inter,sans-serif;color:var(--ink2)}
+.sub{font:600 16px/1.3 "Source Serif 4",Georgia,serif;font-style:italic;margin:14px 0 2px}
+.blk{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.blk>*{min-width:0}
+@media (min-width:900px){.blk{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.art{background:var(--paper);padding:14px 18px 10px;position:relative}
+.art p{margin:0 0 6px}
+.art>p:not(.where):not(.srcnote){font:16px/1.6 "Source Serif 4",Georgia,serif;max-width:68ch}
+.art p.cap{font-size:15px;font-style:italic}
+.where{font-size:11px;color:var(--ink2);margin-top:8px}
+.tick{float:right;margin:0 0 6px 12px;font-size:12px;color:var(--ink2);display:inline-flex;gap:5px;align-items:center;cursor:pointer;user-select:none}
+.tick input{width:18px;height:18px;accent-color:var(--v)}
+.blk.done .art{opacity:.55}
+.blk.done .tick{color:var(--v);opacity:1}
+.side{background:var(--side);padding:12px 16px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev li{border-left:3px solid var(--line);padding-left:10px}
+.ev li.st-v{border-color:var(--v)} .ev li.st-vf{border-color:var(--vf)} .ev li.st-nr{border-color:var(--nr)}
+.ev li.st-wait{border-color:var(--wait)} .ev li.st-inf{border-color:var(--inf)} .ev li.st-me{border-color:var(--me)}
+.claim{margin:4px 0 2px;font-size:14px;font-weight:500}
+.src{margin:0;font-size:13px;color:var(--ink2)}
+.fig{display:block;max-width:100%;margin:8px 0;border-radius:4px;background:#fff}
+.srcnote{font-size:12px;color:var(--ink2)}
+.placeholder{background:var(--waitbg);color:var(--wait);padding:1px 4px;border-radius:4px;font-family:Inter,sans-serif;font-size:13px}
+p.placeholder{display:inline-block;padding:6px 10px}
+.tw{overflow-x:auto;margin:6px 0}
+.tw table{border-collapse:collapse;font-size:13px;min-width:100%;font-variant-numeric:tabular-nums}
+.tw th,.tw td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.tw th{font-weight:600}
+.tw td{white-space:nowrap}
+body.openonly .sec,body.openonly .sub{display:none}
+body.openonly .blk:not([data-st="wait"]):not([data-st="nr"]):not([data-st="me"]){display:none}
+body.hidedone .blk.done{display:none}
+@media (max-width:899px){.side{border-top:1px dashed var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <h1>The Carbon Cost of Reliability — evidence walkthrough</h1>
+  <p>The report text, page by page as in the PDF (commit <code>{{COMMIT}}</code>, {{NPAGES}} pages), with each paragraph's claims and their sources beside it. The status comes from the three independent checks on 11 Dec; anything changed since then is marked <b>Changed, not rechecked</b>.</p>
+  <p>Paths are relative to <code>cloud-forecasting/</code> (<code>project/…</code> is at the repository root). Your ticks are kept in this browser only.</p>
+</div>
+<div class="bar" role="toolbar" aria-label="Walkthrough controls">
+  <span class="prog"><span id="nd">0</span> / {{NBLOCKS}} checked</span>
+  <span class="meter" aria-hidden="true"><i id="mt"></i></span>
+  <button id="fOpen" aria-pressed="false">Open items only</button>
+  <button id="fDone" aria-pressed="false">Hide checked</button>
+  <nav aria-label="Pages" id="pnav"></nav>
+</div>
+<div class="summary">
+  <div class="card"><h2>Claims by status</h2><ul class="counts">{{COUNTS}}</ul></div>
+  <div class="card"><h2>Still open before submission</h2><ol class="todo">{{TODO}}</ol></div>
+</div>
+{{BODY}}
+</div>
+<script>
+(function(){
+  var KEY='wt-checked-v1', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+  var boxes=[].slice.call(document.querySelectorAll('.tick input'));
+  function upd(){var n=0;boxes.forEach(function(b){var on=!!st[b.dataset.id];b.checked=on;
+    document.getElementById(b.dataset.id).classList.toggle('done',on);if(on)n++});
+    document.getElementById('nd').textContent=n;document.getElementById('mt').style.width=(100*n/boxes.length)+'%'}
+  boxes.forEach(function(b){b.addEventListener('change',function(){if(b.checked)st[b.dataset.id]=1;else delete st[b.dataset.id];
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()})});
+  upd();
+  function tog(id,cls){var b=document.getElementById(id);b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on);document.body.classList.toggle(cls,on)})}
+  tog('fOpen','openonly');tog('fDone','hidedone');
+  var nav=document.getElementById('pnav');
+  [].forEach.call(document.querySelectorAll('.page'),function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.id.replace('p','p. ');nav.appendChild(a)});
+})();
+</script>
+</body>
+</html>
