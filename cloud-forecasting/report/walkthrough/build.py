@@ -71,11 +71,11 @@ def media(b):
     return ""
 
 # Who checks which PDF page (Reina chose this split, 11 Dec)
-# Checking is divided by section, not by page (Reina, 11 Dec), following each person's area: Reina the question
-# and results, David data, methods and the demand-shift simulation, Steven outside work, implications and lessons.
-FILE_ASSIGN = {"main": "Reina", "01-context": "Reina", "02-introduction": "Reina", "06-results": "Reina",
-               "10-contributions": "Reina", "04-data": "David", "05-methods": "David", "07-shift": "David",
-               "03-related": "Steven", "08-implications": "Steven", "09-lessons": "Steven"}
+# Checking is divided by section, not by page (Reina, 11 Dec). Reina chose hers; the rest follow each person's
+# area: David data and the results he plotted, Steven outside sources and implications.
+FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": "Reina", "07-shift": "Reina",
+               "09-lessons": "Reina", "main": "David", "04-data": "David", "06-results": "David",
+               "03-related": "Steven", "08-implications": "Steven", "10-contributions": "Steven"}
 SEC_NAME = {"main": "Abstract", "01-context": "§1", "02-introduction": "§2", "03-related": "§3", "04-data": "§4",
             "05-methods": "§5", "06-results": "§6", "07-shift": "§7", "08-implications": "§8", "09-lessons": "§9",
             "10-contributions": "§10"}
