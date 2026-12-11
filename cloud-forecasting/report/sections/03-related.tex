@@ -1,4 +1,5 @@
-% What this file is for: report section 3, Related work. Draft 11 Dec 2026, Reina's AI. Claims about Topcu et al.
+% What this file is for: report section 2, Related work. 11 Dec: grid-side paragraph and Sukprasert et al. added
+% (source-notes-grid.md); the moving-computing paragraph uses Steven's more precise wordings (source-notes-steven.md). Draft 11 Dec 2026, Reina's AI. Claims about Topcu et al.
 % and FREESH rest on Steven's full-text reading (meetings/topcu-novelty-check-2026-11-30.md); claims about
 % Zheng et al., Radovanovic et al. and Wiesner et al. were confirmed by Steven's full-text reading (S1,
 % report/source-notes-steven.md, 11 Dec).
@@ -16,14 +17,28 @@ Pre-trained time-series models such as Chronos-2 forecast new series without tra
 use it as the ``bigger'' forecaster against LightGBM.
 
 \paragraph{Carbon and service targets.} The closest studies trade carbon against service-level violations.
-Topcu et al.\ route LLM requests between datacenters with hourly grid carbon at fixed latency targets on a fixed
+Topcu et al.\ route LLM requests between data centers with hourly grid carbon at fixed latency targets on a fixed
 number of servers, without demand forecasting~\cite{topcu2026}; CASA does the same trade-off for serverless
 autoscaling~\cite{qi2024casa}; FREESH provisions LLM GPU pools from traffic forecasts and emissions at one fixed
-service target, in the parts we read~\cite{he2025freesh}. None of them sweeps the reliability level and prices each step in electricity
+service target~\cite{he2025freesh}. As far as we found, none of them sweeps the reliability level and prices each step in electricity
 and carbon, which is the question we ask.
 
 \paragraph{Moving computing in time and space.} A separate line of work shifts flexible computing to hours or
-places where the grid is cleaner: across datacenters to use power that would otherwise be curtailed~\cite{zheng2020joule},
-within a company's datacenters by limiting capacity in carbon-intensive hours~\cite{radovanovic2023}, and by delaying jobs that can wait~\cite{wiesner2021}. Our extension (\S\ref{sec:shift}) asks the same question for an
-interactive chatbot service whose capacity, not only its jobs, is sized from a forecast, and links it to how
-providers already price waiting~\cite{openaibatch,anthropicbatch,openaiflex}.
+places where the grid is cleaner. Zheng, Chien and Suh move delay-tolerant data center work from PJM to California
+to use solar and wind power that would otherwise be curtailed~\cite{zheng2020joule}; Google caps, a day ahead, the
+hourly capacity available to delay-tolerant jobs in carbon-intensive hours~\cite{radovanovic2023}; and Wiesner et
+al.\ shift delay-tolerant jobs, such as nightly builds and machine-learning training, to cleaner
+hours~\cite{wiesner2021}. Across 123 regions, Sukprasert et al.\ find that moving work to a cleaner region saves
+substantially more than moving it to a cleaner hour~\cite{sukprasert2024}. All of these move jobs that can wait.
+Our extension (\S\ref{sec:shift}) asks the same question for an interactive chatbot service whose capacity, not
+only its jobs, is sized from a forecast, and links it to how providers already price
+waiting~\cite{openaibatch,anthropicbatch,openaiflex}.
+
+\paragraph{Data centers and the grid.} When data centers change their power use, the grid responds. Lin and Chien
+show that many data centers each following the grid's carbon signal on their own can shift together and raise the
+grid's carbon, and that sharing a day-ahead capacity plan with the grid cuts data center emissions by
+11.6--12.6\%, against 3.2--5.4\% for local coordination~\cite{lin2023planshare}. Lin et al.\ ask how reliably the
+grid must power new AI data centers: in Ireland, the grid plans for about 99.9\% reliability, and connecting new
+data centers at 80\% reliability would let it host 25\% more of them~\cite{lin2024exploding}. That work prices
+reliability on the grid's side; we price it on the data center's side, in idle servers held against forecast error.
+Like Lin and Chien, Sukprasert et al.\ and Wiesner et al., we use average rather than marginal carbon intensity.

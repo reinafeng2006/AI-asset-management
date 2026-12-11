@@ -1,9 +1,14 @@
-% What this file is for: report section 9, Limitations, what we learned (technical and about projects) and what we
-% would do better. Rewritten 11 Dec 2026; written for readers of the submitted report, so it names no internal
+% What this file is for: the Limitations subsection that closes the Discussion, the Conclusion, and what we learned
+% (technical and about projects) and what we would do better (11 Dec restructure: Limitations moved under the
+% Discussion, threats paragraph and Conclusion added). Rewritten 11 Dec 2026; written for readers of the submitted report, so it names no internal
 % records. The lessons are the team's, not one member's; the assigned checker checks them like any paragraph.
-\section{Limitations, lessons and what we would do better}\label{sec:lessons}
+\subsection{Limitations and threats to validity}\label{sec:limits}
 
-\subsection{Limitations}
+\paragraph{Threats to the comparisons.} Our results describe two to four test days and are not statistical
+estimates (\S\ref{sec:methods}). The two chatbots use different margin rules, so a difference in size between them
+may come from the rule as well as the traffic. We kept only test days that resemble the day before, which favours
+the forecast. And the two grids are two of many: a grid with a wider daily swing in intensity could change what
+we found about timing.
 
 \paragraph{Test days.} The steady chatbot gives only two like test days (15 and 16 May), and the bursty chatbot
 four, so every cost per point rests on a handful of days. Two days cannot measure 99.9\% (about one short minute a
@@ -34,6 +39,19 @@ a service of Azure chat's size.
 \paragraph{The extension.} The demand-shift runs (\S\ref{sec:shift}) assume how much demand moves and treat each
 test day as repeating. They do not model prices, customer behaviour or rebound, and we found no measured figure for
 how many AI requests a clean-hour price would move.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Reliability has a carbon cost, and the last points cost the most. On real chatbot traffic, a simulated provider
+needs almost twice the idle electricity to be ready in 99\% of minutes as in 90\%, and each point above 95\% costs two
+to three times as much as one below it; on bursty traffic the cost per point keeps rising up to 99.9\%. Between
+the two grids we studied, which grid supplies the servers changed the carbon of that margin more than which hours
+they ran. These numbers rest on a few test days, one month of grid data and a simulated provider, so they give the
+shape and rough size of the cost, not a measurement of a real service. They are enough to argue that a reliability
+level should be chosen, and sold, with its carbon in view, and that work which can wait should not pay for a margin
+it does not need.
+
+\section{What we learned and what we would do better}\label{sec:lessons}
 
 \subsection{What we learned: technical}
 

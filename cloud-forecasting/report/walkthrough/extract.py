@@ -29,12 +29,22 @@ npages = [norm(p) for p in pages]
 blocks = []
 abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", open("main.tex").read(), re.S).group(1)
 src = [("main", abstract)] + [(f, open(f"sections/{f}.tex").read()) for f in ORDER]
+secname = "Abstract"
 for f, text in src:
     text = re.sub(r"(?m)^%.*\n", "", text)
-    sec = re.search(r"\\section\{([^}]*)\}", text)
-    secname = "Abstract" if f == "main" else clean(sec.group(1))
-    parts = re.split(r"(\\begin\{(?:figure\*?|table\*?)\}.*?\\end\{(?:figure\*?|table\*?)\})", text, flags=re.S)
+    # A file may hold no \section (it continues the previous one) or several (11 Dec restructure).
+    segs = re.split(r"(\\section\{[^}]*\}(?:\\label\{[^}]*\})*)", text)
+    parts = []
+    for seg in segs:
+        m = re.match(r"\\section\{([^}]*)\}", seg)
+        if m:
+            parts.append(("SEC", clean(m.group(1))))
+        else:
+            parts += re.split(r"(\\begin\{(?:figure\*?|table\*?)\}.*?\\end\{(?:figure\*?|table\*?)\})", seg, flags=re.S)
     for part in parts:
+        if isinstance(part, tuple):
+            secname = part[1]
+            continue
         if part.startswith("\\begin{"):
             cap = re.search(r"\\caption\{(.*?)\}\\label\{([^}]*)\}", part, re.S)
             kind = "Table" if part.startswith("\\begin{table") else "Figure"
@@ -59,6 +69,7 @@ last = 1
 for b in blocks:
     key = norm(b["text"].split(":", 1)[-1] if b["kind"] in ("Figure", "Table") else b["text"])[:40]
     hit = [i + 1 for i, p in enumerate(npages) if key and key[:30] in p]
+    hit = [h for h in hit if h >= last] or hit
     b["page"] = hit[0] if hit else last
     last = b["page"]
 for i, b in enumerate(blocks): b["id"] = f"b{i:02d}"

@@ -1,6 +1,7 @@
-% What this file is for: report section 1, Context (half a page, Reina 11 Dec): why AI services keep spare servers on,
-% and why the carbon of those idle servers depends on the grid and the hour. Draft 11 Dec 2026, Reina's AI.
-\section{Context}\label{sec:context}
+% What this file is for: the opening of section 1, Introduction (the motivation, half a page): why AI services keep
+% spare servers on, and why the carbon of those idle servers depends on the grid and the hour. Merged into the
+% Introduction on 11 Dec so the report opens with the Introduction, as research papers do. Draft 11 Dec 2026, Reina's AI.
+\section{Introduction}\label{sec:intro}
 
 Users expect an AI chatbot to answer at once, anytime. To keep that promise, a provider must have enough GPU
 servers switched on before the requests arrive---a server that serves a large language model (LLM) takes minutes to
@@ -24,4 +25,5 @@ The carbon of the idle electricity also depends on where and when it is drawn. A
 much coal and gas emits more than one from a grid with much nuclear or solar power, and within one grid the mix
 changes hour by hour. So the environmental cost of reliability is a question about the power grid as much as
 about computing: how much electricity a reliability promise keeps idle, and how much carbon that electricity
-emits on the grid that supplies it. It also hints at a smarter use of energy: shifting some AI work toward cleaner hours, an idea we explore in \S\ref{sec:shift}.
+emits on the grid that supplies it. Throughout, we use the grid's \emph{average} intensity, the carbon of an
+average kilowatt-hour in that hour, not the \emph{marginal} intensity of the plant that answers an extra load.
