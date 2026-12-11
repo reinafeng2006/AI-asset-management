@@ -11,6 +11,13 @@ each point from 90 to 95\% costs 11--15\,kWh, each point from 95 to 99\% about 3
 much (Figure~\ref{fig:steps}). The rise holds on both like days. In carbon, 90\% to 99\% adds 60\,kg\,CO$_2$ a day on ERCOT and 66\,kg on
 PJM; if every day were like the two test days, that is 22--24 tonnes a year for this one group of about 60 servers.
 
+To make these amounts tangible, Figure~\ref{fig:homes} counts them in homes. An average US home uses 10,791\,kWh of
+electricity a year, about 30\,kWh a day~\cite{eiahome}. The idle servers at 90\% use as much electricity as about 7
+homes; at 99\%, as much as about 14, and each point from 95 to 99\% adds roughly one more home. The extra carbon
+of going from 90 to 99\% is like driving an average gasoline car another 150--170 miles every
+day~\cite{epaequiv}.
+
+
 The forecaster made little difference. At 99\%, Chronos-2 needs 401\,kWh a day against LightGBM's 407; copy-yesterday's
 99\% value could not be read: on 15 May every one of its runs was already above 99\% (at 606--1,125\,kWh, far above
 LightGBM), and on 16 May none reached 99\%. Two very different learned forecasters thus need about the same margin. A
@@ -36,6 +43,14 @@ Mean servers on & 54 & 56 & 59 \\
 \centering
 \placeholder{David's steady-chatbot figure (fig1\_steady.pdf): steady chatbot, idle electricity against reliability / two-hour close-up of servers on at 90\% and 99\%}
 \caption{Steady chatbot (Azure chat, LightGBM).}\label{fig:steady}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_homes.pdf}
+\caption{The steady chatbot's idle electricity per day (Azure chat, LightGBM, mean of 2 like test days), counted
+as average US homes' daily electricity use (10,791\,kWh a year~\cite{eiahome}); pale shading marks part of a
+home.}\label{fig:homes}
 \end{figure}
 
 \begin{figure}[t]

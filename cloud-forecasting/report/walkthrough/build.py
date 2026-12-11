@@ -49,7 +49,7 @@ def table_html(src_file, label):
 
 TABLE_SRC = {"tab:params": "sections/04-data.tex", "tab:azure": "sections/06-results.tex",
              "tab:burst": "tables/burstgpt.tex", "tab:shift": "tables/shift.tex", "tab:mech": "sections/08-implications.tex"}
-FIG_SRC = {"fig:grid": "figures/fig3_grid.png", "fig:steps": "figures/fig_steps.png", "fig:shift": "figures/fig4_shift.png"}
+FIG_SRC = {"fig:grid": "figures/fig3_grid.png", "fig:steps": "figures/fig_steps.png", "fig:shift": "figures/fig4_shift.png", "fig:homes": "figures/fig_homes.png"}
 
 def media(b):
     lab = b.get("label", "")
