@@ -20,7 +20,7 @@ DEC = "project/decisions.md"
 
 E = {
  "b00": [
-  ("Abstract edits applied 11 Dec from Reina's page edit: 'requests arrived', 'Reliability going from…', 'Building on these results…'; the method sentence split in two; 'measure its environmental impact as the carbon emitted by each hour's idle electricity'; the extension called 'a tentative solution' (Reina, 11 Dec)", "Wording only. Reina dropped 'exploratory' in the abstract; §7 still says it was approved after the main results were viewed (D111). 'If demand moves' keeps the assumed response visible", "nr"),
+  ("Abstract edits applied 11 Dec from Reina's page edit: 'requests arrived', 'Reliability going from…', 'Building on these results…'; the method sentence split in two; 'the target share of minutes' (page edit); 'measure its environmental impact as the carbon emitted by each hour's idle electricity'; the extension called 'a tentative solution' (Reina, 11 Dec)", "Wording only. Reina dropped 'exploratory' in the abstract; §7 still says it was approved after the main results were viewed (D111). 'If demand moves' keeps the assumed response visible", "nr"),
   ("Opening sentence (rewritten 11 Dec at Reina's request): servers switched on in advance; the spare ones sit idle, drawing power", "Spare servers are idle by definition (§5); idle power 1.86 kW (params.yaml:44–52). 'many of them' was avoided: at 99% the steady chatbot has about 9 spare of about 59 (407 kWh ÷ 1.86 kW ÷ 24 h)", "nr"),
   ("215 → 407 kWh a day, 90% → 99%", f"{LV} (LightGBM, 15 May 222.1 / 16 May 208.0 at 90%; 406.1 / 407.0 at 99%); {SHEET}:79", "v"),
   ("adds 60–66 kg CO₂ a day", f"{LV}: ERCOT 127.06 − 66.97; PJM 140.22 − 74.14", "v"),
