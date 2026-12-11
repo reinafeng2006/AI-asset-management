@@ -14,12 +14,14 @@ percentage point.
 over the day.
 \end{enumerate}
 
-\paragraph{Approach.} We simulate a provider that, every five minutes, switches on enough servers for its demand
-forecast plus a margin, ten minutes ahead of time. We tune the margin on one day to aim at each reliability level,
-then measure the reliability it actually reaches and the idle electricity it costs on a separate test day. The
-demand is real: the 2024 Azure chat trace~\cite{azure2024trace} (a large, steady service) and BurstGPT~\cite{wang2024burstgpt}
-(a smaller, bursty one). The idle electricity of each hour is converted into carbon with hourly grid data for
-Texas (ERCOT) and the Mid-Atlantic (PJM)~\cite{eia930}.
+\paragraph{Approach.} Providers do not publish what each level of reliability costs, so we simulate one: a provider
+that switches on servers ahead of time for its demand forecast plus a safety margin. Only the margin changes between
+reliability levels, so any change in idle electricity is the cost of reliability itself. We set the margin for each
+level on one day and measure what it achieves and costs on a separate day. We compare two forecasters, a tree model
+(LightGBM) and a large pre-trained model (Chronos-2)~\cite{ansari2025chronos2}, on real demand from a steady service
+(Azure chat~\cite{azure2024trace}) and a bursty one (BurstGPT~\cite{wang2024burstgpt}), and convert each hour's idle
+electricity into carbon with hourly grid data for Texas (ERCOT) and the Mid-Atlantic (PJM)~\cite{eia930}. Finally, as
+a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec:shift}).
 
 \paragraph{Focus and scope.} We count only the electricity of servers that are on but not needed, because it is
 the part that the reliability target changes; the electricity of serving demand is the same at every level. We

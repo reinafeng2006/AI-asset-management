@@ -39,7 +39,13 @@ E = {
  ],
  "b03": [("Vision added 11 Dec (Reina): shifting some AI work toward cleaner hours, explored in §7", "Statement of aim; the evidence for the extension is in §7 (D111–D114)", "inf"), ("Grid mix differs by place and hour", "Background statement; the data for it are in §4 (profiles.csv)", "inf")],
  "b04": [("five levels; three questions", f"{V6} §3–5; {SHEET}:27–46", "v")],
- "b05": [("5-minute decisions, 10 min ahead; tune day then test day; two traces; two grids", f"{V6} §3–5; {SHEET}:27–46; EIA-930", "v")],
+ "b05": [
+  ("tune day then test day; two traces; two grids", f"{V6} §3–5; {SHEET}:27–46; EIA-930", "v"),
+  ("'Providers do not publish what each level of reliability costs' (rewritten 11 Dec)", "§1 provider pages: tiers state no reliability share or electricity; inference", "nr"),
+  ("'Only the margin changes between reliability levels'", "§5 Figure 2 caption; params.yaml (margin is the only per-level setting)", "nr"),
+  ("two forecasters compared, LightGBM and Chronos-2", "§5 Forecasters; results/f1_shaped/levels_*.csv", "nr"),
+  ("tentative extension, §7", f"{DEC} D111–D114", "nr"),
+ ],
  "b06": [
   ("average intensity, no cooling / start-up / embodied → 'likely understate'", f"{V6}:15 ('likely understates'); first draft said 'lower bound', fixed", "vf"),
   ("about 55–60 servers on average", f"{LV} 54.4–58.8; {V6}:39", "v"),
