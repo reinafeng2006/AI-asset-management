@@ -36,7 +36,7 @@ E = {
   ("Rewritten 11 Dec (Reina): providers do not state reliability in our terms; tiers read as an inferred example. Flex: 'slower response times and occasional resource unavailability' (429 error); batch: results within 24 hours; Azure priority / provisioned: 'defined latency target per model'; provisioned: 'reserves that amount of compute and holds it for your deployment'", "provider pages re-fetched 11 Dec (OpenAI flex, OpenAI batch, Azure deployment types); quotes checked by Reina's AI against the saved pages", "nr"),
   ("no tier states electricity or carbon", "0 hits for carbon / emission / renewable on all four pages", "v"),
  ],
- "b03": [("Vision added 11 Dec (Reina): AI work that can wait runs when the grid is cleaner, with prices telling users when; tested as a tentative extension (§7)", "Statement of aim; the evidence for the extension is in §7 (D111–D114)", "inf"), ("Grid mix differs by place and hour", "Background statement; the data for it are in §4 (profiles.csv)", "inf")],
+ "b03": [("Vision added 11 Dec (Reina): shifting some AI work toward cleaner hours, explored in §7", "Statement of aim; the evidence for the extension is in §7 (D111–D114)", "inf"), ("Grid mix differs by place and hour", "Background statement; the data for it are in §4 (profiles.csv)", "inf")],
  "b04": [("five levels; three questions", f"{V6} §3–5; {SHEET}:27–46", "v")],
  "b05": [("5-minute decisions, 10 min ahead; tune day then test day; two traces; two grids", f"{V6} §3–5; {SHEET}:27–46; EIA-930", "v")],
  "b06": [
