@@ -17,14 +17,14 @@ use it as the ``bigger'' forecaster against LightGBM.
 
 \paragraph{Carbon and service targets.} The closest studies trade carbon against service-level violations.
 Topcu et al.\ route LLM requests between datacenters with hourly grid carbon at fixed latency targets on a fixed
-fleet, without demand forecasting~\cite{topcu2026}; CASA does the same trade-off for serverless
+number of servers, without demand forecasting~\cite{topcu2026}; CASA does the same trade-off for serverless
 autoscaling~\cite{qi2024casa}; FREESH provisions LLM GPU pools from traffic forecasts and emissions at one fixed
 service target, in the parts we read~\cite{he2025freesh}. None of them sweeps the reliability level and prices each step in electricity
 and carbon, which is the question we ask.
 
 \paragraph{Moving computing in time and space.} A separate line of work shifts flexible computing to hours or
 places where the grid is cleaner: across datacenters to use power that would otherwise be curtailed~\cite{zheng2020joule},
-within a fleet by limiting capacity in carbon-intensive hours~\cite{radovanovic2023}, and by delaying
+within a company's datacenters by limiting capacity in carbon-intensive hours~\cite{radovanovic2023}, and by delaying
 delay-tolerant jobs~\cite{wiesner2021}. Our extension (\S\ref{sec:shift}) asks the same question for an
 interactive chatbot service whose capacity, not only its jobs, is sized from a forecast, and links it to how
 providers already price waiting~\cite{openaibatch,anthropicbatch,openaiflex}.

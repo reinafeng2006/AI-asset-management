@@ -23,7 +23,7 @@ E = {
   ("Opening sentence (rewritten 11 Dec at Reina's request): servers switched on in advance; the spare ones sit idle, drawing power", "Spare servers are idle by definition (§5); idle power 1.86 kW (params.yaml:44–52). 'many of them' was avoided: at 99% the steady chatbot has about 9 spare of about 59 (407 kWh ÷ 1.86 kW ÷ 24 h)", "nr"),
   ("215 → 407 kWh a day, 90% → 99%", f"{LV} (LightGBM, 15 May 222.1 / 16 May 208.0 at 90%; 406.1 / 407.0 at 99%); {SHEET}:79", "v"),
   ("adds 60–66 kg CO₂ a day", f"{LV}: ERCOT 127.06 − 66.97; PJM 140.22 − 74.14", "v"),
-  ("fleet of about 60 servers", f"{LV} mean_servers_on 54.4–58.8", "v"),
+  ("group of about 60 servers", f"{LV} mean_servers_on 54.4–58.8", "v"),
   ("each point above 95% costs 2–3× one below", f"{ST}: 11.3 / 15.0 vs 31.8 / 31.1 kWh per point", "v"),
   ("larger forecaster does not change this; grid matters more than hour", f"{LV} Chronos-2 vs LightGBM; {DS}; {SHEET}:92–93", "v"),
   ("roughly 1% idle carbon per 1% demand moved (exploration)", f"{SUM} + {PAR}: medians 0.75, 0.87, 1.02, 1.47", "v"),
@@ -59,7 +59,7 @@ E = {
   ("Chronos-2 forecasts without training", "models.md:82", "v"),
  ],
  "b12": [
-  ("Topcu: fixed fleet, fixed latency targets, no forecasting", "meetings/topcu-novelty-check-2026-11-30.md:7–15", "v"),
+  ("Topcu: fixed number of servers, fixed latency targets, no forecasting", "meetings/topcu-novelty-check-2026-11-30.md:7–15", "v"),
   ("CASA: serverless trade-off", "meetings/stage1-review-reina-2026-11-30.md:12 (abstract only)", "v"),
   ("FREESH: forecasts, one fixed target, 'in the parts we read'", "topcu-novelty-check:19–23 (about 70% read; marginal emissions)", "vf"),
   ("none sweeps the reliability level", "Same notes; a claim about the papers read, not a full survey", "inf"),
@@ -107,7 +107,7 @@ E = {
   ("'learned' forecasters are trained (Chronos-2 is not)", "models.md:82. First draft said 'each forecaster', fixed", "vf"),
   ("like-day rule (r ≥ 0.9, total within 15%); 15 and 16 May; ≈3 short minutes at 99.9%", f"{V6}:28, 37", "v"),
   ("BurstGPT: 4 like days, 28-day training, run to 100% and left open", "data/processed/folds.csv; " + V6 + ":48. Fixed for consistency with §6", "vf"),
-  ("fleet at ten times demand, 55–60 servers", f"{V6}:39", "v"),
+  ("servers for Azure chat at ten times demand, 55–60 servers", f"{V6}:39", "v"),
  ],
  "b25": [("E formula; ERCOT UTC−5, PJM UTC−4; trace hour for BurstGPT", f"{SHEET}:56–59", "v")],
  "b26": [
@@ -161,8 +161,9 @@ E = {
   ("LightGBM: Azure 27–28 / 22–23%; BurstGPT 24–28 / 26–34%", f"{DS} LightGBM rows: Azure 27.0–27.7 / 21.5–23.2; BurstGPT 23.8–27.9 / 26.2–33.5. First draft used all-forecaster ranges, fixed", "vf"),
  ],
  "b42": [
+  ("'unscaled Azure chat demand (one-tenth as many servers)', reworded from 'unscaled Azure fleet' on 11 Dec", "protocol-amendment-v0.6.md:39 (the main run scales demand ×10); results/f1_shaped/levels_azure_chat_c1.0.csv", "nr"),
   ("2.7 kW scales by 1.45", f"2.7 / 1.86 = 1.452; {SHEET}:101", "v"),
-  ("unscaled fleet and coding: same pattern, verdict inconclusive", f"robustness_azure_chat_c1.0.csv, robustness_azure_coding_c0.1.csv; {SHEET}:100", "v"),
+  ("unscaled Azure chat and coding: same pattern, verdict inconclusive", f"robustness_azure_chat_c1.0.csv, robustness_azure_coding_c0.1.csv; {SHEET}:100", "v"),
  ],
  "b43": [],
  "b44": [

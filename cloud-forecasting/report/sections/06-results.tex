@@ -9,7 +9,7 @@ Table~\ref{tab:azure} and Figure~\ref{fig:steady} show the Azure chat result for
 reliability almost doubles the idle electricity, from 215 to 407\,kWh a day. The cost rises faster near the top:
 each point from 90 to 95\% costs 11--15\,kWh, each point from 95 to 99\% about 31\,kWh, two to three times as
 much (Figure~\ref{fig:steps}). The rise holds on both like days. In carbon, 90\% to 99\% adds 60\,kg\,CO$_2$ a day on ERCOT and 66\,kg on
-PJM; if every day were like the two test days, that is 22--24 tonnes a year for this one fleet of about 60 servers.
+PJM; if every day were like the two test days, that is 22--24 tonnes a year for this one group of about 60 servers.
 
 The forecaster made little difference. At 99\%, Chronos-2 needs 401\,kWh a day against LightGBM's 407; copy-yesterday's
 99\% value could not be read: on 15 May every one of its runs was already above 99\% (at 606--1,125\,kWh, far above
@@ -86,7 +86,7 @@ the service, and in our data that does not line up with the dirtiest hours. Whic
 its carbon more than which hours its extra servers run.
 
 \paragraph{Sensitivity.} With 2.7\,kW instead of 1.86\,kW of idle power, every kWh and kg scales by 1.45; the
-pattern is unchanged. The unscaled Azure fleet and the Azure coding service show the same rising pattern, but
+pattern is unchanged. The unscaled Azure chat demand (one-tenth as many servers) and the Azure coding service show the same rising pattern, but
 with too few servers or days for the robustness verdict to hold.
 
 \subsection{Answers to our three questions}
