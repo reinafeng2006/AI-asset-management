@@ -27,3 +27,4 @@ The report is read by the course staff, not by the team. Everything printed in t
 3. **"Added after seeing the main results" appears at most twice**: the §7 opening and the §6 side test.
 4. **Every number must be traceable to a results file** and checked by someone who did not write it. When a check finds an error, fix the sentence and keep the wording plain.
 5. **People's own lessons and contributions** are written or approved by that person.
+6. **Audience and aim.** The report is a course assignment for Sustainability and Computing. Write for the course staff and Prof. Andrew A. Chien: lead with results, show why they matter for sustainable computing, and be honest and critical about limits. Keep the project's history to §9 (lessons), not the introduction.
