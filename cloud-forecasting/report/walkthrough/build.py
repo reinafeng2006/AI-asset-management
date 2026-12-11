@@ -77,14 +77,21 @@ def media(b):
 # Checking is divided by section, not by page (Reina, 11 Dec). Reina chose hers, and keeps what she already
 # checked (the Abstract: "the checked parts of mine should always stay mine").
 # Each person is responsible for the paragraphs assigned here, whatever their earlier role (Reina, 11 Dec).
+# Redivided 11 Dec late evening (Reina): Steven is offline, so his remaining sections go to David (§2 Related work,
+# §7 Discussion) and Reina (§10 Team); every paragraph Steven already ticked stays his (KEEP below).
 FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": "Reina", "07-shift": "Reina",
                "09-lessons": "Reina", "main": "Reina", "04-data": "David", "06-results": "David",
-               "03-related": "Steven", "08-implications": "Steven", "10-contributions": "Steven"}
+               "03-related": "David", "08-implications": "David", "10-contributions": "Reina"}
+# Checked paragraphs stay with the person who checked them (Reina, 11 Dec), keyed by tick_key.
+KEEP = {k: "Steven" for k in ["03-related-58e14ba1cc", "03-related-bb6384bc7d", "08-implications-5542a49d8f",
+        "08-implications-84dc12c800", "08-implications-a765905f97", "09-lessons-8e888319f5", "09-lessons-1c67dcffb7",
+        "09-lessons-91c90a655a", "09-lessons-c5bae28452", "09-lessons-56c4b288fd", "10-contributions-4062072431",
+        "10-contributions-9e89cd36fc"]}
 SEC_NAME = {"main": "Abstract", "01-context": "§1 (motivation)", "02-introduction": "§1 (question)", "03-related": "§2",
             "04-data": "§3", "05-methods": "§4", "06-results": "§5", "07-shift": "§6", "08-implications": "§7",
             "09-lessons": "§7.3 Limitations, §8, §9", "10-contributions": "§10"}
 # Subsection overrides (Reina, 11 Dec: "give steven 9.3"; after the restructure that subsection is §9.2).
-SUB_ASSIGN = {("09-lessons", "What we learned: about projects"): "Steven"}
+SUB_ASSIGN = {}  # §9.2 was Steven's; all its paragraphs are checked and kept via KEEP
 _sub, _file, SUB_OF = None, None, {}
 for _b in sorted(blocks, key=lambda x: int(x["id"][1:])):
     if _b["file"] != _file:
@@ -106,6 +113,8 @@ def tick_key(b):
     t = re.sub(r"\s+", " ", t).strip()
     return b["file"] + "-" + hashlib.sha1(t.encode()).hexdigest()[:10]
 def who_of(b):
+    if tick_key(b) in KEEP:
+        return KEEP[tick_key(b)]
     return SUB_ASSIGN.get(SUB_OF.get(b["id"]), FILE_ASSIGN.get(b["file"], ""))
 def who_chip(n, w=""):
     return f"<span class='who' data-who='{w}'>Checker: <b>{w}</b></span>" if w else ""
@@ -156,8 +165,9 @@ for b in blocks:
         cont = " <span class='cont'>(continued)</span>" if b["section"] == cur_sec or b["section"] in seen else ""
         cur_sec = b["section"]
         seen.add(cur_sec)
-        _w = who_of(b)
-        _chip = f" <span class='who'>Checker: <b>{_w}</b></span>" if _w else ""
+        _ws2 = sorted({who_of(x) for x in blocks if x["file"] == b["file"] and x["section"] == b["section"]} - {""})
+        _w = " ".join(_ws2)
+        _chip = f" <span class='who'>Checker: <b>{' and '.join(_ws2)}</b></span>" if _ws2 else ""
         _nav = ""
         if not cont:
             _navwho = " ".join(sorted({who_of(x) for x in blocks if x["file"] == b["file"]} - {""}))
@@ -173,6 +183,9 @@ for b in blocks:
     text = re.sub(r"\[To write: ([^\]]*)\]", r"<span class='placeholder'>[To write: \1]</span>", text)
     text = re.sub(r"⟦([^⟧]*)⟧", r"<strong>\1</strong>", text)
     cls = "cap" if b["kind"] in ("Table", "Figure") else ""
+    _bw = who_of(b)
+    if _bw != FILE_ASSIGN.get(b["file"], ""):
+        text = f"<span class='who'>Checker: <b>{_bw}</b></span> " + text
     body.append(
         f"<article class='blk' id='{b['id']}' data-st='{w}' data-who='{who_of(b)}'><div class='art'>"
         f"<label class='tick'><input type='checkbox' data-id='{b['id']}' data-key='{tick_key(b)}'> <span>Checked</span></label>"
@@ -189,7 +202,7 @@ n_blocks = sum(1 for b in blocks if b["kind"] != "heading")
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{BUILD}}", BUILD).replace("{{TODO}}", todo)
-        .replace("{{ASSIGN}}", " · ".join(f"{w}: {', '.join([SEC_NAME[k] + (' (except §9.2)' if k == '09-lessons' else '') for k, v in FILE_ASSIGN.items() if v == w] + ['§9.2' for (f, t), v in SUB_ASSIGN.items() if v == w])}" for w in ["Reina", "David", "Steven"])).replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
+        .replace("{{ASSIGN}}", "Reina: Abstract, §1, §4, §6, §7.3 Limitations, §8, §9.1, §9.3, §10 · David: §2, §3, §5, §7.1–7.2 (unchecked paragraphs) · Steven (offline): only the paragraphs he already checked in §2, §7, §9.2 and §10").replace("{{NBLOCKS}}", str(n_blocks)).replace("{{NPAGES}}", str(len(pages)))
         .replace("{{COUNTS}}", "".join(f"<li class='st-{k}'><span class='chip'><span aria-hidden='true'>{ICON[k]}</span> {LABEL[k]}</span> <b>{v}</b></li>" for k, v in counts.items())))
 open(out, "w").write(page)
 open(out + ".build", "w").write(BUILD)
