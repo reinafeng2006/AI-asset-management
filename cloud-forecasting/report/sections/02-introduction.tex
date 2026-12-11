@@ -1,3 +1,38 @@
-% What this file is for: report section "Introduction" (0.7 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 2, Introduction: objective, the specific question, approach, focus and
+% scope, and what the report contributes. Draft 11 Dec 2026, Reina's AI.
 \section{Introduction}\label{sec:intro}
-\placeholder{the specific question, approach, scope and contributions}
+
+\paragraph{Objective.} We ask what each extra level of reliability costs an AI chatbot service in idle electricity
+and grid carbon. Reliability here has one meaning throughout: the share of minutes in a day in which the servers
+that are switched on can serve all demand. We measure the cost at five levels---90, 95, 99, 99.9 and 100\%---for
+two real chatbot workloads and two US grids, and we ask three questions about it:
+\begin{enumerate}
+\item \textbf{How much more:} how much extra idle electricity and carbon each step up in reliability costs, per
+percentage point.
+\item \textbf{Does it keep climbing:} whether each step costs more per point than the step before.
+\item \textbf{When does the carbon land:} whether the extra carbon falls in the grid's dirtiest hours or is spread
+over the day.
+\end{enumerate}
+
+\paragraph{Approach.} We simulate a provider that, every five minutes, switches on enough servers for its demand
+forecast plus a margin, ten minutes ahead of time. We tune the margin on one day to aim at each reliability level,
+then measure the reliability it actually reaches and the idle electricity it costs on a separate test day. The
+demand is real: the 2024 Azure chat trace~\cite{azure2024trace} (a large, steady service) and BurstGPT~\cite{wang2024burstgpt}
+(a smaller, bursty one). The idle electricity of each hour is converted into carbon with hourly grid data for
+Texas (ERCOT) and the Mid-Atlantic (PJM)~\cite{eia930}.
+
+\paragraph{Focus and scope.} We count only the electricity of servers that are on but not needed, because it is
+the part that the reliability target changes; the electricity of serving demand is the same at every level. We
+use average, not marginal, grid intensity, and leave out cooling overhead, start-up energy and embodied carbon, so
+our numbers are a lower bound on the real cost. The fleet is simulated (about 55--60 servers on average for the
+steady chatbot), not a real datacenter.
+
+\paragraph{Contributions.} (1) A price list of reliability in electricity and carbon, level by level, on real
+traffic; (2) evidence that the last points of reliability cost the most, robustly for the main forecaster;
+(3) the finding that which grid a service runs on changes its carbon more than which hours the extra servers run;
+(4) an extension that tests whether a price signal moving some demand into the grid's clean hours would lower
+the carbon, and a discussion of how such pricing could reach developers and consumers.
+
+The rest of the report covers related work (\S\ref{sec:related}), data (\S\ref{sec:data}), methods
+(\S\ref{sec:methods}), results (\S\ref{sec:results}), the demand-shift extension (\S\ref{sec:shift}), implications
+(\S\ref{sec:implications}), lessons (\S\ref{sec:lessons}) and each member's contributions (\S\ref{sec:contrib}).

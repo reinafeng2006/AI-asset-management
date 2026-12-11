@@ -1,1 +1,170 @@
-% What this file is for: references of the final report; only sources read in full (checked by Steven for new ones).
+% What this file is for: references of the final report. Metadata taken from the arXiv API and Crossref (11 Dec 2026),
+% not from memory. Full text read: latif2024, jaiswal2025sageserve, topcu2026, ansari2025chronos2 (see sources.md and
+% meetings/topcu-novelty-check-2026-11-30.md); he2025freesh about 70%. Entries marked "% S1" are for Steven to read
+% in full (report-instructions, task S1); a claim in the text rests on them only after he confirms it.
+
+@misc{latif2024,
+  author = {Imran Latif and Alex C. Newkirk and Matthew R. Carbone and Arslan Munir and Yuewei Lin and Jonathan Koomey and Xi Yu and Zhiuha Dong},
+  title = {Empirical Measurements of {AI} Training Power Demand on a {GPU}-Accelerated Node},
+  year = {2024},
+  eprint = {2412.08602},
+  archivePrefix = {arXiv},
+  howpublished = {arXiv:2412.08602}
+}
+
+@misc{oviedo2025,
+  author = {Felipe Oviedo and Fiodar Kazhamiaka and Esha Choukse and Allen Kim and Amy Luers and Melanie Nakagawa and Ricardo Bianchini and Juan M. Lavista Ferres},
+  title = {Energy Use of {AI} Inference: Efficiency Pathways and Test-Time Scaling},
+  year = {2025},
+  howpublished = {arXiv:2509.20241}
+}
+
+@misc{elsworth2025,
+  author = {Cooper Elsworth and Keguo Huang and David Patterson and Ian Schneider and Robert Sedivy and Savannah Goodman and Ben Townsend and Parthasarathy Ranganathan and Jeff Dean and Amin Vahdat and Ben Gomes and James Manyika},
+  title = {Measuring the Environmental Impact of Delivering {AI} at {Google} Scale},
+  year = {2025},
+  howpublished = {arXiv:2508.15734}
+}
+
+@misc{stojkovic2024dynamollm,
+  author = {Jovan Stojkovic and Chaojie Zhang and {\'I}{\~n}igo Goiri and Josep Torrellas and Esha Choukse},
+  title = {{DynamoLLM}: Designing {LLM} Inference Clusters for Performance and Energy Efficiency},
+  year = {2024},
+  howpublished = {arXiv:2408.00741; HPCA 2025}
+}
+
+@article{jaiswal2025sageserve,
+  author = {Shashwat Jaiswal and Kunal Jain and Yogesh Simmhan and Anjaly Parayil and Ankur Mallick and Rujia Wang and Renee {St. Amant} and Chetan Bansal and Victor R{\"u}hle and Anoop Kulkarni and Steve Kofsky and Saravan Rajmohan},
+  title = {{SageServe}: Optimizing {LLM} Serving on Cloud Data Centers with Forecast Aware Auto-Scaling},
+  journal = {Proceedings of the ACM on Measurement and Analysis of Computing Systems},
+  volume = {9},
+  number = {3},
+  articleno = {61},
+  year = {2025}
+}
+
+@misc{li2025ecoserve,
+  author = {Yueying Li and Zhanqiu Hu and Esha Choukse and Rodrigo Fonseca and G. Edward Suh and Udit Gupta},
+  title = {{EcoServe}: Designing Carbon-Aware {AI} Inference Systems},
+  year = {2025},
+  howpublished = {arXiv:2502.05043}
+}
+
+@misc{topcu2026,
+  author = {Burak Topcu and Musa Cim and Zuhal Ozturk and Mahmut Taylan Kandemir},
+  title = {Dissecting the Carbon-{SLO} Tension in Geo-Distributed {LLM} Serving},
+  year = {2026},
+  howpublished = {arXiv:2610.14571}
+}
+
+@misc{he2025freesh,
+  author = {Xuan He and Zequan Fang and Jinzhao Lian and Danny H. K. Tsang and Baosen Zhang and Yize Chen},
+  title = {{FREESH}: Fair, Resource- and Energy-Efficient Scheduling for {LLM} Serving on Heterogeneous {GPUs}},
+  year = {2025},
+  howpublished = {arXiv:2511.00807}
+}
+
+@misc{qi2024casa,
+  author = {S. Qi and H. Moore and N. Hogade and D. Milojicic and C. Bash and S. Pasricha},
+  title = {{CASA}: A Framework for {SLO} and Carbon-Aware Autoscaling and Scheduling in Serverless Cloud Computing},
+  year = {2024},
+  howpublished = {arXiv:2409.00550}
+}
+
+% S1
+@article{zheng2020joule,
+  author = {Jiajia Zheng and Andrew A. Chien and Sangwon Suh},
+  title = {Mitigating Curtailment and Carbon Emissions through Load Migration between Data Centers},
+  journal = {Joule},
+  volume = {4},
+  number = {10},
+  pages = {2208--2222},
+  year = {2020},
+  doi = {10.1016/j.joule.2020.08.001}
+}
+
+% S1
+@article{radovanovic2023,
+  author = {Ana Radovanovi{\'c} and Ross Koningstein and Ian Schneider and Bokan Chen and Alexandre Duarte and Binz Roy and Diyue Xiao and Maya Haridasan and Patrick Hung and Nick Care and Saurav Talukdar and Eric Mullen and others},
+  title = {Carbon-Aware Computing for Datacenters},
+  journal = {IEEE Transactions on Power Systems},
+  volume = {38},
+  number = {2},
+  pages = {1270--1280},
+  year = {2023},
+  doi = {10.1109/TPWRS.2022.3173250}
+}
+
+% S1
+@inproceedings{wiesner2021,
+  author = {Philipp Wiesner and Ilja Behnke and Dominik Scheinert and Kordian Gontarska and Lauritz Thamsen},
+  title = {Let's Wait Awhile: How Temporal Workload Shifting Can Reduce Carbon Emissions in the Cloud},
+  booktitle = {Proceedings of the 22nd International Middleware Conference},
+  pages = {260--272},
+  year = {2021},
+  doi = {10.1145/3464298.3493399}
+}
+
+@misc{wang2024burstgpt,
+  author = {Yuxin Wang and Yuhan Chen and Zeyu Li and Xueze Kang and Yuchu Fang and Yeju Zhou and Yang Zheng and Zhenheng Tang and Xin He and Rui Guo and Xin Wang and Qiang Wang and Amelie Chi Zhou and Xiaowen Chu},
+  title = {{BurstGPT}: A Real-world Workload Dataset to Optimize {LLM} Serving Systems},
+  year = {2024},
+  howpublished = {arXiv:2401.17644}
+}
+
+@misc{azure2024trace,
+  author = {{Microsoft Azure}},
+  title = {Azure {LLM} Inference Trace 2024 ({AzurePublicDataset}, release dataset-llm-2024)},
+  year = {2024},
+  howpublished = {\url{https://github.com/Azure/AzurePublicDataset}}
+}
+
+@misc{ansari2025chronos2,
+  author = {Abdul Fatir Ansari and Oleksandr Shchur and Jaris K{\"u}ken and Andreas Auer and Boran Han and Pedro Mercado and Syama Sundar Rangapuram and Huibin Shen and Lorenzo Stella and Xiyuan Zhang and Mononito Goswami and Shubham Kapoor and others},
+  title = {{Chronos-2}: From Univariate to Universal Forecasting},
+  year = {2025},
+  howpublished = {arXiv:2510.15821}
+}
+
+@misc{eia930,
+  author = {{U.S. Energy Information Administration}},
+  title = {Hourly Electric Grid Monitor ({EIA}-930): Net Generation by Energy Source, {May} 2024},
+  year = {2024},
+  howpublished = {\url{https://www.eia.gov/electricity/gridmonitor/}}
+}
+
+@misc{eiafactors,
+  author = {{U.S. Energy Information Administration}},
+  title = {How Much Carbon Dioxide Is Produced per Kilowatthour of {U.S.} Electricity Generation? ({FAQ} 74)},
+  year = {2024},
+  howpublished = {\url{https://www.eia.gov/tools/faqs/faq.php?id=74}}
+}
+
+% Provider pages, read directly on 11 Dec 2026 by Reina's AI (text saved in the session scratchpad, not committed).
+@misc{openaiflex,
+  author = {{OpenAI}},
+  title = {Flex Processing ({API} documentation)},
+  year = {2026},
+  howpublished = {\url{https://platform.openai.com/docs/guides/flex-processing}, accessed 11 Dec 2026}
+}
+
+@misc{openaibatch,
+  author = {{OpenAI}},
+  title = {Batch {API} ({API} documentation)},
+  year = {2026},
+  howpublished = {\url{https://platform.openai.com/docs/guides/batch}, accessed 11 Dec 2026}
+}
+
+@misc{anthropicbatch,
+  author = {{Anthropic}},
+  title = {Batch Processing (Message Batches {API} documentation)},
+  year = {2026},
+  howpublished = {\url{https://docs.anthropic.com/en/docs/build-with-claude/batch-processing}, accessed 11 Dec 2026}
+}
+
+@misc{azureptu,
+  author = {{Microsoft}},
+  title = {Provisioned Throughput for {Azure OpenAI} / {Foundry} Models (documentation)},
+  year = {2026},
+  howpublished = {\url{https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/provisioned-throughput}, accessed 11 Dec 2026}
+}

@@ -1,3 +1,50 @@
-% What this file is for: report section "Data and setup" (0.9 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 4, Data and setup: the two demand traces, the grid carbon data and the
+% outside numbers (Table 1). Draft 11 Dec 2026, Reina's AI; sources: ../../sources.md, ../../params.yaml,
+% ../../data/README.md, ../../data/carbon/README.md, protocol v0.6.
 \section{Data and setup}\label{sec:data}
-\placeholder{Azure 2024 chat trace, BurstGPT, grid hourly carbon, outside numbers (Table 1)}
+
+\paragraph{Steady chatbot: Azure chat.} Microsoft's Azure LLM inference trace 2024 records every request to two
+LLM services for one week in May 2024, with arrival time and token counts~\cite{azure2024trace}. We use the chat
+service (27.3 million requests, 12--18 May 2024). Demand is measured in weighted tokens per minute, $0.47\times$input $+$ output
+tokens, because reading an input token costs a server about half as much as generating an output token. The trace is large and steady, but one week
+leaves only a few test days (\S\ref{sec:methods}).
+
+\paragraph{Bursty chatbot: BurstGPT.} BurstGPT records ChatGPT and GPT-4 conversation traffic served on Azure over
+four months~\cite{wang2024burstgpt}; we use its first two files (121 days, 5.29 million requests) and the
+conversation log. It is much smaller and burstier than Azure chat: quiet periods broken by sudden spikes. Its
+timestamps count seconds from the start of the trace in an unnamed local time, so hours of day are the trace's
+own clock and weekends are inferred from the weekly pattern of the training days. We scale its demand so that its
+average server need equals Azure chat's. Scaling a small service up keeps its spikes, which a large service would
+smooth out, so its results are an upper bound for a service of that size.
+
+\paragraph{Grid carbon.} For each hour of May 2024 we compute the average carbon intensity of ERCOT (Texas) and
+PJM (Mid-Atlantic) from the EIA-930 generation by fuel~\cite{eia930} and EIA's 2023 emission factor of each
+fuel~\cite{eiafactors} (coal 1,048, natural gas 435, petroleum 1,116 kg\,CO$_2$/MWh; nuclear, hydro, wind and
+solar 0). Averaging by local hour gives a typical weekday and a typical weekend day per grid (Figure~\ref{fig:grid}).
+ERCOT swings widely (270--364\,kg\,CO$_2$/MWh on weekdays) and is cleanest in the late morning; PJM is
+dirtier on average and flatter (331--368), and is cleanest at night. Both are dirtiest in the evening. A check against the EPA's
+eGRID2022 regional rates passed. We use average, not marginal, intensity.
+
+\paragraph{Outside numbers.} Only a few numbers come from outside the traces (Table~\ref{tab:params}).
+
+\begin{table}[t]
+\caption{Numbers from outside sources.}\label{tab:params}
+\small
+\begin{tabular}{@{}p{2.6cm}p{2.3cm}p{2.6cm}@{}}
+\toprule
+Quantity & Value & Source \\
+\midrule
+Idle power, 8$\times$H100 server & 1.86\,kW (2.7\,kW as a check) & measured~\cite{latif2024}; upper range~\cite{oviedo2025} \\
+Server capacity & 9,000 weighted tokens/s under a latency target & TensorRT-LLM and ML.ENERGY data, Llama 3.1 70B on 8$\times$H100 \\
+Input-token weight & 0.47 & same benchmarks \\
+Start-up lead time & 10 min & SageServe~\cite{jaiswal2025sageserve} \\
+Grid intensity & hourly, May 2024 & EIA-930~\cite{eia930}, EIA factors~\cite{eiafactors} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_grid.pdf}
+\caption{Average carbon intensity by local hour, ERCOT and PJM, weekdays of May 2024; dots mark each grid's six dirtiest hours.}\label{fig:grid}
+\end{figure}

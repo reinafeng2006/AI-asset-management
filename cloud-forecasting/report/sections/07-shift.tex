@@ -1,3 +1,56 @@
-% What this file is for: report section "Extension: moving demand to clean hours" (1.2 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 7, the demand-shift extension (exploration, D111-D113): design, the
+% break-even framing chosen by Reina (option 1, 11 Dec), results. Draft 11 Dec 2026, Reina's AI. Numbers from
+% ../../results/exploration/shift_v2/analysis_summary.csv and analysis_params.csv (verified 11 Dec, cycle 3).
 \section{Extension: moving demand to clean hours}\label{sec:shift}
-\placeholder{P1/P2/P3 design, break-even framing, idle and serving results, wait limit (Figure 4)}
+
+Our main result says the extra carbon of reliability follows when people use the service. A natural follow-up,
+raised by our instructor, is whether a price signal---for example a surcharge in busy or dirty hours---could move
+some of that use to cleaner hours. This extension was approved after the main results were viewed, so it is
+exploratory.
+
+\paragraph{What we can and cannot answer.} We do not model how people respond to a price. Instead we \emph{assume}
+a response---a fixed share of each charged hour's demand moves later---and measure what it does to servers and
+carbon. The result answers a break-even question: \emph{how much demand must move to save how much carbon}. Whether a
+given price moves that much demand needs a price elasticity for AI services by hour, which we did not find.
+
+\paragraph{Design.} On each test day we charge six hours, chosen from the training days by one of three rules:
+\textbf{P1}, the six busiest hours; \textbf{P2}, the six dirtiest hours that are not among the six cleanest; and
+\textbf{P3} (main), the six non-clean hours with the highest product of mean demand and grid intensity, since a
+carbon charge should fall where demand and carbon are both high. A share of each charged hour's demand (10\% or
+20\%) moves forward to the six cleanest hours, waiting at most 12 or 24 hours and spread evenly over the reachable
+clean hours; demand that cannot reach a clean hour in time stays put, and none is lost or added. The forecast is
+adjusted by the moved amount, the margin is re-tuned on the shifted tune day, and the unchanged simulator counts
+servers and idle electricity. We ran 3 rules $\times$ 2 shares $\times$ 2 waits $\times$ 2 grids plus a no-shift
+baseline (25 scenarios) for LightGBM on all like days and targets, 750 runs; the baseline reproduces the main
+results exactly. The moved work's own (serving) carbon changes too: we report it per kW of busy-server power,
+because we have no sourced figure for that power.
+
+\paragraph{Idle carbon falls with the amount moved.} Moving 10--20\% of charged-hour demand moves at most 9\% of the
+day's demand, because the charged hours are six of 24 and some cannot reach a clean hour within the wait. That cuts
+idle carbon at 95 and 99\% by up to about 9\% (Figure~\ref{fig:shift}); for P3 with 20\% moved and a 24-hour wait,
+by 5--8\% on both chatbots (about 8\,kg and 120--130\,kg CO$_2$ a day at 99\%). The cut
+has the same sign on every like day in almost every scenario at 95 and 99\%; at 90\% the level is often not
+reached on some days, and above 99\% BurstGPT on PJM is mixed. Across all three rules, the cut depends mostly on how
+much demand moves, not on which hours are charged: each percent of the day's demand moved saves roughly 1\% of idle
+carbon (median 0.75--1.5\% across the two chatbots and the two levels). The saving comes from flattening the peak, which lowers the margin needed.
+
+\paragraph{The work itself emits less when the rule targets carbon.} Running the moved work in cleaner hours saves
+carbon in proportion to the busy-server power. With 20\% moved and a 24-hour wait on ERCOT, P2 and P3 save about
+3.7--4.0\,kg CO$_2$ a day per kW of busy power; on PJM, whose intensity varies little over the day, P3 saves only
+0.5--1.2. P1 saves the least and can even add carbon, because some of the busiest hours are already clean, so it
+moves work between clean hours. For the steady chatbot with P3 at 20\% and 24 hours on ERCOT, the serving saving
+(3.65\,kg per kW) exceeds the idle saving (7.8\,kg) whenever a busy server draws more than about 2.1\,kW, against
+1.86\,kW when idle.
+
+\paragraph{Waiting limits matter.} With a 12-hour limit, some charged hours have no clean hour within reach: on
+ERCOT the evening hours cannot reach the late-morning clean hours, and on PJM the daytime peak cannot reach the
+night. A 24-hour window, the turnaround that batch services already offer~\cite{openaibatch,anthropicbatch}, lets
+all charged demand move.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_shift.pdf}
+\caption{Demand shift (exploration): change in idle carbon at 99\% reliability against the share of the day's
+demand moved, one point per scenario (rule $\times$ share $\times$ wait $\times$ grid), mean over like days. The
+cut follows the amount moved, whichever hours are charged.}\label{fig:shift}
+\end{figure*}

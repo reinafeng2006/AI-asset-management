@@ -1,3 +1,30 @@
-% What this file is for: report section "Related work" (0.8 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 3, Related work. Draft 11 Dec 2026, Reina's AI. Claims about Topcu et al.
+% and FREESH rest on Steven's full-text reading (meetings/topcu-novelty-check-2026-11-30.md); claims about
+% Zheng et al., Radovanovic et al. and Wiesner et al. wait for his task S1 (the one-line description of
+% Radovanovic et al. is from memory and must be confirmed or cut).
 \section{Related work}\label{sec:related}
-\placeholder{LLM serving energy; capacity provisioning and forecasting; carbon-aware load shifting and pricing}
+
+\paragraph{Energy of serving AI models.} Measurements of GPU servers give the idle power we use~\cite{latif2024},
+and estimates of the energy per AI request include the reserved idle capacity that a provider keeps
+ready~\cite{elsworth2025}. Systems work reduces serving energy by reconfiguring clusters under latency
+targets~\cite{stojkovic2024dynamollm} or by designing carbon-aware inference systems~\cite{li2025ecoserve}. These
+studies hold the service target fixed; we vary it.
+
+\paragraph{Provisioning from forecasts.} SageServe scales GPU capacity from hourly traffic forecasts on Microsoft's
+production traffic and shows that forecast-aware scaling saves GPU-hours over reacting to load~\cite{jaiswal2025sageserve}.
+Pre-trained time-series models such as Chronos-2 forecast new series without training~\cite{ansari2025chronos2}; we
+use it as the ``bigger'' forecaster against LightGBM.
+
+\paragraph{Carbon and service targets.} The closest studies trade carbon against service-level violations.
+Topcu et al.\ route LLM requests between datacenters with hourly grid carbon at fixed latency targets on a fixed
+fleet, without demand forecasting~\cite{topcu2026}; CASA does the same trade-off for serverless
+autoscaling~\cite{qi2024casa}; FREESH provisions LLM GPU pools from traffic forecasts and emissions at one fixed
+service target~\cite{he2025freesh}. None of them sweeps the reliability level and prices each step in electricity
+and carbon, which is the question we ask.
+
+\paragraph{Moving computing in time and space.} A separate line of work shifts flexible computing to hours or
+places where the grid is cleaner: across datacenters to use power that would otherwise be curtailed~\cite{zheng2020joule},
+within a fleet by limiting capacity in carbon-intensive hours~\cite{radovanovic2023}, and by delaying
+delay-tolerant jobs~\cite{wiesner2021}. Our extension (\S\ref{sec:shift}) asks the same question for an
+interactive chatbot service whose capacity, not only its jobs, is sized from a forecast, and links it to how
+providers already price waiting~\cite{openaibatch,anthropicbatch,openaiflex}.

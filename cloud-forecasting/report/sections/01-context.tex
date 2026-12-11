@@ -1,3 +1,23 @@
-% What this file is for: report section "Context" (0.5 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 1, Context (half a page, Reina 11 Dec): why AI services keep spare servers on,
+% and why the carbon of those idle servers depends on the grid and the hour. Draft 11 Dec 2026, Reina's AI.
 \section{Context}\label{sec:context}
-\placeholder{why spare servers are kept on, why their carbon depends on the hour}
+
+People expect an AI chatbot to answer at once, at any hour. To keep that promise, a provider must have enough
+GPU servers switched on before the requests arrive: a server that serves a large language model takes minutes to
+start, so it cannot be switched on when a burst of requests has already begun. Providers therefore forecast demand
+and keep a \emph{margin} of extra servers on top of the forecast, in the same way that a power grid keeps a reserve
+margin of generators ready for an unexpected rise in load.
+
+Those extra servers are not free. An idle eight-GPU H100 server still draws about 1.86\,kW~\cite{latif2024}, and
+reserved idle capacity is a recognised part of the energy behind each AI request~\cite{elsworth2025}. How many idle
+servers a provider keeps depends on how reliable it wants the service to be: holding enough capacity in 99\% of the
+minutes needs a larger margin than holding it in 90\%. Providers already sell reliability in tiers---cheaper
+``flex'' or batch service for work that can wait, standard best-effort service, and priority or provisioned
+capacity held for one customer~\cite{openaiflex,openaibatch,azureptu}---and every tier has a price in dollars. None of them tells the customer
+its electricity or carbon.
+
+The carbon of the idle electricity also depends on where and when it is drawn. A kilowatt-hour from a grid with
+much coal and gas emits more than one from a grid with much nuclear or solar power, and within one grid the mix
+changes hour by hour. So the environmental cost of reliability is a question about the power grid as much as
+about computing: how much electricity a reliability promise keeps idle, and how much carbon that electricity
+emits on the grid that supplies it.
