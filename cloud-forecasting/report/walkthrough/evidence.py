@@ -196,6 +196,10 @@ E = {
   ("elasticity 'not measured or sourced'", "D114. First draft said 'did not find' with no search recorded, fixed", "vf"),
  ],
  "b49": [
+  ("P3 chosen as main before any result was viewed", f"{DEC} D113 (Reina: 'both busyness and dirtiness should be taken into consideration')", "nr"),
+  ("why P3: a fixed share moves, so busy and dirty hours move more demand away from more carbon; P2 can charge quiet hours", "reasoning from the design (src/shift.py share of charged-hour demand); Reina and AI, 11 Dec", "nr"),
+  ("Azure chat busy hours hold the largest margins (margin = c × forecast)", "§5 Margin rules (M = cF); not claimed for BurstGPT", "nr"),
+  ("Design paragraph shortened 11 Dec ('spread evenly', '25 scenarios' dropped)", "wording only", "nr"),
   ("P1 / P2 / P3 definitions; 10/20%; 12/24 h; even spread; unmovable demand stays", f"{DEC} D113; src/shift.py:6–16 (busy hours from training days; clean / dirty from the grid profile)", "v"),
   ("forecast adjusted; margin re-tuned; simulator unchanged", "src/shift.py:17–20", "v"),
   ("25 scenarios, 750 runs; baseline reproduces main results", "results/exploration/shift_v2/runs_*.csv (250 + 500); D112; board", "v"),
