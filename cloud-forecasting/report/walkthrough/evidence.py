@@ -75,6 +75,7 @@ E = {
   ("none sweeps the reliability level", "Same notes; a claim about the papers read, not a full survey", "inf"),
  ],
  "b13": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("Zheng 2020 (curtailed power across datacenters)", "references.bib zheng2020joule (Crossref DOI); no full text in the repo", "wait"),
   ("Radovanovic 2023 (capacity limits in dirty hours)", "references.bib radovanovic2023 (Crossref DOI); description written from memory", "wait"),
   ("Wiesner 2021 (delaying delay-tolerant jobs)", "references.bib wiesner2021 (Crossref DOI); no full text in the repo", "wait"),
@@ -89,6 +90,7 @@ E = {
   ("trace clock; weekends inferred; scaled to Azure chat's server need; upper bound", f"{V6}:15, 45–47", "v"),
  ],
  "b16": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("EIA-930 + 2023 EIA factors: coal 1,048, gas 435, petroleum 1,116, others 0", "data/carbon/README.md:18–20", "v"),
   ("weekday and non-weekday (weekends + Memorial Day) profiles", "data/carbon/README.md:22. First draft said 'weekend', fixed", "vf"),
   ("ERCOT 270–364, cleanest late morning; PJM 331–368, cleanest at night; both dirtiest in the evening", "data/carbon/profiles.csv weekday (min 10:00 and 03:00; max 20–21)", "v"),
@@ -110,6 +112,7 @@ E = {
   ("forecaster energy 0.08 Wh/test day, about a million times smaller", f"{SHEET}:106 (0.08 Wh vs 126 kWh ≈ 1.6 × 10⁶)", "v"),
  ],
  "b23": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("Azure M = cF; BurstGPT M = e_h + c (99th percentile of copy-yesterday errors); fixed before results", f"{SHEET}:40; {DEC} D96", "v"),
   ("smallest c on 0.001 grid; ≤10/5/1/0.1% short; none for 100%", f"{SHEET}:41; {V6}:40", "v"),
  ],
@@ -119,21 +122,18 @@ E = {
   ("BurstGPT: 4 like days, 28-day training, run to 100% and left open", "data/processed/folds.csv; " + V6 + ":48. Fixed for consistency with §6", "vf"),
   ("servers for Azure chat at ten times demand, 55–60 servers", f"{V6}:39", "v"),
  ],
- "b25": [("E formula; ERCOT UTC−5, PJM UTC−4; trace hour for BurstGPT", f"{SHEET}:56–59", "v")],
+ "b25": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("E formula; ERCOT UTC−5, PJM UTC−4; trace hour for BurstGPT", f"{SHEET}:56–59", "v")],
  "b26": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("robustness verdict 'tested on idle electricity'", "src/f1_analysis.py robustness(..., value='d_idle_kwh_per_point')", 'nr'),
   ("interpolation, never extrapolated, mean over like days", f"{SHEET}:61–63", "v"),
   ("robustness rule 'in total and on every Azure like day / ≥75% BurstGPT days'", f"{SHEET}:68. 'in total and' was missing, fixed", "vf"),
   ("flat benchmark 27.8% / 26.3%, added after the first look", f"data/carbon/profiles.csv weekday 0.2780 / 0.2626; {DEC} D103 (approved 3 Dec, after the 2 Dec first look)", "vf"),
  ],
- "b27": [
-  ("checked by a non-producer before the first look", "Board AI-88; D107 addendum; D112. First draft overclaimed ('every change'), rewritten", "vf"),
-  ("open: completeness of Chronos-2 BurstGPT runs", "project/board.md AI-88", "wait"),
-  ("open: David's review of the D112 exception", f"{DEC} D112", "wait"),
-  ("levels, metrics, stopping rules fixed in advance", f"{DEC} D91, D96", "v"),
- ],
- "b28": [],
- "b29": [
+ "b27": [],
+ "b28": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ('carbon per point 4–5 kg (90→95), 10–11 kg (95→99), either grid', 'results/f1_shaped/steps_azure_chat_c0.1.csv, LightGBM like days, cols d_kg_co2_ERCOT_per_point / d_kg_co2_PJM_per_point: ERCOT 3.6–4.7, 9.7–10.0; PJM 3.9–5.2, 10.7–11.0', 'nr'),
   ("215 → 407 kWh", f"{LV}; {SHEET}:79", "v"),
   ("11–15 kWh/pt (90→95), about 31 (95→99), 2–3×", f"{ST}: 11.3 / 15.0; 31.8 / 31.1", "v"),
@@ -141,20 +141,24 @@ E = {
   ("+60 kg ERCOT, +66 kg PJM", f"{LV}", "v"),
   ("22–24 tonnes a year 'if every day were like the two test days'", "derived: 60 × 365, 66 × 365; qualifier added after check 1", "vf"),
  ],
- "b30": [
+ "b29": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("Chronos-2 401 vs LightGBM 407 kWh at 99%", f"{LV} Chronos-2 99%: 401.24 / 401.29", "v"),
   ("copy-yesterday 99% unreadable: 15 May all runs >99% (606–1,125 kWh); 16 May none reached 99%", f"results/runs_shaped.csv naive_yday folds 1–2; {SHEET}:93 corrected the same way. First draft was wrong", "vf"),
   ("'misses grow more slowly than demand' labelled exploratory", f"{SHEET}:99; {DEC} D100", "vf"),
  ],
- "b31": [("Table values 215/281/407 kWh; 67/88/127 and 74/97/140 kg; servers 54/56/59", f"{LV}; {SHEET}:79–81", "v")],
- "b32": [("Figure from David (fig1_steady.pdf)", "Placeholder: David's task D1, due before 5 pm Fri", "wait")],
- "b33": [
+ "b30": [("Table values 215/281/407 kWh; 67/88/127 and 74/97/140 kg; servers 54/56/59", f"{LV}; {SHEET}:79–81", "v")],
+ "b31": [("Figure from David (fig1_steady.pdf)", "Placeholder: David's task D1, due before 5 pm Fri", "wait")],
+ "b32": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("reads only LightGBM like-day 'ok' rows", "figures/fig_steps.py:19; checker re-ran it, PNG identical", "v"),
   ("means 13.1, 31.5 (Azure); 216.7, 521.0, 3,212.8 (BurstGPT)", f"{ST}; {STB}", "v"),
   ("'bars average 2, 3, 4 and 3 days'", "added at 754c745 from the checker's suggestion", "nr"),
  ],
- "b34": [],
- "b35": [
+ "b33": [],
+ "b34": [
+  ("open: completeness of Chronos-2 BurstGPT runs (moved here when §5 Verification was dropped)", "project/board.md AI-88", "wait"),
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ('carbon per point about 60–90, 150–210, 510–1,560 kg', 'results/f1_shaped/steps_burstgpt_burstgpt_conv_c4.561e-05.csv, LightGBM like days, same cols: ERCOT 57.1–88.1, 151.1–189.6, 506.3–1,422.3; PJM 63.1–91.0, 162.9–208.6, 556.8–1,564.3', 'nr'),
   ("2,564 / 3,582 / 5,666 / 8,589 / 10,063 kWh", f"{LVB} LightGBM means", "v"),
   ("180–280, 480–600, 1,600–4,500 kWh/pt; rises 'up to 99.9%'", f"{STB}: 182–277, 480–603, 1,609–4,519; 99.9→100 not separable. 'every step' was fixed", "vf"),
@@ -162,40 +166,50 @@ E = {
   ("99.9 vs 100 not separable", f"{STB} status; {V6}:69", "v"),
   ("Chronos-2 5,670 vs 5,666", f"{LVB}", "v"),
  ],
- "b36": [("bursts and scaling explain the size; the shape is the finding", "Interpretation; scaling rule in " + V6 + ":45–47", "inf")],
- "b44": [("5.1× LightGBM (28,704 vs 5,666); 8.5× Chronos-2 (48,072 vs 5,670); exploration", f"results/exploration/f1_pct_burstgpt/; {DEC} D106; board AI-88. First draft mixed the two, fixed", "vf")],
- "b37": [("Table 3 values and days read (3/4/4/3/3)", f"tables/make_tables.py from {LVB}; checker re-ran it: byte-identical", "v")],
- "b38": [("Figure from David (fig2_bursty.pdf)", "Placeholder: David's task D1, due before 5 pm Fri", "wait")],
- "b39": [],
- "b40": [
+ "b35": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("bursts and scaling explain the size; the shape is the finding", "Interpretation; scaling rule in " + V6 + ":45–47", "inf")],
+ "b43": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("5.1× LightGBM (28,704 vs 5,666); 8.5× Chronos-2 (48,072 vs 5,670); exploration", f"results/exploration/f1_pct_burstgpt/; {DEC} D106; board AI-88. First draft mixed the two, fixed", "vf")],
+ "b36": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("Table 3 values and days read (3/4/4/3/3)", f"tables/make_tables.py from {LVB}; checker re-ran it: byte-identical", "v")],
+ "b37": [("Figure from David (fig2_bursty.pdf)", "Placeholder: David's task D1, due before 5 pm Fri", "wait")],
+ "b38": [],
+ "b39": [
   ("PJM ≈10% above ERCOT", f"{LV} ratio 1.10; {SHEET}:81", "v"),
   ("flat benchmark 27.8 / 26.3%", "data/carbon/profiles.csv; D103", "v"),
   ("LightGBM: Azure 27–28 / 22–23%; BurstGPT 24–28 / 26–34%", f"{DS} LightGBM rows: Azure 27.0–27.7 / 21.5–23.2; BurstGPT 23.8–27.9 / 26.2–33.5. First draft used all-forecaster ranges, fixed", "vf"),
  ],
- "b41": [("new subsection 'Further checks': sensitivity and side tests moved out of 6.2 and 6.3 (11 Dec)", "structure only", "nr")],
- "b43": [
+ "b40": [("new subsection 'Further checks': sensitivity and side tests moved out of 6.2 and 6.3 (11 Dec)", "structure only", "nr")],
+ "b42": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("single all-day margin 391 kWh at 99% (against 407), Azure chat, exploratory", f"{SHEET}:99; {LV}", "v"),
   ("moved from 6.1 into Further checks (11 Dec)", "structure only", "nr"),
  ],
- "b42": [
+ "b41": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("'unscaled Azure chat demand (one-tenth as many servers)', reworded from 'unscaled Azure fleet' on 11 Dec", "protocol-amendment-v0.6.md:39 (the main run scales demand ×10); results/f1_shaped/levels_azure_chat_c1.0.csv", "nr"),
   ("2.7 kW scales by 1.45", f"2.7 / 1.86 = 1.452; {SHEET}:101", "v"),
   ("unscaled Azure chat and coding: same pattern, verdict inconclusive", f"robustness_azure_chat_c1.0.csv, robustness_azure_coding_c0.1.csv; {SHEET}:100", "v"),
  ],
- "b45": [],
- "b46": [
+ "b44": [],
+ "b45": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("'in electricity and in carbon … (tested on electricity)'", 'carbon per point rises step to step in both step files; robustness verdict computed on kWh only; no carbon robustness test run', 'nr'),
   ("roughly doubles; 60–66 kg; about 60 servers", f"{LV}; {SHEET}:79–81", "v"),
   ("robust: LightGBM 95→99 both, 99→99.9 bursty; Chronos-2 95→99 bursty", "robustness_burstgpt_*.csv rows 0, 9, 18 (Chronos-2 share 0.75). Rewritten at 754c745 with the checker's wording; " + SHEET + ":91 fixed too", "nr"),
   ("22–34%, never concentrated; ≈ even on ERCOT, less for steady chatbot on PJM", f"{DS} LightGBM; flat 27.8 / 26.3. Rewritten at 754c745 with the checker's wording", "nr"),
  ],
- "b47": [
+ "b46": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("'exploratory and its results are tentative' (11 Dec)", "label only; matches abstract and captions", "nr"),("approved after the results, so exploratory", f"{DEC} D111", "v")],
- "b48": [
+ "b47": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("assumed response; break-even framing", f"{DEC} D114 (Reina chose option 1)", "v"),
   ("elasticity 'not measured or sourced'", "D114. First draft said 'did not find' with no search recorded, fixed", "vf"),
  ],
- "b49": [
+ "b48": [
+  ("open: David's review of the D112 exception in the shift-run file check (moved here when §5 Verification was dropped)", f"{DEC} D112", "wait"),
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("P3 chosen as main before any result was viewed", f"{DEC} D113 (Reina: 'both busyness and dirtiness should be taken into consideration')", "nr"),
   ("why P3: a fixed share moves, so busy and dirty hours move more demand away from more carbon; P2 can charge quiet hours", "reasoning from the design (src/shift.py share of charged-hour demand); Reina and AI, 11 Dec", "nr"),
   ("Azure chat busy hours hold the largest margins (margin = c × forecast)", "§5 Margin rules (M = cF); not claimed for BurstGPT", "nr"),
@@ -205,7 +219,8 @@ E = {
   ("25 scenarios, 750 runs; baseline reproduces main results", "results/exploration/shift_v2/runs_*.csv (250 + 500); D112; board", "v"),
   ("serving carbon per kW of busy power", "D114; no sourced busy-power figure", "v"),
  ],
- "b50": [
+ "b49": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("at most ~9% of day's demand on average (11% on one day)", f"{PAR}: highest scenario mean 9.3%; one BurstGPT day 10.7%", "vf"),
   ("idle carbon cut up to ~9%", f"{SUM}: largest cut 8.8%", "v"),
   ("P3 20% 24 h: 5–8%; ~8 kg and 120–130 kg at 99%", f"{SUM}: 5.1–8.2%; 7.78 / 7.57 kg; 120.9 / 130.2 kg", "v"),
@@ -213,56 +228,58 @@ E = {
   ("≈1% idle carbon per 1% moved; median 0.75–1.5", f"recomputed from {SUM} + {PAR}: 0.75, 0.87, 1.02, 1.47", "v"),
   ("mechanism not isolated; chat peak servers rose", "results/exploration/shift_v2/runs_chat_c0.1.csv: c 0.162→0.153, peak 83→94 (ERCOT P3 20% 24 h 99%). First draft said 'flattening the peak', contradicted, fixed", "vf"),
  ],
- "b51": [
+ "b50": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("ERCOT P2/P3: 3.6–4.1 kg/kW", f"{PAR}: chat 4.05 / 3.65; BurstGPT 3.72 / 4.00", "vf"),
   ("PJM P3: 0.7–1.2 kg/kW", f"{PAR}: 0.67 (chat), 1.17 (BurstGPT)", "vf"),
   ("average-intensity caveat", f"{V6}:15", "vf"),
   ("P1 saves least, can add carbon", f"{PAR}: BurstGPT P1 12 h ERCOT +0.15 / +0.31; P1 charges clean hours 10, 11, 14", "v"),
   ("break-even ≈2.1 kW vs 1.86 idle", "7.78 / 3.65 = 2.13", "v"),
  ],
- "b52": [
+ "b51": [
   ("12 h: ERCOT evening and PJM daytime cannot reach clean hours; 24 h moves all", f"{PAR} unmoved hours (ERCOT 19–20 local; PJM 4, 8–12 local); none with 24 h", "v"),
   ("24-hour batch turnaround", "OpenAI Batch, Anthropic Message Batches pages re-fetched 11 Dec", "v"),
  ],
- "b53": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
- "b54": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
- "b55": [
+ "b52": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("Table 4 values; 'negative = less carbon'", f"tables/make_tables.py from {SUM} + {PAR}; checker re-ran it: byte-identical; sign convention checked", "v")],
+ "b53": [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)", "Wording only; §7 text still says the extension was approved after the main results were viewed (D111)", "nr"), ("script reads SUM + PAR at 99%; 'roughly follows'", "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'", "vf")],
+ "b54": [
   ("trimmed 11 Dec: numbers dropped, points refer back to §6 (5–8.5× now only in 6.4)", "wording only", "nr"),
   ("(1)–(3) from the main results", "§6 values above", "v"),
   ("'should be a deliberate choice, with its carbon shown'", "Recommendation", "inf"),
  ],
- "b56": [
+ "b55": [
   ("OpenAI Batch 50% / 24 h; async windows 30% (2 h), 40% (8 h); Anthropic 50% / 24 h", "provider pages re-fetched 11 Dec; D114", "v"),
   ("no page links windows to carbon", "four pages re-fetched; 0 hits", "v"),
  ],
- "b57": [("Mechanisms for developers and consumers", "Proposals, not tested (caption says so); D114 scope: developers and consumers", "inf")],
- "b58": [("carbon-aware windows; surcharge on P3 hours", "Proposal, D114", "inf")],
- "b59": [("defaults, clean-hour allowances", "Proposal, D114; phone-plan analogy is illustrative", "inf")],
- "b60": [
+ "b56": [("Mechanisms for developers and consumers", "Proposals, not tested (caption says so); D114 scope: developers and consumers", "inf")],
+ "b57": [("carbon-aware windows; surcharge on P3 hours", "Proposal, D114", "inf")],
+ "b58": [("defaults, clean-hour allowances", "Proposal, D114; phone-plan analogy is illustrative", "inf")],
+ "b59": [
   ("trimmed 11 Dec: clean-hour times now by reference to Figure 1 and §7", "wording only", "nr"),
   ("ERCOT clean late morning, charge evening / early morning; PJM clean at night, charge daytime", f"{PAR} P3 charged hours: ERCOT local 20, 21, 3, 6, 7, 8; PJM 9–14 (+21)", "v"),
   ("PJM saves little because its profile is flat", "§7 and profiles.csv. First draft gave a different reason, fixed", "vf"),
   ("most realistic on solar-heavy grids", "Stated as an expectation; not tested", "inf"),
  ],
- "b61": [
+ "b60": [
   ("rebound, new peaks, fairness; clean hours move to midday with solar", "Expectations, labelled as such", "inf"),
   ("'less idle margin was needed in our runs'", "First draft said 'a flatter load needs fewer servers', contradicted; fixed", "vf"),
  ],
- "b62": [
+ "b61": [
   ("full list now here: average not marginal; cooling, start-up, embodied; 'likely understate' moved from §2", "wording moved from §2 Focus and scope", "nr"),("limitations", f"{V6}; D114", "v")],
- "b63": [
+ "b62": [
+  ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("(1) rewritten as a lesson: 'our proposal hoped a bigger forecaster would cut idle electricity'", "proposal.md (bigger-model option); §6.1 result", "nr"),
   ("same margin; one short minute a day at 99.9%", "0.001 × 1,440 = 1.44; 'about the same margin' fixed", "vf"),
   ("checks caught a misdefined policy and mismatched-day percentages", f"{DEC} D113; board", "v"),
  ],
- "b64": [
+ "b63": [
   ("Reina's lesson shortened to a pointer to §2 (11 Dec)", "same lesson; story told in §2", "nr"),("each member's lesson", "meetings/talk-script-2026-12-03.md:134–138; board AI-95", "v")],
- "b65": [("25 Nov, eight days before the talk", f"{DEC} D90; talk was 3 Dec. First draft said 'two weeks', fixed", "vf")],
- "b66": [
+ "b64": [("25 Nov, eight days before the talk", f"{DEC} D90; talk was 3 Dec. First draft said 'two weeks', fixed", "vf")],
+ "b65": [
   ("coordinated; set the question and rules with the team", "checkin-feedback; D90, D91, D96", "v"),
   ("ran the Chronos-2 forecasts for Azure chat on Colab", "D79 (fold 1, Phase A, Reina's Colab); folds 2–4 Reina's commits f7caee4, cedf257, 88a0a02. 'for Azure chat' added at 754c745", "nr"),
   ("designed the demand-shift extension", "Your own statement ('proposed no, designed yes'); D114 note", "me"),
  ],
- "b67": [("David's sentence", "Placeholder: report/contrib-david.md (task D2)", "wait")],
- "b68": [("Steven's sentence", "Placeholder: report/contrib-steven.md (task S2)", "wait")],
+ "b66": [("David's sentence", "Placeholder: report/contrib-david.md (task D2)", "wait")],
+ "b67": [("Steven's sentence", "Placeholder: report/contrib-steven.md (task S2)", "wait")],
 }

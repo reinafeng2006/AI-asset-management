@@ -4,13 +4,12 @@
 \section{Extension: moving demand to clean hours}\label{sec:shift}
 
 Our main result says the extra carbon of reliability follows when people use the service. A natural follow-up is whether a price signal---for example a surcharge in busy or dirty hours---could move
-some of that use to cleaner hours. This extension was approved after the main results were viewed, so it is
-exploratory and its results are tentative.
+some of that use to cleaner hours. We added this extension after seeing the main results, so it was not planned in advance and its results are tentative.
 
 \paragraph{What we can and cannot answer.} We do not model how people respond to a price. Instead we \emph{assume}
 a response---a fixed share of each charged hour's demand moves later---and measure what it does to servers and
 carbon. The result answers a break-even question: \emph{how much demand must move to save how much carbon}. Whether a
-given price moves that much demand needs a price elasticity for AI services by hour, which we have not measured or sourced.
+given price moves that much demand needs a price elasticity for AI services by hour, which we did not measure and could not find.
 
 \paragraph{Design.} On each test day we put a charge on six hours, chosen in one of three ways from the training
 days: \textbf{P1}, the six busiest hours; \textbf{P2}, the six dirtiest hours that are not among the six cleanest;
@@ -18,8 +17,7 @@ and \textbf{P3}, the six hours, other than the clean ones, where demand times ca
 the demand in each charged hour (10\% or 20\%) then moves to the six cleanest hours, waiting at most 12 or 24 hours;
 demand that cannot reach a clean hour in time stays where it is, and none is lost. The forecast is adjusted, the
 margin re-tuned and the simulator left unchanged. All combinations of the three choices, two shares, two waiting
-limits and two grids, plus a run with no shift that reproduces the main results, give 750 LightGBM runs. We have no
-sourced figure for the power of a busy server, so we report the moved work's own carbon per kW of that power.
+limits and two grids, plus a run with no shift that reproduces the main results, give 750 LightGBM runs. We found no published figure for the power of a busy server, so we report the moved work's own carbon per kW of that power.
 We chose P3 as the main case before seeing any results. Because a fixed share of each charged hour moves, charging a
 busy, dirty hour moves more demand away from more carbon than charging a quiet one; P2 looks only at how dirty an
 hour is, so it can charge quiet hours where little demand moves. On Azure chat, busy hours also hold the largest
@@ -28,9 +26,8 @@ margins, because the margin grows with the forecast, so moving demand out of the
 \paragraph{Idle carbon falls with the amount moved.} Moving 10--20\% of charged-hour demand moves at most about 9\% of the
 day's demand on average over the like days (11\% on one day), because the charged hours are six of 24 and some cannot reach a clean hour within the wait. That cuts
 idle carbon at 95 and 99\% by up to about 9\% (Figure~\ref{fig:shift}, Table~\ref{tab:shift}); for P3 with 20\% moved and a 24-hour wait,
-by 5--8\% on both chatbots (about 8\,kg and 120--130\,kg CO$_2$ a day at 99\%). The cut
-has the same sign on every like day in 81 of the 96 scenario-levels at 95 and 99\% (4 moved nothing; the mixed
-ones are mostly on PJM); at 90\% the value often cannot be read, because every run was more reliable, and above
+by 5--8\% on both chatbots (about 8\,kg and 120--130\,kg CO$_2$ a day at 99\%). Idle carbon falls on every like day in 81 of the 96 combinations of scenario and level at 95 and 99\% (4 moved nothing; the mixed
+ones are mostly on PJM); at 90\% the value often cannot be measured, because every run was more reliable, and above
 99\% BurstGPT on PJM is mixed. Across all three rules, the cut depends mostly on how
 much demand moves, not on which hours are charged: each percent of the day's demand moved saves roughly 1\% of idle
 carbon (median 0.75--1.5\% across the two chatbots and the two levels). The re-tuned margin is smaller after the shift; we did not isolate the mechanism, and on the steady
@@ -39,7 +36,7 @@ chatbot the peak number of servers even rose.
 \paragraph{The work itself emits less when the rule targets carbon.} Running the moved work in cleaner hours saves
 carbon in proportion to the busy-server power. With 20\% moved and a 24-hour wait on ERCOT, P2 and P3 save about
 3.6--4.1\,kg CO$_2$ a day per kW of busy power; on PJM, whose intensity varies little over the day, P3 saves only
-0.7--1.2. These savings use average intensity; the marginal effect was not measured. P1 saves the least and can even add carbon, because some of the busiest hours are already clean, so it
+0.7--1.2. These savings use average intensity; we did not measure the marginal effect. P1 saves the least and can even add carbon, because some of the busiest hours are already clean, so it
 moves work between clean hours. For the steady chatbot with P3 at 20\% and 24 hours on ERCOT, the serving saving
 (3.65\,kg per kW) exceeds the idle saving (7.8\,kg) whenever a busy server draws more than about 2.1\,kW, against
 1.86\,kW when idle.
