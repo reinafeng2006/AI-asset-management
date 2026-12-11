@@ -30,7 +30,7 @@
 | 6 | Extension: moving demand to clean hours | 1.2 | Design (P1/P2/P3, share, wait), break-even framing (option 1): what share must move for what saving; idle and serving results; wait limit; labelled exploration | `results/exploration/shift_v2/`, `meetings/proposal-demand-shift-2026-12-03.md`, D111–D113 |
 | 7 | Implications and business model | 1.0 | Service levels by service type; developers (time-of-use price, flexible tier); consumers (allowance by hour, "deliver later" default); when the clean hours fall (ERCOT midday vs PJM night); long-term: asynchronous habits, rebound, new peaks, fairness, a moving grid | this session's discussion, to be written into a note first |
 | 8 | Limitations; what we learned; what we would do better | 0.9 | Limits (like days only, idle-only main metric, assumed response, no elasticity, fixed demand); technical lessons; project lessons (slide 12: research the market first, let data set the claim, too many parameters, too little market study) | talk script slide 12, decision log |
-| 9 | Contributions | 0.3 | One paragraph per person, written by that person | David, Steven, Reina |
+| 9 | Contributions | 0.1 | One sentence per person (at most 35 words), written by that person (Reina, 11 Dec) | David, Steven, Reina |
 | – | References | ~1 | Proposal references plus new related work | `sources.md` |
 
 ## Figures and tables (at most 6)

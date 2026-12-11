@@ -24,7 +24,7 @@ actually needs are $N_t=\lceil D_t/(300\,C)\rceil$, and the spare servers are $\
 \foreach \a/\b in {d/f,f/m,m/s,s/c,c/g} \draw[arr] (\a) -- (\b);
 \end{tikzpicture}
 \caption{The simulation workflow. Only the margin changes between reliability levels; the demand-shift extension
-(\S\ref{sec:shift}) changes the demand trace and re-tunes the margin.}\label{fig:workflow}
+(\S\ref{sec:shift}) changes the demand trace, adjusts the forecast and re-tunes the margin.}\label{fig:workflow}
 \end{figure}
 
 \paragraph{Forecasters.} The main forecaster is LightGBM, a gradient-boosted tree model that predicts the change
