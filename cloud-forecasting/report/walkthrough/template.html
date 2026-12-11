@@ -139,7 +139,7 @@ body.openonly .blk.hasedit{display:grid}
   <p>Paths are relative to <code>cloud-forecasting/</code> (<code>project/…</code> is at the repository root). Without a name picked, ticks are kept in this browser only.</p>
 </div>
 <div class="bar" role="toolbar" aria-label="Walkthrough controls">
-  <span class="prog"><span id="nd">0</span> / {{NBLOCKS}} checked</span>
+  <span class="prog"><span id="nd">0</span> / <span id="nt">{{NBLOCKS}}</span> checked<span id="nw"></span></span>
   <span class="meter" aria-hidden="true"><i id="mt"></i></span>
   <button id="fOpen" aria-pressed="false">Open items only</button>
   <button id="fDone" aria-pressed="false">Hide checked</button>
@@ -170,9 +170,12 @@ body.openonly .blk.hasedit{display:grid}
     if(Object.keys(old).length){boxes.forEach(function(b){if(old[b.dataset.id])st[b.dataset.key]=1});
       localStorage.setItem(KEY,JSON.stringify(st));localStorage.removeItem('wt-checked-v1')}}catch(e){}
   function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-  function upd(){var n=0;boxes.forEach(function(b){var on=!!st[b.dataset.key];b.checked=on;
-    document.getElementById(b.dataset.id).classList.toggle('done',on);if(on)n++});
-    document.getElementById('nd').textContent=n;document.getElementById('mt').style.width=(100*n/boxes.length)+'%'}
+  function upd(){var n=0,tot=0,who='';try{who=document.getElementById('meSel').value||''}catch(e){}
+    boxes.forEach(function(b){var on=!!st[b.dataset.key];b.checked=on;var blk=document.getElementById(b.dataset.id);
+      blk.classList.toggle('done',on);if(who&&blk.dataset.who!==who)return;tot++;if(on)n++});
+    document.getElementById('nd').textContent=n;document.getElementById('nt').textContent=tot;
+    document.getElementById('nw').textContent=who?' (your items)':'';
+    document.getElementById('mt').style.width=(tot?100*n/tot:0)+'%'}
   var tickDb=null;
   window.__wtTicks={st:st,upd:upd,saveLocal:saveLocal,loadLocal:loadLocal,setDb:function(f){tickDb=f}};
   boxes.forEach(function(b){b.addEventListener('change',function(){var k=b.dataset.key;
