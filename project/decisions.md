@@ -767,3 +767,14 @@ D106 — 2026-12-03 (recorded 2026-12-03T05:30Z; Wed 2 Dec 2026, about 23:30 CST
 - **Carbon slide:** title "Carbon: the grid matters more than the hour"; headline "Same kWh: about 10% more CO₂ on PJM (weekdays)"; the two shares now say what they are compared with (ERCOT 27–29%, about the same as an even spread of 27.8%; PJM 19–23%, less than 26.3%). The unchecked D105 line ("each extra kWh about as dirty as the average hour") moved to the notes only. "They run when users are busy" is our explanation of the shares, not a measurement.
 - **Open:** Steven checks the carbon slide wording and the car arithmetic (his area: outside numbers, energy); D105 and slide 6 checks still open.
 - **Ledger:** D110-01.
+
+## D111 — 2026-12-11 (recorded about 00:20 CST by Reina's AI)
+
+**Exploration approved: moving flexible demand out of charged hours (the demand-shift test), full version** (Reina: "Full proposal", after asking for the method step by step on 3 Dec and choosing idle + serving carbon). Proposed by Reina's AI in `cloud-forecasting/meetings/proposal-demand-shift-2026-12-03.md` (commits cd682e8, 2c20e55). Chosen **after** the F1 results were viewed, so it is exploration only: it changes no main result, criterion or conclusion.
+
+- **Scope:** policies P1 (busy-hour charge: the 6 hours with the highest mean demand on the training days) and P2 (carbon-aware charge: the grid's 6 dirtiest hours); demand moved to the grid's 6 cleanest hours, forward in time only, the day treated as a loop (like-day assumption); shares 10% and 20%; maximum wait 12 h and no limit (24 h); Azure chat (scale 0.1, like folds 1–2) and BurstGPT (scale 4.561e-05, folds 4, 8, 13, 16); LightGBM only; ERCOT and PJM; the main study's level targets and margin rules (D96), re-tuned on the shifted tune day; `src/simulator.py` not edited.
+- **Measures:** idle kWh and kg CO₂ at each level and per point, against the no-shift baseline; serving carbon of the moved work, reported per kW of busy-server power until Steven supplies a sourced figure (Reina chose idle + serving).
+- **Business model:** not built yet. Reina: build it "after running the remaining tests and discussing", most likely a price schedule; the runs must log enough parameters for it (hourly demand, moved volume, waits, charged and destination hours, servers on, peak servers).
+- **Budget (estimates, no telemetry):** ~350k AI tokens expected, 600k hard limit; under 30 CPU minutes expected, 2 CPU hours hard. Expected outcomes are those stated in the proposal §7 before any run.
+- **Check:** an independent verifier (a fresh agent, not the author) before any result is viewed; David asked to re-check for the report.
+- **Ledger:** D111-01.
