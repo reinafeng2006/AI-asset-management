@@ -367,5 +367,5 @@ E = {
   ("designed the demand-shift extension", "Your own statement ('proposed no, designed yes'); D114 note", "me"),
  ],
  "b85": [("David's sentence", "Drafted in report/contrib-david.md; waiting for David's approval", "wait")],
- "b86": [("Steven's sentence", "Drafted in report/contrib-steven.md; waiting for Steven's approval", "wait")],
+ "b86": [("Steven's sentence", "Entered by Steven on the walkthrough page, 11 Dec 21:52 UTC (his approval); same wording as report/contrib-steven.md", "me")],
 }
