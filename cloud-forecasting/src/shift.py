@@ -296,13 +296,17 @@ def main(argv=None):
     shas = {}
     for fold in folds:
         path = root / f"results/forecasts/{VERSION}_{a.series}_fold{fold}_lead{LEAD_MIN}.csv"
-        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        raw = path.read_bytes()
+        sha = hashlib.sha256(raw).hexdigest()
+        # AI-88: the BurstGPT forecasts were hashed with Windows line endings; a Linux checkout has LF. Only that
+        # difference is accepted: the hash of the same bytes with CRLF restored must match.
+        crlf = hashlib.sha256(raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
         rec = main_runs[(main_runs["series"] == a.series) & (main_runs["fold"] == fold)
                         & (main_runs["version"] == VERSION)]["forecast_sha256"].dropna().unique()
-        if len(rec) != 1 or rec[0] != sha:
+        if len(rec) != 1 or rec[0] not in (sha, crlf):
             raise SystemExit(f"{path.name}: sha256 {sha[:12]} does not match the main study ({list(rec)}); "
                              "nothing written")
-        shas[fold] = sha
+        shas[fold] = rec[0]
     out = root / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
     tag = f"{a.series}_c{a.scale}"
