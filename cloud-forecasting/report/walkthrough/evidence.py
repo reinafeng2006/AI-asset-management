@@ -113,6 +113,7 @@ E = {
  ],
  "b19": [("weekday profiles; six dirtiest marked", "figures/fig3_grid.py:10–21 reads data/carbon/profiles.csv; checker re-ran it, PNG identical", "v")],
  "b20": [
+  ('formulas trimmed 11 Dec: only servers-on displayed; achieved reliability defined once (Metrics)', 'wording/layout; same definitions as meetings/metrics-formulas-2026-12-03.md', 'nr'),
   ('servers-on and spare-server formulas now displayed', 'layout only', 'nr'),("S_t formula, short minute, 1,440 minutes, N_t, spare", f"{SHEET}:42–53; src/simulator.py", "v")],
  "b21": [("workflow boxes; shift 'changes the trace, adjusts the forecast, re-tunes the margin'", f"{SHEET}:40–59; models.md; src/shift.py:17–20 ('adjusts the forecast' was added after check 2)", "vf")],
  "b22": [
@@ -137,9 +138,11 @@ E = {
  "b25": [
   ('Table: achieved reliability per target, ranges over like test days (85.8–90.0, 91.9–96.0, 98.3–99.4; 88.1–92.5, 93.0–96.7, 97.5–99.5, 98.8–100, 99.5–100)', 'results/runs_shaped.csv (lgbm; chat scale 0.1 folds 1–2; burstgpt_conv folds 4, 8, 13, 16); achieved = 1 − short_minute_pct (a fraction)', 'nr'),],
  "b26": [
+  ('idle electricity displayed in words: 1.86 kW × spare server-hours', 'wording/layout; same definitions as meetings/metrics-formulas-2026-12-03.md', 'nr'),
   ('idle-electricity formula now displayed', 'layout only', 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),("E formula; ERCOT UTC−5, PJM UTC−4; trace hour for BurstGPT", f"{SHEET}:56–59", "v")],
  "b27": [
+  ('displays cut to reliability, cost per point, dirtiest share, written in words; interpolation, carbon and robustness in prose', 'wording/layout; same definitions as meetings/metrics-formulas-2026-12-03.md', 'nr'),
   ('formulas for R, CO2, interpolation, cost per point, not separable, robustness, dirtiest share', 'meetings/metrics-formulas-2026-12-03.md; src/f1_analysis.py:30–52 (carbon interpolated like kWh; dirtiest share from tuned runs)', 'nr'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", "nr"),
   ("robustness verdict 'tested on idle electricity'", "src/f1_analysis.py robustness(..., value='d_idle_kwh_per_point')", 'nr'),
@@ -310,7 +313,8 @@ E = {
  ],
  "b65": [
   ("Reina's lesson shortened to a pointer to §2 (11 Dec)", "same lesson; story told in §2", "nr"),("each member's lesson", "meetings/talk-script-2026-12-03.md:134–138; board AI-95", "v")],
- "b66": [("25 Nov, eight days before the talk", f"{DEC} D90; talk was 3 Dec. First draft said 'two weeks', fixed", "vf")],
+ "b66": [
+  ("new 'if we could continue' sentence (course item: do better if continuing): unusual days, more grids, marginal intensity, measured price response", 'wording/layout; same definitions as meetings/metrics-formulas-2026-12-03.md', 'nr'),("25 Nov, eight days before the talk", f"{DEC} D90; talk was 3 Dec. First draft said 'two weeks', fixed", "vf")],
  "b67": [
   ("coordinated; set the question and rules with the team", "checkin-feedback; D90, D91, D96", "v"),
   ("ran the Chronos-2 forecasts for Azure chat on Colab", "D79 (fold 1, Phase A, Reina's Colab); folds 2–4 Reina's commits f7caee4, cedf257, 88a0a02. 'for Azure chat' added at 754c745", "nr"),
