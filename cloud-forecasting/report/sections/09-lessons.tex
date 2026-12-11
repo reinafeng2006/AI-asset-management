@@ -10,13 +10,14 @@
 four, so every cost per point rests on a handful of days. Two days cannot measure 99.9\% (about one short minute a
 day), so we stop at 99\% for the steady chatbot. We tested only days that resemble the day before; even then the
 tuned margin missed its target by up to four points (Table~\ref{tab:hit}). On unusual days, such as holidays or
-product launches, the forecast would miss by more, and keeping the same target would likely cost more than we
+product launches, the forecast would likely miss by more, and keeping the same target would likely cost more than we
 report.
 
 \paragraph{What we count.} We count only the electricity of servers that are on but idle, because that is what the
 margin adds. We leave out cooling and power-delivery overhead, the energy of switching servers on, the embodied
-carbon of building them and the forecaster's own computing. Each of these would add to the cost of a margin, so
-the steady chatbot's numbers likely understate the real cost.
+carbon of building them and the forecaster's own computing. All but the last would add to the cost of a margin
+(the forecaster's computing is the same at every level), so the steady chatbot's numbers likely understate the
+real cost.
 
 \paragraph{Grid carbon.} Our intensities come from one month (May 2024) and are averaged into a typical weekday and a
 typical non-weekday per grid, so a run charges each hour its typical intensity, not the intensity of that actual
@@ -25,8 +26,8 @@ Electricity Maps' values, and the PJM series match best with a one-hour offset t
 (\S\ref{sec:data}). We use average, not marginal, intensity: the plant that actually responds to an extra server may
 be cleaner or dirtier than the average, so our carbon could be off in either direction.
 
-\paragraph{Simulation.} The servers are simulated. Capacity per server comes from public benchmarks, servers start
-instantly, and the forecast is always made 10 minutes ahead. We count short minutes, not the waiting time or the
+\paragraph{Simulation.} The servers are simulated. Capacity per server comes from public benchmarks, servers are ready
+exactly when the 10-minute forecast lead ends, with no start-up energy or delay. We count short minutes, not the waiting time or the
 requests users actually lose, so ``reliability'' here is a capacity measure, not a measure of user experience.
 BurstGPT is scaled up from a small service and keeps that service's spikes, so its results are an upper bound for
 a service of Azure chat's size.
@@ -41,17 +42,19 @@ how many AI requests a clean-hour price would move.
 On our first test day only one of eight forecaster versions reached its reliability target; most were more
 reliable than asked. A version that is more reliable also keeps more servers on, so its electricity cannot be
 compared fairly with one that is less reliable. We therefore read every version's electricity at the same achieved
-reliability. Doing so showed that the reliability level moved electricity far more than the choice of forecaster,
-which became the question of this report.
+reliability. Doing so made the reliability level an explicit setting of every run; after the check-in and a meeting
+on 20 November that framed reliability as service levels, that setting became the question of this report.
 
 \paragraph{Find the bottleneck before upgrading the model.} We had expected a larger forecaster to cut idle
-electricity. In our runs the margin, which the reliability target sets, decided the cost: Chronos-2 did not lower it
-compared with LightGBM. The forecast still matters, since the much simpler copy-yesterday forecast needed about a
-third more idle electricity, but past a basic learned model the target is where the cost is decided.
+electricity. In our runs the margin, which the reliability target sets, decided the cost: Chronos-2 lowered it only slightly
+compared with LightGBM (401 against 407\,kWh a day at 99\% on the steady chatbot). The forecast still matters: the
+much simpler copy-yesterday forecast needed about a third more idle electricity on the steady chatbot, on the one
+day where it could be measured, and 8\% more on the bursty one at 99\%. Once a learned forecaster was used, the
+target was where the cost was decided.
 
 \paragraph{The margin rule must suit the traffic.} A margin that is a share of the forecast works for the steady
 chatbot, but on the bursty chatbot it cost 5.1--8.5 times as much at 99\% as a margin set by the hour of the day
-(\S\ref{sec:results}). Bursts do not grow with the forecast, so a margin that does wastes servers in busy hours and
+(\S\ref{sec:results}). Our explanation, which we did not test, is that bursts do not grow with the forecast, so a margin that does wastes servers in busy hours and
 still misses bursts in quiet ones. The rule has to be chosen for the shape of the traffic, before looking at results.
 
 \paragraph{The data decide which levels can be measured.} Each level needs enough short minutes to count:
@@ -61,8 +64,8 @@ promising a result at a level, we should have counted how many test days it need
 
 \paragraph{Write the rules before seeing the results.} We wrote down how to read values between runs, which test
 days count and which demand-shift policy is the main one before viewing the matching results. When results looked
-surprising, this kept us from adjusting the method to make them look better. The two analyses we added after seeing
-the main results are labelled as such.
+surprising, we could therefore not adjust the method after seeing them. The side tests and the extension that we
+added after seeing the main results are labelled as such.
 
 \paragraph{Check against the files, not the text.} Independent checks of our numbers and code caught real errors: the
 demand-shift code had charged the busiest hours among those that were not clean instead of the busiest hours; a
@@ -88,9 +91,10 @@ parameters that the new question did not need.
 in turns, one fixing issues and a fresh one checking the fixes, while we decided only the questions about method and
 scope. We recorded more than 80 decisions, each with who made it and why. This made the work fast and traceable, and it
 gave us checks that we could not have afforded by hand. It also had costs. The rules for the process grew until we
-had to reorganize the repository to make it readable again, and we later switched off a scheduled review task that
-no longer paid for itself. AI-written text also tended to claim more than the results showed: one independent check
-of a report draft found 13 wrong and 13 overstated statements. We learned to treat every AI draft as a proposal to be
+had to reorganize the repository to make it readable again, and we later switched off a scheduled daily review task that,
+pointed at an old branch, had never run. AI-written text also tended to claim more than the results showed: one independent check
+of a report draft found 27 problems, including 13 wrong and 13 overstated
+statements. We learned to treat every AI draft as a proposal to be
 checked against the results files.
 
 \paragraph{Dividing the work.} We split each block of work by person, with each person owning distinct files and

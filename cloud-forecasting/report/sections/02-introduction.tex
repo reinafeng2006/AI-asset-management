@@ -18,7 +18,7 @@ over the day.
 that switches on servers ahead of time for its demand forecast plus a safety margin. Only the margin changes between
 reliability levels, so any change in idle electricity is the cost of reliability itself. We set the margin for each
 level on one day and measure what it achieves and costs on a separate day. We compare two forecasters, a tree model
-(LightGBM) and a large pre-trained model (Chronos-2)~\cite{ansari2025chronos2}, on real demand from a steady service
+(LightGBM) and a large pre-trained model (Chronos-2)~\cite{ansari2025chronos2}, with copy-yesterday as a simple reference, on real demand from a steady service
 (Azure chat~\cite{azure2024trace}) and a bursty one (BurstGPT~\cite{wang2024burstgpt}), and convert each hour's idle
 electricity into carbon with hourly grid data for Texas (ERCOT) and the Mid-Atlantic (PJM)~\cite{eia930}. Finally, as
 a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec:shift}).

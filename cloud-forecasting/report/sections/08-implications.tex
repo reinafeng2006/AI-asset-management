@@ -4,7 +4,7 @@
 \section{Implications and business model}\label{sec:implications}
 
 \paragraph{For providers.} Given these answers, four things follow. (1) A 99\% or higher target should be a
-deliberate choice, with its carbon shown next to its price, because the last points cost the most. (2) A larger pre-trained forecaster (Chronos-2) did not lower the bill compared with LightGBM, and the simple copy-yesterday forecast cost more where it could be measured. (3) Where a service runs matters more for its carbon than when its extra servers
+deliberate choice, with its carbon shown next to its price, because the last points cost the most. (2) A larger pre-trained forecaster (Chronos-2) lowered the bill little, if at all: it stayed within about 7\% of LightGBM at every level and about even at 99\%; the simple copy-yesterday forecast cost more on average wherever it could be measured. (3) Where a service runs matters more for its carbon than when its extra servers
 run. (4) Margins should be sized for each kind of traffic, not copied from one service to another (\S\ref{sec:results}, Further checks).
 
 \paragraph{A price for waiting already exists.} Providers already pay customers to wait. OpenAI's Batch API costs
@@ -43,8 +43,8 @@ work. Short interactive chat would stay instant; the target is the heavy, delaya
 
 \paragraph{When the clean hours fall.} The same rule asks different things on different grids
 (Figure~\ref{fig:grid}, \S\ref{sec:shift}). On ERCOT the ask is ``use AI at midday'', which fits a working day; on
-PJM only work that can wait overnight, often automated, can follow it, and its flat intensity means moving work saves
-little. We expect a clean-hour price to be most realistic on grids whose clean hours fall in the working day, such
+PJM only work that can wait overnight, often automated, can follow it, and its flat intensity means the moved work itself saves
+little carbon. We expect a clean-hour price to be most realistic on grids whose clean hours fall in the working day, such
 as solar-heavy ones; we did not test other grids.
 
 \paragraph{Long-term consequences.} If such pricing worked, heavy AI work would become asynchronous---submitted in
@@ -54,5 +54,5 @@ the saving. \emph{New peaks:} if everyone moves to the same clean hours, those h
 charged hours must be updated as demand and the grid change; we expect clean hours to move toward midday as solar grows.
 \emph{Fairness:} people with deadlines or fixed schedules would pay more, although we expect a global user base to
 fill one region's night with another region's day. The business case for the provider is that less idle margin
-was needed in our runs, so part of the discount could be paid from capacity it no longer has to hold; pricing that case needs an
+was needed in our runs, so part of the discount could be paid from the idle electricity it no longer spends (peak capacity did not always fall, \S\ref{sec:shift}); pricing that case needs an
 hourly power price and server cost, which we leave to future work.
