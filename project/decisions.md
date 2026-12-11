@@ -768,7 +768,7 @@ D106 — 2026-12-03 (recorded 2026-12-03T05:30Z; Wed 2 Dec 2026, about 23:30 CST
 - **Open:** Steven checks the carbon slide wording and the car arithmetic (his area: outside numbers, energy); D105 and slide 6 checks still open.
 - **Ledger:** D110-01.
 
-## D111 — 2026-12-11 (recorded about 00:20 CST by Reina's AI)
+D111 — 2026-12-11 (recorded about 00:20 CST by Reina's AI).
 
 **Exploration approved: moving flexible demand out of charged hours (the demand-shift test), full version** (Reina: "Full proposal", after asking for the method step by step on 3 Dec and choosing idle + serving carbon). Proposed by Reina's AI in `cloud-forecasting/meetings/proposal-demand-shift-2026-12-03.md` (commits cd682e8, 2c20e55). Chosen **after** the F1 results were viewed, so it is exploration only: it changes no main result, criterion or conclusion.
 
