@@ -70,8 +70,8 @@ def media(b):
         return "<p class='placeholder'>Figure not in the report yet (David's part).</p>"
     return ""
 
-# Who checks which PDF page (proposed by Reina's AI, 11 Dec; by each person's area, D59 and the report tasks D3 / S3)
-ASSIGN = {1: "Steven", 2: "David", 3: "David", 4: "Steven", 5: "Reina", 6: "David", 7: "Reina", 8: "Steven"}
+# Who checks which PDF page (Reina chose this split, 11 Dec)
+ASSIGN = {1: "Reina", 2: "David", 3: "David", 4: "Steven", 5: "Reina", 6: "Reina", 7: "Reina", 8: "Steven"}
 def who_chip(n):
     w = ASSIGN.get(n, "")
     return f"<span class='who' data-who='{w}'>Checker: <b>{w}</b></span>" if w else ""
