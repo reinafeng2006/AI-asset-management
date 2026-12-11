@@ -18,7 +18,7 @@ import pandas as pd
 from . import f1_analysis as fa
 from . import hourly, simulator
 
-DIR = simulator.ROOT / "results/exploration/shift"
+DIR = simulator.ROOT / "results/exploration/shift_v2"      # D113
 SETS = {
     "chat": {"tag": "chat_c0.1", "dataset": "azure", "like": ["2024-05-15", "2024-05-16"], "day_types": None},
     "burstgpt_conv": {"tag": "burstgpt_conv_c4.561e-05", "dataset": "burstgpt",

@@ -4,9 +4,10 @@ of reaching each reliability level, and it logs the hourly quantities a later pr
 Reina's AI after the F1 results were viewed, so everything here is exploration and changes no main result.
 
 Design (proposal-demand-shift-2026-12-03.md, approved in D111):
-- Policies. P1 (busy-hour charge): the 6 hours with the highest mean demand over the fold's training days, chosen
-  among hours that are not destination hours. P2 (carbon-aware charge): the grid's 6 dirtiest hours on that day.
-  Destination (both): the grid's 6 cleanest hours on that day. Hours are the series' own clock hours (UTC for Azure,
+- Policies (D113). P1 (busy only): the 6 hours with the highest mean demand over the fold's training days, clean
+  hours included. P2 (dirty only): the grid's 6 dirtiest hours on that day. P3 (busy x dirty, the main policy): the
+  6 non-clean hours with the highest training-day demand x grid intensity. Destination: the grid's 6 cleanest hours
+  on that day, minus any that are charged. Hours are the series' own clock hours (UTC for Azure,
   the trace clock for BurstGPT); intensity comes from f1_analysis.hour_intensity, the same profiles and day types as
   the main study. All three sets are fixed before the day, like a price list.
 - Moving. A share (10% or 20%) of every minute's demand in a charged hour waits for destination hours that start 1
@@ -45,13 +46,13 @@ import pandas as pd
 
 from . import f1_analysis, hourly, resimulate, shaped, simulator
 
-OUT_DIR = "results/exploration/shift"
+OUT_DIR = "results/exploration/shift_v2"          # D113; shift/ (v1) is superseded
 VERSION = "lgbm"
 LEAD_MIN = shaped.LEAD_MIN
 TARGETS = (0.1, 0.05, 0.01, 0.001, 0.0005)
 GRIDS = ("ERCOT", "PJM")
 N_HOURS = 6                                  # 25% of the day, the same cut as the dirtiest-hours share
-POLICIES = ("P1", "P2")
+POLICIES = ("P1", "P2", "P3")
 SHARES = (0.1, 0.2)
 MAX_WAITS = (12, 24)
 DAY_TYPES = {"burstgpt_conv": "data/burstgpt/conversation/day_types.csv"}
@@ -59,19 +60,24 @@ DAY_TYPES = {"burstgpt_conv": "data/burstgpt/conversation/day_types.csv"}
 
 # ---------------------------------------------------------------- pure functions (tested on made-up data)
 def hour_sets(intensity: np.ndarray, busy: np.ndarray, policy: str, n: int = N_HOURS):
-    """(charged, destination) hour lists. destination = the n cleanest hours; P2 charged = the n dirtiest and P1
-    charged = the n busiest, both among the remaining hours. Ties broken by the lower hour, so the sets are reproducible."""
-    order_clean = sorted(range(24), key=lambda h: (intensity[h], h))
-    dest = sorted(order_clean[:n])
-    rest = [h for h in range(24) if h not in dest]
-    if policy == "P2":
+    """(charged, destination) hour lists (D113). clean = the grid's n cleanest hours.
+    P1: the n busiest hours (training-day mean demand), clean ones included, as a plain peak price would.
+    P2: the n dirtiest hours among the non-clean hours.
+    P3: the n hours with the highest busy x intensity (roughly the carbon the hour's requests cause), non-clean only.
+    destination = clean hours that are not charged. Ties go to the lower hour, so the sets are reproducible."""
+    clean = sorted(sorted(range(24), key=lambda h: (intensity[h], h))[:n])
+    rest = [h for h in range(24) if h not in clean]
+    if policy == "P1":
+        charged = sorted(sorted(range(24), key=lambda h: (-busy[h], h))[:n])
+    elif policy == "P2":
         charged = sorted(sorted(rest, key=lambda h: (-intensity[h], h))[:n])
-    elif policy == "P1":
-        charged = sorted(sorted(rest, key=lambda h: (-busy[h], h))[:n])
+    elif policy == "P3":
+        charged = sorted(sorted(rest, key=lambda h: (-busy[h] * intensity[h], h))[:n])
     else:
         raise ValueError(f"unknown policy {policy}")
-    if set(charged) & set(dest):
-        raise ValueError("charged and destination hours overlap")
+    dest = [h for h in clean if h not in charged]
+    if not dest:
+        raise ValueError("no destination hour left")
     return charged, dest
 
 
@@ -245,7 +251,9 @@ def test(series, fold, sc, target, margin, params, profiles, day_types, day0, sc
            "unmoved_charged_hours": " ".join(str(s) for s, d in t["plan"].items() if not d),
            "mean_wait_h": mean_wait, "max_wait_h": max((w for w, _ in waits), default=0),
            "moved_server_hours": server_hours(moved_total),
-           "serving_kg_per_kw_ERCOT": serving["ERCOT"], "serving_kg_per_kw_PJM": serving["PJM"],
+           # check issue 3: only the scenario's own grid is meaningful; the other is left blank
+           "serving_kg_per_kw_ERCOT": serving["ERCOT"] if sc["grid"] in ("ERCOT", "any") else None,
+           "serving_kg_per_kw_PJM": serving["PJM"] if sc["grid"] in ("PJM", "any") else None,
            "params_status": params["status"], "code_commit": commit, "approval": approval, "forecast_sha256": sha,
            "run_timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     rows = []

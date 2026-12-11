@@ -25,12 +25,20 @@ class HourSets(unittest.TestCase):
         self.assertEqual(dest, [0, 1, 2, 3, 4, 5])
         self.assertEqual(charged, [18, 19, 20, 21, 22, 23])
 
-    def test_p1_excludes_destination(self):
+    def test_p1_true_busiest(self):
         ci = np.arange(24, dtype=float)
-        busy = np.zeros(24); busy[[0, 1, 10, 11, 12, 13, 14, 15]] = 100   # hours 0, 1 busy but clean
+        busy = np.zeros(24); busy[[0, 1, 10, 11, 12, 13]] = 100        # hours 0, 1 busy and clean
         charged, dest = shift.hour_sets(ci, busy, "P1")
-        self.assertFalse(set(charged) & set(dest))
-        self.assertEqual(charged, [10, 11, 12, 13, 14, 15])
+        self.assertEqual(charged, [0, 1, 10, 11, 12, 13])
+        self.assertEqual(dest, [2, 3, 4, 5])                          # clean minus charged
+
+    def test_p3_busy_times_dirty(self):
+        ci = np.arange(24, dtype=float) + 1
+        busy = np.ones(24); busy[10] = 100                            # one very busy mid-intensity hour
+        charged, dest = shift.hour_sets(ci, busy, "P3")
+        self.assertIn(10, charged)
+        self.assertEqual(charged, [10, 19, 20, 21, 22, 23])
+        self.assertEqual(dest, [0, 1, 2, 3, 4, 5])
 
     def test_ties_lower_hour(self):
         charged, dest = shift.hour_sets(np.ones(24), np.zeros(24), "P2")
@@ -86,7 +94,7 @@ class Move(unittest.TestCase):
 
     def test_scenarios(self):
         sc = shift.scenarios()
-        self.assertEqual(len(sc), 1 + 2 * 2 * 2 * 2)
+        self.assertEqual(len(sc), 1 + 3 * 2 * 2 * 2)
         self.assertEqual(len({shift.scenario_id(s) for s in sc}), len(sc))
 
 
