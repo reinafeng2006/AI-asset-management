@@ -71,9 +71,7 @@ Times, hand-offs and fallbacks: `report-instructions-david-steven-2026-12-11.md`
 | --- | --- | --- |
 | Fri 11 Dec evening | acmart skeleton with every section placeholder, building in the repo (done) | Reina's AI |
 | Sat 12 Dec 10:00 | First full draft of all text pushed (`report/main.pdf`) | Reina's AI |
-| Sat 12 Dec 12:00 | Figures 1–2 (David); source notes (Steven, 14:00) | David, Steven |
-| Sat 12 Dec 15:00 | Contribution paragraphs | David, Steven, Reina |
-| Sat 12 Dec 18:00 | Section checks returned | David, Steven |
+| by Sat 12 Dec 17:00 | Figures 1–2, source notes, contribution sentences, section checks (any time before 5 pm; Reina, 11 Dec) | David, Steven |
 | Sat 12 Dec 20:00 | Fixes done; numbers trace by the verifier | Reina's AI, verifier |
 | Sat 12 Dec 22:00 | Final PDF; Reina reads it (zip for Overleaf if wanted) | Reina |
 | by 23:59 | Submission | Reina only |
