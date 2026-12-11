@@ -144,7 +144,7 @@ body.openonly .blk.hasedit{display:grid}
   <button id="fOpen" aria-pressed="false">Open items only</button>
   <button id="fDone" aria-pressed="false">Hide checked</button>
   <label class="me">Checking as <select id="meSel"><option value="">everyone</option><option>Reina</option><option>David</option><option>Steven</option></select></label>
-  <nav aria-label="Pages" id="pnav"></nav>
+  <nav aria-label="Sections" id="pnav"></nav>
 </div>
 <div class="summary">
   <div class="card"><h2>Claims by status</h2><ul class="counts">{{COUNTS}}</ul></div>
@@ -174,12 +174,12 @@ body.openonly .blk.hasedit{display:grid}
   try{me.value=localStorage.getItem(ME_KEY)||''}catch(e){}
   function applyMe(){var v=me.value;[].forEach.call(document.querySelectorAll('.page'),function(s){s.classList.toggle('notmine',!!v&&(' '+s.dataset.who+' ').indexOf(' '+v+' ')<0)});
     [].forEach.call(document.querySelectorAll('.blk[data-who],.sec[data-who],.sub[data-who]'),function(e){e.classList.toggle('notmine',!!v&&!!e.dataset.who&&e.dataset.who!==v)});
-    [].forEach.call(document.querySelectorAll('#pnav a'),function(a){var s=document.querySelector(a.getAttribute('href'));a.style.display=s&&s.classList.contains('notmine')?'none':''});
+    [].forEach.call(document.querySelectorAll('#pnav a'),function(a){a.style.display=v&&(' '+a.dataset.who+' ').indexOf(' '+v+' ')<0?'none':''});
     [].forEach.call(document.querySelectorAll('.todo li[data-who]'),function(li){li.style.display=v&&li.dataset.who!==v?'none':''})}
   me.addEventListener('change',function(){try{localStorage.setItem(ME_KEY,me.value)}catch(e){}applyMe()});
 
   var nav=document.getElementById('pnav');
-  [].forEach.call(document.querySelectorAll('.page'),function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.id.replace('p','p. ');nav.appendChild(a)});
+  [].forEach.call(document.querySelectorAll('.sec[data-nav]'),function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.nav;a.title=s.firstChild.textContent.trim();a.dataset.who=s.dataset.navwho||'';nav.appendChild(a)});
   applyMe();
 })();
 

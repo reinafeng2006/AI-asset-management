@@ -88,6 +88,9 @@ for _b in sorted(blocks, key=lambda x: int(x["id"][1:])):
     if _b["kind"] == "heading":
         _sub = _b["text"]
     SUB_OF[_b["id"]] = (_b["file"], _sub)
+NAV_LABEL = {"main": "Abstract", "01-context": "§1 Context", "02-introduction": "§2 Introduction", "03-related": "§3 Related work",
+             "04-data": "§4 Data", "05-methods": "§5 Methods", "06-results": "§6 Results", "07-shift": "§7 Demand shift",
+             "08-implications": "§8 Implications", "09-lessons": "§9 Lessons", "10-contributions": "§10 Team"}
 def who_of(b):
     return SUB_ASSIGN.get(SUB_OF.get(b["id"]), FILE_ASSIGN.get(b["file"], ""))
 def who_chip(n, w=""):
@@ -141,7 +144,11 @@ for b in blocks:
         seen.add(cur_sec)
         _w = who_of(b)
         _chip = f" <span class='who'>Checker: <b>{_w}</b></span>" if _w else ""
-        body.append(f"<h3 class='sec' data-who='{_w}'>{esc(cur_sec)}{cont}{_chip}</h3>")
+        _nav = ""
+        if not cont:
+            _navwho = " ".join(sorted({who_of(x) for x in blocks if x["file"] == b["file"]} - {""}))
+            _nav = f" id='s-{b['file']}' data-nav='{NAV_LABEL.get(b['file'], '')}' data-navwho='{_navwho}'"
+        body.append(f"<h3 class='sec' data-who='{_w}'{_nav}>{esc(cur_sec)}{cont}{_chip}</h3>")
     if b["kind"] == "heading":
         _hw = who_of(b)
         _hc = f" <span class='who'>Checker: <b>{_hw}</b></span>" if _hw != FILE_ASSIGN.get(b["file"], "") else ""
