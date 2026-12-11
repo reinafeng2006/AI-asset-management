@@ -1,3 +1,62 @@
-% What this file is for: report section "Implications and business model" (1.0 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 8, Implications and business model (developers and consumers, Reina
+% 11 Dec). Draft 11 Dec 2026, Reina's AI. Provider facts from the providers' pages read 11 Dec 2026; the mechanisms
+% are proposals, not tested; the clean-hour timing is from data/carbon/profiles.csv and the shift runs.
 \section{Implications and business model}\label{sec:implications}
-\placeholder{service levels by service type; developers and consumers (Table 2); when clean hours fall; long-term effects}
+
+\paragraph{For providers.} Four things follow from the main results. (1) The last points of reliability are the most
+expensive in electricity and carbon, so a 99\% or higher target should be a deliberate choice, with its carbon shown
+next to its price. (2) A bigger forecaster did not lower the bill: Chronos-2 and LightGBM needed about the same margin.
+(3) Where a service runs changes its carbon more than when its extra servers run. (4) The best margin rule depends on
+the kind of service---the steady chatbot's rule cost 5--8.5 times more on the bursty one---so a provider should size
+margins for each kind of traffic rather than copy one rule across services.
+
+\paragraph{A price for waiting already exists.} Providers already pay customers to wait. OpenAI's Batch API costs
+50\% less in exchange for results within 24 hours~\cite{openaibatch}, and its asynchronous completion windows cost
+30\% less for a 2-hour window and 40\% less for an 8-hour window~\cite{openaiflex}; Anthropic's batch processing also
+costs 50\% of standard prices with a 24-hour window~\cite{anthropicbatch}. None of the pages we read links these
+windows to the grid's clean hours or to carbon. Our extension suggests what such a link would be worth: the idle
+saving grows with the amount of demand that moves, and the serving saving depends on moving it into hours that are
+actually cleaner. Two customer groups need different mechanisms (Table~\ref{tab:mech}).
+
+\begin{table}[t]
+\caption{How a clean-hour price signal could reach each customer group (proposals, not tested).}\label{tab:mech}
+\small
+\begin{tabular}{@{}p{1.6cm}p{2.7cm}p{3.2cm}@{}}
+\toprule
+ & Developers (API) & Consumers (subscriptions) \\
+\midrule
+Pay today & Per token; discounts for waiting & Flat monthly fee; usage limits \\
+Signal & Discounted windows that end in clean hours; a surcharge in busy and dirty (P3) hours & Usage counted differently by hour: more allowance in clean hours \\
+Noticed by & Price in the API and the bill; schedulers and agents act on it automatically & A default ``deliver later'' option for long tasks; a label at the moment of use \\
+Fits & Batch jobs, evaluations, scheduled pipelines & Long tasks: research reports, document batches, coding agents \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Developers.} Developers already choose between standard, flexible and batch processing, so the simplest
+change is to make the discounted windows carbon-aware: a job submitted in the evening is promised for the next clean
+hours instead of ``within 24 hours''. A surcharge in the charged hours of P3 would add a stick to that carrot. This
+also extends our main finding: services differ not only in the reliability they need but in how long they can wait,
+and both can be priced.
+
+\paragraph{Consumers.} Chat subscribers do not see a price per message, so a price change must become something they
+notice at the moment they act. Defaults are the strongest lever: long, non-urgent tasks could offer ``deliver by
+morning'' as the pre-selected option, so the work moves unless the person opts out. Usage allowances that count
+clean-hour messages for less, as phone plans once did with free nights, would reward people who can choose when to
+work. Short interactive chat would stay instant; the target is the heavy, delayable work.
+
+\paragraph{When the clean hours fall.} The same rule asks different things on different grids. On ERCOT the clean
+hours are the late morning, so the charge falls on the evening and early morning, and the ask is ``use AI at
+midday''---which fits a working day. On PJM the clean hours are at night and the charge falls on the daytime peak, so
+only work that can wait overnight, often automated, can follow it; this is also why PJM's serving savings were small.
+A clean-hour price is therefore most realistic on grids with a large solar share.
+
+\paragraph{Long-term consequences.} If such pricing worked, heavy AI work would become asynchronous---submitted in
+the evening and read in the morning, as dishwashers are run overnight. Three risks come with it. \emph{Rebound:}
+cheaper clean hours may raise total use, which our runs, holding demand fixed, do not capture and which could cancel
+the saving. \emph{New peaks:} if everyone moves to the same clean hours, those hours become the new peak, so the
+charged hours must be updated as demand and the grid change; as solar grows, clean hours move toward midday.
+\emph{Fairness:} people with deadlines or fixed schedules would pay more, although a global user base naturally
+fills one region's night with another region's day. The business case for the provider is that a flatter load
+needs fewer servers, so the discount can be paid from capacity it no longer has to hold; pricing that case needs an
+hourly power price and server cost, which we leave to future work.

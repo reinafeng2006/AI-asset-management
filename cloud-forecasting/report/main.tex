@@ -19,7 +19,16 @@
 \renewcommand{\shortauthors}{Feng, Lee and Zhang (THE CHILI)}
 
 \begin{abstract}
-\placeholder{question, method, three numbers, one implication (about 150 words)}
+AI chatbot services keep spare GPU servers switched on so that they can answer at once. We ask what each extra
+level of reliability---the share of minutes in which enough servers are on---costs in idle electricity and grid
+carbon. We simulate a provider that sizes its fleet from a demand forecast plus a margin, on real traffic from a
+steady service (Azure chat) and a bursty one (BurstGPT), and price each hour's idle electricity with hourly carbon
+intensity for Texas (ERCOT) and the Mid-Atlantic (PJM). Going from 90\% to 99\% almost doubles idle electricity
+(215 to 407\,kWh a day for a fleet of about 60 servers) and adds 60--66\,kg CO$_2$ a day; each point above 95\%
+costs two to three times as much as one below it, and past 99\% the cost rises faster still. A larger forecaster
+does not change this, and the grid matters more than the hour. In an exploratory extension, moving demand from
+busy, dirty hours to clean ones saves roughly 1\% of idle carbon per 1\% of the day's demand moved; we discuss how
+providers, who already discount waiting, could offer such a price signal to developers and consumers.
 \end{abstract}
 
 \maketitle

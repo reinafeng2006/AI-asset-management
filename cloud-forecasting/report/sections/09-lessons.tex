@@ -1,3 +1,29 @@
-% What this file is for: report section "Limitations, lessons and what we would do better" (0.9 pages). New 11 Dec 2026: placeholder.
+% What this file is for: report section 9, Limitations, what we learned (technical and about projects) and what we
+% would do better. Draft 11 Dec 2026, Reina's AI, from the talk's slide 12 lessons (each member's own) and the
+% decision log; all three members check it.
 \section{Limitations, lessons and what we would do better}\label{sec:lessons}
-\placeholder{limits; technical and project lessons; what we would change}
+
+\paragraph{Limitations.} The steady chatbot gives only two like test days, so we stop at 99\% there. We tested only
+days that resemble the day before; unusual days such as holidays or launches may cost more. We count idle
+electricity only, with average grid intensity, and leave out cooling, start-up and embodied carbon. The fleet is
+simulated, and BurstGPT is a scaled upper bound. The demand-shift extension assumes how much demand moves; it does
+not model prices, behaviour or rebound.
+
+\paragraph{What we learned: technical.} (1) The reliability target, not the forecaster, drives the idle cost: two
+very different forecasters needed the same margin. (2) A metric can only be estimated where the data allow it:
+99.9\% needs about one short minute a day, so short traces cannot measure it, and reading values at a level needs
+interpolation rules fixed in advance. (3) Independent checking pays: separate checks caught a misdefined policy and
+a percentage computed over mismatched days before anyone read those results.
+
+\paragraph{What we learned: about projects.} \emph{Research the market before choosing the question} (Reina): we
+started by comparing forecasters to save energy, and only after reading what providers sell and what earlier
+studies did we found the better question, what reliability costs. \emph{Let the data decide what you can claim}
+(David): public traffic records are short, so check what your data can answer before promising an answer.
+\emph{Many parameters come from too little market study} (Steven): before the check-in we tested a long list of
+parameters because we did not know which mattered to providers; once the question was clear, it told us what to
+measure.
+
+\paragraph{What we would do better.} We would study the market and the data length in the first week, before
+building a pipeline; we changed focus after the 19 November check-in, with two weeks left before the talk. We would fix fewer
+parameters and spend the time on more test days. For the pricing question, we would look for evidence of how AI
+customers respond to price and time windows before simulating a response.
