@@ -195,7 +195,7 @@ E = {
  "b35": [
   ("Fixed after the check: copy-yesterday 6,120 kWh at 99% added (checked: levels_burstgpt mean)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('100% value flagged as not separable', "Steven's finding; tables/burstgpt.tex †", 'v'),
-  ("open: completeness of Chronos-2 BurstGPT runs (moved here when §5 Verification was dropped)", "project/board.md AI-88", "wait"),
+  ("Chronos-2 BurstGPT runs complete: 20 runs (4 folds × 5 levels), forecast hashes match", "David's walkthrough check, 11 Dec (meetings/walkthrough-check-david-2026-12-11.md on david/report, 7e04c65)", "v"),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
   ('carbon per point about 60–90, 150–210, 510–1,560 kg', 'results/f1_shaped/steps_burstgpt_burstgpt_conv_c4.561e-05.csv, LightGBM like days, same cols: ERCOT 57.1–88.1, 151.1–189.6, 506.3–1,422.3; PJM 63.1–91.0, 162.9–208.6, 556.8–1,564.3', 'v'),
   ("2,564 / 3,582 / 5,666 / 8,589 / 10,063 kWh", f"{LVB} LightGBM means", "v"),
@@ -240,7 +240,7 @@ E = {
   ("Fixed after the check: 'robustly in both' (electricity and carbon)", "independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)", "vf"),
   ('dirtiest-hour range is LightGBM only; PJM: less for steady, about even or more for bursty (26–34%)', 'Steven: dirtiest_share_*.csv lgbm; copy-yesterday Azure PJM 18.8%', 'v'),
   ("plain-wording pass, 11 Dec (no number or claim changed)", "wording only", 'v'),
-  ("'in electricity and in carbon … (tested on electricity)'", 'carbon per point rises step to step in both step files; robustness verdict computed on kWh only; no carbon robustness test run', 'v'),
+  ("'in electricity and in carbon' and robustness", "carbon per point rises step to step in both step files; robustness test run on kWh and on each grid's carbon, same verdicts (robustness_*.csv; David's check 11 Dec)", 'v'),
   ("roughly doubles; 60–66 kg; about 60 servers", f"{LV}; {SHEET}:79–81", "v"),
   ("robust: LightGBM 95→99 both, 99→99.9 bursty; Chronos-2 95→99 bursty", "robustness_burstgpt_*.csv rows 0, 9, 18 (Chronos-2 share 0.75). Rewritten at 754c745 with the checker's wording; " + SHEET + ":91 fixed too", "nr"),
   ("22–34%, never concentrated; ≈ even on ERCOT, less for steady chatbot on PJM", f"{DS} LightGBM; flat 27.8 / 26.3. Rewritten at 754c745 with the checker's wording", 'v'),
