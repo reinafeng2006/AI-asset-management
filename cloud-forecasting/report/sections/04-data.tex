@@ -29,12 +29,13 @@ eGRID2022 regional rates passed. We use average, not marginal, intensity.
 \begin{table}[t]
 \caption{Numbers from outside sources.}\label{tab:params}
 \small
-\begin{tabular}{@{}p{2.6cm}p{2.3cm}p{2.6cm}@{}}
+\begin{tabular}{@{}p{2.3cm}p{2.1cm}p{3.5cm}@{}}
 \toprule
 Quantity & Value & Source \\
 \midrule
-Idle power, 8$\times$H100 server & 1.86\,kW (2.7\,kW as a check) & measured~\cite{latif2024}; upper range~\cite{oviedo2025} \\
-Server capacity & 9,000 weighted tokens/s under a latency target & TensorRT-LLM and ML.ENERGY data, Llama 3.1 70B on 8$\times$H100 \\
+Idle power, 8$\times$H100 & 1.86\,kW & measured~\cite{latif2024} \\
+\quad check & 2.7\,kW & assumed upper range~\cite{oviedo2025} \\
+Server capacity & 9,000 weighted tokens/s & TensorRT-LLM and ML.ENERGY, Llama 3.1 70B, under a latency target \\
 Input-token weight & 0.47 & TensorRT-LLM fit \\
 Start-up lead time & 10 min & SageServe~\cite{jaiswal2025sageserve} \\
 Grid intensity & hourly, May 2024 & EIA-930~\cite{eia930}, EIA factors~\cite{eiafactors} \\
