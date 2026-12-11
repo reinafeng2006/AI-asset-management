@@ -8,7 +8,7 @@
 Table~\ref{tab:azure} and Figure~\ref{fig:steady} show the Azure chat result for LightGBM. Going from 90\% to 99\%
 reliability almost doubles the idle electricity, from 215 to 407\,kWh a day. The cost rises faster near the top:
 each point from 90 to 95\% costs 11--15\,kWh, each point from 95 to 99\% about 31\,kWh, two to three times as
-much. The rise holds on both like days. In carbon, 90\% to 99\% adds 60\,kg\,CO$_2$ a day on ERCOT and 66\,kg on
+much (Figure~\ref{fig:steps}). The rise holds on both like days. In carbon, 90\% to 99\% adds 60\,kg\,CO$_2$ a day on ERCOT and 66\,kg on
 PJM; if every day were like the two test days, that is 22--24 tonnes a year for this one fleet of about 60 servers.
 
 The forecaster made little difference. At 99\%, Chronos-2 needs 401\,kWh a day against LightGBM's 407; copy-yesterday's
@@ -38,10 +38,18 @@ Mean servers on & 54 & 56 & 59 \\
 \caption{Steady chatbot (Azure chat, LightGBM).}\label{fig:steady}
 \end{figure}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_steps.pdf}
+\caption{Idle electricity per percentage point of reliability for each step up (LightGBM). Dots are like test
+days, bars their mean; steps that could not be read on a day are left out. Note the different scales: the bursty
+chatbot is a scaled upper bound.}\label{fig:steps}
+\end{figure}
+
 \subsection{Bursty chatbot: past 99\%, steeper still}
 
 With BurstGPT's four like test days we can go past 99\% (Table~\ref{tab:burst}, Figure~\ref{fig:bursty}). LightGBM needs 2,564, 3,582,
-5,666, 8,589 and 10,063\,kWh a day at 90, 95, 99, 99.9 and 100\%. The cost per point rises at every step up to 99.9\%: about
+5,666, 8,589 and 10,063\,kWh a day at 90, 95, 99, 99.9 and 100\%. The cost per point rises at every step up to 99.9\% (Figure~\ref{fig:steps}): about
 180--280\,kWh per point from 90 to 95\%, 480--600 from 95 to 99\%, and 1,600--4,500 from 99 to 99.9\%. The rise
 holds for LightGBM from 95 to 99\% and from 99 to 99.9\% on at least three of the four days. Between 99.9 and 100\%
 the runs tuned for the two targets reach almost the same reliability on the test days, so we cannot separate them
@@ -80,3 +88,14 @@ its carbon more than which hours its extra servers run.
 \paragraph{Sensitivity.} With 2.7\,kW instead of 1.86\,kW of idle power, every kWh and kg scales by 1.45; the
 pattern is unchanged. The unscaled Azure fleet and the Azure coding service show the same rising pattern, but
 with too few servers or days for the robustness verdict to hold.
+
+\subsection{Answers to our three questions}
+
+\textbf{How much more?} On the steady chatbot, 90\% to 99\% roughly doubles idle electricity and adds 60--66\,kg
+CO$_2$ a day for about 60 servers. \textbf{Does it keep climbing?} Yes: each step costs more per point than the one
+before---robustly for LightGBM from 95 to 99\% on both chatbots and from 99 to 99.9\% on the bursty one; other
+steps and forecasters are inconclusive, and 100\% cannot be separated from 99.9\%. \textbf{When does the carbon
+land?} Across the day, where the users are: the grid's six dirtiest hours receive 22--34\% of the extra carbon,
+close to the 26--28\% an even spread would give, so the grid a service runs on matters more than the hours its
+extra servers run.
+
