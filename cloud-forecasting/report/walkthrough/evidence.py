@@ -54,6 +54,7 @@ E = {
   ("tentative extension, §7", f"{DEC} D111–D114", 'v'),
  ],
  "b06": [
+  ("Rewritten 11 Dec in the usual research sense: focus = the part studied, placed among other AI-energy work (LBNL totals, per-request energy, EcoServe); scope = what is covered and what is left out, with the reason. Limitations stay in §9. Citations reuse sources already checked", "Reina asked to evaluate it against research usage; not rechecked", "nr"),
   ("steady chatbot likely understates; bursty one is an upper bound; 'servers switched on'", "David's finding, meetings/report-check-david-2026-12-11.md", 'v'),
   ("scope cut to one sentence plus pointer to §9 (11 Dec); 'likely understate' kept", "same source as before; limits now listed in §9", 'v'),
   ("average intensity, no cooling / start-up / embodied → 'likely understate'", f"{V6}:15 ('likely understates'); first draft said 'lower bound', fixed", "vf"),

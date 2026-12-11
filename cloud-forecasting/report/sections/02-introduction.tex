@@ -23,9 +23,16 @@ level on one day and measure what it achieves and costs on a separate day. We co
 electricity into carbon with hourly grid data for Texas (ERCOT) and the Mid-Atlantic (PJM)~\cite{eia930}. Finally, as
 a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec:shift}).
 
-\paragraph{Focus and scope.} We count only the electricity of servers that are on but not needed, because it is
-the part that the reliability target changes; the electricity of serving demand is the same at every level. The
-servers are simulated (about 55--60 servers switched on, on average, for the steady chatbot), not a real datacenter, and what we leave out makes the steady chatbot's numbers likely understate the real cost, while the bursty chatbot's are an upper bound (\S\ref{sec:lessons}).
+\paragraph{Focus and scope.} Work on the energy of AI measures the electricity of whole data centers~\cite{smith2026lbnl},
+the energy of each request~\cite{elsworth2025}, or the operational and embodied carbon of serving
+systems~\cite{li2025ecoserve}. We focus on one part that these totals include but do not vary: the servers a provider
+keeps switched on but idle as a margin against forecast error, and how that margin grows with the reliability it
+promises. The study covers chatbot inference, not training or batch jobs; two traffic traces; two US grids in one
+month (May 2024); a simulated provider of about 55--60 servers rather than a real data center; and the carbon of
+idle electricity at average grid intensity. It leaves out the electricity of serving demand, which is the same at
+every level, as well as cooling, start-up and embodied carbon, the delay users feel, and the money cost of servers
+and power. Because of what is left out, the steady chatbot's numbers likely understate the real cost, while the
+bursty chatbot's are an upper bound (\S\ref{sec:lessons}).
 
 \paragraph{How the question changed.} We did not start here. Our proposal asked how a provider could waste
 less electricity on idle servers: with a bigger forecasting model, a smarter forecasting goal, or servers shared
