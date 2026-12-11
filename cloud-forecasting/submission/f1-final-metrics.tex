@@ -88,7 +88,7 @@ M4 carbon, PJM (kg/day) & 74 & 97 & 140 & PJM about 10\% above ERCOT for the sam
 Metric & Value & Conclusion it supports \\
 \midrule
 M5 cost per point & $90\to95\%$: 11--15 kWh/pt; $95\to99\%$: about 31 kWh/pt (Azure). BurstGPT: 180--280, 480--600, 1{,}600--4{,}500 kWh/pt up to 99.9\% & Each extra point of reliability costs more than the one before. \\
-M6 robustness & Holds for LightGBM: Azure $95\to99\%$; BurstGPT $95\to99\%$ and $99\to99.9\%$. Other forecasters and BurstGPT $99.9\to100\%$: inconclusive & The rising cost is robust for the main forecaster only. \\
+M6 robustness & Holds for LightGBM: Azure $95\to99\%$; BurstGPT $95\to99\%$ and $99\to99.9\%$; and for Chronos-2: BurstGPT $95\to99\%$ (corrected 11 Dec). Other forecaster--step pairs and BurstGPT $99.9\to100\%$: inconclusive & The rising cost is robust for the main forecaster; other forecasters only in part. \\
 M7 dirtiest share & Azure: ERCOT 27--29\% (flat 27.8\%), PJM 19--23\% (flat 26.3\%); BurstGPT: ERCOT 24--28\%, PJM 26--34\% & The extra carbon falls where the users are, across the day; the buffer must be on whenever they are. (Whether shifting load would cut emissions is a marginal question, not measured.) \\
 M4 across forecasters & 99\%: Chronos-2 401 vs LightGBM 407 kWh/day; copy-yesterday's 99\% value not readable (15 May: every run above 99\%, 606--1,125 kWh; 16 May: none reached 99\%; corrected 11 Dec) & Two very different learned forecasters need about the same buffer; copy-yesterday's 99\% value could not be read on our 2 days. \\
 \bottomrule

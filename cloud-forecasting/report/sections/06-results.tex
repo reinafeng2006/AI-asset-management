@@ -42,7 +42,7 @@ Mean servers on & 54 & 56 & 59 \\
 \centering
 \includegraphics[width=\linewidth]{figures/fig_steps.pdf}
 \caption{Idle electricity per percentage point of reliability for each step up (LightGBM). Dots are like test
-days, bars their mean; steps that could not be read on a day are left out. Note the different scales: the bursty
+days, bars their mean; steps that could not be read on a day are left out, so the bars average 2, 3, 4 and 3 days. Note the different scales: the bursty
 chatbot is a scaled upper bound.}\label{fig:steps}
 \end{figure}
 
@@ -93,9 +93,10 @@ with too few servers or days for the robustness verdict to hold.
 
 \textbf{How much more?} On the steady chatbot, 90\% to 99\% roughly doubles idle electricity and adds 60--66\,kg
 CO$_2$ a day for about 60 servers. \textbf{Does it keep climbing?} Yes: each step costs more per point than the one
-before---robustly for LightGBM from 95 to 99\% on both chatbots and from 99 to 99.9\% on the bursty one; other
-steps and forecasters are inconclusive, and 100\% cannot be separated from 99.9\%. \textbf{When does the carbon
+before---robustly for LightGBM from 95 to 99\% on both chatbots and from 99 to 99.9\% on the bursty one, and for
+Chronos-2 from 95 to 99\% on the bursty one; the other steps and forecasters are inconclusive, and 100\% cannot be separated from 99.9\%. \textbf{When does the carbon
 land?} Across the day, where the users are: the grid's six dirtiest hours receive 22--34\% of the extra carbon,
-close to the 26--28\% an even spread would give, so the grid a service runs on matters more than the hours its
+never concentrated there: about what an even spread would give (26--28\%) on ERCOT, and less for the steady
+chatbot on PJM, so the grid a service runs on matters more than the hours its
 extra servers run.
 
