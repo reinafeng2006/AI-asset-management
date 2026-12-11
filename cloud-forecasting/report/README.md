@@ -14,6 +14,6 @@ Build from this folder (needs TeX Live with `texlive-publishers`, `texlive-latex
 | `references.bib` | Only sources read in full | Reina's AI, Steven's notes |
 | `figures/` | Figures 1–2 (David), 3–4 (Reina's AI) | as named |
 
-**Walkthrough page (Reina, 11 Dec).** After every change to the article, rebuild the evidence walkthrough and republish it at https://claude.ai/artifact/P7ZdgYA1kHeX5VRC7bDggd: update `walkthrough/evidence.py` for any changed claim (mark it `nr` until rechecked), rebuild the PDF, then run `python walkthrough/build.py <page.html>` and republish that page to the same link.
+**Walkthrough page (Reina, 11 Dec).** After every change to the article, rebuild the evidence walkthrough and republish it at https://claude.ai/artifact/P7ZdgYA1kHeX5VRC7bDggd: update `walkthrough/evidence.py` for any changed claim (mark it `nr` until rechecked), rebuild the PDF, then run `python walkthrough/build.py <page.html>` and republish that page to the same link. Paragraphs on that page are editable (11 Dec): Reina's edits are saved in the page's database, collection `edits`, one document per paragraph id (`text`, `original`, `page`, `section`, `savedAt`). To apply them, read `edits` with the artifact data tool, change the matching `.tex` text, rebuild, mark changed claims `nr` in `walkthrough/evidence.py`, delete each applied document, and republish (without changing the page's declared capabilities).
 
 To upload to Overleaf instead: zip this folder (without build files) and use New Project → Upload Project.

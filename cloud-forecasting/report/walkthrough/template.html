@@ -110,6 +110,18 @@ p.placeholder{display:inline-block;padding:6px 10px}
 body.openonly .sec,body.openonly .sub{display:none}
 body.openonly .blk:not([data-st="wait"]):not([data-st="nr"]):not([data-st="me"]){display:none}
 body.hidedone .blk.done{display:none}
+.edcard{margin:0 0 8px}
+.hint{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+.etext[contenteditable]{cursor:text;border-radius:4px;outline:none;transition:box-shadow .15s}
+.etext[contenteditable]:hover{box-shadow:0 0 0 1px var(--line)}
+.etext[contenteditable]:focus{box-shadow:0 0 0 2px var(--accent);background:var(--bg)}
+.etext.edited{box-shadow:inset 3px 0 0 var(--nr);padding-left:8px}
+.ebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;margin:2px 0 6px}
+.ebar[hidden]{display:none}
+.ebar .chip{color:var(--nr);background:var(--nrbg)}
+.ebar .saving{color:var(--ink2)}
+.ebar button{font-size:12px;padding:2px 8px}
+body.openonly .blk.hasedit{display:grid}
 @media (max-width:899px){.side{border-top:1px dashed var(--line)}}
 </style>
 </head>
@@ -118,6 +130,7 @@ body.hidedone .blk.done{display:none}
 <div class="top">
   <h1>The Carbon Cost of Reliability — evidence walkthrough</h1>
   <p>The report text, page by page as in the PDF (commit <code>{{COMMIT}}</code>, {{NPAGES}} pages), with each paragraph's claims and their sources beside it. The status comes from the three independent checks on 11 Dec; anything changed since then is marked <b>Changed, not rechecked</b>.</p>
+  <p><b>Click any paragraph or caption to edit it.</b> Edits save when you click away and stay until Claude applies them to the LaTeX; Enter saves, Esc cancels.</p>
   <p>Paths are relative to <code>cloud-forecasting/</code> (<code>project/…</code> is at the repository root). Your ticks are kept in this browser only.</p>
 </div>
 <div class="bar" role="toolbar" aria-label="Walkthrough controls">
@@ -130,6 +143,10 @@ body.hidedone .blk.done{display:none}
 <div class="summary">
   <div class="card"><h2>Claims by status</h2><ul class="counts">{{COUNTS}}</ul></div>
   <div class="card"><h2>Still open before submission</h2><ol class="todo">{{TODO}}</ol></div>
+</div>
+<div class="card edcard"><h2>Your edits</h2>
+  <p class="hint" id="eStatus">Editing is connecting…</p>
+  <ol class="todo" id="eList"></ol>
 </div>
 {{BODY}}
 </div>
@@ -149,6 +166,51 @@ body.hidedone .blk.done{display:none}
   tog('fOpen','openonly');tog('fDone','hidedone');
   var nav=document.getElementById('pnav');
   [].forEach.call(document.querySelectorAll('.page'),function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.id.replace('p','p. ');nav.appendChild(a)});
+})();
+
+(async function(){
+  var status=document.getElementById('eStatus'), list=document.getElementById('eList');
+  var els={}; [].forEach.call(document.querySelectorAll('.etext'),function(p){els[p.dataset.eid]=p;p.dataset.orig=norm(p.textContent);p.dataset.origHtml=p.innerHTML});
+  function norm(s){return (s||'').replace(/\s+/g,' ').trim()}
+  var db=null; try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){status.textContent='Editing is not available in this view (open the page on claude.ai while signed in).';return}
+  var edits={}, busy={}, loaded=false;
+  var timer=setTimeout(function(){if(!loaded)status.textContent='Saved edits cannot be reached yet; anything you type now may not save.'},10000);
+  Object.keys(els).forEach(function(id){var p=els[id];p.setAttribute('contenteditable','plaintext-only');p.setAttribute('spellcheck','true');
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();p.blur()}
+      if(e.key==='Escape'){e.preventDefault();show(id);p.blur()}});
+    p.addEventListener('blur',function(){save(id)})});
+  function show(id){var p=els[id], d=edits[id], bar=document.querySelector('.ebar[data-for="'+id+'"]'), blk=document.getElementById(id);
+    if(document.activeElement===p) return;
+    if(d){p.textContent=d.text;p.classList.add('edited');blk.classList.add('hasedit');bar.hidden=false;bar.innerHTML='';
+      var c=document.createElement('span');c.className='chip';c.textContent='Edited · not yet in the report';bar.appendChild(c);
+      var t=document.createElement('span');t.className='saving';t.textContent=d.savedAt?('saved '+new Date(d.savedAt).toLocaleString()):'';bar.appendChild(t);
+      var b=document.createElement('button');b.textContent='Undo edit';b.addEventListener('click',function(){undo(id)});bar.appendChild(b);}
+    else{p.innerHTML=p.dataset.origHtml;p.classList.remove('edited');blk.classList.remove('hasedit');bar.hidden=true;bar.innerHTML=''}}
+  function renderList(){list.innerHTML='';var ids=Object.keys(edits).sort();
+    status.textContent=ids.length?(ids.length+' edited paragraph'+(ids.length>1?'s':'')+' waiting for Claude to apply.'):'No edits yet.';
+    ids.forEach(function(id){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+id;
+      a.textContent='p'+els[id].dataset.page+' · '+els[id].dataset.sec;li.appendChild(a);
+      li.appendChild(document.createTextNode(' — '+edits[id].text.slice(0,90)+(edits[id].text.length>90?'…':'')));list.appendChild(li)})}
+  async function save(id){var p=els[id], txt=norm(p.innerText), cur=edits[id]?edits[id].text:p.dataset.orig;
+    if(txt===cur){show(id);return}
+    if(busy[id]){try{await busy[id]}catch(e){}}
+    var ref=db.collection('edits').doc(id), bar=document.querySelector('.ebar[data-for="'+id+'"]');
+    bar.hidden=false;bar.innerHTML='<span class="saving">Saving…</span>';
+    var op = txt===p.dataset.orig||!txt ? ref.delete() : ref.set({text:txt,original:p.dataset.orig,page:Number(p.dataset.page),section:p.dataset.sec,savedAt:new Date().toISOString()});
+    busy[id]=op;
+    try{await op}catch(e){bar.innerHTML='';var s=document.createElement('span');s.className='chip';s.textContent='Not saved: '+(e&&e.code||'error')+'. Copy your text before leaving.';bar.appendChild(s);return}
+    finally{busy[id]=null}}
+  async function undo(id){if(busy[id]){try{await busy[id]}catch(e){}}
+    try{busy[id]=db.collection('edits').doc(id).delete();await busy[id]}catch(e){status.textContent='Undo failed: '+(e&&e.code||'error')}finally{busy[id]=null}}
+  db.collection('edits').onSnapshot(function(snap){
+    if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer)}
+    snap.docChanges().forEach(function(ch){var id=ch.doc.id;if(!els[id])return;
+      if(ch.type==='removed'){delete edits[id]}else{var d=ch.doc.data()||{};
+        if(typeof d.text==='string'&&norm(d.text)!==els[id].dataset.orig) edits[id]={text:String(d.text),savedAt:d.savedAt}; else delete edits[id]}
+      show(id)});
+    renderList()},
+    function(e){clearTimeout(timer);status.textContent='Saved edits cannot be loaded ('+(e&&e.code||'error')+'); editing may not save.'});
 })();
 </script>
 </body>

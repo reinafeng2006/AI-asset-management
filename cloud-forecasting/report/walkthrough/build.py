@@ -84,7 +84,7 @@ def ev_html(bid):
         return ""
     h = "<ul class='ev'>"
     for claim, src, st in items:
-        src_h = re.sub(r"((?:[\w.\-*]+/)+[\w.\-*]+|\b[\w\-]+\.(?:md|yaml|csv|tex|py)\b)(:[\d–, ]+)?", lambda m: f"<code>{m.group(0)}</code>", esc(src))
+        src_h = re.sub(r"((?:[\w.\-*]+/)+[\w.\-*]+|\b[\w\-.]+\.(?:md|yaml|csv|tex|py)\b)(:[\d–, ]+)?", lambda m: f"<code>{m.group(0)}</code>", esc(src))
         h += (f"<li class='st-{st}'><span class='chip'><span aria-hidden='true'>{ICON[st]}</span> {LABEL[st]}</span>"
               f"<p class='claim'>{esc(claim)}</p><p class='src'>{src_h}</p></li>")
     return h + "</ul>"
@@ -127,7 +127,7 @@ for b in blocks:
     body.append(
         f"<article class='blk' id='{b['id']}' data-st='{w}'><div class='art'>"
         f"<label class='tick'><input type='checkbox' data-id='{b['id']}'> <span>Checked</span></label>"
-        f"<p class='{cls}'>{text}</p>{media(b)}<p class='where'>{b['file']}.tex · {b['id']}</p></div>"
+        f"<p class='{cls} etext' data-eid='{b['id']}' data-page='{b['page']}' data-sec='{esc(b['section'])}'>{text}</p><div class='ebar' data-for='{b['id']}' hidden></div>{media(b)}<p class='where'>{b['file']}.tex · {b['id']}</p></div>"
         f"<aside class='side'>{ev_html(b['id'])}</aside></article>")
 body.append("</section>")
 
