@@ -18,7 +18,8 @@ PAR = "results/exploration/shift_v2/analysis_params.csv"
 V6 = "protocol-amendment-v0.6.md"
 DEC = "project/decisions.md"
 
-E = {'b00': [("Fixed after the check: abstract: 'The studies … we found hold the service target fixed'",
+E = {'b00': [("Abstract gap sentence reworded (Reina chose option A, 11 Dec): 'How many such servers a provider keeps depends on the reliability it promises, yet the studies … we found hold that promise fixed.'", 'Wording only; the claim is the one the independent check verified with the \'we found\' hedge; matches §1 Context (margin grows with reliability) and §2', 'nr'),
+        ("Fixed after the check: abstract: 'The studies … we found hold the service target fixed'",
           'independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes); fix not rechecked yet',
           'nr'),
          ('Abstract: gap sentence added; forecaster claim narrowed (within about 7%, same at 99%); 55–60 servers; grid claim stated as a two-grid '
