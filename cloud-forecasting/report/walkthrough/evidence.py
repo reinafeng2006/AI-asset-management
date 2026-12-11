@@ -33,7 +33,7 @@ E = {
  "b02": [
   ("idle 8×H100 server ≈ 1.86 kW, measured on an idle node [Latif]", "params.yaml:44–52; checker asked for the 'idle node' wording, added", "vf"),
   ("reserved idle capacity is part of per-request energy [Elsworth]", "data-review-checklist.md:26 (§4.1, about 10%)", "v"),
-  ("tiers: flex / batch / provisioned capacity held for one customer", "provider pages re-fetched 11 Dec (OpenAI flex, OpenAI batch, Azure PTU: 'reserves… and holds it for your deployment')", "v"),
+  ("Rewritten 11 Dec (Reina): providers do not state reliability in our terms; tiers read as an inferred example. Flex: 'slower response times and occasional resource unavailability' (429 error); batch: results within 24 hours; Azure priority / provisioned: 'defined latency target per model'; provisioned: 'reserves that amount of compute and holds it for your deployment'", "provider pages re-fetched 11 Dec (OpenAI flex, OpenAI batch, Azure deployment types); quotes checked by Reina's AI against the saved pages", "nr"),
   ("no tier states electricity or carbon", "0 hits for carbon / emission / renewable on all four pages", "v"),
  ],
  "b03": [("Grid mix differs by place and hour", "Background statement; the data for it are in §4 (profiles.csv)", "inf")],
@@ -43,7 +43,7 @@ E = {
   ("average intensity, no cooling / start-up / embodied → 'likely understate'", f"{V6}:15 ('likely understates'); first draft said 'lower bound', fixed", "vf"),
   ("about 55–60 servers on average", f"{LV} 54.4–58.8; {V6}:39", "v"),
  ],
- "b07": [
+ "b07": [("'service tiers that trade speed and capacity for price' (was 'reliability in tiers'), rewritten 11 Dec", "Same provider pages as §1", "nr"), 
   ("proposal options: bigger model, smarter goal, shared servers", "proposal.md title; meetings/talk-outline-2026-12-03.md:26", "v"),
   ("check-in feedback: grid, sustainability, fewer parameters", "meetings/checkin-feedback-2026-11-19.md:7–11", "v"),
   ("focus changed 25 Nov; simulator and forecasts reused; hourly carbon added", f"{DEC} D90; {V6} §3, §5.4; talk-script:134", "v"),
