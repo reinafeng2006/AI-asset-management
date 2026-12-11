@@ -8,7 +8,11 @@ start, so it would be too late to turn it on when a burst of requests has alread
 forecast demand and keep a \emph{margin} of extra servers on top of the forecast, in the same way that a power grid
 keeps a reserve margin of generators ready for an unexpected rise in load.
 
-Those extra servers are not free. An idle eight-GPU H100 server draws about 1.86\,kW, as measured on an idle
+Those extra servers are not free, and their cost is environmental as well as financial. US data centers used
+192\,TWh of electricity in 2024, 4.7\% of the country's total, and are projected to use 11.8\% (9.5--15.3\%) by
+2030~\cite{smith2026lbnl}. The same report notes that idle power has a substantial effect on these estimates,
+because AI inference servers run at low utilization and may be kept in a more active state to reduce
+latency~\cite{smith2026lbnl}---exactly the servers a reliability margin keeps on. An idle eight-GPU H100 server draws about 1.86\,kW, as measured on an idle
 node~\cite{latif2024}, and reserved idle capacity is a recognized part of the energy behind each AI
 request~\cite{elsworth2025}. How many idle servers a provider keeps depends on how reliable it expects the service to
 be: holding enough capacity 99\% of the time requires a larger margin than holding it 90\% of the time. Providers do

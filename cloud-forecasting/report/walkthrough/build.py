@@ -153,7 +153,9 @@ for m in re.finditer(r"@(\w+)\{([^,]+),(.*?)\n\}", bib, re.S):
     if au:
         au = re.match(r"(.*)", au.group(1).replace("\\'c", "ć").replace("{\\'c}", "ć"))
     who = (au.group(1).split(" and ")[0].replace("{", "").replace("}", "") + (" et al." if au and " and " in au.group(1) else "")) if au else ""
-    if key in REF_WAIT:
+    if key == "smith2026lbnl":
+        st, note = "nr", "Added 11 Dec. Metadata from OSTI; full text (PDF from osti.gov) read by Reina's AI: p.4, p.5, p.19. Not yet independently checked."
+    elif key in REF_WAIT:
         st, note = "wait", "Metadata from Crossref. What the report says about it awaits Steven's full-text reading (task S1)."
     elif key in PAGES:
         st, note = "v", "Provider page re-fetched on 11 Dec; the checker re-read it; saved in the session scratchpad."
