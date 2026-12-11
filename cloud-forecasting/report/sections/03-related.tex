@@ -20,7 +20,7 @@ use it as the ``bigger'' forecaster against LightGBM.
 Topcu et al.\ route LLM requests between data centers with hourly grid carbon at fixed latency targets on a fixed
 number of servers, without demand forecasting~\cite{topcu2026}; CASA does the same trade-off for serverless
 autoscaling~\cite{qi2024casa}; FREESH provisions LLM GPU pools from traffic forecasts and emissions at one fixed
-service target~\cite{he2025freesh}. As far as we found, none of them sweeps the reliability level and prices each step in electricity
+service target, in the parts we read~\cite{he2025freesh}. As far as we found, none of them sweeps the reliability level and prices each step in electricity
 and carbon, which is the question we ask.
 
 \paragraph{Moving computing in time and space.} A separate line of work shifts flexible computing to hours or
@@ -29,7 +29,7 @@ to use solar and wind power that would otherwise be curtailed~\cite{zheng2020jou
 hourly capacity available to delay-tolerant jobs in carbon-intensive hours~\cite{radovanovic2023}; and Wiesner et
 al.\ shift delay-tolerant jobs, such as nightly builds and machine-learning training, to cleaner
 hours~\cite{wiesner2021}. Across 123 regions, Sukprasert et al.\ find that moving work to a cleaner region saves
-substantially more than moving it to a cleaner hour~\cite{sukprasert2024}. All of these move jobs that can wait.
+substantially more than moving it to a cleaner hour~\cite{sukprasert2024}. The first three move jobs that can wait.
 Our extension (\S\ref{sec:shift}) asks the same question for an interactive chatbot service whose capacity, not
 only its jobs, is sized from a forecast, and links it to how providers already price
 waiting~\cite{openaibatch,anthropicbatch,openaiflex}.
@@ -39,6 +39,6 @@ show that many data centers each following the grid's carbon signal on their own
 grid's carbon, and that sharing a day-ahead capacity plan with the grid cuts data center emissions by
 11.6--12.6\%, against 3.2--5.4\% for local coordination~\cite{lin2023planshare}. Lin et al.\ ask how reliably the
 grid must power new AI data centers: in Ireland, the grid plans for about 99.9\% reliability, and connecting new
-data centers at 80\% reliability would let it host 25\% more of them~\cite{lin2024exploding}. That work prices
+data centers at 80\% reliability would let it host 25\% more data center capacity~\cite{lin2024exploding}. That work prices
 reliability on the grid's side; we price it on the data center's side, in idle servers held against forecast error.
 Like Lin and Chien, Sukprasert et al.\ and Wiesner et al., we use average rather than marginal carbon intensity.

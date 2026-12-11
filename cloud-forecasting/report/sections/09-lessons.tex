@@ -34,7 +34,7 @@ be cleaner or dirtier than the average, so our carbon could be off in either dir
 exactly when the 10-minute forecast lead ends, with no start-up energy or delay. We count short minutes, not the waiting time or the
 requests users actually lose, so ``reliability'' here is a capacity measure, not a measure of user experience.
 BurstGPT is scaled up from a small service and keeps that service's spikes, so its results are an upper bound for
-a service of Azure chat's size.
+a service of that size.
 
 \paragraph{The extension.} The demand-shift runs (\S\ref{sec:shift}) assume how much demand moves and treat each
 test day as repeating. They do not model prices, customer behaviour or rebound, and we found no measured figure for
@@ -44,7 +44,7 @@ how many AI requests a clean-hour price would move.
 
 Reliability has a carbon cost, and the last points cost the most. On real chatbot traffic, a simulated provider
 needs almost twice the idle electricity to be ready in 99\% of minutes as in 90\%, and each point above 95\% costs two
-to three times as much as one below it; on bursty traffic the cost per point keeps rising up to 99.9\%. Between
+to three times as much as one below it; on bursty traffic the cost per point keeps rising up to 99.9\% with the tree model. Between
 the two grids we studied, which grid supplies the servers changed the carbon of that margin more than which hours
 they ran. These numbers rest on a few test days, one month of grid data and a simulated provider, so they give the
 shape and rough size of the cost, not a measurement of a real service. They are enough to argue that a reliability
