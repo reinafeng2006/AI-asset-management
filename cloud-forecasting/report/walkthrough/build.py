@@ -148,49 +148,12 @@ for b in blocks:
         f"<aside class='side'>{ev_html(b['id'])}</aside></article>")
 body.append("</section>")
 
-# References: number from main.aux, title and link from references.bib, status of the entry
-aux = open("main.aux").read()
-num = dict(re.findall(r"\\bibcite\{([^}]*)\}\{\{(\d+)\}", aux))
-bib = open("references.bib").read()
-REF_WAIT = {"zheng2020joule", "radovanovic2023", "wiesner2021"}
-PAGES = {"openaiflex", "openaibatch", "anthropicbatch", "azureptu"}
-refs = []
-for m in re.finditer(r"@(\w+)\{([^,]+),(.*?)\n\}", bib, re.S):
-    key, rest = m.group(2).strip(), m.group(3)
-    t = re.search(r"\btitle\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}", rest)
-    au = re.search(r"\bauthor\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}", rest)
-    link = re.search(r"\b(?:doi|url)\s*=\s*\{([^}]*)\}", rest)
-    title = (t.group(1) if t else key).replace("{", "").replace("}", "")
-    if au:
-        au = re.match(r"(.*)", au.group(1).replace("\\'c", "ć").replace("{\\'c}", "ć"))
-    who = (au.group(1).split(" and ")[0].replace("{", "").replace("}", "") + (" et al." if au and " and " in au.group(1) else "")) if au else ""
-    if key == "smith2026lbnl":
-        st, note = "nr", "Added 11 Dec. Metadata from OSTI; full text (PDF from osti.gov) read by Reina's AI: p.4, p.5, p.19. Not yet independently checked."
-    elif key in REF_WAIT:
-        st, note = "vf", "Full text read by Steven's AI (S1, 11 Dec, report/source-notes-steven.md): the citing sentence is accurate; optional more precise wordings there."
-    elif key in ("trtllm", "mlenergy"):
-        st, note = "nr", "Added 11 Dec from the source recorded in params.yaml (David's check D3); the page itself not re-read."
-    elif key in PAGES:
-        st, note = "v", "Provider page re-fetched on 11 Dec; the checker re-read it; saved in the session scratchpad."
-    else:
-        st, note = "v", "Metadata from the arXiv or Crossref API, or the publisher's page; the paper's use in the report was checked against repo notes."
-    lk = link.group(1) if link else ""
-    href = ("https://doi.org/" + lk) if lk and not lk.startswith("http") else lk
-    refs.append((int(num.get(key, 99)), key, who, title, href, st, note))
-refs.sort()
-rh = "".join(
-    f"<article class='blk' id='ref-{k}' data-st='{st}'><div class='art'><label class='tick'><input type='checkbox' data-id='ref-{k}'> <span>Checked</span></label>"
-    f"<p>[{n}] {esc(who)}{', ' if who else ''}<em>{esc(t)}</em>{(' — <a href=' + chr(39) + esc(h) + chr(39) + '>' + esc(h) + '</a>') if h else ''}</p><p class='where'>references.bib · {k}</p></div>"
-    f"<aside class='side'><ul class='ev'><li class='st-{st}'><span class='chip'><span aria-hidden='true'>{ICON[st]}</span> {LABEL[st]}</span><p class='src'>{esc(note)}</p></li></ul></aside></article>"
-    for n, k, who, t, h, st, note in refs)
-last = pages[-1]
-body.append(f"<section class='page' id='p{len(pages)}' data-who='{ASSIGN.get(len(pages), '')}'><header class='phead'><h2>Page {len(pages)}</h2>{who_chip(len(pages))}"
-            f"<details class='pimg'><summary>Show the PDF page</summary><img loading='lazy' alt='Page {len(pages)} of the report PDF' src='data:image/jpeg;base64,{b64(last)}'></details></header>"
-            f"<h3 class='sec'>References</h3>{rh}</section>")
+# References are not checked in the walkthrough (Reina, 11 Dec: "references check could be dropped");
+# the reference list stays in the PDF only.
 
 open_items = [(b, c, s) for b in blocks for c, src, s in E.get(b["id"], []) if s in ("wait", "nr", "me")]
 todo = "".join(f"<li data-who='{who_of(b)}'><a href='#{b['id']}'>p{b['page']} · {esc(b['section'])}</a> — {esc(c)} <span class='mini st-{s}'>{LABEL[s]}</span></li>" for b, c, s in open_items)
-n_blocks = sum(1 for b in blocks if b["kind"] != "heading") + len(refs)
+n_blocks = sum(1 for b in blocks if b["kind"] != "heading")
 
 tpl = open("walkthrough/template.html").read()
 page = (tpl.replace("{{BODY}}", "\n".join(body)).replace("{{COMMIT}}", commit).replace("{{TODO}}", todo)
