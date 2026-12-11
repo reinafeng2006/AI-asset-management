@@ -721,7 +721,7 @@ E = {'b00': [("Abstract gap sentence reworded (Reina chose option A, 11 Dec): 'H
           "D79 (fold 1, Phase A, Reina's Colab); folds 2–4 Reina's commits f7caee4, cedf257, 88a0a02. 'for Azure chat' added at 754c745",
           'v'),
          ('designed the demand-shift extension', "Your own statement ('proposed no, designed yes'); D114 note", 'me')],
- 'b92': [("David's sentence", "Drafted in report/contrib-david.md; waiting for David's approval", 'wait')],
+ 'b92': [("David's sentence", "Approved by David (david/report fab4d68, 11 Dec 23:23 UTC) and entered by him on the walkthrough page; same wording as report/contrib-david.md", 'me')],
  'b93': [("Steven's sentence",
           'Entered by Steven on the walkthrough page, 11 Dec 21:52 UTC (his approval); same wording as report/contrib-steven.md',
           'me')]}
