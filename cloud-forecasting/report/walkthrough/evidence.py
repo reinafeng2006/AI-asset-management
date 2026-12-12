@@ -227,7 +227,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           "sources.md:10; protocol-amendment-v0.6.md:45. First draft said 'over four months' and 'conversation traffic', fixed",
           'vf'),
          ("trace clock; weekends inferred; scaled to Azure chat's server need; upper bound", 'protocol-amendment-v0.6.md:15, 45–47', 'v')],
- 'b17': [("'constant factor' corrected: about 6% on average; PJM gap 2.6–8.5% by hour (data/carbon/em_crosscheck/README.md)",
+ 'b17': [("eGRID sentence dropped (Reina, 12 Dec); the check itself stays in data/carbon/README.md and egrid_sanity_check.csv", 'Removal only; Electricity Maps cross-check remains', 'nr'),
+        ("'constant factor' corrected: about 6% on average; PJM gap 2.6–8.5% by hour (data/carbon/em_crosscheck/README.md)",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
