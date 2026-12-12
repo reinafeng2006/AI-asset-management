@@ -146,7 +146,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           "protocol-amendment-v0.6.md:15 ('likely understates'); first draft said 'lower bound', fixed",
           'vf'),
          ('about 55–60 servers on average', 'results/f1_shaped/levels_azure_chat_c0.1.csv 54.4–58.8; protocol-amendment-v0.6.md:39', 'v')],
- 'b08': [("'A price list of reliability' replaced: 'The cost of each reliability level in idle electricity and carbon, not money' (Reina, 12 Dec)", 'Wording only; the study measures no money cost (§1 Focus and scope)', 'nr'),
+ 'b08': [("(3) reworded (Reina chose option B, 12 Dec): 'Where and when the extra carbon is emitted: on our two grids, the choice of grid changes the carbon of extra reliability more than the hours in which the extra servers run.'", 'Wording only; same scoped claim (§7.1 The grid and the hour)', 'nr'),
+        ("'A price list of reliability' replaced: 'The cost of each reliability level in idle electricity and carbon, not money' (Reina, 12 Dec)", 'Wording only; the study measures no money cost (§1 Focus and scope)', 'nr'),
         ('Contributions trimmed: numbers left to the abstract and results; grid claim narrowed to these two grids',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
