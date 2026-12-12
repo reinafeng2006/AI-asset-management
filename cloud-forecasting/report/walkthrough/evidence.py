@@ -720,7 +720,11 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ("elasticity 'not measured or sourced'",
           "D114. First draft said 'did not find' with no search recorded, fixed",
           'vf')],
- 'b51': [("Restructured (Reina, 12 Dec): reasons for P3 moved next to the policy definitions; P2 now 'the six dirtiest "
+ 'b51': [('Mechanics shortened (Reina, 12 Dec): repeating day, unmoved demand stays, forecast adjusted, margin '
+          're-tuned, 750 runs, carbon per kW; same design',
+          'src/shift.py header; wording only; not rechecked',
+          'nr'),
+         ("Restructured (Reina, 12 Dec): reasons for P3 moved next to the policy definitions; P2 now 'the six dirtiest "
           "hours' (the clean-hour exclusion never binds for P2); new: 'P1 can charge busy hours that are already "
           "clean'; why P3 leaves out clean hours; 'before seeing any shift results'",
           'src/shift.py hour_sets (clean and dirty ranked from the same profile; P3 ranks non-clean hours only); '
@@ -1032,13 +1036,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('99.9% ≈ one short minute a day; 100% not separable from 99.9% (bursty); steady stops at 99%',
           '0.001 × 1,440 = 1.44; §6',
           'v')],
- 'b82': [('Plain-wording pass for submission (Reina, 11 Dec): no internal records, no AI phrasing; same facts',
-          'wording only; not rechecked',
-          'nr'),
-         ('interpolation, like days and main shift policy written before viewing results; two later analyses labelled',
-          'D72, D96, D113; §6.4 and §7 openings',
-          'v')],
- 'b83': [('Page edit (12 Dec, unsigned): last sentence dropped', 'deletion only', 'nr'),
+ 'b82': [('Page edit (12 Dec, unsigned): last sentence dropped', 'deletion only', 'nr'),
          ('Plain-wording pass for submission (Reina, 11 Dec): no internal records, no AI phrasing; same facts',
           'wording only; not rechecked',
           'nr'),
@@ -1046,7 +1044,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('drafts misstated the margin-grid step and copy-yesterday',
           "today's team checks (meetings/report-check-*-2026-12-11.md); D114 note",
           'v')],
- 'b85': [('Restructured 9.2 (Reina, 12 Dec): lesson is to research the market first; the late change of question is '
+ 'b84': [('Restructured 9.2 (Reina, 12 Dec): lesson is to research the market first; the late change of question is '
           "kept as worth making (insufficient market knowledge led to misjudging the project's value)",
           "Reina's direction; wording by Reina's AI; not rechecked",
           'nr'),
@@ -1061,7 +1059,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'over',
           'checkin feedback; the assigned checker checks it',
           'inf')],
- 'b86': [("Restructured 9.2 (Reina, 12 Dec): check the data, then set parameters and metrics; 'Working with AI "
+ 'b85': [("Restructured 9.2 (Reina, 12 Dec): check the data, then set parameters and metrics; 'Working with AI "
           "assistants' and 'Dividing the work' dropped",
           "Reina's direction; wording by Reina's AI; not rechecked",
           'nr'),
@@ -1071,23 +1069,23 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'answered',
           'talk lessons (meetings/talk-script-2026-12-03.md:134–138); check-in feedback; not rechecked',
           'nr')],
- 'b88': [('market and data length in week one; fewer parameters; lighter process; price-response evidence first',
+ 'b87': [('market and data length in week one; fewer parameters; lighter process; price-response evidence first',
           "§9 rewritten 11 Dec (Reina: 'the written ones are far from enough'); earlier §9 text",
           'v')],
- 'b89': [('five next steps, incl. grid-dependent margin (F2) and actual hourly intensity',
+ 'b88': [('five next steps, incl. grid-dependent margin (F2) and actual hourly intensity',
           "§9 rewritten 11 Dec (Reina: 'the written ones are far from enough'); proposals, not results",
           'inf')],
- 'b90': [('coordinated; set the question and rules with the team', 'checkin-feedback; D90, D91, D96', 'v'),
+ 'b89': [('coordinated; set the question and rules with the team', 'checkin-feedback; D90, D91, D96', 'v'),
          ('ran the Chronos-2 forecasts for Azure chat on Colab',
           "D79 (fold 1, Phase A, Reina's Colab); folds 2–4 Reina's commits f7caee4, cedf257, 88a0a02. 'for Azure chat' "
           'added at 754c745',
           'v'),
          ('designed the demand-shift extension', "Your own statement ('proposed no, designed yes'); D114 note", 'me')],
- 'b91': [("David's sentence",
+ 'b90': [("David's sentence",
           'Approved by David (david/report fab4d68, 11 Dec 23:23 UTC) and entered by him on the walkthrough page; same '
           'wording as report/contrib-david.md',
           'me')],
- 'b92': [("Steven's sentence",
+ 'b91': [("Steven's sentence",
           'Entered by Steven on the walkthrough page, 11 Dec 21:52 UTC (his approval); same wording as '
           'report/contrib-steven.md',
           'me')]}
