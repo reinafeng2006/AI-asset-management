@@ -131,7 +131,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ("'Only the margin changes between reliability levels'", '§5 Figure 2 caption; params.yaml (margin is the only per-level setting)', 'v'),
          ('two forecasters compared, LightGBM and Chronos-2', '§5 Forecasters; results/f1_shaped/levels_*.csv', 'v'),
          ('tentative extension, §7', 'project/decisions.md D111–D114', 'v')],
- 'b07': [("Reina's page edit, 11 Dec: 'usually measures'", 'wording only', 'v'),
+ 'b07': [("Reworded (Reina chose option A, 12 Dec): 'These totals include the servers … but they treat that margin as fixed. We focus on it, and on how it grows with the reliability the provider promises.'", 'Wording only; same claim as before', 'nr'),
+        ("Reina's page edit, 11 Dec: 'usually measures'", 'wording only', 'v'),
          ('Rewritten 11 Dec in the usual research sense: focus = the part studied, placed among other AI-energy work (LBNL totals, per-request '
           'energy, EcoServe); scope = what is covered and what is left out, with the reason. Limitations stay in §9. Citations reuse sources already '
           'checked',

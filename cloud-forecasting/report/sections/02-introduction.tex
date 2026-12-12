@@ -32,9 +32,9 @@ a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec
 
 \paragraph{Focus and scope.} Work on the energy of AI usually measures the electricity of whole data centers~\cite{smith2026lbnl},
 the energy of each request~\cite{elsworth2025}, or the operational and embodied carbon of serving
-systems~\cite{li2025ecoserve}. We focus on one part that these totals include but do not vary: the servers a provider
-keeps switched on but idle as a margin against forecast error, and how that margin grows with the reliability it
-promises. The study covers chatbot inference, not training or batch jobs; two traffic traces; two US grids in one
+systems~\cite{li2025ecoserve}. These totals include the servers a provider
+keeps switched on but idle as a margin against forecast error, but they treat that margin as fixed. We focus on it,
+and on how it grows with the reliability the provider promises. The study covers chatbot inference, not training or batch jobs; two traffic traces; two US grids in one
 month (May 2024); a simulated provider of about 55--60 servers rather than a real data center; and the carbon of
 idle electricity at average grid intensity. It leaves out the electricity of serving demand, which is the same at
 every level, as well as cooling, start-up and embodied carbon, the delay users feel, and the money cost of servers
