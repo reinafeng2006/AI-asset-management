@@ -23,11 +23,11 @@ both how busy and how dirty the hour is; P3 ranks hours by exactly that product,
 are already clean and P2 can charge dirty hours so quiet that little demand moves. Second, on Azure chat the margin
 grows with the forecast, so busy hours hold the largest margins, and moving demand out of them may also switch off
 idle servers. P3 leaves out the clean hours because they are where the demand is meant to go. A share of
-the demand in each charged hour (10\% or 20\%) then moves to the six cleanest hours that are not charged, waiting at most 12 or 24 hours. Each test day is treated as a repeating day, so demand moved past midnight lands that morning;
-demand that cannot reach a clean hour in time stays put. The forecast is adjusted for the moved demand and the margin
-is re-tuned; the simulator is unchanged. The three policies, two shares, two waiting limits and two grids, plus a
-run with no shift, give 750 LightGBM runs. Because we found no published figure for the power of a busy server, we
-report the moved work's own carbon per kW of that power.
+the demand in each charged hour (10\% or 20\%) then moves to the six cleanest hours that are not charged, waiting at most 12 or 24 hours. We treat each test day as if it repeated, so demand moved past midnight arrives that same morning,
+and demand that cannot reach a clean hour within the waiting limit is not moved. After the move, the forecast
+includes the moved demand and the margin is tuned again; the simulator is the same as in the main study. Every
+combination of policy (3), share moved (2), waiting limit (2) and grid (2), together with runs without any move,
+gives 750 LightGBM runs in total.
 
 
 \paragraph{Idle carbon falls with the amount moved.} Moving 10--20\% of charged-hour demand moves at most about 9\% of the
@@ -41,7 +41,8 @@ carbon (median 0.75--1.5\% across the two chatbots and the two levels). The re-t
 chatbot the peak number of servers even rose.
 
 \paragraph{The work itself emits less when the rule targets carbon.} Running the moved work in cleaner hours saves
-carbon in proportion to the busy-server power. With 20\% moved and a 24-hour wait on ERCOT, P2 and P3 save about
+carbon in proportion to the busy-server power; we found no published figure for that power, so we give the saving
+per kW. With 20\% moved and a 24-hour wait on ERCOT, P2 and P3 save about
 3.6--4.1\,kg CO$_2$ a day per kW of busy power; on PJM, whose intensity varies little over the day, P3 saves only
 0.7--1.2. These savings use average intensity; we did not measure the marginal effect. P1 saves the least and can even add carbon, because some of the busiest hours are already clean, so it
 moves work between clean hours. For the steady chatbot with P3 at 20\% and 24 hours on ERCOT, the serving saving

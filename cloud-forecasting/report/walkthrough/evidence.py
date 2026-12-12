@@ -720,7 +720,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ("elasticity 'not measured or sourced'",
           "D114. First draft said 'did not find' with no search recorded, fixed",
           'vf')],
- 'b51': [('Mechanics shortened (Reina, 12 Dec): repeating day, unmoved demand stays, forecast adjusted, margin '
+ 'b51': [("Mechanics made plainer and busy-power sentence moved to the 'work itself' paragraph (Reina, 12 Dec); same design", 'wording only; not rechecked', 'nr'),
+        ('Mechanics shortened (Reina, 12 Dec): repeating day, unmoved demand stays, forecast adjusted, margin '
           're-tuned, 750 runs, carbon per kW; same design',
           'src/shift.py header; wording only; not rechecked',
           'nr'),
@@ -788,7 +789,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'results/exploration/shift_v2/runs_chat_c0.1.csv: c 0.162→0.153, peak 83→94 (ERCOT P3 20% 24 h 99%). First '
           "draft said 'flattening the peak', contradicted, fixed",
           'vf')],
- 'b53': [('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
+ 'b53': [('Reason for per-kW reporting moved here from Design (no published busy-server power)', 'wording only; not rechecked', 'nr'),
+        ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
          ('ERCOT P2/P3: 3.6–4.1 kg/kW',
           'results/exploration/shift_v2/analysis_params.csv: chat 4.05 / 3.65; BurstGPT 3.72 / 4.00',
           'vf'),
