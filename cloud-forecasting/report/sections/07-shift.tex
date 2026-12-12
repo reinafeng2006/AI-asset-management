@@ -14,15 +14,18 @@ model the response to a price. Instead we \emph{assume} one: in each hour that c
 demand (10\% or 20\%) waits for one of the day's cleanest hours. We then measure how many idle servers and how much
 carbon this saves. The result answers a break-even question: \emph{how much demand must move to save how much carbon}.
 
-\paragraph{Design.} On each test day we put a charge on six hours, chosen in one of three ways from the training
-days: \textbf{P1}, the six busiest hours; \textbf{P2}, the six dirtiest hours that are not among the six cleanest;
-and \textbf{P3}, the six hours, other than the clean ones, where demand times carbon intensity is highest. A share of
+\paragraph{Design.} On each test day we put a charge on six hours, chosen from the training days in one of three
+ways, each a different idea of what a price should target: \textbf{P1}, the six busiest hours, as a plain peak price
+would; \textbf{P2}, the six dirtiest hours, a price that follows only the grid; and \textbf{P3}, the six hours, other
+than the clean ones, where demand times carbon intensity is highest. We chose P3 as the main case before seeing any
+shift results, for two reasons. First, a fixed share of each charged hour moves, so the carbon moved away grows with
+both how busy and how dirty the hour is; P3 ranks hours by exactly that product, while P1 can charge busy hours that
+are already clean and P2 can charge dirty hours so quiet that little demand moves. Second, on Azure chat the margin
+grows with the forecast, so busy hours hold the largest margins, and moving demand out of them may also switch off
+idle servers. P3 leaves out the clean hours because they are where the demand is meant to go. A share of
 the demand in each charged hour (10\% or 20\%) then moves to the six cleanest hours that are not charged, waiting at most 12 or 24 hours. Each test day is treated as repeating, as like days assume, so demand moved past midnight lands in the morning of the same simulated day; demand that cannot reach a clean hour in time stays where it is, and none is lost. The forecast is lowered by the moved share in charged hours and raised by the moved amount in clean hours, the margin is re-tuned and the simulator is left unchanged. All combinations of the three choices, two shares, two waiting
 limits and two grids, plus a run with no shift that reproduces the main results, give 750 LightGBM runs. We found no published figure for the power of a busy server, so we report the moved work's own carbon per kW of that power.
-We chose P3 as the main case before seeing any results. Because a fixed share of each charged hour moves, charging a
-busy, dirty hour moves more demand away from more carbon than charging a quiet one; P2 looks only at how dirty an
-hour is, so it can charge quiet hours where little demand moves. On Azure chat, busy hours also hold the largest
-margins, because the margin grows with the forecast, so moving demand out of them may also switch off idle servers.
+
 
 \paragraph{Idle carbon falls with the amount moved.} Moving 10--20\% of charged-hour demand moves at most about 9\% of the
 day's demand on average over the like days (11\% on one day), because the charged hours are six of 24 and some cannot reach a clean hour within the wait. That cuts

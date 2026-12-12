@@ -500,7 +500,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
         ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
          ('assumed response; break-even framing', 'project/decisions.md D114 (Reina chose option 1)', 'v'),
          ("elasticity 'not measured or sourced'", "D114. First draft said 'did not find' with no search recorded, fixed", 'vf')],
- 'b51': [("Fixed after the check: 'may also switch off idle servers' (mechanism not isolated)",
+ 'b51': [("Restructured (Reina, 12 Dec): reasons for P3 moved next to the policy definitions; P2 now 'the six dirtiest hours' (the clean-hour exclusion never binds for P2); new: 'P1 can charge busy hours that are already clean'; why P3 leaves out clean hours; 'before seeing any shift results'", 'src/shift.py hour_sets (clean and dirty ranked from the same profile; P3 ranks non-clean hours only); results/exploration/shift_v2/analysis_params.csv: chat P1 ERCOT charges 12-16 incl. clean 14-16, chat P3 PJM skips clean hour 15; D113; not rechecked', 'nr'),
+        ("Fixed after the check: 'may also switch off idle servers' (mechanism not isolated)",
           'independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)',
           'vf'),
          ('day treated as repeating; destination = clean hours not charged; forecast lowered in charged hours, raised by the moved amount in clean '
