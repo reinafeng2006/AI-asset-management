@@ -8,10 +8,11 @@ results this carbon is spread over the hours in which the service is used, so on
 use into cleaner hours, for example with a price signal. How much use would the provider have to move to save a
 given amount?
 
-\paragraph{What we can and cannot answer.} We do not model how people respond to a price. Instead we \emph{assume}
-a response---a fixed share of each charged hour's demand moves later---and measure what it does to servers and
-carbon. The result answers a break-even question: \emph{how much demand must move to save how much carbon}. Whether a
-given price moves that much demand needs a price elasticity for AI services by hour, which we did not measure and could not find.
+\paragraph{What we can and cannot answer.} We do not know how many users would wait if some hours cost more; that
+would need a price elasticity for AI services by hour, which we did not measure and could not find. So we do not
+model the response to a price. Instead we \emph{assume} one: in each hour that carries a charge, a fixed share of the
+demand (10\% or 20\%) waits for one of the day's cleanest hours. We then measure how many idle servers and how much
+carbon this saves. The result answers a break-even question: \emph{how much demand must move to save how much carbon}.
 
 \paragraph{Design.} On each test day we put a charge on six hours, chosen in one of three ways from the training
 days: \textbf{P1}, the six busiest hours; \textbf{P2}, the six dirtiest hours that are not among the six cleanest;
