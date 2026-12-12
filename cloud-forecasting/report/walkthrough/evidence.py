@@ -1103,7 +1103,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'added at 754c745',
           'v'),
          ('designed the demand-shift extension', "Your own statement ('proposed no, designed yes'); D114 note", 'me')],
- 'b90': [("David's sentence",
+ 'b90': [("'and checked the report' added (Reina, 12 Dec)", 'David checked the Related work, Data, Results and Discussion paragraphs in this walkthrough', 'nr'),
+        ("David's sentence",
           'Approved by David (david/report fab4d68, 11 Dec 23:23 UTC) and entered by him on the walkthrough page; same '
           'wording as report/contrib-david.md',
           'me')],
