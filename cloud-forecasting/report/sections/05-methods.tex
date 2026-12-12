@@ -52,23 +52,9 @@ and 99.9\%, and none for 100\%.
 tested on the day after. We keep only \emph{like days}: test days of the same day type as their tune day, with
 hourly demand correlated at least 0.9 and a daily total within 15\%. Azure chat gives two like test days (15 and
 16 May 2024), so we report it up to 99\%; at 99.9\%, two days allow only about three short minutes, too few to
-estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\% (100\% is left open, \S\ref{sec:results}). Our
-group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding to whole servers does not dominate. A margin tuned on one day lands within about four points of its target on the next at 90 and 95\%, and within two at 99\% (Table~\ref{tab:hit}); the misses go both ways, which is why each level is read from the runs around it rather than from the run tuned for it.
+estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\%. Our
+group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding to whole servers does not dominate.
 
-\begin{table}[t]
-\caption{Reliability reached on the test days by the LightGBM runs tuned for each target (\%, range over the like
-test days). The steady chatbot is reported only up to 99\%.}\label{tab:hit}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Target & 90 & 95 & 99 & 99.9 & 100 \\
-\midrule
-Azure chat (2 days) & 85.8--90.0 & 91.9--96.0 & 98.3--99.4 & -- & -- \\
-BurstGPT (4 days) & 88.1--92.5 & 93.0--96.7 & 97.5--99.5 & 98.8--100 & 99.5--100 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \paragraph{Electricity and carbon.} Idle electricity is the spare server-hours times idle power,
 \[
@@ -83,7 +69,7 @@ BurstGPT).
 \text{Reliability}=1-\frac{\text{short minutes}}{1{,}440},
 \]
 and its carbon on a grid is the sum over hours of the hour's idle kWh times the grid's intensity in that local hour.
-A margin tuned for a level does not land exactly on it on the test day (Table~\ref{tab:hit}), so the value (kWh or
+A margin tuned on the tune day need not land exactly on its target on the test day, so the value (kWh or
 kg) at each level is read by linear interpolation between the two runs whose achieved reliability brackets it,
 never extrapolated, and averaged over the like days where it can be measured. Between two levels $L_1<L_2$ the
 \emph{cost per point} is
@@ -92,7 +78,7 @@ never extrapolated, and averaged over the like days where it can be measured. Be
 \]
 where $V$ is the value read at each level; from 95 to 99\%, for example, the extra kWh are divided by 4. Two levels
 \emph{cannot be separated} when the runs tuned for them reach achieved reliabilities closer than half the gap between
-their targets. The \emph{robustness test}, run on idle electricity and on each grid's carbon (all three give the same answer), calls a rising cost robust only if each step
+their targets. The \emph{robustness test}, run on idle electricity and on each grid's carbon, calls a rising cost robust only if each step
 costs more per point than the step before, both for the averaged values and on every Azure like day, or on at least
 75\% of BurstGPT test days. The \emph{dirtiest share} of a step is
 \[

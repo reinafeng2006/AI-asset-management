@@ -3,6 +3,25 @@
 % and ../../results/f1_shaped/levels_*.csv (LightGBM, like days, in_main_result); D106 is exploration.
 \section{Results: the cost of reliability}\label{sec:results}
 
+A margin tuned on one day lands within about four points of its target on the next at 90 and 95\%, and within
+two at 99\% (Table~\ref{tab:hit}); the misses go both ways, so each level below is read by interpolation between
+the runs around it (\S\ref{sec:methods}).
+
+\begin{table}[t]
+\caption{Reliability reached on the test days by the LightGBM runs tuned for each target (\%, range over the like
+test days). The steady chatbot is reported only up to 99\%.}\label{tab:hit}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Target & 90 & 95 & 99 & 99.9 & 100 \\
+\midrule
+Azure chat (2 days) & 85.8--90.0 & 91.9--96.0 & 98.3--99.4 & -- & -- \\
+BurstGPT (4 days) & 88.1--92.5 & 93.0--96.7 & 97.5--99.5 & 98.8--100 & 99.5--100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Steady chatbot: the last points cost the most}
 
 Table~\ref{tab:azure} shows the Azure chat result for LightGBM, and Figure~\ref{fig:steady} shows what the two targets mean minute by minute. Going from 90\% to 99\%
