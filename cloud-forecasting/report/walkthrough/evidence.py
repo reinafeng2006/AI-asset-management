@@ -18,9 +18,17 @@ PAR = "results/exploration/shift_v2/analysis_params.csv"
 V6 = "protocol-amendment-v0.6.md"
 DEC = "project/decisions.md"
 
-E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences; 'A larger forecaster does not change this, and the grid matters more than the hour' restored at Reina's request and followed by the two-grid facts that explain it; numbers unchanged", 'Numbers as before (verified); forecaster: Chronos-2 within about 7% on average, about the same at 99% (levels_*.csv, recomputed 12 Dec); not rechecked', 'nr'),
-        ("Abstract gap sentence reworded (Reina chose option A, 11 Dec): 'How many such servers a provider keeps depends on the reliability it promises, yet the studies … we found hold that promise fixed.'", 'Wording only; the claim is the one the independent check verified with the \'we found\' hedge; matches §1 Context (margin grows with reliability) and §2', 'nr'),
-        ("Fixed after the check: abstract: 'The studies … we found hold the service target fixed'",
+E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences; 'A larger forecaster does not change this, and the grid matters more "
+          "than the hour' restored at Reina's request and followed by the two-grid facts that explain it; numbers unchanged",
+          'Numbers as before (verified); forecaster: Chronos-2 within about 7% on average, about the same at 99% (levels_*.csv, recomputed 12 Dec); '
+          'not rechecked',
+          'nr'),
+         ("Abstract gap sentence reworded (Reina chose option A, 11 Dec): 'How many such servers a provider keeps depends on the reliability it "
+          "promises, yet the studies … we found hold that promise fixed.'",
+          "Wording only; the claim is the one the independent check verified with the 'we found' hedge; matches §1 Context (margin grows with "
+          'reliability) and §2',
+          'nr'),
+         ("Fixed after the check: abstract: 'The studies … we found hold the service target fixed'",
           'independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes); fix not rechecked yet',
           'nr'),
          ('Abstract: gap sentence added; forecaster claim narrowed (within about 7%, same at 99%); 55–60 servers; grid claim stated as a two-grid '
@@ -96,8 +104,10 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'pages',
           'v'),
          ('no tier states electricity or carbon', '0 hits for carbon / emission / renewable on all four pages', 'v')],
- 'b03': [("Average-intensity sentence removed (Reina's page edit, 12 Dec); average vs marginal stays in §1 Focus and scope, §2, §3 and §7.3", 'Wording only; Reina wrote it', 'me'),
-        ('Extension teaser dropped; average vs marginal intensity stated up front',
+ 'b03': [("Average-intensity sentence removed (Reina's page edit, 12 Dec); average vs marginal stays in §1 Focus and scope, §2, §3 and §7.3",
+          'Wording only; Reina wrote it',
+          'me'),
+         ('Extension teaser dropped; average vs marginal intensity stated up front',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -110,7 +120,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'results files and source notes)',
           'v')],
  'b05': [("Reina's page edit, 12 Dec: 'rather than'; level list in parentheses", 'Wording only; Reina wrote it', 'me'),
-        ('Reliability defined as a capacity measure, not delay or SLA availability',
+         ('Reliability defined as a capacity measure, not delay or SLA availability',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -120,7 +130,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'v'),
          ('five levels; three questions', 'protocol-amendment-v0.6.md §3–5; submission/f1-final-metrics.tex:27–46', 'v')],
  'b06': [("Reina's page edit, 12 Dec: 'the steady chatbot' (no 'below')", 'Wording only; Reina wrote it', 'me'),
-        ("'steady chatbot' and 'bursty chatbot' tied to Azure chat and BurstGPT",
+         ("'steady chatbot' and 'bursty chatbot' tied to Azure chat and BurstGPT",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -135,8 +145,11 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('two forecasters compared, LightGBM and Chronos-2', '§5 Forecasters; results/f1_shaped/levels_*.csv', 'v'),
          ('tentative extension, §7', 'project/decisions.md D111–D114', 'v')],
  'b07': [("Reina's page edit, 12 Dec: 'We focus on the margin'", 'Wording only; Reina wrote it', 'me'),
-        ("Reworded (Reina chose option A, 12 Dec): 'These totals include the servers … but they treat that margin as fixed. We focus on it, and on how it grows with the reliability the provider promises.'", 'Wording only; same claim as before', 'nr'),
-        ("Reina's page edit, 11 Dec: 'usually measures'", 'wording only', 'v'),
+         ("Reworded (Reina chose option A, 12 Dec): 'These totals include the servers … but they treat that margin as fixed. We focus on it, and on "
+          "how it grows with the reliability the provider promises.'",
+          'Wording only; same claim as before',
+          'nr'),
+         ("Reina's page edit, 11 Dec: 'usually measures'", 'wording only', 'v'),
          ('Rewritten 11 Dec in the usual research sense: focus = the part studied, placed among other AI-energy work (LBNL totals, per-request '
           'energy, EcoServe); scope = what is covered and what is left out, with the reason. Limitations stay in §9. Citations reuse sources already '
           'checked',
@@ -151,9 +164,14 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'vf'),
          ('about 55–60 servers on average', 'results/f1_shaped/levels_azure_chat_c0.1.csv 54.4–58.8; protocol-amendment-v0.6.md:39', 'v')],
  'b08': [("Reina's page edit, 12 Dec: ', not money,' dropped from (1); (3) kept as option B", 'Wording only; Reina wrote it', 'me'),
-        ("(3) reworded (Reina chose option B, 12 Dec): 'Where and when the extra carbon is emitted: on our two grids, the choice of grid changes the carbon of extra reliability more than the hours in which the extra servers run.'", 'Wording only; same scoped claim (§7.1 The grid and the hour)', 'nr'),
-        ("'A price list of reliability' replaced: 'The cost of each reliability level in idle electricity and carbon, not money' (Reina, 12 Dec)", 'Wording only; the study measures no money cost (§1 Focus and scope)', 'nr'),
-        ('Contributions trimmed: numbers left to the abstract and results; grid claim narrowed to these two grids',
+         ("(3) reworded (Reina chose option B, 12 Dec): 'Where and when the extra carbon is emitted: on our two grids, the choice of grid changes "
+          "the carbon of extra reliability more than the hours in which the extra servers run.'",
+          'Wording only; same scoped claim (§7.1 The grid and the hour)',
+          'nr'),
+         ("'A price list of reliability' replaced: 'The cost of each reliability level in idle electricity and carbon, not money' (Reina, 12 Dec)",
+          'Wording only; the study measures no money cost (§1 Focus and scope)',
+          'nr'),
+         ('Contributions trimmed: numbers left to the abstract and results; grid claim narrowed to these two grids',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -227,14 +245,10 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           "sources.md:10; protocol-amendment-v0.6.md:45. First draft said 'over four months' and 'conversation traffic', fixed",
           'vf'),
          ("trace clock; weekends inferred; scaled to Azure chat's server need; upper bound", 'protocol-amendment-v0.6.md:15, 45–47', 'v')],
- 'b17': [("eGRID sentence dropped (Reina, 12 Dec); the check itself stays in data/carbon/README.md and egrid_sanity_check.csv", 'Removal only; Electricity Maps cross-check remains', 'nr'),
-        ("'constant factor' corrected: about 6% on average; PJM gap 2.6–8.5% by hour (data/carbon/em_crosscheck/README.md)",
+ 'b17': [("'constant factor' corrected: about 6% on average; PJM gap 2.6–8.5% by hour (data/carbon/em_crosscheck/README.md)",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
-         ("Fixed after the check: eGRID agreement restated as 'within 30%' (ERCOT 10% lower)",
-          'independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh verifier (11 Dec)',
-          'vf'),
          ('Electricity Maps cross-check: ours about 6% higher; ERCOT shape identical; 5 of 6 PJM dirtiest hours; PJM best at +1 h, unexplained',
           "data/carbon/em_crosscheck/README.md, summary.csv (Steven S3, 1 Dec; checker Reina's AI)",
           'v'),
@@ -250,7 +264,6 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('ERCOT 270–364, cleanest late morning; PJM 331–368, cleanest at night; both dirtiest in the evening',
           'data/carbon/profiles.csv weekday (min 10:00 and 03:00; max 20–21)',
           'v'),
-         ('eGRID2022 check passed; average intensity', 'data/carbon/README.md:31–36; data/carbon/egrid_sanity_check.csv', 'v'),
          ("David's sign-off on the carbon inputs",
           'Signed off 2 Dec (project/board.md:104); files unchanged (sha256 all OK, meetings/signoff-prep-david-2026-12-11.md); README line 50 is '
           'stale',
@@ -264,8 +277,12 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
  'b20': [('weekday profiles; six dirtiest marked',
           'figures/fig3_grid.py:10–21 reads data/carbon/profiles.csv; checker re-ran it, PNG identical',
           'v')],
- 'b21': [("S_t written for readers (Reina, 11 Dec): K = 300C named as one server's capacity per interval; max(·,0) said in words; N_t and spare servers in words", 'Same formula as src/simulator.py:91, 94 (ceil(max(f+m,0)/(capacity*300)); spare = max(servers - ceil(actual/(capacity*300)), 0)); not rechecked', 'nr'),
-        ('formulas trimmed 11 Dec: only servers-on displayed; achieved reliability defined once (Metrics)',
+ 'b21': [("S_t written for readers (Reina, 11 Dec): K = 300C named as one server's capacity per interval; max(·,0) said in words; N_t and spare "
+          'servers in words',
+          'Same formula as src/simulator.py:91, 94 (ceil(max(f+m,0)/(capacity*300)); spare = max(servers - ceil(actual/(capacity*300)), 0)); not '
+          'rechecked',
+          'nr'),
+         ('formulas trimmed 11 Dec: only servers-on displayed; achieved reliability defined once (Metrics)',
           'wording/layout; same definitions as meetings/metrics-formulas-2026-12-03.md',
           'v'),
          ('servers-on and spare-server formulas now displayed', 'layout only', 'v'),
@@ -732,7 +749,10 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           "D79 (fold 1, Phase A, Reina's Colab); folds 2–4 Reina's commits f7caee4, cedf257, 88a0a02. 'for Azure chat' added at 754c745",
           'v'),
          ('designed the demand-shift extension', "Your own statement ('proposed no, designed yes'); D114 note", 'me')],
- 'b92': [("David's sentence", "Approved by David (david/report fab4d68, 11 Dec 23:23 UTC) and entered by him on the walkthrough page; same wording as report/contrib-david.md", 'me')],
+ 'b92': [("David's sentence",
+          'Approved by David (david/report fab4d68, 11 Dec 23:23 UTC) and entered by him on the walkthrough page; same wording as '
+          'report/contrib-david.md',
+          'me')],
  'b93': [("Steven's sentence",
           'Entered by Steven on the walkthrough page, 11 Dec 21:52 UTC (his approval); same wording as report/contrib-steven.md',
           'me')]}
