@@ -25,20 +25,20 @@ and carbon, which is the question we ask.
 
 \paragraph{Moving computing in time and space.} A separate line of work shifts flexible computing to hours or
 places where the grid is cleaner. Zheng, Chien and Suh move delay-tolerant data center work from PJM to California
-to use solar and wind power that would otherwise be curtailed~\cite{zheng2020joule}; Google caps, a day ahead, the
+to use solar and wind power that would otherwise be curtailed~\cite{zheng2020joule}; Radovanovi\'c et al.\ at Google cap, a day ahead, the
 hourly capacity available to delay-tolerant jobs in carbon-intensive hours~\cite{radovanovic2023}; and Wiesner et
 al.\ shift delay-tolerant jobs, such as nightly builds and machine-learning training, to cleaner
 hours~\cite{wiesner2021}. Across 123 regions, Sukprasert et al.\ find that moving work to a cleaner region saves
-substantially more than moving it to a cleaner hour~\cite{sukprasert2024}. The first three move jobs that can wait.
-Our extension (\S\ref{sec:shift}) asks the same question for an interactive chatbot service whose capacity, not
-only its jobs, is sized from a forecast, and links it to how providers already price
-waiting~\cite{openaibatch,anthropicbatch,openaiflex}.
+substantially more than moving it to a cleaner hour~\cite{sukprasert2024}.
+Our extension (\S\ref{sec:shift}) asks whether moving demand to cleaner hours also pays off for an interactive
+chatbot, where moving demand changes not only when the work runs but how many idle servers must be kept on, and
+links it to how providers already price waiting~\cite{openaibatch,anthropicbatch,openaiflex}.
 
 \paragraph{Data centers and the grid.} When data centers change their power use, the grid responds. Lin and Chien
-show that many data centers each following the grid's carbon signal on their own can shift together and raise the
-grid's carbon, and that sharing a day-ahead capacity plan with the grid cuts data center emissions by
-11.6--12.6\%, against 3.2--5.4\% for local coordination~\cite{lin2023planshare}. Lin et al.\ ask how reliably the
+show that when many data centers each chase the grid's cleanest hours on their own, they shift together and can
+raise the grid's carbon; sharing a day-ahead capacity plan with the grid instead cuts data center emissions by
+11.6--12.6\%, against 3.2--5.4\% with only local coordination~\cite{lin2023planshare}. Lin et al.\ ask how reliably the
 grid must power new AI data centers: in Ireland, the grid plans for about 99.9\% reliability, and connecting new
-data centers at 80\% reliability would let it host 25\% more data center capacity~\cite{lin2024exploding}. That work prices
-reliability on the grid's side; we price it on the data center's side, in idle servers held against forecast error.
-Like Lin and Chien, Sukprasert et al.\ and Wiesner et al., we use average rather than marginal carbon intensity.
+data centers at 80\% reliability would let it host 25\% more data center capacity~\cite{lin2024exploding}. They weigh
+reliability against grid capacity on the grid's side; we measure its cost on the data center's side, in idle servers
+kept on against forecast error.
