@@ -150,6 +150,7 @@ body = []
 cur_page = None
 cur_sec = None
 seen = set()
+_navdone = set()
 for b in blocks:
     new_page = b["page"] != cur_page
     if new_page:
@@ -169,7 +170,8 @@ for b in blocks:
         _w = " ".join(_ws2)
         _chip = f" <span class='who'>Checker: <b>{' and '.join(_ws2)}</b></span>" if _ws2 else ""
         _nav = ""
-        if not cont:
+        if not cont and b["file"] not in _navdone:
+            _navdone.add(b["file"])
             _navwho = " ".join(sorted({who_of(x) for x in blocks if x["file"] == b["file"]} - {""}))
             _nav = f" id='s-{b['file']}' data-nav='{NAV_LABEL.get(b['file'], '')}' data-navwho='{_navwho}'"
         body.append(f"<h3 class='sec' data-who='{_w}'{_nav}>{esc(cur_sec)}{cont}{_chip}</h3>")

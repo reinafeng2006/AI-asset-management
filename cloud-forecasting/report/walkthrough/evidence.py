@@ -487,7 +487,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('5.1× LightGBM (28,704 vs 5,666); 8.5× Chronos-2 (48,072 vs 5,670); exploration',
           'results/exploration/f1_pct_burstgpt/; project/decisions.md D106; board AI-88. First draft mixed the two, fixed',
           'vf')],
- 'b49': [("Reworded from the provider's side (Reina chose option A, 12 Dec); same claim as before", 'wording only', 'me'),
+ 'b49': [("Reworded from the provider's side (Reina chose option A, 12 Dec); same claim as before", 'wording only', 'nr'),
         ("Page edit (12 Dec, unsigned): surcharge example and the 'added after seeing the main results' sentence removed; the post-hoc disclosure remains in the Limitations (sec:limits) and 'tentative' in the Introduction and captions", 'deletions only; not rechecked', 'nr'),
         ("Opening leads with the break-even question; no longer calls an interpretation 'our main result'",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
@@ -496,7 +496,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
          ("'exploratory and its results are tentative' (11 Dec)", 'label only; matches abstract and captions', 'v'),
          ('approved after the results, so exploratory', 'project/decisions.md D111', 'v')],
- 'b50': [("Reordered for clarity (Reina chose option A, 12 Dec): missing elasticity first, then the assumed response (10% or 20% of each charged hour waits for one of the day's cleanest hours); same design as the Design paragraph", 'wording only; matches protocol shift design (P1-P3, 10/20%, six cleanest hours)', 'me'),
+ 'b50': [("Reordered for clarity (Reina chose option A, 12 Dec): missing elasticity first, then the assumed response (10% or 20% of each charged hour waits for one of the day's cleanest hours); same design as the Design paragraph", 'wording only; matches protocol shift design (P1-P3, 10/20%, six cleanest hours)', 'nr'),
         ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
          ('assumed response; break-even framing', 'project/decisions.md D114 (Reina chose option 1)', 'v'),
          ("elasticity 'not measured or sourced'", "D114. First draft said 'did not find' with no search recorded, fixed", 'vf')],
