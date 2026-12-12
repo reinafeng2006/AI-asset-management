@@ -46,21 +46,6 @@ costs 50\% of standard prices with a 24-hour window~\cite{anthropicbatch}. None 
 windows to the grid's clean hours or to carbon. Our extension, which assumes how much demand moves rather than modelling prices, shows what such a link could save: the idle saving grows with the amount of demand that moves, and the serving saving depends on moving it into hours that are
 actually cleaner. Two customer groups need different mechanisms (Table~\ref{tab:mech}).
 
-\begin{table*}[t]
-\caption{How a clean-hour price signal could reach each customer group (proposals, not tested).}\label{tab:mech}
-\small
-\begin{tabular}{@{}p{2.2cm}p{7cm}p{7.4cm}@{}}
-\toprule
- & Developers (API) & Consumers (subscriptions) \\
-\midrule
-Pay today & Per token; discounts for waiting & Flat monthly fee; usage limits \\
-Signal & Discounted windows that end in clean hours; a surcharge in busy and dirty (P3) hours & Usage counted differently by hour: more allowance in clean hours \\
-Noticed by & Price in the API and the bill; schedulers and agents act on it automatically & A default ``deliver later'' option for long tasks; a label at the moment of use \\
-Fits & Batch jobs, evaluations, scheduled pipelines & Long tasks: research reports, document batches, coding agents \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
 \paragraph{Developers and consumers.} Developers already choose between standard, flexible and batch processing,
 so the simplest change is to make the discounted windows carbon-aware: a job submitted in the evening is promised
 for the next clean hours instead of ``within 24 hours''. Chat subscribers do not see a price per message, so for

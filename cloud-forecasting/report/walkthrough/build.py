@@ -51,7 +51,7 @@ def table_html(src_file, label):
     return h + "</table></div>"
 
 TABLE_SRC = {"tab:params": "sections/04-data.tex", "tab:azure": "sections/06-results.tex",
-             "tab:burst": "tables/burstgpt.tex", "tab:shift": "tables/shift.tex", "tab:mech": "sections/08-implications.tex"}
+             "tab:burst": "tables/burstgpt.tex", "tab:shift": "tables/shift.tex", "tab:mech": "sections/07-shift.tex"}
 FIG_SRC = {"fig:timing": "figures/fig_q3_timing.png", "fig:steady": "figures/fig1_steady.png", "fig:bursty": "figures/fig2_bursty.png", "fig:grid": "figures/fig3_grid.png", "fig:steps": "figures/fig_steps.png", "fig:shift": "figures/fig4_shift.png"}
 
 def media(b):
@@ -59,7 +59,7 @@ def media(b):
     if b["kind"] == "Table":
         src = TABLE_SRC.get(lab)
         if src is None:  # match by any table file holding the label
-            for f in ["sections/04-data.tex", "sections/06-results.tex", "sections/08-implications.tex", "tables/burstgpt.tex", "tables/shift.tex"]:
+            for f in ["sections/04-data.tex", "sections/06-results.tex", "sections/07-shift.tex", "sections/08-implications.tex", "tables/burstgpt.tex", "tables/shift.tex"]:
                 if f"\\label{{{lab}}}" in open(f).read():
                     src = f
                     break
@@ -84,7 +84,7 @@ FILE_ASSIGN = {"01-context": "Reina", "02-introduction": "Reina", "05-methods": 
                "03-related": "David", "08-implications": "David", "10-contributions": "Reina"}
 # Checked paragraphs stay with the person who checked them (Reina, 11 Dec), keyed by tick_key.
 KEEP = {k: "Steven" for k in ["03-related-58e14ba1cc", "03-related-bb6384bc7d", "08-implications-5542a49d8f",
-        "08-implications-84dc12c800", "08-implications-a765905f97", "09-lessons-8e888319f5", "09-lessons-1c67dcffb7",
+        "07-shift-84dc12c800", "08-implications-a765905f97", "09-lessons-8e888319f5", "09-lessons-1c67dcffb7",
         "09-lessons-91c90a655a", "09-lessons-c5bae28452", "09-lessons-56c4b288fd", "10-contributions-4062072431",
         "10-contributions-9e89cd36fc"]}
 SEC_NAME = {"main": "Abstract", "01-context": "§1 (motivation)", "02-introduction": "§1 (question)", "03-related": "§2",

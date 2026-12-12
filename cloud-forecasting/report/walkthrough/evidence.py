@@ -691,7 +691,21 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'results/exploration/f1_pct_burstgpt/; project/decisions.md D106; board AI-88. First draft mixed the two, '
           'fixed',
           'vf')],
- 'b49': [("Reworded from the provider's side (Reina chose option A, 12 Dec); same claim as before",
+ 'b49': [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)",
+          'Wording only; §7 text still says the extension was approved after the main results were viewed (D111)',
+          'v'),
+         ("Table 4 values; 'negative = less carbon'",
+          'tables/make_tables.py from results/exploration/shift_v2/analysis_summary.csv + '
+          'results/exploration/shift_v2/analysis_params.csv; checker re-ran it: byte-identical; sign convention '
+          'checked',
+          'v')],
+ 'b50': [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)",
+          'Wording only; §7 text still says the extension was approved after the main results were viewed (D111)',
+          'v'),
+         ("script reads SUM + PAR at 99%; 'roughly follows'",
+          "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'",
+          'vf')],
+ 'b51': [("Reworded from the provider's side (Reina chose option A, 12 Dec); same claim as before",
           'wording only',
           'nr'),
          ("Page edit (12 Dec, unsigned): surcharge example and the 'added after seeing the main results' sentence "
@@ -707,7 +721,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
          ("'exploratory and its results are tentative' (11 Dec)", 'label only; matches abstract and captions', 'v'),
          ('approved after the results, so exploratory', 'project/decisions.md D111', 'v')],
- 'b50': [("Reina's page edit (12 Dec) with grammar smoothed: 'if we raised the price of some hours by a given amount'",
+ 'b52': [("Reina's page edit (12 Dec) with grammar smoothed: 'if we raised the price of some hours by a given amount'",
           'wording only; not rechecked',
           'nr'),
          ('Reordered for clarity (Reina chose option A, 12 Dec): missing elasticity first, then the assumed response '
@@ -720,9 +734,16 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ("elasticity 'not measured or sourced'",
           "D114. First draft said 'did not find' with no search recorded, fixed",
           'vf')],
- 'b51': [("Reina's page edit (12 Dec): reason for leaving out clean hours and the waiting-limit values cut from the policy part; 'on Azure chat' kept (BurstGPT's margin does not grow with the forecast); waiting limits now '12 or 24 hours' in the run count", 'merged with the plainer mechanics; not rechecked', 'nr'),
-        ("Mechanics made plainer and busy-power sentence moved to the 'work itself' paragraph (Reina, 12 Dec); same design", 'wording only; not rechecked', 'nr'),
-        ('Mechanics shortened (Reina, 12 Dec): repeating day, unmoved demand stays, forecast adjusted, margin '
+ 'b53': [("Reina's page edit (12 Dec): reason for leaving out clean hours and the waiting-limit values cut from the "
+          "policy part; 'on Azure chat' kept (BurstGPT's margin does not grow with the forecast); waiting limits now "
+          "'12 or 24 hours' in the run count",
+          'merged with the plainer mechanics; not rechecked',
+          'nr'),
+         ("Mechanics made plainer and busy-power sentence moved to the 'work itself' paragraph (Reina, 12 Dec); same "
+          'design',
+          'wording only; not rechecked',
+          'nr'),
+         ('Mechanics shortened (Reina, 12 Dec): repeating day, unmoved demand stays, forecast adjusted, margin '
           're-tuned, 750 runs, carbon per kW; same design',
           'src/shift.py header; wording only; not rechecked',
           'nr'),
@@ -766,8 +787,10 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'results/exploration/shift_v2/runs_*.csv (250 + 500); D112; board',
           'v'),
          ('serving carbon per kW of busy power', 'D114; no sourced busy-power figure', 'v')],
- 'b52': [("Page edit (12 Dec, unsigned): reworded; 90% and BurstGPT-PJM caveats dropped; 'busy-and-dirty rule' for P3", 'numbers unchanged (analysis_summary.csv); not rechecked', 'nr'),
-        ("Fixed after the check: mixed combinations 'all on PJM'",
+ 'b54': [("Page edit (12 Dec, unsigned): reworded; 90% and BurstGPT-PJM caveats dropped; 'busy-and-dirty rule' for P3",
+          'numbers unchanged (analysis_summary.csv); not rechecked',
+          'nr'),
+         ("Fixed after the check: mixed combinations 'all on PJM'",
           'independent check, 11 Dec (fresh verifier, recomputed from results files); fix rechecked by a second fresh '
           'verifier (11 Dec)',
           'vf'),
@@ -791,9 +814,17 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'results/exploration/shift_v2/runs_chat_c0.1.csv: c 0.162→0.153, peak 83→94 (ERCOT P3 20% 24 h 99%). First '
           "draft said 'flattening the peak', contradicted, fixed",
           'vf')],
- 'b53': [('Page edit (12 Dec, unsigned): break-even spelled out (7.8 / 3.65 = 2.1 kW); average-intensity caveat dropped; per-kW reason kept', '7.8/3.65 = 2.14; not rechecked', 'nr'),
-        ('Reason for per-kW reporting moved here from Design (no published busy-server power)', 'wording only; not rechecked', 'nr'),
-        ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
+ 'b55': [('Mechanisms for developers and consumers',
+          'Proposals, not tested (caption says so); D114 scope: developers and consumers',
+          'inf')],
+ 'b56': [('Page edit (12 Dec, unsigned): break-even spelled out (7.8 / 3.65 = 2.1 kW); average-intensity caveat '
+          'dropped; per-kW reason kept',
+          '7.8/3.65 = 2.14; not rechecked',
+          'nr'),
+         ('Reason for per-kW reporting moved here from Design (no published busy-server power)',
+          'wording only; not rechecked',
+          'nr'),
+         ('plain-wording pass, 11 Dec (no number or claim changed)', 'wording only', 'v'),
          ('ERCOT P2/P3: 3.6–4.1 kg/kW',
           'results/exploration/shift_v2/analysis_params.csv: chat 4.05 / 3.65; BurstGPT 3.72 / 4.00',
           'vf'),
@@ -806,30 +837,16 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'hours 10, 11, 14',
           'v'),
          ('break-even ≈2.1 kW vs 1.86 idle', '7.78 / 3.65 = 2.13', 'v')],
- 'b54': [('12 h: ERCOT evening and PJM daytime cannot reach clean hours; 24 h moves all',
+ 'b57': [('12 h: ERCOT evening and PJM daytime cannot reach clean hours; 24 h moves all',
           'results/exploration/shift_v2/analysis_params.csv unmoved hours (ERCOT 19–20 local; PJM 4, 8–12 local); none '
           'with 24 h',
           'v'),
          ('24-hour batch turnaround', 'OpenAI Batch, Anthropic Message Batches pages re-fetched 11 Dec', 'v')],
- 'b55': [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)",
-          'Wording only; §7 text still says the extension was approved after the main results were viewed (D111)',
-          'v'),
-         ("Table 4 values; 'negative = less carbon'",
-          'tables/make_tables.py from results/exploration/shift_v2/analysis_summary.csv + '
-          'results/exploration/shift_v2/analysis_params.csv; checker re-ran it: byte-identical; sign convention '
-          'checked',
-          'v')],
- 'b56': [("Caption label '(exploration)' changed to '(tentative)' (Reina, 11 Dec)",
-          'Wording only; §7 text still says the extension was approved after the main results were viewed (D111)',
-          'v'),
-         ("script reads SUM + PAR at 99%; 'roughly follows'",
-          "figures/fig4_shift.py; PNG re-made identical. 'follows' softened to 'roughly follows'",
-          'vf')],
- 'b57': [('New subsection heading',
+ 'b58': [('New subsection heading',
           'structure only; verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files '
           'and source notes)',
           'v')],
- 'b58': [("Moved from Results to Discussion; 'where the users are' and 'grid matters more' removed; 55–60 servers",
+ 'b59': [("Moved from Results to Discussion; 'where the users are' and 'grid matters more' removed; 55–60 servers",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: '
           'walkthrough/checked-archive-2026-12-11.md; verified: independent check, 11 Dec ~23:20 (fresh verifier; '
           'recomputed from results files and source notes)',
@@ -860,16 +877,16 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           "results/f1_shaped/dirtiest_share_*.csv LightGBM; flat 27.8 / 26.3. Rewritten at 754c745 with the checker's "
           'wording',
           'v')],
- 'b59': [('Grid vs hour, stated as a qualitative comparison of unlike measures, for ERCOT and PJM only; explanation '
+ 'b60': [('Grid vs hour, stated as a qualitative comparison of unlike measures, for ERCOT and PJM only; explanation '
           'untested',
           '§5 Carbon numbers; sukprasert2024 §1 (source-notes-grid.md); verified: independent check, 11 Dec ~23:20 '
           '(fresh verifier; recomputed from results files and source notes)',
           'v')],
- 'b60': [('New subsection heading',
+ 'b61': [('New subsection heading',
           'structure only; verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files '
           'and source notes)',
           'v')],
- 'b61': [('Item (3) narrowed to the two grids',
+ 'b62': [('Item (3) narrowed to the two grids',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: '
           'walkthrough/checked-archive-2026-12-11.md; verified: independent check, 11 Dec ~23:20 (fresh verifier; '
           'recomputed from results files and source notes)',
@@ -885,7 +902,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('trimmed 11 Dec: numbers dropped, points refer back to §6 (5–8.5× now only in 6.4)', 'wording only', 'v'),
          ('(1)–(3) from the main results', '§6 values above', 'v'),
          ("'should be a deliberate choice, with its carbon shown'", 'Recommendation', 'inf')],
- 'b62': [("Fixed after the check: second half labelled as speculation: 'such work might also accept less reliable "
+ 'b63': [("Fixed after the check: second half labelled as speculation: 'such work might also accept less reliable "
           "power'; 'more data center capacity'",
           'independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes); fix not '
           'rechecked yet',
@@ -894,18 +911,15 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           '2023',
           'source-notes-grid.md; proposal, not tested',
           'inf')],
- 'b63': [('New subsection heading',
+ 'b64': [('New subsection heading',
           'structure only; verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files '
           'and source notes)',
           'v')],
- 'b64': [("extension assumes how much demand moves; 'what such a link could save'", "Steven's finding", 'v'),
+ 'b65': [("extension assumes how much demand moves; 'what such a link could save'", "Steven's finding", 'v'),
          ('OpenAI Batch 50% / 24 h; async windows 30% (2 h), 40% (8 h); Anthropic 50% / 24 h',
           'provider pages re-fetched 11 Dec; D114',
           'v'),
          ('no page links windows to carbon', 'four pages re-fetched; 0 hits', 'v')],
- 'b65': [('Mechanisms for developers and consumers',
-          'Proposals, not tested (caption says so); D114 scope: developers and consumers',
-          'inf')],
  'b66': [('Developers and Consumers merged and trimmed (phone-plan analogy dropped)',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: '
           'walkthrough/checked-archive-2026-12-11.md; verified: independent check, 11 Dec ~23:20 (fresh verifier; '
@@ -1075,7 +1089,7 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'talk lessons (meetings/talk-script-2026-12-03.md:134–138); check-in feedback; not rechecked',
           'nr')],
  'b87': [("Page edit (12 Dec, unsigned): 'fix' -> 'set' fewer parameters", 'wording only', 'nr'),
-        ('market and data length in week one; fewer parameters; lighter process; price-response evidence first',
+         ('market and data length in week one; fewer parameters; lighter process; price-response evidence first',
           "§9 rewritten 11 Dec (Reina: 'the written ones are far from enough'); earlier §9 text",
           'v')],
  'b88': [('five next steps, incl. grid-dependent margin (F2) and actual hourly intensity',
