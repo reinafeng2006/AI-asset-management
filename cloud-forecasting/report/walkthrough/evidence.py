@@ -487,7 +487,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('5.1× LightGBM (28,704 vs 5,666); 8.5× Chronos-2 (48,072 vs 5,670); exploration',
           'results/exploration/f1_pct_burstgpt/; project/decisions.md D106; board AI-88. First draft mixed the two, fixed',
           'vf')],
- 'b49': [("Page edit (12 Dec, unsigned): surcharge example and the 'added after seeing the main results' sentence removed; the post-hoc disclosure remains in the Limitations (sec:limits) and 'tentative' in the Introduction and captions", 'deletions only; not rechecked', 'nr'),
+ 'b49': [("Reworded from the provider's side (Reina chose option A, 12 Dec); same claim as before", 'wording only', 'me'),
+        ("Page edit (12 Dec, unsigned): surcharge example and the 'added after seeing the main results' sentence removed; the post-hoc disclosure remains in the Limitations (sec:limits) and 'tentative' in the Introduction and captions", 'deletions only; not rechecked', 'nr'),
         ("Opening leads with the break-even question; no longer calls an interpretation 'our main result'",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
