@@ -96,7 +96,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'pages',
           'v'),
          ('no tier states electricity or carbon', '0 hits for carbon / emission / renewable on all four pages', 'v')],
- 'b03': [('Extension teaser dropped; average vs marginal intensity stated up front',
+ 'b03': [("Average-intensity sentence removed (Reina's page edit, 12 Dec); average vs marginal stays in §1 Focus and scope, §2, §3 and §7.3", 'Wording only; Reina wrote it', 'me'),
+        ('Extension teaser dropped; average vs marginal intensity stated up front',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -108,7 +109,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           '§2 Related work; lin2024exploding §3 (source-notes-grid.md); verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from '
           'results files and source notes)',
           'v')],
- 'b05': [('Reliability defined as a capacity measure, not delay or SLA availability',
+ 'b05': [("Reina's page edit, 12 Dec: 'rather than'; level list in parentheses", 'Wording only; Reina wrote it', 'me'),
+        ('Reliability defined as a capacity measure, not delay or SLA availability',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -117,7 +119,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'wording only; same definition as abstract and §5 (target vs achieved reliability)',
           'v'),
          ('five levels; three questions', 'protocol-amendment-v0.6.md §3–5; submission/f1-final-metrics.tex:27–46', 'v')],
- 'b06': [("'steady chatbot' and 'bursty chatbot' tied to Azure chat and BurstGPT",
+ 'b06': [("Reina's page edit, 12 Dec: 'the steady chatbot' (no 'below')", 'Wording only; Reina wrote it', 'me'),
+        ("'steady chatbot' and 'bursty chatbot' tied to Azure chat and BurstGPT",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
@@ -131,7 +134,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ("'Only the margin changes between reliability levels'", '§5 Figure 2 caption; params.yaml (margin is the only per-level setting)', 'v'),
          ('two forecasters compared, LightGBM and Chronos-2', '§5 Forecasters; results/f1_shaped/levels_*.csv', 'v'),
          ('tentative extension, §7', 'project/decisions.md D111–D114', 'v')],
- 'b07': [("Reworded (Reina chose option A, 12 Dec): 'These totals include the servers … but they treat that margin as fixed. We focus on it, and on how it grows with the reliability the provider promises.'", 'Wording only; same claim as before', 'nr'),
+ 'b07': [("Reina's page edit, 12 Dec: 'We focus on the margin'", 'Wording only; Reina wrote it', 'me'),
+        ("Reworded (Reina chose option A, 12 Dec): 'These totals include the servers … but they treat that margin as fixed. We focus on it, and on how it grows with the reliability the provider promises.'", 'Wording only; same claim as before', 'nr'),
         ("Reina's page edit, 11 Dec: 'usually measures'", 'wording only', 'v'),
          ('Rewritten 11 Dec in the usual research sense: focus = the part studied, placed among other AI-energy work (LBNL totals, per-request '
           'energy, EcoServe); scope = what is covered and what is left out, with the reason. Limitations stay in §9. Citations reuse sources already '
@@ -146,7 +150,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           "protocol-amendment-v0.6.md:15 ('likely understates'); first draft said 'lower bound', fixed",
           'vf'),
          ('about 55–60 servers on average', 'results/f1_shaped/levels_azure_chat_c0.1.csv 54.4–58.8; protocol-amendment-v0.6.md:39', 'v')],
- 'b08': [("(3) reworded (Reina chose option B, 12 Dec): 'Where and when the extra carbon is emitted: on our two grids, the choice of grid changes the carbon of extra reliability more than the hours in which the extra servers run.'", 'Wording only; same scoped claim (§7.1 The grid and the hour)', 'nr'),
+ 'b08': [("Reina's page edit, 12 Dec: ', not money,' dropped from (1); (3) kept as option B", 'Wording only; Reina wrote it', 'me'),
+        ("(3) reworded (Reina chose option B, 12 Dec): 'Where and when the extra carbon is emitted: on our two grids, the choice of grid changes the carbon of extra reliability more than the hours in which the extra servers run.'", 'Wording only; same scoped claim (§7.1 The grid and the hour)', 'nr'),
         ("'A price list of reliability' replaced: 'The cost of each reliability level in idle electricity and carbon, not money' (Reina, 12 Dec)", 'Wording only; the study measures no money cost (§1 Focus and scope)', 'nr'),
         ('Contributions trimmed: numbers left to the abstract and results; grid claim narrowed to these two grids',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
