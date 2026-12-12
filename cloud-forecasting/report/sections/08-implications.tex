@@ -6,14 +6,16 @@
 
 \subsection{What the results mean}
 
-\paragraph{Answers to our three questions.} \textbf{How much more?} On the steady chatbot, 90\% to 99\% roughly
-doubles idle electricity and adds 60--66\,kg CO$_2$ a day for about 55--60 servers. \textbf{Does it keep climbing?}
-Yes: each step costs more per point than the one before, in electricity and in carbon. The rise passes our
-robustness test for LightGBM from 95 to 99\% on both chatbots and from 99 to 99.9\% on the bursty one, and for
-Chronos-2 from 95 to 99\% on the bursty one; the other steps and forecasters are inconclusive, and 100\% cannot be
-separated from 99.9\%. \textbf{When does the carbon land?} Across the day: for LightGBM the grid's six dirtiest
-hours receive 22--34\% of the extra carbon, never concentrated there: about what an even spread would give
-(26--28\%) on ERCOT, and on PJM less for the steady chatbot and about even or somewhat more for the bursty one.
+\paragraph{Answers to our three questions from our introduction.} \textbf{How much more?} On the steady chatbot,
+each point from 90 to 95\% costs 11--15\,kWh of idle electricity a day, and each point from 95 to 99\% about 31\,kWh.
+In total, going from 90\% to 99\% roughly doubles idle electricity and adds 60--66\,kg CO$_2$ a day for about 55--60
+servers. \textbf{Does it keep climbing?} Yes: each step costs more per point than the one before, in electricity and
+in carbon. The rise passes our robustness test in four cases: LightGBM from 95 to 99\% on both chatbots and from 99
+to 99.9\% on the bursty one, and Chronos-2 from 95 to 99\% on the bursty one. The other steps and forecasters are
+inconclusive, and 100\% cannot be told apart from 99.9\%. \textbf{When does the carbon land?} Spread over the day,
+not concentrated in the dirtiest hours. For LightGBM, the grid's six dirtiest hours receive 22--34\% of the extra
+carbon, close to an even spread (26--28\%): about even on ERCOT, lower on PJM for the steady chatbot, and even or
+slightly higher for the bursty one.
 
 \paragraph{The grid and the hour.} Between our two grids, the same step emits about 10\% more on PJM, while within
 each grid the timing of the extra carbon is close to an even spread. These are different measures---a difference

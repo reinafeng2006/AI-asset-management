@@ -846,7 +846,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
           'structure only; verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files '
           'and source notes)',
           'v')],
- 'b59': [("Moved from Results to Discussion; 'where the users are' and 'grid matters more' removed; 55–60 servers",
+ 'b59': [("David's page edit (12 Dec): per-point costs added (11-15 and 31 kWh, as in §5.1); 'four cases'; timing answer reworded", "David's own wording; numbers match §5.1 and §5.3", 'me'),
+        ("Moved from Results to Discussion; 'where the users are' and 'grid matters more' removed; 55–60 servers",
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: '
           'walkthrough/checked-archive-2026-12-11.md; verified: independent check, 11 Dec ~23:20 (fresh verifier; '
           'recomputed from results files and source notes)',
