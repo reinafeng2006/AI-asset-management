@@ -295,7 +295,8 @@ E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences
          ('forecaster energy 0.08 Wh/test day, about a million times smaller',
           'submission/f1-final-metrics.tex:106 (0.08 Wh vs 126 kWh ≈ 1.6 × 10⁶)',
           'v')],
- 'b24': [('Confound sentence added: different margin rules, so chatbots compared by shape, not size',
+ 'b24': [("Reasons added (Reina, 12 Dec): rules differ because of training-data length (Azure too few days for an hourly error shape); chosen before the levels were run so results could not steer the choice", 'protocol.md amendment v0.7 item 1 (reason: Azure has too few training days to learn an hourly error shape); decided before any F1 result was viewed (v0.7 header); not rechecked', 'nr'),
+        ('Confound sentence added: different margin rules, so chatbots compared by shape, not size',
           'Changed in the 11 Dec restructure (review fixes); not rechecked yet. Earlier checked text: walkthrough/checked-archive-2026-12-11.md; '
           'verified: independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes)',
           'v'),
