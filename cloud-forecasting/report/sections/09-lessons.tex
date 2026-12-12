@@ -56,7 +56,7 @@ it does not need.
 \subsection{What we learned: technical}
 
 \paragraph{Compare at equal reliability.} Our first plan compared forecasters by the idle electricity they saved.
-On our first test day only one of eight forecaster versions reached its reliability target; most were more
+On our first test day, only one of the eight forecaster setups we were testing then reached its reliability target; most were more
 reliable than asked. A more reliable version keeps more servers on, so its electricity cannot be compared fairly
 with that of a less reliable one. We therefore compared every version at the same achieved reliability. Once
 reliability had to be set for every run, its cost became a question in itself, and feedback at the check-in turned
@@ -66,17 +66,15 @@ it into the question of this report.
 electricity. In our runs the margin, which the reliability target sets, decided the cost: Chronos-2 lowered it only slightly
 compared with LightGBM (401 against 407\,kWh a day at 99\% on the steady chatbot). The forecast still matters: the
 much simpler copy-yesterday forecast needed about a third more idle electricity on the steady chatbot, on the one
-day where it could be measured, and 8\% more on the bursty one at 99\%. With either learned forecaster, the
-reliability target set the cost.
+day where it could be measured, and 8\% more on the bursty one at 99\%.
 
 \paragraph{The margin rule must suit the traffic.} A margin that is a share of the forecast works for the steady
 chatbot, but on the bursty chatbot it cost 5.1--8.5 times as much at 99\% as a margin set by the hour of the day
-(\S\ref{sec:results}). Our explanation, which we did not test, is that bursts do not grow with the forecast, so a margin that does wastes servers in busy hours and
+(\S\ref{sec:results}). Our explanation, which we did not test, is that bursts do not grow with the forecast, so that a margin that grows with the forecast wastes servers in busy hours and
 still misses bursts in quiet ones. The rule has to be chosen for the shape of the traffic, before looking at results.
 
 \paragraph{The data decide which levels can be measured.} Each level needs enough short minutes to count:
-99.9\% allows about one a day and 100\% none, so a few test days cannot tell these levels apart: for the bursty
-chatbot, 100\% could not be separated from 99.9\%, and for the steady chatbot we stop at 99\%. Before
+99.9\% allows about one a day and 100\% none, so a few test days cannot tell these levels apart. For the bursty chatbot, 100\% could not be separated from 99.9\%, and for the steady chatbot we stop at 99\%. Before
 promising a result at a level, we should have counted how many test days it needs.
 
 \paragraph{Write the rules before seeing the results.} We decided how to read values between runs, which test
@@ -85,8 +83,7 @@ days count and which demand-shift policy is the main one before we saw those res
 
 \paragraph{Check numbers against the results, not against the text.} Checks by a teammate who had not written
 the part caught real errors before submission: the demand-shift code first charged the wrong hours, and drafts of
-this report misstated how finely the margin was tuned and how much more copy-yesterday cost. In each case the text
-looked right, and only reading the results files showed the error.
+this report misstated how finely the margin was tuned and how much more copy-yesterday cost.
 
 \subsection{What we learned: about projects}
 
