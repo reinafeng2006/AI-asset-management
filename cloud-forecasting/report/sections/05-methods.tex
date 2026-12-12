@@ -53,7 +53,8 @@ tested on the day after. We keep only \emph{like days}: test days of the same da
 hourly demand correlated at least 0.9 and a daily total within 15\%. Azure chat gives two like test days (15 and
 16 May 2024), so we report it up to 99\%; at 99.9\%, two days allow only about three short minutes, too few to
 estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\%. Our
-group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding to whole servers does not dominate.
+group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding up to whole servers, at most one extra server per
+interval, stays small next to the servers switched on.
 
 
 \paragraph{Electricity and carbon.} Idle electricity is the spare server-hours times idle power,
