@@ -18,7 +18,8 @@ PAR = "results/exploration/shift_v2/analysis_params.csv"
 V6 = "protocol-amendment-v0.6.md"
 DEC = "project/decisions.md"
 
-E = {'b00': [("Abstract gap sentence reworded (Reina chose option A, 11 Dec): 'How many such servers a provider keeps depends on the reliability it promises, yet the studies … we found hold that promise fixed.'", 'Wording only; the claim is the one the independent check verified with the \'we found\' hedge; matches §1 Context (margin grows with reliability) and §2', 'nr'),
+E = {'b00': [("Abstract rewritten for newcomers (Reina, 12 Dec): plain sentences; 'A larger forecaster does not change this, and the grid matters more than the hour' restored at Reina's request and followed by the two-grid facts that explain it; numbers unchanged", 'Numbers as before (verified); forecaster: Chronos-2 within about 7% on average, about the same at 99% (levels_*.csv, recomputed 12 Dec); not rechecked', 'nr'),
+        ("Abstract gap sentence reworded (Reina chose option A, 11 Dec): 'How many such servers a provider keeps depends on the reliability it promises, yet the studies … we found hold that promise fixed.'", 'Wording only; the claim is the one the independent check verified with the \'we found\' hedge; matches §1 Context (margin grows with reliability) and §2', 'nr'),
         ("Fixed after the check: abstract: 'The studies … we found hold the service target fixed'",
           'independent check, 11 Dec ~23:20 (fresh verifier; recomputed from results files and source notes); fix not rechecked yet',
           'nr'),

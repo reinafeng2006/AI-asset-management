@@ -23,23 +23,24 @@
 \renewcommand{\shortauthors}{Feng, Lee and Zhang (THE CHILI)}
 
 \begin{abstract}
-Behind every instant chatbot reply stand GPU servers that were switched on before the requests arrived, and the
-spare ones sit idle, drawing power, waiting for a burst that may never come. How many such servers a provider keeps
-depends on the reliability it promises, yet the studies of AI energy and carbon we found hold that promise fixed. We
-ask what each extra level of reliability---the target share of minutes in which enough servers are on---costs in
-idle electricity and grid carbon.
-For each reliability level, we simulate a provider that decides how many servers to keep on from a demand forecast
-plus a safety margin. We run it on real traffic from a steady service (Azure chat) and a bursty one (BurstGPT),
-and measure its environmental impact as the carbon emitted by each hour's idle electricity, using the hourly
-carbon intensity of the Texas (ERCOT) and Mid-Atlantic (PJM) grids. Reliability going from 90\% to 99\% almost doubles idle electricity (215 to 407\,kWh a day for
-a group of about 55--60 servers) and adds 60--66\,kg CO$_2$ a day; each point above 95\% costs two to three times as
-much as one below it, in electricity and in carbon, and, for the bursty chatbot, past 99\% the cost rises faster still. A large pre-trained
-forecaster needs within about 7\% of a small tree model's idle electricity, and about the same at 99\%. The same idle electricity emits about 10\% more on PJM than on ERCOT,
-while the extra carbon is not concentrated in either grid's dirtiest hours. Building on these results, we test a tentative solution: if demand moves from
-busy, dirty hours to clean ones, each 1\% of the day's demand moved saves roughly 1\% of idle carbon; we discuss how
-providers, who already discount waiting, could offer such a price signal to developers and consumers. The results rest on
-two to four test days, one month of grid data and a simulated provider, so they show the shape and rough size of the
-cost rather than a measurement of a real service.
+Behind every instant chatbot reply stand GPU servers that were switched on before the requests arrived; the spare
+ones sit idle, drawing power, waiting for a burst that may never come. How many spare servers a provider keeps
+depends on how reliable it promises to be, yet the studies of AI energy and carbon we found treat that promise as
+fixed. We ask what each extra step of reliability costs in idle electricity and in carbon from the power grid, where
+reliability means the share of minutes in which enough servers are on. We simulate a provider that forecasts demand
+and switches on servers for the forecast plus a safety margin, raising the margin to reach higher reliability. We
+run it on real traffic from two chatbot services, one steady (Azure chat) and one bursty (BurstGPT), and turn each
+hour's idle electricity into carbon with hourly data for the Texas (ERCOT) and Mid-Atlantic (PJM) grids. Going from
+90\% to 99\% reliability almost doubles the idle electricity of about 55--60 servers, from 215 to 407\,kWh a day, and
+adds 60--66\,kg of CO$_2$ a day. The last points cost the most: each point above 95\% costs two to three times as much
+electricity and carbon as a point below it, and for the bursty service the cost rises faster still beyond 99\%. A
+larger forecaster does not change this, and the grid matters more than the hour: the same idle electricity emits
+about 10\% more CO$_2$ on PJM than on ERCOT, while the extra carbon is not concentrated in either grid's dirtiest
+hours. Building on these results, we test a tentative remedy: if some demand moves from busy, high-carbon hours to
+cleaner ones, each 1\% of the day's demand moved saves roughly 1\% of idle carbon. We discuss how providers, who
+already give discounts for waiting, could offer such a price signal to developers and consumers. The results rest
+on two to four test days, one month of grid data and a simulated provider, so they show the shape and rough size of
+the cost rather than a measurement of a real service.
 \end{abstract}
 
 \maketitle
