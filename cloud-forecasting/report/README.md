@@ -1,4 +1,4 @@
-> **What this file is for:** the final report (ACM conference format, due Fri 11 Dec 2026, 23:59), built here in the repo instead of Overleaf (Reina, 11 Dec); how to build it and which file holds which section. New: skeleton only; text follows `../meetings/report-plan-2026-12-11.md`.
+> **What this file is for:** the final report, "The Carbon Cost of Reliability" (ACM conference format, 11 pages, submitted 11 Dec 2026 and graded 200/200): how to build it, which file holds which section, and the writing rules the team used. **New (15 Dec 2026):** updated from the drafting-stage version for outside readers; the drafting workflow below is kept as a record.
 
 # Final report
 
@@ -6,13 +6,25 @@ Build from this folder (needs TeX Live with `texlive-publishers`, `texlive-latex
 
     pdflatex main && bibtex main && pdflatex main && pdflatex main
 
-| File | Content | Writer |
-| --- | --- | --- |
-| `main.tex` | Title, authors, abstract, section order | Reina's AI |
-| `sections/01-context.tex` … `08-lessons.tex` | §1a–§8 | Reina's AI |
-| `sections/09-contributions.tex` | §9, from `contrib-david.md`, `contrib-steven.md`, Reina's paragraph | each person |
-| `references.bib` | Only sources read in full | Reina's AI, Steven's notes |
-| `figures/` | Figures 1–2 (David), 3–4 (Reina's AI) | as named |
+**Read it:** [main.pdf](main.pdf).
+
+| File | Content |
+| --- | --- |
+| `main.tex` | Title, authors, abstract, section order |
+| `sections/01-context.tex`, `02-introduction.tex` | §1 Introduction |
+| `sections/03-related.tex` | §2 Related work |
+| `sections/04-data.tex`, `05-methods.tex` | §3 Data and setup, §4 Methods |
+| `sections/06-results.tex` | §5 Results: the cost of reliability |
+| `sections/07-shift.tex` | §6 Extension: moving demand to clean hours |
+| `sections/08-implications.tex` | §7 Discussion: what the results mean, implications, pricing clean hours |
+| `sections/09-lessons.tex` | §7.4 Limitations, §8 Conclusion, §9 What we learned |
+| `sections/10-contributions.tex` | §10 Team contributions |
+| `references.bib` | References (only sources the team read in full) |
+| `figures/` | Each figure as PDF and PNG, with the script that draws it from the results and data files |
+| `tables/` | Table sources |
+| `walkthrough/` | The evidence walkthrough: every paragraph of the report linked to the results file and check behind it |
+
+## How it was written (record)
 
 **Walkthrough page (Reina, 11 Dec).** After every change to the article, rebuild the evidence walkthrough and republish it at https://claude.ai/artifact/P7ZdgYA1kHeX5VRC7bDggd: update `walkthrough/evidence.py` for any changed claim (mark it `nr` until rechecked), rebuild the PDF, then run `python walkthrough/build.py <page.html>` and republish that page to the same link. Paragraphs on that page are editable (11 Dec): Reina's edits are saved in the page's database, collection `edits`, one document per paragraph id (`text`, `original`, `page`, `section`, `savedAt`). To apply them, read `edits` with the artifact data tool, change the matching `.tex` text, rebuild, mark changed claims `nr` in `walkthrough/evidence.py`, delete each applied document, and republish (without changing the page's declared capabilities).
 
