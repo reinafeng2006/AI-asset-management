@@ -1,0 +1,625 @@
+series,version,fold,test_day,lead_min,capacity_scale,demand_measure,from,to,points,status,like_day,d_idle_kwh,d_idle_kwh_per_point,scenario,grid,d_kg_co2_per_point,policy,share,max_wait
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,111.7575833333334,27.93939583333335,P1_s10_w12_ERCOT,ERCOT,8.745134621636616,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,63.883809523809504,12.776761904761901,P1_s10_w12_ERCOT,ERCOT,4.005134338488095,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,125.35994047618993,31.339985119047483,P1_s10_w12_ERCOT,ERCOT,9.820920862910668,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,ok,True,56.57860465116272,11.315720930232544,P1_s10_w12_PJM,PJM,3.902769621209296,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,127.37415534883701,31.843538837209252,P1_s10_w12_PJM,PJM,10.985255197878356,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,74.85784090909087,14.971568181818174,P1_s10_w12_PJM,PJM,5.167356669204542,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,124.22776470588207,31.056941176470517,P1_s10_w12_PJM,PJM,10.717483538823508,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,111.7575833333334,27.93939583333335,P1_s10_w24_ERCOT,ERCOT,8.745134621636616,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,63.883809523809504,12.776761904761901,P1_s10_w24_ERCOT,ERCOT,4.005134338488095,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,125.35994047618993,31.339985119047483,P1_s10_w24_ERCOT,ERCOT,9.820920862910668,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,133.29358829268284,33.32339707317071,P1_s10_w24_PJM,PJM,11.487746172126332,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,65.07342857142854,13.014685714285708,P1_s10_w24_PJM,PJM,4.490395710119998,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,136.1475714285708,34.0368928571427,P1_s10_w24_PJM,PJM,11.740992552749947,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,118.36363636363643,29.590909090909108,P1_s20_w12_ERCOT,ERCOT,9.254975081454553,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,58.94742295356289,11.78948459071258,P1_s20_w12_ERCOT,ERCOT,3.6914368060672134,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,131.89272868791684,32.97318217197921,P1_s20_w12_ERCOT,ERCOT,10.324404014186417,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,ok,True,56.57860465116272,11.315720930232544,P1_s20_w12_PJM,PJM,3.902769621209296,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,127.37415534883701,31.843538837209252,P1_s20_w12_PJM,PJM,10.985255197878356,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,74.85784090909087,14.971568181818174,P1_s20_w12_PJM,PJM,5.167356669204542,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,124.22776470588207,31.056941176470517,P1_s20_w12_PJM,PJM,10.717483538823508,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,118.36363636363643,29.590909090909108,P1_s20_w24_ERCOT,ERCOT,9.254975081454553,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,58.94742295356289,11.78948459071258,P1_s20_w24_ERCOT,ERCOT,3.6914368060672134,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,131.89272868791684,32.97318217197921,P1_s20_w24_ERCOT,ERCOT,10.324404014186417,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,135.83246153846136,33.95811538461534,P1_s20_w24_PJM,PJM,11.700901591711524,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,57.36613150463887,11.473226300927774,P1_s20_w24_PJM,PJM,3.9551684544230143,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,150.40261774461027,37.60065443615257,P1_s20_w24_PJM,PJM,12.960405205791048,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,130.47828260869568,32.61957065217392,P2_s10_w12_ERCOT,ERCOT,10.187619360597825,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,69.71418560606057,13.942837121212113,P2_s10_w12_ERCOT,ERCOT,4.359141430734843,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,122.1595762987011,30.539894074675274,P2_s10_w12_ERCOT,ERCOT,9.551768831164761,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,138.263218124084,34.565804531021,P2_s10_w12_PJM,PJM,11.900559848386472,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,64.97367914438496,12.994735828876992,P2_s10_w12_PJM,PJM,4.4768966110647,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,130.33129411764685,32.58282352941171,P2_s10_w12_PJM,PJM,11.225606926588213,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,118.31898550724623,29.579746376811556,P2_s10_w24_ERCOT,ERCOT,9.230021206007237,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,66.40627012522359,13.281254025044717,P2_s10_w24_ERCOT,ERCOT,4.1449508266981185,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,129.63248372093,32.4081209302325,P2_s10_w24_ERCOT,ERCOT,10.11330836333022,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,137.4447093373493,34.36117733433733,P2_s10_w24_PJM,PJM,11.834103432058352,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,72.06036920933471,14.412073841866942,P2_s10_w24_PJM,PJM,4.96634333907628,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,120.18574349667233,30.046435874168083,P2_s10_w24_PJM,PJM,10.352434049201271,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,125.12727272727273,31.28181818181818,P2_s20_w12_ERCOT,ERCOT,9.737204295272733,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,66.05310559006216,13.210621118012432,P2_s20_w12_ERCOT,ERCOT,4.116944138976706,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,123.51728571428515,30.879321428571288,P2_s20_w12_ERCOT,ERCOT,9.620450799991033,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,131.48398490566035,32.87099622641509,P2_s20_w12_PJM,PJM,11.300182525830188,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,64.55538776465079,12.911077552930157,P2_s20_w12_PJM,PJM,4.439946878079306,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,121.9222530120478,30.48056325301195,P2_s20_w12_PJM,PJM,10.479269684706523,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,112.964,28.241,P2_s20_w24_ERCOT,ERCOT,8.754007788,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,64.5035227272727,12.90070454545454,P2_s20_w24_ERCOT,ERCOT,4.001691717920453,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,124.92337727272661,31.230844318181653,P2_s20_w24_ERCOT,ERCOT,9.69925399749938,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,134.9634083333333,33.74085208333332,P2_s20_w24_PJM,PJM,11.600886475969446,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,64.94464367816096,12.988928735632191,P2_s20_w24_PJM,PJM,4.46773583958489,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,118.93484754990885,29.733711887477213,P2_s20_w24_PJM,PJM,10.224545917067715,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,117.94396846846837,29.485992117117092,P3_s10_w12_ERCOT,ERCOT,9.207524257073253,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,68.40215034965027,13.680430069930054,P3_s10_w12_ERCOT,ERCOT,4.277510942103143,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,120.04930050504981,30.012325126262454,P3_s10_w12_ERCOT,ERCOT,9.37394051199174,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,ok,True,53.40857142857135,10.68171428571427,P3_s10_w12_PJM,PJM,3.681981721469387,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,129.6323063492062,32.40807658730155,P3_s10_w12_PJM,PJM,11.172270121479126,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,65.83977272727273,13.167954545454545,P3_s10_w12_PJM,PJM,4.542150272909089,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,123.47556951871627,30.868892379679068,P3_s10_w12_PJM,PJM,10.64681968843313,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,117.45899999999978,29.364749999999944,P3_s10_w24_ERCOT,ERCOT,9.151476488999986,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,65.02210051546385,13.00442010309277,P3_s10_w24_ERCOT,ERCOT,4.0570351435438115,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,126.25524999999948,31.56381249999987,P3_s10_w24_ERCOT,ERCOT,9.855152282262459,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,ok,True,55.79999999999998,11.159999999999997,P3_s10_w24_PJM,PJM,3.8471043428181844,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,131.58856603773575,32.897141509433936,P3_s10_w24_PJM,PJM,11.335449185916847,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,64.55025788834953,12.910051577669908,P3_s10_w24_PJM,PJM,4.453255914189924,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,131.2520624999998,32.81301562499995,P3_s10_w24_PJM,PJM,11.31335203635442,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,117.28145454545461,29.320363636363652,P3_s20_w12_ERCOT,ERCOT,9.132441291272734,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,66.99987951807228,13.399975903614456,P3_s20_w12_ERCOT,ERCOT,4.170330969212853,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,122.59372048192756,30.64843012048189,P3_s20_w12_ERCOT,ERCOT,9.536952116000585,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,130.6038857142857,32.650971428571424,P3_s20_w12_PJM,PJM,11.246396702400002,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,65.07213857466058,13.014427714932117,P3_s20_w12_PJM,PJM,4.487036657267074,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,115.74889411764696,28.93722352941174,P3_s20_w12_PJM,PJM,9.974120290164699,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,111.35199999999998,27.837999999999994,P3_s20_w24_ERCOT,ERCOT,8.647515596000002,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,64.05297386419142,12.810594772838282,P3_s20_w24_ERCOT,ERCOT,3.976797378304589,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,121.3681348314604,30.3420337078651,P3_s20_w24_ERCOT,ERCOT,9.424723559157279,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,139.41415384615385,34.85353846153846,P3_s20_w24_PJM,PJM,12.002136553107686,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,61.027339449541216,12.205467889908244,P3_s20_w24_PJM,PJM,4.206221803179124,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,114.7600625,28.690015625,P3_s20_w24_PJM,PJM,9.885851108640626,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,ok,True,56.57860465116272,11.315720930232544,base,ERCOT,3.554038177953484,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,127.37415534883701,31.843538837209252,base,ERCOT,9.982558322198127,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,base,ERCOT,,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,base,ERCOT,,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,74.85784090909087,14.971568181818174,base,ERCOT,4.697784449693179,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,124.22776470588207,31.056941176470517,base,ERCOT,9.746145262588211,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,base,ERCOT,,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,base,ERCOT,,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.9,0.95,5.0,ok,True,56.57860465116272,11.315720930232544,base,PJM,3.902769621209296,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.95,0.99,4.0,ok,True,127.37415534883701,31.843538837209252,base,PJM,10.985255197878356,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,base,PJM,,none,0.0,0
+chat,lgbm,1,2024-05-15,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,base,PJM,,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.9,0.95,5.0,ok,True,74.85784090909087,14.971568181818174,base,PJM,5.167356669204542,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.95,0.99,4.0,ok,True,124.22776470588207,31.056941176470517,base,PJM,10.717483538823508,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.99,0.999,0.9,too few minutes to estimate,True,,,base,PJM,,none,0.0,0
+chat,lgbm,2,2024-05-16,10,0.1,weighted,0.999,1.0,0.1,too few minutes to estimate,True,,,base,PJM,,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1396.3374285714272,279.26748571428544,P1_s10_w12_ERCOT,ERCOT,88.65214615909554,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1995.014299999997,498.7535749999993,P1_s10_w12_ERCOT,ERCOT,159.24662765560169,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,962.7446511627909,192.54893023255818,P1_s10_w12_ERCOT,ERCOT,60.46805758939536,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1923.2751920757964,480.8187980189491,P1_s10_w12_ERCOT,ERCOT,151.31246496211367,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1444.7471105820096,1605.2745673133438,P1_s10_w12_ERCOT,ERCOT,505.2520506767372,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2337.5338904761866,584.3834726190466,P1_s10_w12_ERCOT,ERCOT,183.86337777191483,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,890.883636363636,178.1767272727272,P1_s10_w12_ERCOT,ERCOT,55.85406859927275,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2008.7856490326963,502.19641225817406,P1_s10_w12_ERCOT,ERCOT,158.06738928083416,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4069.245445916792,4521.383828796435,P1_s10_w12_ERCOT,ERCOT,1423.0948058047393,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w12_ERCOT,ERCOT,,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not separable,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1508.63855574614,377.159638936535,P1_s10_w12_PJM,PJM,123.12573613357932,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,880.0457142857149,176.009142857143,P1_s10_w12_PJM,PJM,60.969282174593445,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1758.750863095238,439.6877157738095,P1_s10_w12_PJM,PJM,152.21313169369603,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1610.1059369047625,1789.0065965608471,P1_s10_w12_PJM,PJM,619.2743572791849,P1,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2312.3411419432186,578.0852854858047,P1_s10_w12_PJM,PJM,200.12545880707916,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,920.3438297872349,184.06876595744697,P1_s10_w12_PJM,PJM,63.79817112000005,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1982.2820063829772,495.5705015957443,P1_s10_w12_PJM,PJM,171.55087658957484,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4043.168179999997,4492.409088888885,P1_s10_w12_PJM,PJM,1555.0552030521994,P1,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w12_PJM,PJM,,P1,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1345.3699906015045,269.07399812030087,P1_s10_w24_ERCOT,ERCOT,85.41529348765043,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1988.7760129870067,497.19400324675166,P1_s10_w24_ERCOT,ERCOT,158.7600910683534,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,895.082727272727,179.0165454545454,P1_s10_w24_ERCOT,ERCOT,56.246841657000004,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1756.6084518716584,439.1521129679146,P1_s10_w24_ERCOT,ERCOT,138.1967139424719,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1595.7724117647067,1773.0804575163406,P1_s10_w24_ERCOT,ERCOT,558.0701843114664,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2296.254756097559,574.0636890243898,P1_s10_w24_ERCOT,ERCOT,180.6147427179755,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,887.4477551020404,177.4895510204081,P1_s10_w24_ERCOT,ERCOT,55.639637837632634,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1978.1596847111718,494.53992117779296,P1_s10_w24_ERCOT,ERCOT,155.64575514316198,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4056.9589450847434,4507.73216120527,P1_s10_w24_ERCOT,ERCOT,1418.8182958790276,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w24_ERCOT,ERCOT,,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1688.2527272727211,422.0631818181803,P1_s10_w24_PJM,PJM,137.78561019831773,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,910.6813636363636,182.1362727272727,P1_s10_w24_PJM,PJM,63.090878803363694,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1731.0194024064185,432.75485060160463,P1_s10_w24_PJM,PJM,149.8125844890202,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1606.1807008403366,1784.6452231559294,P1_s10_w24_PJM,PJM,617.7606524743409,P1,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2293.423281420764,573.355820355191,P1_s10_w24_PJM,PJM,198.48488234990373,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,918.9599999999987,183.79199999999975,P1_s10_w24_PJM,PJM,63.69192451199992,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1993.243,498.31075,P1_s10_w24_PJM,PJM,172.5006903053855,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4045.8620799999962,4495.402311111106,P1_s10_w24_PJM,PJM,1556.0887924098854,P1,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s10_w24_PJM,PJM,,P1,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1379.6364198717952,275.92728397435906,P1_s20_w12_ERCOT,ERCOT,87.59502378481154,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1994.7262384615346,498.68155961538366,P1_s20_w12_ERCOT,ERCOT,159.2263300465978,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,930.0417977528105,186.0083595505621,P1_s20_w12_ERCOT,ERCOT,58.415360871640495,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1918.2789228048268,479.5697307012067,P1_s20_w12_ERCOT,ERCOT,150.9216467304267,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1445.362682010582,1605.9585355673132,P1_s20_w12_ERCOT,ERCOT,505.4485084845111,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2331.68271428571,582.9206785714275,P1_s20_w12_ERCOT,ERCOT,183.41492339753538,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,910.2374999999997,182.04749999999996,P1_s20_w12_ERCOT,ERCOT,57.069526492499925,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1986.281291313559,496.57032282838975,P1_s20_w12_ERCOT,ERCOT,156.2922139924674,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4045.197671186439,4494.664079096044,P1_s20_w12_ERCOT,ERCOT,1414.6953688466522,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w12_ERCOT,ERCOT,,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not separable,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1671.2807719780212,417.8201929945053,P1_s20_w12_PJM,PJM,136.39790939544974,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,870.2320000000004,174.0464000000001,P1_s20_w12_PJM,PJM,60.286442412800035,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1677.2628730158704,419.3157182539676,P1_s20_w12_PJM,PJM,145.1625406979204,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2167.1759259118517,541.7939814779629,P1_s20_w12_PJM,PJM,187.55858781465082,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,902.0999999999999,180.42,P1_s20_w12_PJM,PJM,62.52827651024995,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1958.6885000000007,489.67212500000016,P1_s20_w12_PJM,PJM,169.5141381874048,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4005.3798000000006,4450.4220000000005,P1_s20_w12_PJM,PJM,1540.5162332968337,P1,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w12_PJM,PJM,,P1,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1295.9132703570754,259.1826540714151,P1_s20_w24_ERCOT,ERCOT,82.3146343966544,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1956.9531519674301,489.23828799185753,P1_s20_w24_ERCOT,ERCOT,156.21886191806107,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,892.9282758620702,178.58565517241405,P1_s20_w24_ERCOT,ERCOT,56.112748507034574,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1718.3438024289726,429.58595060724315,P1_s20_w24_ERCOT,ERCOT,135.1928984649373,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2159.8350975609746,539.9587743902437,P1_s20_w24_ERCOT,ERCOT,169.89812470034747,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,871.960408163266,174.3920816326532,P1_s20_w24_ERCOT,ERCOT,54.67731641265309,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1921.7577782312906,480.43944455782264,P1_s20_w24_ERCOT,ERCOT,151.2063958926396,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3959.4026666666614,4399.33629629629,P1_s20_w24_ERCOT,ERCOT,1384.7229582991097,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w24_ERCOT,ERCOT,,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,550.6509081684412,110.13018163368824,P1_s20_w24_PJM,PJM,35.97321619465115,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1835.4059601139556,458.8514900284889,P1_s20_w24_PJM,PJM,149.79653161814235,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1612.2169999999978,403.05424999999946,P1_s20_w24_PJM,PJM,139.52544027921363,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2131.9521860465106,532.9880465116277,P1_s20_w24_PJM,PJM,184.5105465239069,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,878.2146534653466,175.64293069306933,P1_s20_w24_PJM,PJM,60.86553924831683,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1903.5729773691637,475.8932443422909,P1_s20_w24_PJM,PJM,164.74195826450023,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4023.661828571423,4470.735365079358,P1_s20_w24_PJM,PJM,1547.5492953213156,P1,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P1_s20_w24_PJM,PJM,,P1,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1350.9030877573127,270.18061755146255,P2_s10_w12_ERCOT,ERCOT,85.7585788224017,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1846.9187948717877,461.7296987179469,P2_s10_w12_ERCOT,ERCOT,147.39507032680712,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,930.384827586206,186.0769655172412,P2_s10_w12_ERCOT,ERCOT,58.42781189958619,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1911.2704724137925,477.8176181034481,P2_s10_w12_ERCOT,ERCOT,150.3535909765622,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1467.3048428571437,1630.3387142857152,P2_s10_w12_ERCOT,ERCOT,513.1633509643395,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2399.4754749999997,599.8688687499999,P2_s10_w12_ERCOT,ERCOT,188.72922705918745,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3159.894767857143,3510.994186507937,P2_s10_w12_ERCOT,ERCOT,1105.0955167178652,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,917.6400000000003,183.52800000000008,P2_s10_w12_ERCOT,ERCOT,57.51799951200005,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1993.4614237288097,498.3653559322024,P2_s10_w12_ERCOT,ERCOT,156.8485181313839,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4065.838139907548,4517.597933230609,P2_s10_w12_ERCOT,ERCOT,1421.9403684292677,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w12_ERCOT,ERCOT,,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1747.0225471698104,436.7556367924526,P2_s10_w12_PJM,PJM,142.5853579087688,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,942.6993103448267,188.53986206896533,P2_s10_w12_PJM,PJM,65.30937984082752,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1914.8082515212982,478.70206288032455,P2_s10_w12_PJM,PJM,165.71233492639726,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1392.1819350140067,1546.8688166822296,P2_s10_w12_PJM,PJM,535.44906040751,P2,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2215.278844277673,553.8197110694183,P2_s10_w12_PJM,PJM,191.72642713030018,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,2796.8252062717775,3107.583562524197,P2_s10_w12_PJM,PJM,1075.693734622524,P2,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,885.5578723404269,177.1115744680854,P2_s10_w12_PJM,PJM,61.37390039514903,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1968.3359999999984,492.0839999999996,P2_s10_w12_PJM,PJM,170.3426424119998,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3465.501479999998,3850.557199999998,P2_s10_w12_PJM,PJM,1332.8659789862656,P2,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w12_PJM,PJM,,P2,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1337.1222058823528,267.42444117647057,P2_s10_w24_ERCOT,ERCOT,84.84372342385295,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1869.223749999995,467.3059374999988,P2_s10_w24_ERCOT,ERCOT,149.17811956612456,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,931.1378823529403,186.22757647058808,P2_s10_w24_ERCOT,ERCOT,58.47287317411765,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1924.821771493213,481.20544287330324,P2_s10_w24_ERCOT,ERCOT,151.43872126407405,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1390.3884604395598,1544.8760671550665,P2_s10_w24_ERCOT,ERCOT,486.2643439404456,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2407.113193852458,601.7782984631145,P2_s10_w24_ERCOT,ERCOT,189.3347118601131,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,2757.0074750000013,3063.3416388888904,P2_s10_w24_ERCOT,ERCOT,964.1732185840955,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,864.612371134021,172.9224742268042,P2_s10_w24_ERCOT,ERCOT,54.18564996989694,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2005.2780671880523,501.3195167970131,P2_s10_w24_ERCOT,ERCOT,157.78774061488156,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3513.5246846394957,3903.916316266106,P2_s10_w24_ERCOT,ERCOT,1228.711266165947,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w24_ERCOT,ERCOT,,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1710.2569473684198,427.56423684210495,P2_s10_w24_PJM,PJM,139.58086557455255,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,953.4578823529409,190.6915764705882,P2_s10_w24_PJM,PJM,66.05154215237641,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1921.539944570135,480.38498614253376,P2_s10_w24_PJM,PJM,166.2965342093275,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1388.0672587912086,1542.296954212454,P2_s10_w24_PJM,PJM,533.8750526821677,P2,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2232.671414634146,558.1678536585365,P2_s10_w24_PJM,PJM,193.2311980655029,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,2796.3159853658544,3107.017761517616,P2_s10_w24_PJM,PJM,1075.5040907365374,P2,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,885.1642105263159,177.03284210526317,P2_s10_w24_PJM,PJM,61.34675424252632,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1987.5777049180288,496.8944262295072,P2_s10_w24_PJM,PJM,172.00388617258983,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3495.422167809237,3883.80240867693,P2_s10_w24_PJM,PJM,1344.3909790644268,P2,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s10_w24_PJM,PJM,,P2,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1334.9220000000005,266.9844000000001,P2_s20_w12_ERCOT,ERCOT,84.74350803478183,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1759.3232727272716,439.8308181818179,P2_s20_w12_ERCOT,ERCOT,140.39419012172732,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1783.004266666665,445.75106666666625,P2_s20_w12_ERCOT,ERCOT,140.26816176879652,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1605.9488000000001,1784.3875555555555,P2_s20_w12_ERCOT,ERCOT,561.5949805436445,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2299.571438095238,574.8928595238095,P2_s20_w12_ERCOT,ERCOT,180.84282632981802,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3226.1708857142858,3584.6343174603176,P2_s20_w12_ERCOT,ERCOT,1128.284652820135,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,920.7600000000007,184.15200000000013,P2_s20_w12_ERCOT,ERCOT,57.67172354400002,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1981.2783954802217,495.3195988700554,P2_s20_w12_ERCOT,ERCOT,155.89958766229068,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4064.6837075500734,4516.315230611192,P2_s20_w12_ERCOT,ERCOT,1421.5339883955203,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w12_ERCOT,ERCOT,,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1793.5906578947356,448.3976644736839,P2_s20_w12_PJM,PJM,146.38363357681573,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,873.0455172413785,174.6091034482757,P2_s20_w12_PJM,PJM,60.4723154333793,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1783.361312113172,445.840328028293,P2_s20_w12_PJM,PJM,154.3370731082848,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2208.768558758315,552.1921396895788,P2_s20_w12_PJM,PJM,191.15480042290244,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,ok,True,3362.517300000024,33625.173000000235,P2_s20_w12_PJM,PJM,11639.39795134342,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,863.3670329670335,172.6734065934067,P2_s20_w12_PJM,PJM,59.81911989389016,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1850.7885714285712,462.6971428571428,P2_s20_w12_PJM,PJM,160.165428072,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3179.9596285714288,3533.288476190476,P2_s20_w12_PJM,PJM,1223.0605445533336,P2,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w12_PJM,PJM,,P2,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1290.1875557963162,258.03751115926326,P2_s20_w24_ERCOT,ERCOT,81.89038789569099,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1752.77165034965,438.1929125874125,P2_s20_w24_ERCOT,ERCOT,139.87780999615387,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1784.1917484337341,446.04793710843353,P2_s20_w24_ERCOT,ERCOT,140.35809081728183,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1499.2951599999997,1665.8835111111107,P2_s20_w24_ERCOT,ERCOT,524.3367093070004,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2310.4953668032786,577.6238417008196,P2_s20_w24_ERCOT,ERCOT,181.7133708537054,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,2824.050953571429,3137.8343928571435,P2_s20_w24_ERCOT,ERCOT,987.6476372225117,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,822.6514285714284,164.53028571428567,P2_s20_w24_ERCOT,ERCOT,51.51506579853058,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2037.0386691729313,509.25966729323284,P2_s20_w24_ERCOT,ERCOT,160.27707805235764,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3457.6590736842118,3841.84341520468,P2_s20_w24_ERCOT,ERCOT,1209.2000222267368,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w24_ERCOT,ERCOT,,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,652.2110610200366,130.44221220400732,P2_s20_w24_PJM,PJM,42.60396838675797,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1707.0043278688477,426.7510819672119,P2_s20_w24_PJM,PJM,139.31708170623898,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1858.1672862266842,464.54182155667104,P2_s20_w24_PJM,PJM,160.8079765751624,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2208.991834896811,552.2479587242027,P2_s20_w24_PJM,PJM,191.17969893270168,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,ok,True,3361.0696000000235,33610.69600000023,P2_s20_w24_PJM,PJM,11634.518930194417,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,882.0161797752799,176.40323595505598,P2_s20_w24_PJM,PJM,61.11310892602241,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1933.6787247191032,483.4196811797758,P2_s20_w24_PJM,PJM,167.3411728191602,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3244.3184999999985,3604.7983333333314,P2_s20_w24_PJM,PJM,1247.8118085753338,P2,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P2_s20_w24_PJM,PJM,,P2,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1377.7696363636364,275.55392727272726,P3_s10_w12_ERCOT,ERCOT,87.48960219030914,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1896.4441636363613,474.1110409090903,P3_s10_w12_ERCOT,ERCOT,151.36985463671346,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,942.314482758622,188.4628965517244,P3_s10_w12_ERCOT,ERCOT,59.194404870620744,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1926.0421149425283,481.5105287356321,P3_s10_w12_ERCOT,ERCOT,151.5257341080183,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1453.5368571428571,1615.0409523809524,P3_s10_w12_ERCOT,ERCOT,508.36080480833743,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2402.472825000001,600.6182062500003,P3_s10_w12_ERCOT,ERCOT,188.98629073194377,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3160.3298750000004,3511.477638888889,P3_s10_w12_ERCOT,ERCOT,1105.2574200299962,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,909.3600000000006,181.87200000000013,P3_s10_w12_ERCOT,ERCOT,57.03790063200006,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2012.0741694915214,503.01854237288035,P3_s10_w12_ERCOT,ERCOT,158.3206747590873,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4066.720975963016,4518.578862181129,P3_s10_w12_ERCOT,ERCOT,1422.231245708,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w12_ERCOT,ERCOT,,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not separable,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1700.7137333333326,425.17843333333315,P3_s10_w12_PJM,PJM,138.79430371263322,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,899.648181818181,179.9296363636362,P3_s10_w12_PJM,PJM,62.32637525399991,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1752.8370834879402,438.20927087198504,P3_s10_w12_PJM,PJM,151.69882693802043,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1617.8161061224491,1797.5734512471656,P3_s10_w12_PJM,PJM,622.243910875814,P3,0.1,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2330.702928861785,582.6757322154463,P3_s10_w12_PJM,PJM,201.71465228663993,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,933.1659574468094,186.63319148936188,P3_s10_w12_PJM,PJM,64.6847828762554,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1924.6103099290767,481.1525774822692,P3_s10_w12_PJM,PJM,166.55680790908377,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4092.178766666664,4546.865296296293,P3_s10_w12_PJM,PJM,1573.9193772204505,P3,0.1,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w12_PJM,PJM,,P3,0.1,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1314.6806070004432,262.9361214000886,P3_s10_w24_ERCOT,ERCOT,83.4512669762045,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1943.2963070044698,485.82407675111745,P3_s10_w24_ERCOT,ERCOT,155.10711298811316,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,915.6331034482769,183.12662068965537,P3_s10_w24_ERCOT,ERCOT,57.52010845075868,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1879.081932139699,469.7704830349247,P3_s10_w24_ERCOT,ERCOT,147.83641749852916,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1385.8492258241758,1539.832473137973,P3_s10_w24_ERCOT,ERCOT,484.66591205869383,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2364.6574410235867,591.1643602558967,P3_s10_w24_ERCOT,ERCOT,186.02027100346106,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,867.83381443299,173.566762886598,P3_s10_w24_ERCOT,ERCOT,54.43165360057738,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1998.024192268043,499.50604806701074,P3_s10_w24_ERCOT,ERCOT,157.21742251047596,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4006.80735,4452.0081666666665,P3_s10_w24_ERCOT,ERCOT,1401.2631046281667,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w24_ERCOT,ERCOT,,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1840.7767792207787,460.1941948051947,P3_s10_w24_PJM,PJM,150.2299154893214,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,926.6693023255807,185.33386046511615,P3_s10_w24_PJM,PJM,64.1948569275348,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1743.5363643410856,435.8840910852714,P3_s10_w24_PJM,PJM,150.89263360849804,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1607.408161904762,1786.0090687830689,P3_s10_w24_PJM,PJM,618.2346875422439,P3,0.1,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2303.1752619047606,575.7938154761902,P3_s10_w24_PJM,PJM,199.33040535978273,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,908.6099999999997,181.72199999999992,P3_s10_w24_PJM,PJM,62.97531728024997,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1988.779302631578,497.1948256578945,P3_s10_w24_PJM,PJM,172.1137333757029,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4049.403694035085,4499.337437816761,P3_s10_w24_PJM,PJM,1557.456476147095,P3,0.1,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s10_w24_PJM,PJM,,P3,0.1,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1363.8891228639409,272.7778245727882,P3_s20_w12_ERCOT,ERCOT,86.62057285116218,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1881.2813611940292,470.3203402985073,P3_s20_w12_ERCOT,ERCOT,150.1619322689537,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,938.7227586206905,187.7445517241381,P3_s20_w12_ERCOT,ERCOT,58.969474121379356,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1852.6741668877098,463.16854172192745,P3_s20_w12_ERCOT,ERCOT,145.75762185707305,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1507.8298994505494,1675.3665549450548,P3_s20_w12_ERCOT,ERCOT,527.3278145978917,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2305.7222317460314,576.4305579365079,P3_s20_w12_ERCOT,ERCOT,181.37813451205068,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3225.6784285714275,3584.0871428571418,P3_s20_w12_ERCOT,ERCOT,1128.0748012303213,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,908.7600000000002,181.75200000000004,P3_s20_w12_ERCOT,ERCOT,56.99840824800003,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2011.7653672316346,502.94134180790866,P3_s20_w12_ERCOT,ERCOT,158.30109304096584,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4067.107238828965,4519.008043143294,P3_s20_w12_ERCOT,ERCOT,1422.356150598998,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w12_ERCOT,ERCOT,,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,not separable,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1791.8297599999978,447.95743999999945,P3_s20_w12_PJM,PJM,146.22877014009316,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,857.3791304347842,171.47582608695683,P3_s20_w12_PJM,PJM,59.3960826271305,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1673.0149076086927,418.2537269021732,P3_s20_w12_PJM,PJM,144.79263019269683,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2129.8665327380954,532.4666331845239,P3_s20_w12_PJM,PJM,184.332503389596,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,910.5385263157887,182.10770526315773,P3_s20_w12_PJM,PJM,63.109914583831504,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1904.9807234611944,476.2451808652986,P3_s20_w12_PJM,PJM,164.8655666214495,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3986.505318644062,4429.450354048958,P3_s20_w12_PJM,PJM,1533.264527462836,P3,0.2,12
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w12_PJM,PJM,,P3,0.2,12
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1247.4026297726286,249.48052595452572,P3_s20_w24_ERCOT,ERCOT,79.19987440712308,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1931.5260360750372,482.8815090187593,P3_s20_w24_ERCOT,ERCOT,154.17339791369199,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,875.3703370786525,175.0740674157305,P3_s20_w24_ERCOT,ERCOT,55.005987893662976,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1742.1935159896288,435.5483789974072,P3_s20_w24_ERCOT,ERCOT,137.07444045094155,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1491.2738043956042,1656.9708937728935,P3_s20_w24_ERCOT,ERCOT,521.513790535845,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2276.0911475409807,569.0227868852452,P3_s20_w24_ERCOT,ERCOT,179.050547862803,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,858.615157894737,171.7230315789474,P3_s20_w24_ERCOT,ERCOT,53.86700894021055,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1952.7674861730598,488.19187154326494,P3_s20_w24_ERCOT,ERCOT,153.64858826971994,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4053.660355932204,4504.0670621468935,P3_s20_w24_ERCOT,ERCOT,1417.6761725405197,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w24_ERCOT,ERCOT,,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,635.616604477611,127.1233208955222,P3_s20_w24_PJM,PJM,41.51756085917911,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1923.0414999999948,480.7603749999987,P3_s20_w24_PJM,PJM,156.9339509538168,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1677.4958748841505,419.3739687210376,P3_s20_w24_PJM,PJM,145.1750166410642,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2133.2104381520116,533.3026095380029,P3_s20_w24_PJM,PJM,184.6188893258303,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,not separable,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,931.147659574468,186.22953191489358,P3_s20_w24_PJM,PJM,64.54041963319146,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1905.6902245047668,476.4225561261917,P3_s20_w24_PJM,PJM,164.9244541839056,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3992.2050137930974,4435.783348658997,P3_s20_w24_PJM,PJM,1535.4526399373385,P3,0.2,24
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,P3_s20_w24_PJM,PJM,,P3,0.2,24
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1387.2675319609966,277.4535063921993,base,ERCOT,88.08148384209942,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1994.6921384615343,498.6730346153836,base,ERCOT,159.2235931022036,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,base,ERCOT,,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,base,ERCOT,,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,953.920465116279,190.78409302325582,base,ERCOT,59.927318320186075,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1919.9856121105759,479.99640302764396,base,ERCOT,151.0530215878249,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1447.7287606469008,1608.5875118298898,base,ERCOT,506.3265082407181,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,base,ERCOT,,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,base,ERCOT,,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2410.1046430327874,602.5261607581969,base,ERCOT,189.5860505275822,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3159.731132142858,3510.8123690476195,base,ERCOT,1105.0416733999762,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,base,ERCOT,,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,909.888750000001,181.97775000000019,base,ERCOT,57.05060403825009,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2011.7967213983015,502.9491803495754,base,ERCOT,158.30524901607362,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4067.107238828965,4519.008043143294,base,ERCOT,1422.3453717073512,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,base,ERCOT,,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,1387.2675319609966,277.4535063921993,base,PJM,91.02123031222145,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1994.6921384615343,498.6730346153836,base,PJM,162.86703511953237,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.99,0.999,0.9,not reached,True,,,base,PJM,,none,0.0,0
+burstgpt_conv,lgbm,4,2001-02-04,10,4.561e-05,weighted,0.999,1.0,0.1,not reached,True,,,base,PJM,,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,953.920465116279,190.78409302325582,base,PJM,66.09485686772095,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,1919.9856121105759,479.99640302764396,base,PJM,166.16420932591353,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,1447.7287606469008,1608.5875118298898,base,PJM,556.8158182492053,none,0.0,0
+burstgpt_conv,lgbm,8,2001-02-08,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,base,PJM,,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.9,0.95,5.0,not observed (all runs more reliable),True,,,base,PJM,,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2410.1046430327874,602.5261607581969,base,PJM,208.58811469792414,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,3159.731132142858,3510.8123690476195,base,PJM,1215.2800162547462,none,0.0,0
+burstgpt_conv,lgbm,13,2001-02-13,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,base,PJM,,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.9,0.95,5.0,ok,True,909.888750000001,181.97775000000019,base,PJM,63.07198715325012,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.95,0.99,4.0,ok,True,2011.7967213983015,502.9491803495754,base,PJM,174.107805591898,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.99,0.999,0.9,ok,True,4067.107238828965,4519.008043143294,base,PJM,1564.254745430675,none,0.0,0
+burstgpt_conv,lgbm,16,2001-02-16,10,4.561e-05,weighted,0.999,1.0,0.1,not separable,True,,,base,PJM,,none,0.0,0

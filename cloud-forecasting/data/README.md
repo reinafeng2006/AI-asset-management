@@ -2,6 +2,8 @@
 
 # Data — what we have and how to get it
 
+**Final state (15 Dec 2026).** The study used three inputs, all in this folder: Azure chat demand ([processed/](processed/), weighted 0.47 × input + output tokens), BurstGPT conversation demand ([burstgpt/](burstgpt/), adopted later as the bursty test case despite the early note below), and hourly ERCOT and PJM carbon intensity for May 2024 ([carbon/](carbon/README.md), from EIA-930, with an Electricity Maps cross-check whose raw files are not redistributed). The sections below are the record from November and are kept as written.
+
 Updated 6 Nov 2026 by Steven. **Ready to use: the per-minute and per-5-minute demand series below**, so nobody needs to download the 1.8 GB raw files to start.
 
 ## Status

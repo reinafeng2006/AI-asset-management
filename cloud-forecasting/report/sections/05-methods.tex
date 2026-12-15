@@ -1,0 +1,94 @@
+% What this file is for: report section 5, Methods: forecasters, margin rules, simulator, carbon accounting,
+% metrics, test design and verification. Draft 11 Dec 2026, Reina's AI; sources: ../../submission/f1-final-metrics.tex,
+% ../../models.md, ../../protocol.md, ../../protocol-amendment-v0.6.md, ../../definitions.md.
+\section{Methods}\label{sec:methods}
+
+\paragraph{Simulated provider.} Figure~\ref{fig:workflow} shows the workflow. Time is cut into 5-minute intervals.
+Ten minutes before each interval $t$, the provider forecasts the interval's demand $F_t$ (in weighted tokens), adds
+a margin $M_t$, and switches on just enough whole servers to cover the sum. With $K=300\,C$, what one server can
+serve in an interval ($C$ weighted tokens per second for 300 seconds), the number of servers switched on is
+\[
+S_t=\left\lceil \frac{F_t+M_t}{K}\right\rceil \quad\text{(zero if } F_t+M_t<0\text{)}.
+\]
+A minute is \emph{short} if its demand exceeds what the $S_t$ servers can serve in that minute; achieved reliability
+counts the minutes that are not short (below). With the interval's actual demand $D_t$, the servers really needed are
+$N_t=\lceil D_t/K\rceil$, and the spare servers are those switched on beyond that, $\max(S_t-N_t,0)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=3.2mm,
+  box/.style={draw=black!45, rounded corners=2pt, fill=black!4, align=center, text width=0.80\linewidth, inner sep=3pt},
+  arr/.style={-{Stealth[length=4pt]}, black!60}]
+\node[box] (d) {\textbf{Demand trace}, 1-minute weighted tokens (Azure chat; BurstGPT)};
+\node[box, below=of d] (f) {\textbf{Forecast} of the next 5-minute interval, made 10 minutes ahead (LightGBM; Chronos-2; copy-yesterday)};
+\node[box, below=of f] (m) {\textbf{+ Margin}, tuned on the day before to aim at 90 / 95 / 99 / 99.9 / 100\%};
+\node[box, below=of m] (s) {\textbf{Servers on} $=\lceil$(forecast + margin) / server capacity$\rceil$};
+\node[box, below=of s] (c) {\textbf{Compare with real demand} on the test day: short minutes $\rightarrow$ achieved reliability; spare servers $\times$ 1.86\,kW $\rightarrow$ idle kWh per hour};
+\node[box, below=of c] (g) {$\times$ \textbf{grid intensity} of that local hour (ERCOT, PJM) $\rightarrow$ kg CO$_2$; read at each level, compare steps};
+\foreach \a/\b in {d/f,f/m,m/s,s/c,c/g} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{The simulation workflow. Only the margin changes between reliability levels; the demand-shift extension
+(\S\ref{sec:shift}) changes the demand trace, adjusts the forecast and re-tunes the margin.}\label{fig:workflow}
+\end{figure}
+
+\paragraph{Forecasters.} The main forecaster is LightGBM, a gradient-boosted tree model that predicts the change
+from the latest interval from the 11 previous intervals, the same interval a day earlier and the time of day. We
+compare it with Chronos-2, a large pre-trained forecasting model used without training on our
+data~\cite{ansari2025chronos2}, and with copy-yesterday, which repeats the demand of the same interval one day
+earlier. The forecasters' own electricity is about 0.08\,Wh per test day for Chronos-2 and less for LightGBM,
+a million times smaller than the steps we measure, and the same at every reliability level, so we leave it out.
+
+\paragraph{Margin rules.} The margin is the only thing the reliability target changes. For Azure chat the margin
+is a share of the forecast, $M_t=c\,F_t$. For BurstGPT it follows the hour of day, $M_t=e_{h(t)}+c$, where $e_h$
+is the 99th percentile of copy-yesterday's errors in hour $h$ on the training days. The two rules differ because of the data. An hour-of-day margin needs, for every hour,
+enough past forecast errors to estimate how large they get in that hour (the $e_h$ above). BurstGPT's 28 training
+days provide that; Azure chat's two or three training days do not, so its margin simply scales with the forecast. We chose both rules before running the reliability levels, so that the results could not
+steer the choice. Because the two chatbots use different rules, a difference between them may come from the rule as well as from the traffic, so we compare the chatbots not by size but by the shape of their cost curves. For
+each target we choose the smallest $c$ (on a 0.001 grid for Azure chat; for BurstGPT in steps of 1/100 of one server's five-minute capacity) that keeps the short minutes on the \emph{tune day}, the
+day before the test day, at or below the target: at most 10\%, 5\%, 1\% or 0.1\% of 1,440 minutes for 90, 95, 99
+and 99.9\%, and none for 100\%.
+
+\paragraph{Test design.} The learned forecasters are trained on earlier days, the margin is tuned on the next day and it is
+tested on the day after. We keep only \emph{like days}: test days of the same day type as their tune day, with
+hourly demand correlated at least 0.9 and a daily total within 15\%. Azure chat gives two like test days (15 and
+16 May 2024), so we report it up to 99\%; at 99.9\%, two days allow only about three short minutes, too few to
+estimate. BurstGPT gives four like test days after a 28-day training period, so we run it up to 100\%. Our
+group of servers for Azure chat is scaled to ten times the trace's demand, about 55--60 servers switched on on average, so that rounding up to whole servers, at most one extra server per
+interval, stays small next to the servers switched on.
+
+
+\paragraph{Electricity and carbon.} Idle electricity is the spare server-hours times idle power,
+\[
+\text{Idle electricity (kWh a day)}=1.86\,\text{kW}\times\text{spare server-hours},
+\]
+where each 5-minute interval adds $\max(S_t-N_t,0)/12$ server-hours; we keep it hour by hour. Carbon is each hour's idle kWh times
+the grid's intensity in that local hour (ERCOT UTC$-5$, PJM UTC$-4$ for Azure; the trace's own hour for
+BurstGPT).
+
+\paragraph{Metrics.} A run's \emph{achieved reliability} on its test day is
+\[
+\text{Reliability}=1-\frac{\text{short minutes}}{1{,}440},
+\]
+and its carbon on a grid is the sum over hours of the hour's idle kWh times the grid's intensity in that local hour.
+A margin tuned on the tune day need not land exactly on its target on the test day, so the value (kWh or
+kg) at each level is read by linear interpolation between the two runs whose achieved reliability brackets it,
+never extrapolated, and averaged over the like days where it can be measured. Between two levels $L_1<L_2$ the
+\emph{cost per point} is
+\[
+\text{cost per point}=\frac{V(L_2)-V(L_1)}{\text{percentage points from } L_1 \text{ to } L_2},
+\]
+where $V$ is the value read at each level; from 95 to 99\%, for example, the extra kWh are divided by 4. Two levels
+\emph{cannot be separated} when the runs tuned for them reach achieved reliabilities closer than half the gap between
+their targets. The \emph{robustness test}, run on idle electricity and on each grid's carbon, calls a rising cost robust only if each step
+costs more per point than the step before, both for the averaged values and on every Azure like day, or on at least
+75\% of BurstGPT test days. The \emph{dirtiest share} of a step is
+\[
+\text{dirtiest share}=\frac{\text{extra carbon in the grid's six dirtiest hours}}{\text{extra carbon over the whole day}},
+\]
+where the extra carbon of each hour is the difference between the runs tuned for the two levels (hourly data exist
+per run, not per interpolated level). If the extra electricity were flat over the day, this share would be 27.8\% on
+ERCOT and 26.3\% on PJM, benchmarks set based on the grid profiles.
+
+\paragraph{How to read the results.} With two to four test days, the results describe these days; we report ranges
+and per-day values instead of confidence intervals or significance tests, and the robustness test above takes the
+place of a statistical test.

@@ -1,0 +1,70 @@
+% What this file is for: report section 7, Discussion: what the results mean, implications for providers and the
+% grid, and a trimmed pricing proposal (11 Dec restructure; the earlier full text is in
+% walkthrough/checked-archive-2026-12-11.md). Limitations follow in 09-lessons.tex. Draft 11 Dec 2026, Reina's AI. Provider facts from the providers' pages read 11 Dec 2026; the mechanisms
+% are proposals, not tested; the clean-hour timing is from data/carbon/profiles.csv and the shift runs.
+\section{Discussion}\label{sec:discussion}\label{sec:implications}
+
+\subsection{What the results mean}
+
+\paragraph{Answers to our three questions from our introduction.} \textbf{How much more?} On the steady chatbot,
+each point from 90 to 95\% costs 11--15\,kWh of idle electricity a day, and each point from 95 to 99\% about 31\,kWh.
+In total, going from 90\% to 99\% roughly doubles idle electricity and adds 60--66\,kg CO$_2$ a day for about 55--60
+servers. \textbf{Does it keep climbing?} Yes: each step costs more per point than the one before, in electricity and
+in carbon. The rise passes our robustness test in four cases: LightGBM from 95 to 99\% on both chatbots and from 99
+to 99.9\% on the bursty one, and Chronos-2 from 95 to 99\% on the bursty one. The other steps and forecasters are
+inconclusive, and 100\% cannot be told apart from 99.9\%. \textbf{When does the carbon land?} Spread over the day,
+not concentrated in the dirtiest hours. For LightGBM, the grid's six dirtiest hours receive 22--34\% of the extra
+carbon, close to an even spread (26--28\%): about even on ERCOT, lower on PJM for the steady chatbot, and even or
+slightly higher for the bursty one.
+
+\paragraph{The grid and the hour.} Between our two grids, the same step emits about 10\% more on PJM, while within
+each grid the timing of the extra carbon is close to an even spread. These are different measures---a difference
+in average intensity between grids against the share of carbon in a grid's dirtiest hours---so the comparison is
+qualitative. Our explanation, which we did not test, is that the extra servers are kept on when people use the
+service, and on these two grids that is not concentrated in the dirtiest hours. It holds for ERCOT and PJM in May
+2024 at average intensity; on a grid with a wider daily swing, or with marginal intensity, timing could matter more.
+Across many more regions, Sukprasert et al.\ also find that location saves more carbon than timing~\cite{sukprasert2024}.
+
+\subsection{Implications for providers and the grid}
+
+
+\paragraph{For providers.} Four things follow. (1) A 99\% or higher target should be a
+deliberate choice, with its carbon shown next to its price, because the last points cost the most. (2) A larger pre-trained forecaster (Chronos-2) lowered the bill little, if at all: it stayed within about 7\% of LightGBM at every level and about even at 99\%; the simple copy-yesterday forecast cost more on average wherever it could be measured. (3) Between our two grids, where a service ran changed its carbon more than when its extra servers ran. (4) Margins should be sized for each kind of traffic, not copied from one service to another (\S\ref{sec:results}, Further checks).
+
+\paragraph{For the grid.} The idle margin is electricity a grid supplies for a promise rather than for work. Grid
+planners face the same trade from the other side: supplying new data centers at less than full reliability lets a
+grid connect more data center capacity~\cite{lin2024exploding}. Our results show that work tolerating lower reliability needs fewer idle
+servers; such work might also accept less reliable power. And because the margin is
+set from a forecast before demand arrives, a provider could share its planned capacity with the grid, which Lin and
+Chien find cuts data center emissions more than each data center acting alone~\cite{lin2023planshare}. We did not
+test either idea.
+
+\subsection{Pricing clean hours}
+
+\paragraph{A price for waiting already exists.} Providers already pay customers to wait. OpenAI's Batch API costs
+50\% less in exchange for results within 24 hours~\cite{openaibatch}, and its asynchronous completion windows cost
+30\% less for a 2-hour window and 40\% less for an 8-hour window~\cite{openaiflex}; Anthropic's batch processing also
+costs 50\% of standard prices with a 24-hour window~\cite{anthropicbatch}. None of the pages we read links these
+windows to the grid's clean hours or to carbon. Our extension, which assumes how much demand moves rather than modelling prices, shows what such a link could save: the idle saving grows with the amount of demand that moves, and the serving saving depends on moving it into hours that are
+actually cleaner. Two customer groups need different mechanisms (Table~\ref{tab:mech}).
+
+\paragraph{Developers and consumers.} Developers already choose between standard, flexible and batch processing,
+so the simplest change is to make the discounted windows carbon-aware: a job submitted in the evening is promised
+for the next clean hours instead of ``within 24 hours''. Chat subscribers do not see a price per message, so for
+them the lever is a default: long, non-urgent tasks could offer ``deliver by morning'' as the pre-selected option.
+Short interactive chat would stay instant; the target is the heavy, delayable work. This extends our main finding:
+services differ not only in the reliability they need but in how long they can wait, and both can be priced.
+
+\paragraph{When the clean hours fall.} The same rule asks different things on different grids
+(Figure~\ref{fig:grid}, \S\ref{sec:shift}). On ERCOT the ask is ``use AI at midday'', which fits a working day; on
+PJM only work that can wait overnight, often automated, can follow it, and its flat intensity means the moved work itself saves
+little carbon. We expect a clean-hour price to be most realistic on grids whose clean hours fall in the working day, such
+as solar-heavy ones; we did not test other grids.
+
+\paragraph{Risks.} \emph{Rebound:} cheaper clean hours may raise total use, which our runs, holding demand
+fixed, do not capture and which could cancel the saving. \emph{New peaks:} if everyone moves to the same clean
+hours, those hours become the new peak, so the charged hours must be updated as demand and the grid change.
+\emph{Fairness:} people with deadlines or fixed schedules would pay more. The business case for the provider is
+that less idle margin was needed in our runs, so part of the discount could be paid from the idle electricity it no
+longer spends (peak capacity did not always fall, \S\ref{sec:shift}); pricing that case needs an hourly power price
+and server cost, which we leave to future work.

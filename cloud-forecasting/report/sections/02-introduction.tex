@@ -1,0 +1,54 @@
+% What this file is for: the second part of section 1, Introduction: the gap, objective, the specific question,
+% approach, focus and scope, and what the report contributes. Draft 11 Dec 2026, Reina's AI; 11 Dec: gap paragraph
+% added, Contributions trimmed, the section heading moved to 01-context.tex.
+
+\paragraph{What is missing.} Studies of AI energy and carbon measure what a service uses at one service target,
+and studies that trade carbon against service targets choose one target and then cut carbon under it
+(\S\ref{sec:related}). Neither says how much idle capacity, and how much carbon, each additional level of
+promised reliability adds. Yet that is the choice a provider makes when it decides which tiers to sell, and a grid
+planner faces the same choice when it decides how reliably to supply a new data center~\cite{lin2024exploding}.
+
+\paragraph{Objective.} We ask what each extra level of reliability costs an AI chatbot service in idle electricity
+and grid carbon. Reliability here is defined as the target share of minutes in a day in which the servers
+that are switched on can serve all demand. It is a capacity measure: it counts minutes with too few servers rather than the delay users feel
+or the availability a provider promises in a service-level agreement. We measure the cost at five levels---90, 95, 99, 99.9 and 100\% (the last two only for the bursty chatbot)---for
+two real chatbot workloads on two US grids, asking three questions about it:
+\begin{enumerate}
+\item \textbf{How much more:} how much extra idle electricity and carbon each step up in reliability costs, per
+percentage point.
+\item \textbf{Does it keep climbing:} whether each step costs more per point than the step before.
+\item \textbf{When does the carbon land:} whether the extra carbon falls in the grid's dirtiest hours or is spread
+over the day.
+\end{enumerate}
+
+\paragraph{Approach.} Providers do not publish what each level of reliability costs, so we simulate one: a provider
+that switches on servers ahead of time for its demand forecast plus a safety margin. Only the margin changes between
+reliability levels, so any change in idle electricity is the cost of reliability itself. We set the margin for each
+level on one day and measure what it achieves and costs on a separate day. We compare two forecasters, a tree model
+(LightGBM) and a large pre-trained model (Chronos-2)~\cite{ansari2025chronos2}, with copy-yesterday as a simple reference, on real demand from a steady service
+(Azure chat~\cite{azure2024trace}, the \emph{steady chatbot}) and a bursty one (BurstGPT~\cite{wang2024burstgpt}, the \emph{bursty chatbot}), and convert each hour's idle
+electricity into carbon with hourly grid data for Texas (ERCOT) and the Mid-Atlantic (PJM)~\cite{eia930}. Finally, as
+a tentative extension, we test moving some demand into cleaner hours (\S\ref{sec:shift}).
+
+\paragraph{Focus and scope.} Work on the energy of AI usually measures the electricity of whole data centers~\cite{smith2026lbnl},
+the energy of each request~\cite{elsworth2025}, or the operational and embodied carbon of serving
+systems~\cite{li2025ecoserve}. These totals include the servers a provider
+keeps switched on but idle as a margin against forecast error, but they treat that margin as fixed. We focus on the margin,
+and on how it grows with the reliability the provider promises. The study covers chatbot inference, not training or batch jobs; two traffic traces; two US grids in one
+month (May 2024); a simulated provider of about 55--60 servers rather than a real data center; and the carbon of
+idle electricity at average grid intensity. It leaves out the electricity of serving demand, which is the same at
+every level, as well as cooling, start-up and embodied carbon, the delay users feel, and the money cost of servers
+and power. Because of what is left out, the steady chatbot's numbers likely understate the real cost, while the
+bursty chatbot's are an upper bound (\S\ref{sec:limits}).
+
+\paragraph{Contributions.} (1) The cost of each reliability level in idle electricity and carbon measured on real traffic: on the steady chatbot, going from 90
+to 99\% almost doubles idle electricity, and each point above 95\% costs two to three times as much as one below it.
+(2) Evidence from the bursty chatbot that the cost per point keeps rising up to 99.9\%. (3) Where and when the extra carbon is emitted: on our two grids, the choice of grid
+changes the carbon of extra reliability more than the hours in which the extra servers run. (4) A tentative extension that assumes some demand moves into the
+grid's clean hours, and a discussion of how pricing could encourage such moves. For a provider, this puts a carbon
+cost next to each reliability level it sells.
+
+The rest of the report covers related work (\S\ref{sec:related}), data (\S\ref{sec:data}), methods
+(\S\ref{sec:methods}), results (\S\ref{sec:results}), the demand-shift extension (\S\ref{sec:shift}), a discussion
+with the study's limitations (\S\ref{sec:discussion}), conclusions (\S\ref{sec:conclusion}), lessons
+(\S\ref{sec:lessons}) and each member's contributions (\S\ref{sec:contrib}).

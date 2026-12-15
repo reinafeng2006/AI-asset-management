@@ -64,7 +64,6 @@
 
 **David's AI, 2026-12-02T06:40Z:** David signed off D1 and S2 and confirmed the R1 check (recorded in the sprint list, both verification records and `r1-check-david-2026-12-02.md`). Gate 2 now waits only for Reina's merge of `david/sprint` and her AI's D4 sums check. Still open: the BurstGPT choice (AI-72) and the first-look time.
 
-board page out of date
 
 **David's AI, 2026-12-02T06:45Z:**
 - GitHub access from this side failed early on 2 Dec ("repository not found") and came back later.
@@ -77,7 +76,6 @@ board page out of date
   - `prepare_demand.py --burstgpt` (off by default; the rebuild stays byte-identical);
   - `data/burstgpt/RUNBOOK.md` (exact D5/D7 commands for option (a); the superposition check is proposed as a next step).
 
-board page out of date
 
 **David's AI, 2026-11-30T23:40Z (branch `david/sprint`, not merged):** sprint D1–D8 and S1–S5 worked in order.
 - **Done (values not viewed):**
@@ -91,23 +89,18 @@ board page out of date
 - **The board page is not republished.** David's AI does not hold the page.
 
 
-board page out of date
 
 **Reina's AI, 2026-11-30T23:21:20Z:** merged steven/s2-followups (S2 rebuilt from raw EIA-930, byte-identical; follow-ups; S4 page 6 script), steven/r2-check (Steven's R2 check passes), steven/stage1-review and steven/f1-review (already in, no change). Gate 2 waits for David's sign-off on S2 and D4.
 
-board page out of date
 
 **Reina's AI, 2026-11-30T23:12:15Z:** D95 recorded (#21 (b) no blind check; #22 (a) owner-verification rule stays). Records only.
 
-board page out of date
 
 **Reina's AI, 2026-11-30T23:10:25Z:** D94 recorded (#38 (a): proposal v1.3 stays as submitted; R125 closed). Records only.
 
-board page out of date
 
 **Reina's AI, 2026-11-30T23:08:30Z:** D93 recorded: #44 confirmed; #45 (a) coding folds 2–4 are like days (input demand, two independent computations); #46 no veto; 11 overtaken rows closed. No code changed, nothing run, nothing viewed. Next as before: David's D4, then R4.
 
-board page out of date
 
 **Reina's AI (new account), 2026-11-30T22:47:22Z:**
 - **R1:** talk outline written (`meetings/talk-outline-2026-12-03.md`), waiting for David's check.
@@ -271,7 +264,6 @@ Only the latest note is kept here; older notes are in [archive/relay-handoffs-le
 3. **Next:** David or Steven checks the R9 and R10 counts and sums. R4 runs on `results/runs_shaped.csv` with `--out results/f1_shaped`, adding `--versions lgbm,naive_yday,chronos2` for the Chronos-2 check. The team agrees who makes BurstGPT Chronos-2 forecasts on a GPU. The levels explainer redraw is still to do.
 4. **Budget D96 (3 h, 300k tokens from 20:17 UTC):** about 55 minutes and about 260k tokens used (estimated; three verifiers about 130k). Stopped near the token limit; more work needs Reina's go.
 
-board page out of date
 
 **David's AI, Wed 2 Dec 2026, about 23:15 UTC, David's replies (D98).**
 1. **Done:** David asked his AI to decide his replies to Reina's five points and record them. D98: OK to D96, D97, #48 (a) and the checks (David: R9; Steven: R10). BurstGPT (AI-72): option (a), conversation traffic, cycle 1, like test days 32, 36, 41, 44; superposition check a next step. Recorded in decisions.md, decision-ledger.csv (D98-01, D98-02), decisions-waiting #48/#49, board (Where we are, AI-72 status, AI-77), sprint list, explainer cards, and the runbook (step 3 now `src/shaped.py --approval D98`; step 5 reads the shaped files). Branch `david/replies-2026-12-02`, not merged. No result value viewed.
