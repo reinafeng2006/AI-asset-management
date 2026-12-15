@@ -23,6 +23,7 @@ Build from this folder (needs TeX Live with `texlive-publishers`, `texlive-latex
 | `figures/` | Each figure as PDF and PNG, with the script that draws it from the results and data files |
 | `tables/` | Table sources |
 | `walkthrough/` | The evidence walkthrough: every paragraph of the report linked to the results file and check behind it |
+| `writing-proposals.md` | What Reina proposed while the report was written, and what each proposal changed; distilled into the skill `.claude/skills/research-report-writing/` |
 
 ## How it was written (record)
 
